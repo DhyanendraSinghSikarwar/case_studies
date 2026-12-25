@@ -17,7 +17,7 @@ Read `plan.md` first. This file is the writing contract. Markdown only; bullets 
 | ⭐ | Occasional; differentiator at 8–10 LPA or product companies |
 | 🟢 / 🟡 / 🔴 | Easy / Medium / Hard |
 
-Sort order inside every part: ⭐⭐⭐ → ⭐⭐ → ⭐; within the same star, 🟢 → 🟡 → 🔴.
+Sort order inside every part: ⭐⭐⭐ → ⭐⭐ → ⭐; within the same star, latest and most asked → least asked (2026 refresh).
 Numbering is continuous within a part (Q1…Qn) and never changes after the list is frozen.
 
 ## 3. Question-file format (Wave A)

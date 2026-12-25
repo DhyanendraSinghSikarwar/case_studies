@@ -78,7 +78,11 @@ Total: ~6,675 Q&As + 2 guides. No new book added: Phase 0 found no missing must-
 | ⭐ | Occasional; differentiator at 8–10 LPA or product companies |
 | 🟢 / 🟡 / 🔴 | Easy / Medium / Hard |
 
-Sort order inside every part: ⭐⭐⭐ → ⭐⭐ → ⭐; within same star, 🟢 → 🟡 → 🔴.
+Sort order inside every part: ⭐⭐⭐ → ⭐⭐ → ⭐; within the same star, latest and most asked → least asked (2026 refresh).
+
+---
+
+**2026-12-25 refresh:** all 15 books reviewed and reordered; 8,221 questions indexed. Numbers changed (map: `review2026/renumber_map.tsv`), so earlier "frozen" counts and old review/research notes use old numbers or totals. New facts rest on search snippets.
 
 ---
 

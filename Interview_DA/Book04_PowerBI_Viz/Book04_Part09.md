@@ -29,70 +29,87 @@
 - **Define:** who uses it, which decisions, and definitions agreed with HR (is a contractor headcount?).
 - **Profile and clean:** check blanks, duplicates, text dates, department spellings.
 - **Model:** Employees table, Department table, Date table, Attendance or Exits fact table, joined by IDs.
-- **Measures:** Headcount, Leavers, Attrition % ({{Q6}}).
-- **Visuals:** KPI cards on top, trend in the middle, breakdowns below ({{Q4}}).
-- **Validate and publish:** match to HR's own count, then release ({{Q22}}).
+- **Measures:** Headcount, Leavers, Attrition % (Q6).
+- **Visuals:** KPI cards on top, trend in the middle, breakdowns below (Q7).
+- **Validate and publish:** match to HR's own count, then release (Q19).
 **Example:** 1,500 employee rows. Before building, you find 12 employees listed twice and 40 blank departments; you fix these first, so the headcount card reads 1,488 and not 1,500.
 **DAX / Steps:** Not run here. Click-path: Home > Get data > Excel > Transform data > (fix) > Close & Apply > Model view > Home > New measure > Report view > Home > Publish.
 **Alternative:** Start from a sketch on paper or a wireframe with the requester so layout is agreed before any build.
-**Version / licensing note:** From memory, unverified. Same Desktop/Service split as {{Q1}}.
-**Edge cases:** Sensitive columns (salary, rating) need row-level security or exclusion before publishing ({{Q65}}). People who left must stay in the data for history.
-**Likely follow-ups:** 1) *Which visuals?* See {{Q4}}. 2) *How do you know numbers are right?* Reconcile to HRIS or payroll totals.
+**Version / licensing note:** From memory, unverified. Same Desktop/Service split as Q1.
+**Edge cases:** Sensitive columns (salary, rating) need row-level security or exclusion before publishing (Q65). People who left must stay in the data for history.
+**Likely follow-ups:** 1) *Which visuals?* See Q7. 2) *How do you know numbers are right?* Reconcile to HRIS or payroll totals.
 **Common mistakes:** Building visuals first; ignoring blanks and duplicates; no agreed definition of attrition.
 
-### Q3 ⭐⭐⭐ 🟢 Your manager asks for a sales dashboard: what questions do you ask before you open Power BI?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you gather requirements instead of guessing, which separates analysts from chart-makers.
-**Say this in the interview:** "I ask who will use it and what decision it supports, which metrics and definitions count (gross or net sales, which date), what grain and filters they need, where the data lives and how fresh it must be, and who may see what."
+### Q3 ⭐⭐⭐ 🟡 Your Power BI report is slow: what do you check, in order?
+**Asked at:** Deloitte (Sept 2025 Power BI round, slow report/optimisation) per research/interview_processes.md; single, unverified report. Otherwise commonly asked.
+**What the interviewer is checking:** Do you diagnose before changing things, starting with measurement?
+**Say this in the interview:** "I measure first with Performance Analyzer to find the slow visual, then check whether time is in the DAX query, the visual drawing or elsewhere. Then I reduce visuals per page, fix heavy measures, slim the model (fewer columns, star schema, right data types), and finally check the source, gateway and capacity."
 **Explain simply:**
-- **Audience and decision:** a sales head, a regional manager, finance? Each needs different detail.
-- **Metric definitions:** is revenue before or after returns and tax; order date or invoice date?
-- **Comparisons:** against target, last month, last year.
-- **Data:** source system, file or database, owner, quality, how often it updates.
-- **Access:** do regional managers see only their region (row-level security)?
-- **Delivery:** deadline, device (laptop or phone), and how success is measured.
-**Example:** A manager says "show sales". Your questions reveal they mean net revenue by region by invoice month versus target, refreshed daily at 8 am, with each regional head seeing only their region. That is a very different build from one total.
-**DAX / Steps:** Not applicable (a process answer, nothing run).
-**Alternative:** Use a one-page requirements checklist or a quick mock-up in PowerPoint and get a sign-off.
-**Version / licensing note:** Not applicable beyond: sharing to many viewers needs the right licence (from memory, unverified).
-**Edge cases:** Conflicting definitions between sales and finance; agree one and write it down (see {{Q50}}).
-**Likely follow-ups:** 1) *If they cannot answer?* Propose a definition and confirm in writing. 2) *What if the data is poor?* Flag it early with examples.
-**Common mistakes:** Opening Power BI immediately; accepting "just show everything"; not asking about refresh timing.
+- **Order:** 1) measure (Q11), 2) too many visuals or high-detail tables, 3) heavy DAX, 4) model size and shape, 5) data source or DirectQuery, 6) capacity and gateway.
+- **Quick wins:** fewer visuals on a page, restrictive filters, Top N, hide unused columns, avoid very high-cardinality columns (like timestamps), turn off auto date/time.
+- Test in Desktop first, then in the Service (Q70).
+**Example:** A 14-visual page takes 12 s. Performance Analyzer shows one table with 50,000 rows takes 9 s. Replace it with a Top 20 table plus a drill-through page: load drops to 3 s.
+**DAX / Steps:** Not run here. View tab > Performance analyzer > Start recording > Refresh visuals > expand each visual (Q11).
+**Alternative:** DAX Studio (a free external tool) shows server timings for a copied query.
+**Version / licensing note:** From memory, unverified (the Optimization guide page was not fetched in this session).
+**Edge cases:** Slow only for some users points to row-level security or capacity; slow only at first open can be cold cache.
+**Likely follow-ups (often asked as a chain):** *Is it the DAX or the visual drawing?* Read the Performance Analyzer timings. *Then what in the model?* Star schema, unused columns, bi-directional relationships. *Then the page and source?* Visuals per page, then the DirectQuery or gateway source. 1) *Biggest model win?* Remove unused columns and reduce row granularity. 2) *Biggest DAX win?* Avoid row-by-row iterators on large tables when a simple aggregate works.
+**Common mistakes:** Rewriting DAX without measuring; blaming Power BI when the source is slow; adding more visuals "to be complete".
 
-### Q4 ⭐⭐⭐ 🟢 Which KPIs and visuals would you put on an HR headcount and attrition dashboard?
-**Asked at:** commonly asked (no company-specific report found); written from standard HR-analytics practice.
-**What the interviewer is checking:** Whether you pick KPIs HR leaders actually use and match each to a suitable visual.
-**Say this in the interview:** "Top row of cards: headcount, joiners, leavers, attrition %. Then a line chart of headcount and attrition by month, bars by department, a tenure-band chart, and slicers for department, location and date. A table of leavers with reasons sits on a detail page."
-**Explain simply:**
-- **Headcount:** employees active on a date. **Attrition %:** leavers in a period divided by average headcount ({{Q6}}, {{Q27}}).
-- **Cards** show one number; **line chart** shows trend over time; **bar chart** compares departments; **table** gives names for follow-up.
-- Add useful extras: new-hire attrition (left within 90 days), tenure band, voluntary vs involuntary, gender or diversity mix if the company reports it.
-- Keep it to about 5 to 7 visuals per page (see {{Q18}}).
-**Example:** Headcount 1,200, joiners 40, leavers 25, monthly attrition 2.1%. Bars show IT at 3.5% and HR at 0.8%, so leadership asks why IT is high.
-**DAX / Steps:** Not run here. Measures are in {{Q6}}. Click-path: Report view > Visualizations pane > Card, Line chart, Clustered bar and Slicer.
-**Alternative:** A headcount waterfall (opening + joiners - leavers = closing) explains movement in one visual.
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Quote the attrition period (monthly vs annualised) on the card; 2% monthly is not 2% yearly.
-**Likely follow-ups:** 1) *Voluntary vs involuntary?* Needs an exit-reason column. 2) *Annualised attrition?* Last 12 months leavers divided by average headcount of those 12 months.
-**Common mistakes:** Mixing monthly and annual rates; pie charts with many slices; no definition on the dashboard.
-
-### Q5 ⭐⭐⭐ 🟢 Which KPI cards, charts and filters would you put on a monthly sales dashboard?
+### Q4 ⭐⭐⭐ 🟡 A manager says a number on your dashboard looks wrong: how do you investigate and respond?
 **Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Can you design a useful, uncluttered sales view with comparisons, not just totals?
-**Say this in the interview:** "Cards for net sales, target achievement %, units, average order value and growth versus last month and last year. A trend line by month, a column chart of sales versus target, top products and regions, and slicers for date, region and product category."
+**What the interviewer is checking:** Professionalism: do you listen, verify, explain and fix, rather than get defensive?
+**Say this in the interview:** "I thank them, ask exactly which number and what they expected and why, reproduce it with the same filters, trace it back to the source rows, then reply with the cause and, if it is my error, the fix and the date it will be corrected."
 **Explain simply:**
-- **KPI card:** a big single number, ideally with a comparison (vs last month, vs target).
-- **Trend (line):** shows direction over time. **Bars:** rank products or regions.
-- **Slicers:** buttons or dropdowns that let users filter the whole page.
-- **Target achievement %:** actual divided by target ({{Q25}}).
-- Keep one primary question per page: "Are we on track this month?"
-**Example:** Net sales 4.2 crore, target achievement 96%, growth +8% versus last year, with the South region as the only one below target.
-**DAX / Steps:** Not run here. Cards: Visualizations > Card. Combo chart: Line and clustered column chart ({{Q15}}). Slicers: Visualizations > Slicer, fields Date, Region, Category.
-**Alternative:** Use a matrix with conditional formatting if users prefer a numbers-first view.
+- **Clarify:** screenshot, filters, period, expected value and its source.
+- **Reproduce** with the same slicers; check refresh time (may be stale).
+- **Trace:** table visual of underlying rows, compare to source (Q5).
+- **Decide:** error in data, logic, or definition difference.
+- **Respond** within the day: cause, impact, fix, prevention.
+**Example:** Manager expects 1,210 headcount, report shows 1,198. You find 12 employees with a blank join date excluded; you confirm with HR, add a rule, and send a short note.
+**DAX / Steps:** Not run here. Report view > right-click visual > Show as a table (or Show data) to inspect rows; View > Performance analyzer is not needed.
+**Alternative:** Add a "Data last refreshed" card and a definitions page to prevent repeat questions.
 **Version / licensing note:** From memory, unverified.
-**Edge cases:** A partial current month looks like a drop; compare month-to-date with the same days last month.
-**Likely follow-ups:** 1) *Why not a pie chart?* Hard to compare similar slices. 2) *How many slicers?* Only those users really need.
-**Common mistakes:** Too many KPIs; no target or prior-period comparison; mixing gross and net sales.
+**Edge cases:** Manager is correct but using a different definition; document both.
+**Likely follow-ups:** 1) *What if you are wrong?* Admit, fix, notify all users. 2) *What if they are wrong?* Show the reconciliation politely.
+**Common mistakes:** Defending without checking; fixing silently; no follow-up message.
+
+### Q5 ⭐⭐⭐ 🟡 The total in your Power BI report does not match the Excel total: how do you find the reason?
+**Asked at:** commonly asked (no company-specific report found); Fabric Community threads (snippet only) list typical causes.
+**What the interviewer is checking:** A calm, step-by-step reconciliation method rather than guessing.
+**Say this in the interview:** "I compare like with like: same date range and filters first, then row counts, then split the difference by a key such as month or region until I find where it appears. Usual causes are filters, duplicates, text-typed numbers, blank or unmatched keys, and different definitions."
+**Explain simply:**
+- **Step 1:** make Excel and Power BI use identical filters and period; clear slicers.
+- **Step 2:** compare row counts after Power Query, not just totals.
+- **Step 3:** build a table visual with the key (month, region) and compare line by line to find the gap.
+- **Step 4:** check Power Query steps for removed rows, errors, duplicates, and wrong types (numbers loaded as text become errors or blanks).
+- **Step 5:** check relationships and measure logic (cancelled orders excluded in Power BI but not in the pivot?).
+**Example:** Excel total 8,500; Power BI 6,700. Difference 1,800 equals the one cancelled order that the measure filters out. After agreeing the definition, both show 6,700.
+**Sample data:** Table `Orders`:
+
+| Order | Amount | Status |
+|---|---|---|
+| 1 | 1000 | Done |
+| 2 | 2500 | Done |
+| 3 | 1800 | Cancelled |
+| 4 | 2500 | Done |
+| 5 | 700 | Done |
+
+**DAX / Steps:** Not run here. Click-path: Report view > add a Table visual with Order, Amount, Status > compare with Excel; Home > Transform data > check Applied Steps and Column quality/distribution (View tab).
+**Alternative:** Load the Excel file as its own query and merge (anti-join) with the report data to list the rows that differ.
+**Result:** Reproduced with pandas: Excel-style total of all rows = 8,500; total excluding Cancelled = 6,700; gap = 1,800 (order 3).
+**Pandas check:**
+```python
+import pandas as pd
+x = pd.DataFrame({"Order":[1,2,3,4,5], "Amount":[1000,2500,1800,2500,700],
+    "Status":["Done","Done","Cancelled","Done","Done"]})
+print(x.Amount.sum(), x[x.Status=="Done"].Amount.sum())   # 8500 6700
+```
+Printed 8500 6700 (the difference of 1,800 is order 3).
+**Version / licensing note:** From memory, unverified.
+**Edge cases:** Rounding or hidden rows in Excel; time zone shifting dates across month ends; many-to-many relationships duplicating values.
+**Likely follow-ups:** 1) *Totals differ but rows match?* Measure logic or filter. 2) *Row counts differ?* Power Query step or source refresh date.
+**Common mistakes:** Comparing before checking the date range; trusting the grand total of a measure instead of splitting it.
 
 ### Q6 ⭐⭐⭐ 🟡 Write the DAX measures for headcount, leavers and attrition rate for an HR dashboard.
 **Asked at:** commonly asked (no company-specific report found); the HR DAX designs are from general knowledge, not seen in a source.
@@ -179,79 +196,63 @@ print(g)
 ```
 Printed output matches the table above (Total 6, 5, 2, 36.4).
 **Version / licensing note:** From memory, unverified (Microsoft Learn DAX pages could not be fetched; syntax of CALCULATE, REMOVEFILTERS, DIVIDE, COUNTROWS, MIN/MAX is from memory and not checked on the page).
-**Edge cases:** Rehires (same person twice, see {{Q29}}); leave date before join date (bad data); total row uses the whole-table average, not the sum of department rates.
+**Edge cases:** Rehires (same person twice, see Q18); leave date before join date (bad data); total row uses the whole-table average, not the sum of department rates.
 **Likely follow-ups:** 1) *Annual attrition?* Leavers in 12 months over average headcount of the period. 2) *Why DIVIDE?* It returns blank instead of an error on zero.
 **Common mistakes:** Using COUNT of leave dates for headcount; forgetting REMOVEFILTERS so joiners vanish; dividing by closing headcount without saying so.
 
-### Q7 ⭐⭐⭐ 🟡 Your Power BI report is slow: what do you check, in order?
-**Asked at:** Deloitte (Sept 2025 Power BI round, slow report/optimisation) per research/interview_processes.md; single, unverified report. Otherwise commonly asked.
-**What the interviewer is checking:** Do you diagnose before changing things, starting with measurement?
-**Say this in the interview:** "I measure first with Performance Analyzer to find the slow visual, then check whether time is in the DAX query, the visual drawing or elsewhere. Then I reduce visuals per page, fix heavy measures, slim the model (fewer columns, star schema, right data types), and finally check the source, gateway and capacity."
+### Q7 ⭐⭐⭐ 🟢 Which KPIs and visuals would you put on an HR headcount and attrition dashboard?
+**Asked at:** commonly asked (no company-specific report found); written from standard HR-analytics practice.
+**What the interviewer is checking:** Whether you pick KPIs HR leaders actually use and match each to a suitable visual.
+**Say this in the interview:** "Top row of cards: headcount, joiners, leavers, attrition %. Then a line chart of headcount and attrition by month, bars by department, a tenure-band chart, and slicers for department, location and date. A table of leavers with reasons sits on a detail page."
 **Explain simply:**
-- **Order:** 1) measure ({{Q8}}), 2) too many visuals or high-detail tables, 3) heavy DAX, 4) model size and shape, 5) data source or DirectQuery, 6) capacity and gateway.
-- **Quick wins:** fewer visuals on a page, restrictive filters, Top N, hide unused columns, avoid very high-cardinality columns (like timestamps), turn off auto date/time.
-- Test in Desktop first, then in the Service ({{Q70}}).
-**Example:** A 14-visual page takes 12 s. Performance Analyzer shows one table with 50,000 rows takes 9 s. Replace it with a Top 20 table plus a drill-through page: load drops to 3 s.
-**DAX / Steps:** Not run here. View tab > Performance analyzer > Start recording > Refresh visuals > expand each visual ({{Q8}}).
-**Alternative:** DAX Studio (a free external tool) shows server timings for a copied query.
-**Version / licensing note:** From memory, unverified (the Optimization guide page was not fetched in this session).
-**Edge cases:** Slow only for some users points to row-level security or capacity; slow only at first open can be cold cache.
-**Likely follow-ups (often asked as a chain):** *Is it the DAX or the visual drawing?* Read the Performance Analyzer timings. *Then what in the model?* Star schema, unused columns, bi-directional relationships. *Then the page and source?* Visuals per page, then the DirectQuery or gateway source. 1) *Biggest model win?* Remove unused columns and reduce row granularity. 2) *Biggest DAX win?* Avoid row-by-row iterators on large tables when a simple aggregate works.
-**Common mistakes:** Rewriting DAX without measuring; blaming Power BI when the source is slow; adding more visuals "to be complete".
-
-### Q8 ⭐⭐⭐ 🟡 How do you use Performance Analyzer to find which visual is slow?
-**Asked at:** commonly asked (no company-specific report found); SQLBits and Techcanvass snippets describe this workflow (snippets only).
-**What the interviewer is checking:** Do you know the tool and can you read its three timings?
-**Say this in the interview:** "I open Performance Analyzer, start recording, refresh visuals, then expand the log. Each visual shows DAX query time, visual display time and other time. The biggest bar tells me where to work: a long DAX query means fix the measure or model; long display time means the visual is too heavy."
-**Explain simply:**
-- **Performance Analyzer** = a built-in stopwatch for each visual on a page.
-- **DAX query:** time for the model to compute the answer. **Visual display:** time to draw it. **Other:** waiting for other visuals and overhead.
-- You can copy a visual's query and run it elsewhere (DAX query view or DAX Studio) to tune it.
-- Clear the cache by recording after changing a page or a slicer, so you time a realistic run.
-**Example:** Results: Card 40 ms, Line chart 120 ms, Matrix 6,500 ms of which 6,200 ms DAX query. The matrix measure is the target.
-**DAX / Steps:** Not run here. View tab > Show panes group > Performance analyzer > Start recording > Refresh visuals (or click a slicer) > expand a visual in the pane > Copy query. Stop recording when done.
-**Alternative:** Use DAX query view or DAX Studio to time the copied query and try rewrites.
-**Version / licensing note:** From memory, unverified. I believe it is also available when editing a report in the Service, but this is not confirmed here.
-**Edge cases:** First run is slower (cold cache); results vary with the machine, so repeat two or three times.
-**Likely follow-ups:** 1) *What if "Other" is large?* Too many visuals competing; reduce them. 2) *Does it show refresh speed?* No, only report interaction speed.
-**Common mistakes:** Reading one run only; fixing the fastest visual; confusing report slowness with data refresh slowness.
-
-### Q9 ⭐⭐⭐ 🟡 The total in your Power BI report does not match the Excel total: how do you find the reason?
-**Asked at:** commonly asked (no company-specific report found); Fabric Community threads (snippet only) list typical causes.
-**What the interviewer is checking:** A calm, step-by-step reconciliation method rather than guessing.
-**Say this in the interview:** "I compare like with like: same date range and filters first, then row counts, then split the difference by a key such as month or region until I find where it appears. Usual causes are filters, duplicates, text-typed numbers, blank or unmatched keys, and different definitions."
-**Explain simply:**
-- **Step 1:** make Excel and Power BI use identical filters and period; clear slicers.
-- **Step 2:** compare row counts after Power Query, not just totals.
-- **Step 3:** build a table visual with the key (month, region) and compare line by line to find the gap.
-- **Step 4:** check Power Query steps for removed rows, errors, duplicates, and wrong types (numbers loaded as text become errors or blanks).
-- **Step 5:** check relationships and measure logic (cancelled orders excluded in Power BI but not in the pivot?).
-**Example:** Excel total 8,500; Power BI 6,700. Difference 1,800 equals the one cancelled order that the measure filters out. After agreeing the definition, both show 6,700.
-**Sample data:** Table `Orders`:
-
-| Order | Amount | Status |
-|---|---|---|
-| 1 | 1000 | Done |
-| 2 | 2500 | Done |
-| 3 | 1800 | Cancelled |
-| 4 | 2500 | Done |
-| 5 | 700 | Done |
-
-**DAX / Steps:** Not run here. Click-path: Report view > add a Table visual with Order, Amount, Status > compare with Excel; Home > Transform data > check Applied Steps and Column quality/distribution (View tab).
-**Alternative:** Load the Excel file as its own query and merge (anti-join) with the report data to list the rows that differ.
-**Result:** Reproduced with pandas: Excel-style total of all rows = 8,500; total excluding Cancelled = 6,700; gap = 1,800 (order 3).
-**Pandas check:**
-```python
-import pandas as pd
-x = pd.DataFrame({"Order":[1,2,3,4,5], "Amount":[1000,2500,1800,2500,700],
-    "Status":["Done","Done","Cancelled","Done","Done"]})
-print(x.Amount.sum(), x[x.Status=="Done"].Amount.sum())   # 8500 6700
-```
-Printed 8500 6700 (the difference of 1,800 is order 3).
+- **Headcount:** employees active on a date. **Attrition %:** leavers in a period divided by average headcount (Q6, Q17).
+- **Cards** show one number; **line chart** shows trend over time; **bar chart** compares departments; **table** gives names for follow-up.
+- Add useful extras: new-hire attrition (left within 90 days), tenure band, voluntary vs involuntary, gender or diversity mix if the company reports it.
+- Keep it to about 5 to 7 visuals per page (see Q27).
+**Example:** Headcount 1,200, joiners 40, leavers 25, monthly attrition 2.1%. Bars show IT at 3.5% and HR at 0.8%, so leadership asks why IT is high.
+**DAX / Steps:** Not run here. Measures are in Q6. Click-path: Report view > Visualizations pane > Card, Line chart, Clustered bar and Slicer.
+**Alternative:** A headcount waterfall (opening + joiners - leavers = closing) explains movement in one visual.
 **Version / licensing note:** From memory, unverified.
-**Edge cases:** Rounding or hidden rows in Excel; time zone shifting dates across month ends; many-to-many relationships duplicating values.
-**Likely follow-ups:** 1) *Totals differ but rows match?* Measure logic or filter. 2) *Row counts differ?* Power Query step or source refresh date.
-**Common mistakes:** Comparing before checking the date range; trusting the grand total of a measure instead of splitting it.
+**Edge cases:** Quote the attrition period (monthly vs annualised) on the card; 2% monthly is not 2% yearly.
+**Likely follow-ups:** 1) *Voluntary vs involuntary?* Needs an exit-reason column. 2) *Annualised attrition?* Last 12 months leavers divided by average headcount of those 12 months.
+**Common mistakes:** Mixing monthly and annual rates; pie charts with many slices; no definition on the dashboard.
+
+### Q8 ⭐⭐⭐ 🟢 Your manager asks for a sales dashboard: what questions do you ask before you open Power BI?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you gather requirements instead of guessing, which separates analysts from chart-makers.
+**Say this in the interview:** "I ask who will use it and what decision it supports, which metrics and definitions count (gross or net sales, which date), what grain and filters they need, where the data lives and how fresh it must be, and who may see what."
+**Explain simply:**
+- **Audience and decision:** a sales head, a regional manager, finance? Each needs different detail.
+- **Metric definitions:** is revenue before or after returns and tax; order date or invoice date?
+- **Comparisons:** against target, last month, last year.
+- **Data:** source system, file or database, owner, quality, how often it updates.
+- **Access:** do regional managers see only their region (row-level security)?
+- **Delivery:** deadline, device (laptop or phone), and how success is measured.
+**Example:** A manager says "show sales". Your questions reveal they mean net revenue by region by invoice month versus target, refreshed daily at 8 am, with each regional head seeing only their region. That is a very different build from one total.
+**DAX / Steps:** Not applicable (a process answer, nothing run).
+**Alternative:** Use a one-page requirements checklist or a quick mock-up in PowerPoint and get a sign-off.
+**Version / licensing note:** Not applicable beyond: sharing to many viewers needs the right licence (from memory, unverified).
+**Edge cases:** Conflicting definitions between sales and finance; agree one and write it down (see Q12).
+**Likely follow-ups:** 1) *If they cannot answer?* Propose a definition and confirm in writing. 2) *What if the data is poor?* Flag it early with examples.
+**Common mistakes:** Opening Power BI immediately; accepting "just show everything"; not asking about refresh timing.
+
+### Q9 ⭐⭐⭐ 🟢 Which KPI cards, charts and filters would you put on a monthly sales dashboard?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Can you design a useful, uncluttered sales view with comparisons, not just totals?
+**Say this in the interview:** "Cards for net sales, target achievement %, units, average order value and growth versus last month and last year. A trend line by month, a column chart of sales versus target, top products and regions, and slicers for date, region and product category."
+**Explain simply:**
+- **KPI card:** a big single number, ideally with a comparison (vs last month, vs target).
+- **Trend (line):** shows direction over time. **Bars:** rank products or regions.
+- **Slicers:** buttons or dropdowns that let users filter the whole page.
+- **Target achievement %:** actual divided by target (Q32).
+- Keep one primary question per page: "Are we on track this month?"
+**Example:** Net sales 4.2 crore, target achievement 96%, growth +8% versus last year, with the South region as the only one below target.
+**DAX / Steps:** Not run here. Cards: Visualizations > Card. Combo chart: Line and clustered column chart (Q24). Slicers: Visualizations > Slicer, fields Date, Region, Category.
+**Alternative:** Use a matrix with conditional formatting if users prefer a numbers-first view.
+**Version / licensing note:** From memory, unverified.
+**Edge cases:** A partial current month looks like a drop; compare month-to-date with the same days last month.
+**Likely follow-ups:** 1) *Why not a pie chart?* Hard to compare similar slices. 2) *How many slicers?* Only those users really need.
+**Common mistakes:** Too many KPIs; no target or prior-period comparison; mixing gross and net sales.
 
 ### Q10 ⭐⭐⭐ 🟡 How would you model the tables for a sales dashboard before building any visual?
 **Asked at:** commonly asked (no company-specific report found); Medium scenario list (snippet) mentions star schema for multi-region sales.
@@ -261,7 +262,7 @@ Printed 8500 6700 (the difference of 1,800 is order 3).
 - **Fact table:** one row per sale (many rows, numbers like amount, quantity). **Dimension table:** one row per thing (one row per product), used to slice.
 - **Relationship:** a link between ID columns. One-to-many from dimension to fact, single direction.
 - **Text diagram:** `Date, Product, Customer, Region --1 to many--> Sales`.
-- Keep descriptive columns in dimensions, not repeated in Sales. Add a Date table ({{Q36}}).
+- Keep descriptive columns in dimensions, not repeated in Sales. Add a Date table (Q40).
 **Example:** Sales has 2 million rows with ProductID. Product has 500 rows with Name and Category. Slicing by Category uses Product, which filters Sales; it stays fast.
 **Sample data:** Table `Sales` (fact):
 
@@ -290,332 +291,71 @@ print(sales.merge(prod,on="ProductID").groupby("Category").Amount.sum()); print(
 Printed Electronics 9000, Furniture 3000, Total 12000.
 **Alternative:** One wide flat table is quicker for tiny data but repeats text, bloats size and breaks easily; use only for quick prototypes.
 **Version / licensing note:** From memory, unverified.
-**Edge cases:** Duplicate IDs in a dimension block one-to-many; unmatched IDs create a (Blank) category ({{Q35}}); avoid both-direction filters unless needed.
+**Edge cases:** Duplicate IDs in a dimension block one-to-many; unmatched IDs create a (Blank) category (Q39); avoid both-direction filters unless needed.
 **Likely follow-ups:** 1) *Why not one big table?* Size, speed and ambiguity. 2) *Snowflake vs star?* Star is simpler, preferred.
 **Common mistakes:** Joining fact to fact; many-to-many everywhere; no date table.
 
-### Q11 ⭐⭐⭐ 🟡 A manager says a number on your dashboard looks wrong: how do you investigate and respond?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Professionalism: do you listen, verify, explain and fix, rather than get defensive?
-**Say this in the interview:** "I thank them, ask exactly which number and what they expected and why, reproduce it with the same filters, trace it back to the source rows, then reply with the cause and, if it is my error, the fix and the date it will be corrected."
+### Q11 ⭐⭐⭐ 🟡 How do you use Performance Analyzer to find which visual is slow?
+**Asked at:** commonly asked (no company-specific report found); SQLBits and Techcanvass snippets describe this workflow (snippets only).
+**What the interviewer is checking:** Do you know the tool and can you read its three timings?
+**Say this in the interview:** "I open Performance Analyzer, start recording, refresh visuals, then expand the log. Each visual shows DAX query time, visual display time and other time. The biggest bar tells me where to work: a long DAX query means fix the measure or model; long display time means the visual is too heavy."
 **Explain simply:**
-- **Clarify:** screenshot, filters, period, expected value and its source.
-- **Reproduce** with the same slicers; check refresh time (may be stale).
-- **Trace:** table visual of underlying rows, compare to source ({{Q9}}).
-- **Decide:** error in data, logic, or definition difference.
-- **Respond** within the day: cause, impact, fix, prevention.
-**Example:** Manager expects 1,210 headcount, report shows 1,198. You find 12 employees with a blank join date excluded; you confirm with HR, add a rule, and send a short note.
-**DAX / Steps:** Not run here. Report view > right-click visual > Show as a table (or Show data) to inspect rows; View > Performance analyzer is not needed.
-**Alternative:** Add a "Data last refreshed" card and a definitions page to prevent repeat questions.
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Manager is correct but using a different definition; document both.
-**Likely follow-ups:** 1) *What if you are wrong?* Admit, fix, notify all users. 2) *What if they are wrong?* Show the reconciliation politely.
-**Common mistakes:** Defending without checking; fixing silently; no follow-up message.
+- **Performance Analyzer** = a built-in stopwatch for each visual on a page.
+- **DAX query:** time for the model to compute the answer. **Visual display:** time to draw it. **Other:** waiting for other visuals and overhead.
+- You can copy a visual's query and run it elsewhere (DAX query view or DAX Studio) to tune it.
+- Clear the cache by recording after changing a page or a slicer, so you time a realistic run.
+**Example:** Results: Card 40 ms, Line chart 120 ms, Matrix 6,500 ms of which 6,200 ms DAX query. The matrix measure is the target.
+**DAX / Steps:** Not run here. View tab > Show panes group > Performance analyzer > Start recording > Refresh visuals (or click a slicer) > expand a visual in the pane > Copy query. Stop recording when done.
+**Alternative:** Use DAX query view or DAX Studio to time the copied query and try rewrites.
+**Version / licensing note:** From memory, unverified. I believe it is also available when editing a report in the Service, but this is not confirmed here.
+**Edge cases:** First run is slower (cold cache); results vary with the machine, so repeat two or three times.
+**Likely follow-ups:** 1) *What if "Other" is large?* Too many visuals competing; reduce them. 2) *Does it show refresh speed?* No, only report interaction speed.
+**Common mistakes:** Reading one run only; fixing the fastest visual; confusing report slowness with data refresh slowness.
 
-### Q12 ⭐⭐ 🟢 How would you clean a messy attendance export in Power Query before building the report?
-**Asked at:** commonly asked (no company-specific report found); written from standard practice for MIS/WFM reporting.
-**What the interviewer is checking:** Familiarity with Power Query cleaning steps and keeping the process repeatable.
-**Say this in the interview:** "I load the file into Power Query, fix headers, trim and standardise text, convert dates and numbers to proper types, replace placeholders like n/a with null, remove blanks and exact duplicates, and keep every step so refresh repeats it."
+### Q12 ⭐⭐ 🔴 Power BI revenue is 2 percent off the finance ledger: how do you reconcile it step by step?
+**Asked at:** commonly asked (no company-specific report found); the sources list "inconsistent sources" as a general scenario theme only.
+**What the interviewer is checking:** A calm, systematic method: agree definitions, then bisect the difference, not guess.
+**Say this in the interview:** "First I agree what 'revenue' means with finance, then I compare totals at a coarse level and drill down until the gap sits in one month, one entity or one set of rows, and explain it row by row."
 **Explain simply:**
-- **Power Query** records each cleaning action as an *Applied Step*, so next month's file is cleaned automatically.
-- Typical steps: Use First Row as Headers; Trim and Capitalize Each Word; set data types (using locale for day-month dates); Replace Values; Remove Blank Rows; Remove Duplicates.
-- Check Column quality to see errors and empties.
-**Example:** Attendance rows have " asha " and "Asha" as separate people, dates in two formats, "n/a" in hours and a repeated row. After cleaning: 3 clean rows, 1 null hours.
-**Sample data:** Table `RawAttendance`:
-
-| Emp | Date | Status | Hrs |
-|---|---|---|---|
-| " asha " | 01-03-2024 | P | 8.5 |
-| Asha | 01/03/2024 | P | 8.5 |
-| Ravi | 02-03-2024 | A | n/a |
-| Ravi | 02-03-2024 | A | n/a |
-| Meena | 03-03-2024 | L | 0 |
-| (blank) | 03-03-2024 | P | 8 |
-
-**DAX / Steps:** Not run here. Power Query M sketch:
-```m
-let
-    Source = Excel.Workbook(File.Contents("C:\Data\attendance.xlsx"), null, true),
-    Raw = Source{[Item="Attendance",Kind="Sheet"]}[Data],
-    Promoted = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
-    Trimmed = Table.TransformColumns(Promoted, {{"Emp", each Text.Proper(Text.Trim(_)), type text}}),
-    FixDate = Table.TransformColumns(Trimmed, {{"Date", each Text.Replace(Text.From(_), "/", "-"), type text}}),
-    Dates = Table.TransformColumnTypes(FixDate, {{"Date", type date}}, "en-GB"),
-    Hrs = Table.ReplaceValue(Dates, "n/a", null, Replacer.ReplaceValue, {"Hrs"}),
-    Typed = Table.TransformColumnTypes(Hrs, {{"Hrs", type number}}),
-    NoBlank = Table.SelectRows(Typed, each [Emp] <> null and [Emp] <> ""),
-    Deduped = Table.Distinct(NoBlank)
-in
-    Deduped
-```
-**Alternative:** Do light cleanup in the source system or Excel template, but Power Query keeps it repeatable.
-**Result:** Reproduced with pandas (the M code itself not run): 3 rows remain: Asha 2024-03-01 P 8.5; Ravi 2024-03-02 A with hours blank (NaN); Meena 2024-03-03 L 0.0. (The sample dates are day-month; 02-03-2024 reads as 2 March.)
-**Pandas check:**
-```python
-import pandas as pd
-c = pd.DataFrame({"Emp":[" asha ","Asha","Ravi","Ravi","Meena",None],
-    "Date":["01-03-2024","01/03/2024","02-03-2024","02-03-2024","03-03-2024","03-03-2024"],
-    "Status":["P","P","A","A","L","P"], "Hrs":["8.5","8.5","n/a","n/a","0","8"]})
-c["Emp"]=c.Emp.str.strip().str.title()
-c["Date"]=pd.to_datetime(c.Date.str.replace("/","-"),format="%d-%m-%Y")
-c["Hrs"]=pd.to_numeric(c.Hrs,errors="coerce")
-c=c.dropna(subset=["Emp"]).drop_duplicates()
-print(c.to_string(index=False))
-```
-Printed 3 rows: (Asha, 2024-03-01, P, 8.5), (Ravi, 2024-03-02, A, NaN), (Meena, 2024-03-03, L, 0.0).
-**Version / licensing note:** From memory, unverified (exact menu names such as "Using Locale" were not checked).
-**Edge cases:** Dates read in the wrong locale (month and day swapped); duplicates differing by a space; hidden rows in Excel.
-**Likely follow-ups:** 1) *Remove Duplicates risk?* It can delete genuine repeats; choose key columns. 2) *Many monthly files?* Folder combine ({{Q43}}).
-**Common mistakes:** Cleaning by hand in Excel each month; changing type before fixing text; wrong date locale.
-
-### Q13 ⭐⭐ 🟢 How would you show the hiring funnel (applied, screened, interviewed, offered, joined) in Power BI?
-**Asked at:** commonly asked (no company-specific report found); HR-flavoured, not seen as a question in a source.
-**What the interviewer is checking:** Choosing a funnel visual and showing conversion at each stage, with stages in the right order.
-**Say this in the interview:** "I use a funnel chart or a bar chart with stages in a fixed order, and show counts plus conversion from the previous stage and from the start, so recruiters see where candidates drop."
-**Explain simply:**
-- **Funnel chart:** bars shrinking from top to bottom, one per stage.
-- Stages sort alphabetically by default, so give each stage a **sort order column** and sort by it.
-- **Conversion %:** stage count divided by the previous stage (or by Applied).
-- If each candidate has one row with a current stage, you need counts of "reached at least this stage"; a stage-history table makes it simple.
-**Example:** 1,000 applied, 36 joined: overall conversion 3.6%. The lowest stage-to-stage conversion is Interviewed to Offered at 30%; Offered to Joined is 80%, so 9 of 45 offers did not join (offer drop-outs).
-**Sample data:** Table `Funnel`:
-
-| Stage | Order | Candidates |
-|---|---|---|
-| Applied | 1 | 1000 |
-| Screened | 2 | 400 |
-| Interviewed | 3 | 150 |
-| Offered | 4 | 45 |
-| Joined | 5 | 36 |
-
-**DAX / Steps:** Not run here.
+- Step 1, definitions: gross or net of discounts, tax included or not, invoice date or booking date, currency and exchange rate, returns and credit notes.
+- Step 2, scope: same date range, same entities (company codes, regions), same cut-off and time zone.
+- Step 3, bisect: compare by month, then entity, then product or customer; find where the variance concentrates.
+- Step 4, row-level: export both sides to a table and anti-join on invoice number to list items in one and missing in the other.
+- Step 5, model causes: duplicates (see Q20), filters left on a visual, bad relationships, rows dropped in Power Query, blank dates falling outside the date table, rounding.
+- Step 6, document the reconciliation and add a permanent check measure (Power BI total minus ledger total).
+**Example:** Ledger 1,000,000; Power BI 1,020,000, so Power BI is 20,000 (2%) higher. By month the gap is all in March; by invoice, 12 credit notes totalling -20,000 were dropped by a Power Query filter "Amount > 0". Removing negative rows makes revenue look bigger than it is.
+**Sample data:** Illustrative only: ledger revenue 1,000,000; Power BI revenue 1,020,000; gap in March, from 12 credit notes totalling -20,000.
+**DAX / Steps:** (not run here; `[Power BI Revenue]` and `[Ledger Revenue]` stand for your two total measures)
 ```dax
-Candidates = SUM ( Funnel[Candidates] )
-
-% of Applied =
-DIVIDE ( [Candidates], CALCULATE ( [Candidates], Funnel[Stage] = "Applied", ALL ( Funnel[Stage] ) ) )
-
-% of Previous Stage =
-VAR cur = MAX ( Funnel[Order] )
-RETURN
-    DIVIDE (
-        [Candidates],
-        CALCULATE ( SUM ( Funnel[Candidates] ), ALL ( Funnel ), Funnel[Order] = cur - 1 )
-    )
+Variance = [Power BI Revenue] - [Ledger Revenue]
+Variance % = DIVIDE([Variance], [Ledger Revenue])
 ```
-Click-path: Visualizations > Funnel; Axis = Stage, Values = Candidates; select Stage column > Column tools > Sort by column > Order.
-**Alternative:** A bar chart plus a table of conversion percentages is easier to read when stages are many.
-**Result:** Reproduced with pandas (DAX not run): % of Applied = 100, 40, 15, 4.5, 3.6; % of previous = blank, 40, 37.5, 30, 80.
-**Pandas check:**
-```python
-import pandas as pd
-f = pd.DataFrame({"Stage":["Applied","Screened","Interviewed","Offered","Joined"], "Cand":[1000,400,150,45,36]})
-f["% of Applied"]=(f.Cand/1000*100).round(1); f["% of prev"]=(f.Cand/f.Cand.shift()*100).round(1)
-print(f.to_string(index=False))
-```
-Printed the values listed above.
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Candidates who skip a stage; the first stage has no previous (blank); filter by role or source will re-scale the percentages. On the total row (no single stage in context) MAX of Order is 5, so `% of Previous Stage` would compare against stage 4; hide it there or wrap it in `IF ( HASONEVALUE ( Funnel[Stage] ), ... )`.
-**Likely follow-ups:** 1) *Time between stages?* Needs dates per stage ({{Q47}}). 2) *Funnel vs bar?* Bars compare better.
-**Common mistakes:** Stages alphabetically sorted; dividing by wrong base; counting current stage instead of reached-stage.
+**Alternative:** Reverse the direction: start from the ledger and check which invoices exist in Power BI with an anti-join in Power Query (Merge > Left Anti).
+**Result:** arithmetic only: 1,000,000 - (-20,000) = 1,020,000; gap +20,000, which is 2.0% of the ledger (checked with Python).
+**Pandas check:** `print(1_020_000-1_000_000, (1_020_000-1_000_000)/1_000_000*100)` printed `20000 2.0` (plain arithmetic; no DataFrame needed).
+**Version / licensing note:** no version dependency; from memory, unverified.
+**Edge cases:** Rounding on thousands of small lines can explain a tiny gap; timing differences (ledger posts later) move revenue between months; multi-currency uses different rates.
+**Likely follow-ups:** 1) *What if both are right?* Then the definitions differ; document and show both. 2) *How to prevent it?* A reconciliation page showing both totals.
+**Common mistakes:** Changing measures until the number matches; not agreeing definitions first; ignoring credit notes and returns.
 
-### Q14 ⭐⭐ 🟢 How would you show the top 5 products or regions by sales in a Power BI report?
-**Asked at:** commonly asked (no company-specific report found); a Telegram snippet lists Top N tasks (low quality).
-**What the interviewer is checking:** Whether you know the Top N visual filter and its limits.
-**Say this in the interview:** "I put a bar chart of sales by product, then in the Filters pane set a Top N filter on product: Top 5 by the Sales measure. It stays correct as slicers change."
+### Q13 ⭐⭐ 🟡 Your scheduled refresh in the Power BI service is failing: how do you troubleshoot it?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Do you troubleshoot in a sensible order: error message, credentials, gateway, source change, timeout?
+**Say this in the interview:** "I open the refresh history, read the error, then check credentials, gateway connection and the data source name, whether the source or a column changed, and whether it timed out. I fix the cause, refresh manually to confirm, then enable failure notifications."
 **Explain simply:**
-- **Top N filter:** a built-in filter that keeps only the N biggest items by a chosen value.
-- It recalculates for the current slicers, so the top 5 can change per region.
-- Sort the bar chart descending so the biggest is on top.
-- To show Others as well, see {{Q67}}.
-**Example:** Eight products; Top 5 are C 300, E 210, H 180, F 150, A 120, total 960 of 1,170 (82%).
-**Sample data:** Table `ProductSales`:
+- Open the workspace, the semantic model (the data behind a report), then Refresh history. The failure message usually tells the category.
+- Common causes: expired or changed password, gateway offline or not mapped to the source, source moved or renamed, a column or sheet renamed, timeout or capacity limits, or data now violating a type.
+- A gateway is the small program that lets the cloud service reach on-premises data (for example an Excel file on a server share).
+- Fix the cause, then use Refresh now to test, rather than waiting for the next scheduled time.
+**Example:** Overnight refresh of the payroll report fails. Error says "credentials invalid": the service account password was rotated. Update the data source credentials in Settings, refresh now, success.
+**DAX / Steps:** 1. Power BI service > Workspace > semantic model > Refresh history, read the error. 2. Settings > Data source credentials: sign in again. 3. Settings > Gateway connection: check the gateway is online and the data source is mapped. 4. Open the .pbix in Desktop and refresh to see if it works locally. 5. Refresh now, then set Refresh failure notifications. (Click-paths not run here.)
+**Alternative:** If one step stopped folding or is slow, fix the query; if it is too large, move to incremental refresh.
+**Version / licensing note:** Refresh frequency and time limits differ by licence (Pro versus Premium or Fabric): Everything here is from memory, unverified.
+**Edge cases:** Desktop refresh working but Service failing points to credentials, gateway or privacy-level settings. Schedules in the wrong time zone confuse "yesterday's data". A refresh that succeeded with an empty source also looks fine.
+**Likely follow-ups:** 1) Who gets told? Refresh failure notification emails go to the owner by default (from memory); add contacts. 2) What if a column was renamed? See Q48.
+**Common mistakes:** Re-publishing the file as a first reaction; not reading the error text; ignoring that the gateway machine is switched off.
 
-| Product | Sales |
-|---|---|
-| A | 120 |
-| B | 95 |
-| C | 300 |
-| D | 40 |
-| E | 210 |
-| F | 150 |
-| G | 75 |
-| H | 180 |
-
-**DAX / Steps:** Not run here. Click-path: Visualizations > Clustered bar chart > Axis = Product, Values = Sales > Filters pane > Product > Filter type Top N > Show items Top 5 > By value Sales > Apply filter.
-```dax
-Total Sales = SUM ( ProductSales[Sales] )
-Product Rank = RANKX ( ALL ( ProductSales[Product] ), [Total Sales] )
-Top 5 Sales = CALCULATE ( [Total Sales], FILTER ( VALUES ( ProductSales[Product] ), [Product Rank] <= 5 ) )
-```
-**Alternative:** A rank measure (above) used as a visual-level filter "is less than or equal to 5"; also usable in tables.
-**Result:** Reproduced with pandas: top 5 = C, E, H, F, A; their sales 960 of 1,170 total.
-**Pandas check:**
-```python
-import pandas as pd
-p = pd.DataFrame({"Product":list("ABCDEFGH"), "Sales":[120,95,300,40,210,150,75,180]})
-top5 = p.nlargest(5,"Sales")
-print(top5.to_string(index=False))
-print(top5.Sales.sum(), p.Sales.sum())   # 960 1170
-```
-Printed C 300, E 210, H 180, F 150, A 120; 960 and 1170.
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Ties at 5th place (Top N may include extras or cut one); RANKX with ALL ignores slicers on product but respects others only if you structure it so.
-**Likely follow-ups:** 1) *Bottom 5?* Same filter, choose Bottom. 2) *Top 5 per region?* Rank within each region (use ALLEXCEPT).
-**Common mistakes:** Applying Top N on the wrong field; forgetting sort; not realising totals show only visible items.
-
-### Q15 ⭐⭐ 🟢 Which visual would you use to show monthly sales against target, and why?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Matching the visual to the message: actual versus a reference, over time.
-**Say this in the interview:** "A clustered column for actual sales with a line for target, using the Line and clustered column chart, because it shows each month's gap and the trend in one view. I add achievement % in a tooltip or a table below."
-**Explain simply:**
-- **Columns** = actuals per month; **line** = target per month.
-- Alternatives: a **bullet chart** or KPI visual for one period; a gauge only for a single month's number.
-- Colour columns by whether they hit target (conditional formatting).
-- Always add data labels for the key months.
-**Example:** Jan 92 vs 100 (92.0%), Feb 110 vs 100 (110.0%), Mar 98 vs 105 (93.3%), Apr 125 vs 120 (104.2%). Year to date 425 vs 425, 100.0% overall even though two months missed.
-**Sample data:** Table `SalesTarget` (in lakhs):
-
-| Month | Sales | Target |
-|---|---|---|
-| Jan | 92 | 100 |
-| Feb | 110 | 100 |
-| Mar | 98 | 105 |
-| Apr | 125 | 120 |
-
-**DAX / Steps:** Not run here. Click-path: Visualizations > Line and clustered column chart > X-axis Month, Column y-axis Sales, Line y-axis Target. Measure: `Achievement % = DIVIDE ( SUM ( SalesTarget[Sales] ), SUM ( SalesTarget[Target] ) )`.
-**Alternative:** KPI visual (shows value, target, trend) or a bar-in-bar for few periods.
-**Result:** Reproduced with pandas: achievement 92.0, 110.0, 93.3, 104.2; variances -8, +10, -7, +5; overall 100.0%.
-**Pandas check:**
-```python
-import pandas as pd
-m = pd.DataFrame({"Month":["Jan","Feb","Mar","Apr"], "Sales":[92,110,98,125], "Target":[100,100,105,120]})
-m["Ach%"]=(m.Sales/m.Target*100).round(1); m["Var"]=m.Sales-m.Target
-print(m.to_string(index=False))
-print(round(m.Sales.sum()/m.Target.sum()*100,1))   # total ratio
-```
-Printed the values listed above; total ratio 100.0.
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Targets stored at a different grain (yearly) must be allocated; missing target months give a blank line.
-**Likely follow-ups:** 1) *Why not a pie?* No time or target. 2) *Why not a gauge?* Shows a single value only.
-**Common mistakes:** Dual axes with different scales; cluttered labels; target on a different unit.
-
-### Q16 ⭐⭐ 🟢 How would you build a department-wise attendance summary showing present, absent and leave percentage?
-**Asked at:** commonly asked (no company-specific report found); written for the HR reader, not seen in a source.
-**What the interviewer is checking:** Counting rows by status and dividing by the right base.
-**Say this in the interview:** "One row per employee per day with a status. For each department I count rows by status and divide by total marked days, using a matrix with department on rows and percentages on values."
-**Explain simply:**
-- **Matrix:** a pivot-style table in Power BI.
-- Percentage = status days divided by all days for that department, using DIVIDE.
-- Decide the base: total working days, or total rows marked (state it).
-- Weekends and holidays should not count; filter them out ({{Q28}}).
-**Example:** Sales has 3 attendance rows (2 present, 1 absent) so Present 66.7%, Absent 33.3%.
-**Sample data:** Table `Attendance`:
-
-| Dept | Emp | Status |
-|---|---|---|
-| Sales | a | Present |
-| Sales | a | Absent |
-| Sales | b | Present |
-| IT | c | Present |
-| IT | c | Leave |
-| IT | d | Present |
-| HR | e | Present |
-| HR | e | Present |
-
-**DAX / Steps:** Not run here.
-```dax
-Marked Days = COUNTROWS ( Attendance )
-Present % = DIVIDE ( CALCULATE ( [Marked Days], Attendance[Status] = "Present" ), [Marked Days] )
-Absent %  = DIVIDE ( CALCULATE ( [Marked Days], Attendance[Status] = "Absent" ), [Marked Days] )
-Leave %   = DIVIDE ( CALCULATE ( [Marked Days], Attendance[Status] = "Leave" ), [Marked Days] )
-```
-Click-path: Visualizations > Matrix > Rows Dept, Values the three measures; Format > Cell elements for data bars if wanted.
-**Alternative:** Put Status in matrix columns and show Values as "% of row total".
-**Result:** Reproduced with pandas: HR present 100.0%; IT present 66.7%, leave 33.3%; Sales present 66.7%, absent 33.3%.
-**Pandas check:**
-```python
-import pandas as pd
-at = pd.DataFrame({"Dept":["Sales"]*3+["IT"]*3+["HR"]*2,
-    "Status":["Present","Absent","Present","Present","Leave","Present","Present","Present"]})
-print((pd.crosstab(at.Dept, at.Status, normalize="index")*100).round(1))
-```
-Printed values as listed.
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Half-days; missing days for absent staff (no row at all) cause inflated Present %; part-time staff.
-**Likely follow-ups:** 1) *Overall total?* Total row recalculates over all rows. 2) *Late marks?* Add a status.
-**Common mistakes:** Dividing by headcount instead of marked days; counting weekends; missing absent rows.
-
-### Q17 ⭐⭐ 🟢 How do you make one slicer filter every visual on a page, and stop one visual from responding?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Knowing slicer behaviour, Edit interactions and sync slicers.
-**Say this in the interview:** "A slicer filters every visual on its page by default if the field is related to the data. To stop one visual, I select the slicer, turn on Edit interactions, and click the None icon on that visual. To apply a slicer across pages I use Sync slicers."
-**Explain simply:**
-- **Slicer:** a filter control users click.
-- **Edit interactions:** per-visual setting for Filter, Highlight, or None.
-- A visual that ignores the slicer often is not related to the slicer's table (check the model).
-- **Sync slicers** copies one slicer's selection across other pages.
-**Example:** A Department slicer filters all charts, but the "Company total headcount" card should stay fixed; set None on the card.
-**DAX / Steps:** Not run here. Click-path: select the slicer > Format tab > Edit interactions > on each other visual choose Filter (funnel icon) or None (circle slash). Sync: View tab > Sync slicers pane.
-**Alternative:** Use ALL ( ) or REMOVEFILTERS inside the measure so a card always ignores the slicer.
-**Version / licensing note:** From memory, unverified (menu names change between releases).
-**Edge cases:** Slicer on a column from an unrelated table does nothing; hidden visuals still respond; filters pane filters differ from slicers.
-**Likely follow-ups:** 1) *Slicer across pages?* Sync slicers. 2) *Keep a card unfiltered?* REMOVEFILTERS in the measure.
-**Common mistakes:** Forgetting Edit interactions is per slicer; using a slicer field that is not in the model's related table.
-
-### Q18 ⭐⭐ 🟢 A stakeholder says your dashboard is too cluttered: what would you change?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Design judgement and willingness to simplify.
-**Say this in the interview:** "I ask what decision they make from it, then cut anything that does not support it: fewer visuals per page, one key message per page, consistent colours, clear titles, details moved to drill-through or tooltips, and filters tidied into a panel."
-**Explain simply:**
-- Keep about 5 to 7 visuals per page; split topics across pages.
-- Put the most important KPIs top-left in cards.
-- Use one or two colours with meaning (red only for bad).
-- Remove gridlines, repeated labels, 3D and pie charts with many slices.
-- Move detail to **drill-through** (a detail page opened by right-click) or **tooltip pages** (a mini-chart on hover).
-**Example:** A page with 16 visuals becomes a 6-visual summary plus a detail page; viewers find the answer in seconds.
-**DAX / Steps:** Not run here. Click-path: select visual > Format pane (turn off unneeded titles/gridlines); Page > duplicate > split content; Visualizations > Drill through fields.
-**Alternative:** Bookmarks and buttons to toggle views on one page.
-**Version / licensing note:** From memory, unverified (Microsoft's optimisation guide mentions that fewer visuals also help speed; not re-read).
-**Edge cases:** Different stakeholders want different detail; create separate pages by audience.
-**Likely follow-ups:** 1) *Remove without losing info?* Move it to drill-through. 2) *How do you test?* Ask a user to find a number in 10 seconds.
-**Common mistakes:** Adding more explanations; shrinking visuals instead of removing; rainbow colours.
-
-### Q19 ⭐⭐ 🟢 How would you schedule the report so the sales dashboard shows yesterday's data every morning?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Knowing scheduled refresh, gateways and timing relative to the source.
-**Say this in the interview:** "After publishing, I open the semantic model settings in the Service, enter data source credentials, set a gateway if the source is on-premises, and schedule a daily refresh a bit after the source finishes its overnight load, say 6 am, with failure notifications on."
-**Explain simply:**
-- **Semantic model** (older name: dataset) = the data and model behind a report in the Service.
-- **Gateway** = a small program on a company server that lets the cloud reach on-premises data.
-- **Scheduled refresh** = a timer that reloads the data.
-- Run the refresh after the source's data is ready; otherwise you load yesterday-minus-one.
-- Show "last refreshed" on the report.
-**Example:** Source database finishes nightly load by 3 am. Refresh at 5:30 am; managers open the dashboard at 9 am and see yesterday's sales.
-**DAX / Steps:** Not run here. Click-path: Power BI Service > Workspace > semantic model > Settings > Data source credentials (sign in) > Gateway connection (if needed) > Scheduled refresh > turn On > Frequency Daily, Time, Time zone > Send refresh failure notifications > Apply.
-**Alternative:** Incremental refresh (refresh only recent partitions) for large tables, or a Power Automate trigger after the source load.
-**Version / licensing note:** Pro (shared capacity) allows up to 8 scheduled refreshes a day, PPU and Premium/Fabric capacity up to 48 (Microsoft's refresh pages, per a web search result, Dec 2026); check before quoting.
-**Edge cases:** Time zone settings; expired credentials; file on a personal laptop cannot refresh when it is off; a "yesterday" filter may be computed in UTC.
-**Likely follow-ups:** 1) *Need hourly?* Check licence limits. 2) *Refresh fails?* {{Q32}}.
-**Common mistakes:** Scheduling before the source loads; forgetting credentials; no gateway for on-premises data.
-
-### Q20 ⭐⭐ 🟢 You are using a Mac: how can you build and publish Power BI reports?
-**Asked at:** commonly asked (no company-specific report found); the Mac limitation is general knowledge.
-**What the interviewer is checking:** Awareness that Power BI Desktop is Windows-only and of the practical workarounds.
-**Say this in the interview:** "Power BI Desktop runs on Windows only, so on a Mac I would use a Windows virtual machine or a cloud Windows desktop, or build in the Power BI Service in the browser, which has fewer features. Then publish from there."
-**Explain simply:**
-- **Desktop** is the full authoring app; I believe it is Windows-only (from memory).
-- **Options:** 1) Windows in a virtual machine (Parallels or similar; Boot Camp is not available on newer Apple chips); 2) a cloud Windows PC (Windows 365 or Azure Virtual Desktop); 3) the Service in a browser: create or edit reports and do some data modelling; it has less than Desktop, and the web features keep growing.
-- Publishing from the Service needs a work or school account.
-**Example:** A Mac-using analyst keeps a company Windows virtual desktop to build the .pbix and uses the browser to review it.
-**DAX / Steps:** Not run here. Browser path: app.powerbi.com > Workspace > New > Report (or semantic model upload) > pick data > build visuals > Save.
-**Alternative:** Ask the team for a shared Windows machine, or use Excel/Power Pivot for light modelling.
-**Version / licensing note:** From memory, unverified. Windows-only status, Service authoring limits and licence need to be checked on Microsoft's system-requirements and Service pages before quoting.
-**Edge cases:** Some corporate policies block VMs; performance on Apple silicon VMs varies.
-**Likely follow-ups:** 1) *Is there a Mac app?* Not for authoring, to my knowledge (unverified). 2) *Free licence?* Sharing needs a paid licence.
-**Common mistakes:** Saying Desktop works natively on Mac; promising full modelling in the browser.
-
-### Q21 ⭐⭐ 🟢 Your report is published but shows old data: what do you check?
+### Q14 ⭐⭐ 🟢 Your report is published but shows old data: what do you check?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** A logical checklist from refresh settings to the source.
 **Say this in the interview:** "I check when the semantic model last refreshed and whether it failed, then whether a schedule exists, whether credentials or the gateway are working, whether the source itself has new data, and whether the user is viewing an old cached tile or a copy."
@@ -634,279 +374,70 @@ Printed values as listed.
 **Likely follow-ups:** 1) *Fix?* Update credentials and refresh. 2) *Prevent?* Failure email alerts.
 **Common mistakes:** Re-publishing instead of checking refresh; not looking at the refresh history.
 
-### Q22 ⭐⭐ 🟢 What checks do you run on a dashboard before you release it to users?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Quality discipline: numbers, usability and access.
-**Say this in the interview:** "I reconcile key totals to the source, test with filters and edge cases, check blanks and duplicates, test security as different users, check speed and layout on desktop and phone, confirm refresh works, and get a user to try it."
+### Q15 ⭐⭐ 🔴 You get three raw Excel files of sales, products and customers: build a sales dashboard with a date slicer and a year-over-year comparison, and explain your steps.
+**Asked at:** commonly asked (no company-specific report found); an end-to-end build task, not seen in a source.
+**What the interviewer is checking:** Whether you can run the whole path: clean, model as a star, write measures, design the page.
+**Say this in the interview:** "I load the three files, clean them in Power Query, create a date table, relate sales to products, customers and dates in a star shape, write a total sales and a prior-year measure, then build cards, a trend line and a date slicer."
 **Explain simply:**
-- **Numbers:** compare headline totals with an independent source ({{Q9}}).
-- **Filters:** click every slicer; check totals and blanks.
-- **Security:** View as role ({{Q51}}).
-- **Performance:** Performance Analyzer ({{Q8}}).
-- **Usability:** titles, units, definitions, a last refreshed date, colour contrast.
-- **Operations:** scheduled refresh succeeds; correct workspace and audience.
-**Example:** Before release you find a (Blank) department of 40 people and fix the mapping, so department totals add to company headcount.
-**DAX / Steps:** Not run here. Click-path: Modeling tab > View as (roles); View > Performance analyzer; Service: semantic model > Refresh now.
-**Alternative:** Keep a short release checklist and a sign-off with the business owner.
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Different time zone users; first-time load slowness.
-**Likely follow-ups:** 1) *Who signs off?* Business owner. 2) *Release process?* Dev to test to production workspace.
-**Common mistakes:** Releasing without a reconciliation; testing only as the author, who sees everything.
+- Load and clean: Get Data > Excel; fix types, trim text, remove duplicates and blank rows; promote headers.
+- Model: Sales is the fact table (transactions); Products and Customers are dimension tables (descriptions). One-to-many relationships from dimension to fact. Add a Date table (CALENDAR) and mark it as the date table.
+- Measures: Total Sales, Sales Last Year with SAMEPERIODLASTYEAR, YoY %.
+- Visuals: KPI cards, line chart by month with both years, bar by category, Date slicer (Between or relative date) from the Date table column, not the raw sales column.
+- Check: reconcile card total with the Excel total.
+**Example:** 2024 revenue 220 and 2025 revenue 280 (in lakhs) gives YoY of 27.3%.
+**Sample data:** Table `Sales` (simplified, quarterly totals; a real Sales table would carry an order date related to the Date table, which SAMEPERIODLASTYEAR needs):
 
-### Q23 ⭐⭐ 🟢 How would you handle sales returns and cancellations so the dashboard shows net revenue?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Can you define net revenue and keep returns and cancellations out of or subtracted from sales?
-**Say this in the interview:** "I agree the definition with finance, then model returns as negative lines (or a separate Returns table) and exclude cancelled orders, so Net Revenue equals gross sales plus returns, with cancellations never counted. Gross, returns and net each get a measure so the bridge is visible."
-**Explain simply:**
-- **Gross sales:** all valid sales lines. **Returns:** money given back, stored negative. **Cancelled:** orders that never completed, not revenue at all.
-- Returns can fall in a later month than the sale; decide whether you show them in the return month (usual) or the original month.
-- Keep a Type or Status column and filter on it in measures.
-**Example:** Four sales lines total 14,000; one return of -1,200; one cancelled order of 2,000 is excluded. Net revenue = 12,800.
-**Sample data:** Table `OrderLines`:
-
-| Line | Type | Amount |
+| Year | Quarter | Revenue |
 |---|---|---|
-| 1 | Sale | 5000 |
-| 2 | Sale | 3000 |
-| 3 | Sale | 2000 |
-| 4 | Sale | 4000 |
-| 5 | Return | -1200 |
-| 6 | Cancelled | 0 (original 2000) |
+| 2024 | 1 | 100 |
+| 2024 | 2 | 120 |
+| 2025 | 1 | 130 |
+| 2025 | 2 | 150 |
 
-**DAX / Steps:** Not run here.
+**DAX / Steps:** (not run here)
 ```dax
-Gross Sales = CALCULATE ( SUM ( OrderLines[Amount] ), OrderLines[Type] = "Sale" )
-Returns = CALCULATE ( SUM ( OrderLines[Amount] ), OrderLines[Type] = "Return" )
-Net Revenue = [Gross Sales] + [Returns]
+Date = CALENDAR(DATE(2023,1,1), DATE(2026,12,31))
+Total Sales = SUM(Sales[Revenue])
+Sales LY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
+YoY % = DIVIDE([Total Sales] - [Sales LY], [Sales LY])
 ```
-**Alternative:** One `Net Revenue = SUM ( OrderLines[Amount] )` measure if cancelled lines are zero or already removed in Power Query; filter them out upstream.
-**Result:** Reproduced with pandas (DAX not run): Gross 14,000; Returns -1,200; Net 12,800; cancelled amounts excluded.
+1. Home > Get data > Excel (three files) > Transform data.
+2. Home > Close & Apply; Model view: drag Products[ProductID] to Sales[ProductID], same for customers and Date.
+3. Table tools > Mark as date table.
+4. Visualizations: slicer with Date[Date] (Between), card, line chart (Month on axis).
+**Alternative:** Year-to-date comparison with TOTALYTD, or DATEADD('Date'[Date], -1, YEAR).
+**Result:** reproduced with pandas: 2024 = 220, 2025 = 280, YoY = 27.3%. The DAX itself is not run here.
 **Pandas check:**
 ```python
 import pandas as pd
-o = pd.DataFrame({"Line":range(1,7), "Type":["Sale"]*4+["Return","Cancelled"], "Amt":[5000,3000,2000,4000,-1200,0]})
-gross=o[o.Type=="Sale"].Amt.sum(); ret=o[o.Type=="Return"].Amt.sum(); print(gross, ret, gross+ret)
+s=pd.DataFrame({'Year':[2024,2024,2025,2025],'Q':[1,2,1,2],'Rev':[100,120,130,150]})
+y=s.groupby('Year').Rev.sum(); print(y.to_dict(), round((y[2025]-y[2024])/y[2024]*100,1))
 ```
-Printed 14000 -1200 12800 (return rate 8.6%).
-**Version / licensing note:** From memory, unverified.
-**Edge cases:** Partial returns; refunds in a later period; tax; cancelled after dispatch; currency.
-**Likely follow-ups:** 1) *Return rate?* Returns divided by gross sales (here 8.6%). 2) *Which month?* Agree with finance.
-**Common mistakes:** Counting cancelled orders; adding returns as positive; mixing gross and net on one chart.
+Output (run): `{2024: 220, 2025: 280} 27.3`
+**Version / licensing note:** from memory, unverified (Microsoft's pages were not opened). The build happens in Power BI Desktop (Windows); sharing needs a paid licence.
+**Edge cases:** Date table must cover all dates and have no gaps; SAMEPERIODLASTYEAR needs a proper date column; a partial current year makes YoY misleading (compare year to date); blank prior year gives blank, not zero, with DIVIDE.
+**Likely follow-ups:** 1) *Why a separate date table?* Time intelligence functions need a continuous date column. 2) *Why not one flat table?* Slower, error-prone, hard to extend.
+**Common mistakes:** Slicing on the sales date column instead of the date table; many-to-many relationships; no check of totals against the source.
 
-### Q24 ⭐⭐ 🟢 How would you handle employees with a blank department or a missing joining date in your report?
+### Q16 ⭐⭐ 🟡 The numbers on the dashboard changed since yesterday though nobody edited the report: what could explain it?
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Do you protect the headcount from silent data loss, and flag bad data instead of hiding it?
-**Say this in the interview:** "I never drop those people. A blank department becomes an 'Unassigned' group so headcount still adds up, and a missing joining date is flagged on a data-quality list for HR to fix, and left out only of tenure calculations."
+**What the interviewer is checking:** Do you consider data, refresh, filters, definitions and time-based logic, not only report edits?
+**Say this in the interview:** "If nobody edited the report, the data changed: a scheduled refresh ran, the source was corrected, late records or backdated entries arrived, a source file was replaced, or the measure uses TODAY() or a rolling window. I compare yesterday's and today's numbers by source and date to find which."
 **Explain simply:**
-- A blank (null) department makes a row show as "(Blank)" in charts, or vanish from a matrix, so department totals no longer add up to company headcount.
-- Fix it in Power Query (the data-cleaning step before the model): replace null and empty or spaces-only text with "Unassigned". Do it once, in one place.
-- A missing joining date breaks tenure, joiner counts and date relationships. Keep the row for headcount, but exclude it from tenure and show how many were excluded.
-- Add a "Data issues" page or card so HR can correct the source. Cleaning the report is not a fix for the HRMS (HR system).
-**Example:** 8 employees, 2 with no department, 2 with no joining date. Unassigned shows 2, so departments add up to 8; the average tenure is based on 6 people, and a card says "2 missing join dates".
-**Sample data:**
+- Scheduled refresh updates the report with the latest source data; a "yesterday" number can legitimately change when late data lands.
+- Source changes: corrected rows, new duplicate files, a master data change (employee moved departments), or a changed filter at the source.
+- Time-based logic: TODAY()/NOW(), relative date filters (last 30 days), or as-of dates change numbers by themselves.
+- Other causes: a model or gateway change by someone else, a sensitivity/RLS change, or a different user's view (RLS).
+- Method: check refresh history times, compare a snapshot, filter by load date, and look at changed rows.
+**Example:** Headcount fell from 1,204 to 1,198 overnight. Refresh history shows a 6 am refresh; HR corrected six exits dated last week. The report did not change, the data did.
+**DAX / Steps:** Not applicable (a diagnosis answer; nothing run here). Click-path to start: Service > Workspace > semantic model > Refresh history, then compare row counts and sums by load date.
+**Alternative:** Keep a daily snapshot table (date, headcount) so past numbers are fixed, and show "data as of" on the report.
+**Version / licensing note:** Refresh behaviour and history: Everything here is from memory, unverified.
+**Edge cases:** Time zone: the service runs in UTC but users in India; an end-of-day cut-off shifts. A different person opened it with RLS applied. Dashboard tiles cache and can show older values than the report.
+**Likely follow-ups:** 1) How do you stop surprises? Add "Last refreshed" and keep snapshots for month-end figures. 2) How do you prove it was data? Compare row counts and sums by load date.
+**Common mistakes:** Assuming the report is wrong; not checking refresh history; trusting a live headcount for a closed month.
 
-Table `Employees` (blank = missing in source):
-
-| EmpID | Dept | JoinDate |
-|---|---|---|
-| E1 | Sales | 2022-04-11 |
-| E2 | Sales | 2023-01-05 |
-| E3 | HR |  |
-| E4 |  | 2021-07-19 |
-| E5 | IT | 2024-02-12 |
-| E6 |    | 2020-09-01 |
-| E7 | IT | 2025-06-02 |
-| E8 | HR |  |
-
-**DAX / Steps (Power Query M, not run here):**
-```m
-// Power Query (Transform data > Employees): not run here
-= Table.TransformColumns(
-    Source,
-    {{"Dept", each if _ = null or Text.Trim(_) = "" then "Unassigned" else Text.Trim(_), type text}}
-  )
-```
-**DAX (not run here):**
-```dax
-Headcount = COUNTROWS ( Employees )
-Missing Join Date = COUNTROWS ( FILTER ( Employees, ISBLANK ( Employees[JoinDate] ) ) )
-Avg Tenure (Years) =
-AVERAGEX (
-    FILTER ( Employees, NOT ISBLANK ( Employees[JoinDate] ) ),
-    DIVIDE ( DATEDIFF ( Employees[JoinDate], TODAY (), DAY ), 365.25 )
-)
-```
-**Alternative:** Instead of "Unassigned", keep the null and filter it out (visual-level filter). Simpler, but headcount then no longer matches HR's total, so I only do this if the business agrees.
-**Result (reproduced with pandas, not a DAX engine):** Unassigned 2, HR 2, IT 2, Sales 2 (total 8); missing join dates 2; average tenure 3.41 years over 6 people (reproduced with pandas, using 31-Mar-2026 as "today").
-**Pandas check:**
-```python
-import pandas as pd
-emp = pd.DataFrame({
- "EmpID": ["E1","E2","E3","E4","E5","E6","E7","E8"],
- "Dept": ["Sales","Sales","HR",None,"IT","  ","IT","HR"],
- "JoinDate": pd.to_datetime(["2022-04-11","2023-01-05",None,"2021-07-19","2024-02-12","2020-09-01","2025-06-02",None])})
-blank = emp["Dept"].fillna("").str.strip() == ""
-emp["DeptClean"] = emp["Dept"].mask(blank, "Unassigned")
-print(emp.groupby("DeptClean").size().rename("Headcount"))
-print("Missing join date:", emp["JoinDate"].isna().sum())
-asof = pd.Timestamp("2026-03-31")
-ten = ((asof - emp["JoinDate"]).dt.days / 365.25).dropna()
-print("Avg tenure (rows with a date only):", round(ten.mean(), 2), "years over", len(ten), "people")
-```
-Printed output:
-```
-DeptClean
-HR            2
-IT            2
-Sales         2
-Unassigned    2
-Name: Headcount, dtype: int64
-Missing join date: 2
-Avg tenure (rows with a date only): 3.41 years over 6 people
-```
-**Version / licensing note:** DAX and M are not run here. Everything here is from memory, unverified.
-**Edge cases:** Empty text "" and null look the same on screen but are different; trim both. A department that exists only as "Unassigned" should not be hidden by a "remove blanks" slicer setting. Future joining dates (offer accepted, not yet joined) are valid, not errors.
-**Likely follow-ups:** 1) Why not delete those rows? Headcount and payroll would silently drop real people. 2) Where do you fix the root cause? In the HR system, with a monthly list sent to the HR data owner.
-**Common mistakes:** Filtering out blanks to make the chart "clean"; leaving "" and null as two different groups; using TODAY() on a missing date and getting a 100-year tenure.
-
-### Q25 ⭐⭐ 🟡 Write a DAX measure for target achievement percentage (actual sales vs target).
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Can you write a safe ratio, and do you know a total must be sum divided by sum, not an average of percentages?
-**Say this in the interview:** "Target achievement is actual divided by target. I write it with DIVIDE so a zero or blank target does not give an error, and format it as a percentage."
-**Explain simply:**
-- Actual Sales and Target are two separate measures. The percentage is a third measure that divides them.
-- DIVIDE(numerator, denominator) returns BLANK (or a value you choose) instead of an error when the denominator is zero.
-- Because it is a measure, the grand total recalculates: total actual divided by total target, which is the correct overall figure.
-- Format the measure as Percentage in Measure tools. Targets usually sit at a coarser grain (region and month) than orders, so relate both tables to a shared Region and Date table.
-**Example:** North sold 350 against a target of 360 (97.2%), South 150 of 200 (75%), West 240 of 240 (100%). Company: 740 of 800 = 92.5%, not the 90.7% you get by averaging the three percentages.
-**Sample data:**
-
-Table `Sales` (one row per order line):
-
-| Region | Month | Amount |
-|---|---|---|
-| North | Jan | 120 |
-| North | Jan | 80 |
-| North | Feb | 150 |
-| South | Jan | 90 |
-| South | Feb | 60 |
-| West | Jan | 100 |
-| West | Feb | 140 |
-
-Table `Targets` (one row per region and month):
-
-| Region | Month | Target |
-|---|---|---|
-| North | Jan | 200 |
-| North | Feb | 160 |
-| South | Jan | 100 |
-| South | Feb | 100 |
-| West | Jan | 90 |
-| West | Feb | 150 |
-
-**DAX / Steps (not run here):**
-```dax
-Actual Sales = SUM ( Sales[Amount] )
-Target = SUM ( Targets[Target] )
-Target Achievement % = DIVIDE ( [Actual Sales], [Target] )   -- format as 0.0%
-```
-**Alternative:** `IF ( [Target] > 0, [Actual Sales] / [Target] )` does the same but DIVIDE is shorter. Add a third argument, `DIVIDE([Actual Sales],[Target],0)`, if you want 0 rather than blank.
-**Result (reproduced with pandas, not a DAX engine):** North 97.2%, South 75.0%, West 100.0%, Total 92.5%; averaging the regional percentages would wrongly give 90.7% (reproduced with pandas).
-**Pandas check:**
-```python
-import pandas as pd
-sales = pd.DataFrame({"Region":["North","North","North","South","South","West","West"],
- "Month":["Jan","Jan","Feb","Jan","Feb","Jan","Feb"],"Amount":[120,80,150,90,60,100,140]})
-target = pd.DataFrame({"Region":["North","North","South","South","West","West"],
- "Month":["Jan","Feb","Jan","Feb","Jan","Feb"],"Target":[200,160,100,100,90,150]})
-a = sales.groupby("Region")["Amount"].sum(); t = target.groupby("Region")["Target"].sum()
-out = pd.DataFrame({"Actual":a,"Target":t}); out["Achievement %"] = (out.Actual/out.Target*100).round(1)
-print(out)
-print("Total achievement % (sum/sum):", round(a.sum()/t.sum()*100,1))
-print("Wrong: average of region %:", round(out["Achievement %"].mean(),1))
-```
-Printed output:
-```
-        Actual  Target  Achievement %
-Region                               
-North      350     360           97.2
-South      150     200           75.0
-West       240     240          100.0
-Total achievement % (sum/sum): 92.5
-Wrong: average of region %: 90.7
-```
-**Version / licensing note:** DAX is not run here. Everything here is from memory, unverified.
-**Edge cases:** Target missing for a region gives a BLANK percentage, which is honest; do not show 0%. If targets are yearly but sales are monthly, spread the target to months first. Do not put Actual and Target in one table by merging rows, or the target repeats per order.
-**Likely follow-ups:** 1) Why is the total different from the average of rows? A measure divides total by total, which weights big regions properly. 2) How do you colour it red/amber/green? Conditional formatting on the card or table using the measure.
-**Common mistakes:** Using `/` (errors on zero); averaging percentages; storing the target on every sales row so it adds up many times.
-
-### Q26 ⭐⭐ 🟡 Write a DAX measure for the average tenure of employees in years.
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Can you compute a duration row by row (an iterator) and handle people who have already left?
-**Say this in the interview:** "For each employee I take days from joining date to exit date, or to today if still active, divide by 365.25, then average across employees with AVERAGEX."
-**Explain simply:**
-- Tenure means how long a person has worked here, here in years.
-- AVERAGEX is an "iterator": it goes row by row through a table, calculates something for each row, then averages the results.
-- DATEDIFF counts days between two dates. COALESCE returns the first non-blank value, so a blank exit date becomes today.
-- Dividing days by 365.25 gives years (the .25 allows for leap years).
-- A blank joining date must be excluded or it spoils the average.
-**Example:** Five employees: 6.00, 3.25, 2.04, 1.23 years and one with no joining date. Average of the four known = 3.13 years; current employees only = 3.09 years.
-**Sample data:**
-
-Table `Employees`:
-
-| EmpID | JoinDate | ExitDate |
-|---|---|---|
-| E1 | 2020-04-01 |  |
-| E2 | 2022-10-01 | 2025-12-31 |
-| E3 | 2024-03-15 |  |
-| E4 | 2025-01-06 |  |
-| E5 |  |  |
-
-**DAX / Steps (not run here):**
-```dax
-Avg Tenure (Years) =
-AVERAGEX (
-    FILTER ( Employees, NOT ISBLANK ( Employees[JoinDate] ) ),
-    DIVIDE (
-        DATEDIFF ( Employees[JoinDate], COALESCE ( Employees[ExitDate], TODAY () ), DAY ),
-        365.25
-    )
-)
-```
-**Alternative:** Use `DATEDIFF(..., MONTH) / 12`, simpler to explain but it counts whole months only. For current staff only, wrap the table in `FILTER(Employees, ISBLANK(Employees[ExitDate]))`.
-**Result (reproduced with pandas, not a DAX engine):** All employees with a joining date: 3.13 years; current employees only: 3.09 years (reproduced with pandas, with 31-Mar-2026 standing in for TODAY()).
-**Pandas check:**
-```python
-import pandas as pd
-emp = pd.DataFrame({"EmpID":["E1","E2","E3","E4","E5"],
- "JoinDate":pd.to_datetime(["2020-04-01","2022-10-01","2024-03-15","2025-01-06",None]),
- "ExitDate":pd.to_datetime([None,"2025-12-31",None,None,None])})
-asof = pd.Timestamp("2026-03-31")           # stands in for TODAY()
-end = emp["ExitDate"].fillna(asof)
-emp["TenureYears"] = ((end - emp["JoinDate"]).dt.days / 365.25).round(2)
-print(emp)
-print("Average (blank join date skipped):", round(emp["TenureYears"].mean(),2))
-cur = emp[emp.ExitDate.isna()]
-print("Average, current employees only:", round(cur["TenureYears"].mean(),2))
-```
-Printed output:
-```
-  EmpID   JoinDate   ExitDate  TenureYears
-0    E1 2020-04-01        NaT         6.00
-1    E2 2022-10-01 2025-12-31         3.25
-2    E3 2024-03-15        NaT         2.04
-3    E4 2025-01-06        NaT         1.23
-4    E5        NaT        NaT          NaN
-Average (blank join date skipped): 3.13
-Average, current employees only: 3.09
-```
-**Version / licensing note:** DAX is not run here. Everything here is from memory, unverified.
-**Edge cases:** TODAY() changes daily, so a published number drifts; for a month-end report use a fixed as-of date from the date table. Exit date before joining date is bad data. Rehires may have two rows; decide whether tenure is continuous.
-**Likely follow-ups:** 1) Why not AVERAGE on a column? There is no tenure column; the measure builds it per row. 2) How do you show tenure bands? A calculated column with SWITCH(TRUE(), ...), see {{Q40}}.
-**Common mistakes:** Subtracting dates and forgetting the unit; using TODAY() for people who already left; dividing by 365 and calling it exact.
-
-### Q27 ⭐⭐ 🟡 How do you calculate monthly attrition rate when people join and leave during the month?
+### Q17 ⭐⭐ 🟡 How do you calculate monthly attrition rate when people join and leave during the month?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know attrition needs an average headcount as denominator, and how to count joiners who leave in the same month?
 **Say this in the interview:** "Monthly attrition is leavers in the month divided by average headcount, which is opening plus closing divided by two. I work out opening and closing from joining and exit dates, so someone who joins and leaves in the same month is still counted as a leaver."
@@ -987,79 +518,7 @@ Mar 2026     27.0      2.0      3.0     26.0   26.5         11.32
 **Likely follow-ups:** 1) Why average headcount? Opening alone overstates the rate in a growing team. 2) Why not a relationship between Employees and Date? There are two date columns (join, exit), so the measure reads the boundaries instead.
 **Common mistakes:** Dividing by closing headcount only; counting exit date in the next month; treating blank exit dates as zero; multiplying a monthly rate by 12 and reporting it as exact.
 
-### Q28 ⭐⭐ 🟡 How would you count working days per employee while excluding weekends and holidays?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Do you know DAX has no NETWORKDAYS and that a date table with a working-day flag is the standard fix?
-**Say this in the interview:** "I add a Working Day flag to the date table: 1 when the day is Monday to Friday and not in a holiday list. Then I count date-table rows between each employee's start and end where the flag is 1."
-**Explain simply:**
-- Excel has NETWORKDAYS; DAX does not. We build the same thing from a calendar table.
-- A Holidays table (company holidays, per location if needed) feeds the flag. Weekday rule: WEEKDAY(date, 2) gives Monday = 1 to Sunday = 7, so 1 to 5 are weekdays.
-- The measure uses SUMX over employees so the total row adds each person, not one wide date range.
-- Weekend rules differ (alternate Saturdays); put that rule in the flag, not in the measure.
-**Example:** March 2026 with holidays on 4 and 19 March. E1 (1 to 31 March) = 20 working days, E2 (10 to 31 March) = 15, E3 (16 to 20 March) = 4. Total 39.
-**Sample data:**
-
-Table `Employees`:
-
-| EmpID | StartDate | EndDate |
-|---|---|---|
-| E1 | 2026-03-01 | 2026-03-31 |
-| E2 | 2026-03-10 | 2026-03-31 |
-| E3 | 2026-03-16 | 2026-03-20 |
-
-Table `Holidays` (fictional dates for the example):
-
-| Date | Name |
-|---|---|
-| 2026-03-04 | Holiday 1 |
-| 2026-03-19 | Holiday 2 |
-
-**DAX / Steps (not run here):**
-```dax
--- Calculated column in 'Date'
-IsWorkingDay =
-IF ( WEEKDAY ( 'Date'[Date], 2 ) <= 5 && NOT ( 'Date'[Date] IN VALUES ( Holidays[Date] ) ), 1, 0 )
-
--- Measure (works per employee and in the total row)
-Working Days =
-SUMX (
-    Employees,
-    CALCULATE (
-        COUNTROWS ( 'Date' ),
-        'Date'[IsWorkingDay] = 1,
-        DATESBETWEEN ( 'Date'[Date], Employees[StartDate], Employees[EndDate] )
-    )
-)
-```
-**Alternative:** Do it in Power Query or the source SQL with a day list and filter; or, if the data is only in Excel, use `NETWORKDAYS(start, end, holidays)` there and import the number.
-**Result (reproduced with pandas, not a DAX engine):** E1 = 20, E2 = 15, E3 = 4, total 39. Checked two ways in pandas (NumPy business-day count and a day-by-day calendar walk); both agree.
-**Pandas check:**
-```python
-import pandas as pd, numpy as np
-holidays = ["2026-03-04","2026-03-19"]
-emp = pd.DataFrame({"EmpID":["E1","E2","E3"],"StartDate":["2026-03-01","2026-03-10","2026-03-16"],"EndDate":["2026-03-31","2026-03-31","2026-03-20"]})
-emp["WorkingDays"] = [int(np.busday_count(s, (pd.Timestamp(e)+pd.Timedelta(days=1)).date(), holidays=holidays))
-                      for s, e in zip(emp.StartDate, emp.EndDate)]
-# independent check: walk the calendar day by day like the Date table does
-cal = pd.DataFrame({"Date": pd.date_range("2026-03-01","2026-03-31")})
-cal["IsWorkingDay"] = (cal.Date.dt.weekday < 5) & (~cal.Date.isin(pd.to_datetime(holidays)))
-emp["Check"] = [int(cal[(cal.Date>=s)&(cal.Date<=e)].IsWorkingDay.sum()) for s, e in zip(emp.StartDate, emp.EndDate)]
-print(emp); print("Total:", emp.WorkingDays.sum())
-```
-Printed output:
-```
-  EmpID   StartDate     EndDate  WorkingDays  Check
-0    E1  2026-03-01  2026-03-31           20     20
-1    E2  2026-03-10  2026-03-31           15     15
-2    E3  2026-03-16  2026-03-20            4      4
-Total: 39
-```
-**Version / licensing note:** DAX is not run here. Whether the measure behaves exactly as I describe (context transition inside SUMX) is from memory, unverified; test it on one employee against Excel NETWORKDAYS first. Everything here is from memory, unverified.
-**Edge cases:** Start after end gives blank or zero. Holidays on a weekend are not double-removed (the flag already says 0). Leave and absence days are a separate subtraction. Multi-city companies need holiday tables per location.
-**Likely follow-ups:** 1) How do you subtract approved leave? Count leave days that fall on working days and subtract. 2) Can the date table be inactive? Yes; the measure does not need a relationship.
-**Common mistakes:** Counting calendar days; hard-coding holidays inside the measure; using the total row's overall MIN/MAX range.
-
-### Q29 ⭐⭐ 🟡 How would you stop the same employee appearing twice and inflating headcount?
+### Q18 ⭐⭐ 🟡 How would you stop the same employee appearing twice and inflating headcount?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you diagnose duplicates (row count versus distinct count) and fix them at the source of the model, not with a patch measure?
 **Say this in the interview:** "I compare row count to distinct employee IDs, find why the same ID repeats, keep one current row per employee in Power Query, and use a one-to-many relationship from a unique employee table. As a safety net the headcount measure uses DISTINCTCOUNT."
@@ -1132,7 +591,705 @@ dtype: int64
 **Likely follow-ups:** 1) How do you find the duplicates? Group by EmpID and count rows greater than 1 in Power Query, or a table visual with the count. 2) Why not just DISTINCTCOUNT? It hides department splits and breaks relationships.
 **Common mistakes:** Removing duplicates on the whole row when only a few columns differ; sorting then Remove Duplicates without buffering; ignoring that the relationship key is not unique.
 
-### Q30 ⭐⭐ 🟡 Your model has a fact table of millions of rows and the report is slow: what do you change in the model?
+### Q19 ⭐⭐ 🟢 What checks do you run on a dashboard before you release it to users?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Quality discipline: numbers, usability and access.
+**Say this in the interview:** "I reconcile key totals to the source, test with filters and edge cases, check blanks and duplicates, test security as different users, check speed and layout on desktop and phone, confirm refresh works, and get a user to try it."
+**Explain simply:**
+- **Numbers:** compare headline totals with an independent source (Q5).
+- **Filters:** click every slicer; check totals and blanks.
+- **Security:** View as role (Q52).
+- **Performance:** Performance Analyzer (Q11).
+- **Usability:** titles, units, definitions, a last refreshed date, colour contrast.
+- **Operations:** scheduled refresh succeeds; correct workspace and audience.
+**Example:** Before release you find a (Blank) department of 40 people and fix the mapping, so department totals add to company headcount.
+**DAX / Steps:** Not run here. Click-path: Modeling tab > View as (roles); View > Performance analyzer; Service: semantic model > Refresh now.
+**Alternative:** Keep a short release checklist and a sign-off with the business owner.
+**Version / licensing note:** From memory, unverified.
+**Edge cases:** Different time zone users; first-time load slowness.
+**Likely follow-ups:** 1) *Who signs off?* Business owner. 2) *Release process?* Dev to test to production workspace.
+**Common mistakes:** Releasing without a reconciliation; testing only as the author, who sees everything.
+
+### Q20 ⭐⭐ 🟡 Sales doubled after a colleague saved a corrected copy of a monthly file into the source folder: why, and how do you stop it happening?
+**Asked at:** commonly asked (no company-specific report found); a practical failure mode, not seen as a question in any source.
+**What the interviewer is checking:** Do you understand that a folder source loads every file in it, and can you find and prevent duplicates?
+**Say this in the interview:** "A folder connection appends every file it finds. The corrected copy was loaded next to the original, so February was counted twice. I would filter to the right files, remove duplicate orders by their ID, and agree a naming and archive rule so corrections replace files rather than sit beside them."
+**Explain simply:**
+- The Folder connector (Get Data > Folder) reads all files in a folder and stacks them into one table (Power Query "Combine"). It does not know that `Sales_Feb_corrected` replaces `Sales_Feb`.
+- Diagnose: in Power Query keep the `Source.Name` column and count rows per file; the two February files will show the same orders.
+- Fix 1: process rule, with a `Corrected` or `Archive` sub-folder and only the live folder as the source.
+- Fix 2: in Power Query, filter on file name, or remove duplicates on the business key (OrderID). Sort so the latest file wins before removing duplicates.
+- Fix 3: add a check measure, rows loaded versus distinct OrderIDs, that goes red when they differ.
+**Example:** January 3,000, February 4,000 (orders B1 1,500 and B2 2,500 plus the same two again in the corrected file), March 3,000. Report shows 14,000 instead of 10,000.
+**Sample data:** Table `Combined` (after folder combine):
+
+| File | Order | Amount |
+|---|---|---|
+| Sales_Jan.xlsx | A1 | 1,000 |
+| Sales_Jan.xlsx | A2 | 2,000 |
+| Sales_Feb.xlsx | B1 | 1,500 |
+| Sales_Feb.xlsx | B2 | 2,500 |
+| Sales_Feb_corrected.xlsx | B1 | 1,500 |
+| Sales_Feb_corrected.xlsx | B2 | 2,500 |
+| Sales_Mar.xlsx | C1 | 3,000 |
+
+**DAX / Steps:** (Power Query M and DAX, not run here)
+```m
+// last step of the combined query: Table.Distinct keeps the FIRST row it meets per Order
+// (to let the newest file win, sort by Date modified descending and Table.Buffer before this step)
+= Table.Distinct(PreviousStep, {"Order"})
+```
+```dax
+Rows Loaded = COUNTROWS(Combined)
+Distinct Orders = DISTINCTCOUNT(Combined[Order])
+Duplicate Rows = [Rows Loaded] - [Distinct Orders]
+```
+**Alternative:** Keep a strict rule on file names (for example, filter out any name containing "_corrected" and instead replace the original file), or move to a database or SharePoint list as the single source.
+**Result:** reproduced with pandas: total with duplicates 14,000 (Feb shows 8,000); after removing duplicate OrderIDs 10,000.
+**Pandas check:**
+```python
+import pandas as pd
+rows=pd.DataFrame({"file":["Sales_Jan.xlsx"]*2+["Sales_Feb.xlsx"]*2+["Sales_Feb_corrected.xlsx"]*2+["Sales_Mar.xlsx"],
+ "Order":["A1","A2","B1","B2","B1","B2","C1"],"Amount":[1000,2000,1500,2500,1500,2500,3000]})
+rows["Month"]=rows.file.str.extract(r"Sales_(\w{3})")
+print(rows.groupby("Month").Amount.sum(), "total", rows.Amount.sum())
+print("deduped total", rows.drop_duplicates(["Order"],keep="last").Amount.sum())
+```
+Output (run): Feb 8000, Jan 3000, Mar 3000, total 14000; deduped total 10000.
+**Version / licensing note:** from memory, unverified (Microsoft's pages were not opened). Folder connector works in Desktop; scheduled refresh in the Service on files needs a gateway for local folders (from memory, unverified).
+**Edge cases:** A genuine correction may change amounts, so dedupe by key and keep the newest, not just any copy. Temp files like `~$Sales.xlsx` also get loaded. Date-in-filename conventions help.
+**Likely follow-ups:** 1) *How to keep only the latest file?* Sort by Date modified, then Table.Distinct on the key. 2) *Why not just delete the file?* You can, but a data check protects you from the next one.
+**Common mistakes:** Hiding the double count with a visual filter; removing duplicates on all columns when the correction changed an amount; never adding a row-count check.
+
+### Q21 ⭐⭐ 🟢 How would you clean a messy attendance export in Power Query before building the report?
+**Asked at:** commonly asked (no company-specific report found); written from standard practice for MIS/WFM reporting.
+**What the interviewer is checking:** Familiarity with Power Query cleaning steps and keeping the process repeatable.
+**Say this in the interview:** "I load the file into Power Query, fix headers, trim and standardise text, convert dates and numbers to proper types, replace placeholders like n/a with null, remove blanks and exact duplicates, and keep every step so refresh repeats it."
+**Explain simply:**
+- **Power Query** records each cleaning action as an *Applied Step*, so next month's file is cleaned automatically.
+- Typical steps: Use First Row as Headers; Trim and Capitalize Each Word; set data types (using locale for day-month dates); Replace Values; Remove Blank Rows; Remove Duplicates.
+- Check Column quality to see errors and empties.
+**Example:** Attendance rows have " asha " and "Asha" as separate people, dates in two formats, "n/a" in hours and a repeated row. After cleaning: 3 clean rows, 1 null hours.
+**Sample data:** Table `RawAttendance`:
+
+| Emp | Date | Status | Hrs |
+|---|---|---|---|
+| " asha " | 01-03-2024 | P | 8.5 |
+| Asha | 01/03/2024 | P | 8.5 |
+| Ravi | 02-03-2024 | A | n/a |
+| Ravi | 02-03-2024 | A | n/a |
+| Meena | 03-03-2024 | L | 0 |
+| (blank) | 03-03-2024 | P | 8 |
+
+**DAX / Steps:** Not run here. Power Query M sketch:
+```m
+let
+    Source = Excel.Workbook(File.Contents("C:\Data\attendance.xlsx"), null, true),
+    Raw = Source{[Item="Attendance",Kind="Sheet"]}[Data],
+    Promoted = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+    Trimmed = Table.TransformColumns(Promoted, {{"Emp", each Text.Proper(Text.Trim(_)), type text}}),
+    FixDate = Table.TransformColumns(Trimmed, {{"Date", each Text.Replace(Text.From(_), "/", "-"), type text}}),
+    Dates = Table.TransformColumnTypes(FixDate, {{"Date", type date}}, "en-GB"),
+    Hrs = Table.ReplaceValue(Dates, "n/a", null, Replacer.ReplaceValue, {"Hrs"}),
+    Typed = Table.TransformColumnTypes(Hrs, {{"Hrs", type number}}),
+    NoBlank = Table.SelectRows(Typed, each [Emp] <> null and [Emp] <> ""),
+    Deduped = Table.Distinct(NoBlank)
+in
+    Deduped
+```
+**Alternative:** Do light cleanup in the source system or Excel template, but Power Query keeps it repeatable.
+**Result:** Reproduced with pandas (the M code itself not run): 3 rows remain: Asha 2024-03-01 P 8.5; Ravi 2024-03-02 A with hours blank (NaN); Meena 2024-03-03 L 0.0. (The sample dates are day-month; 02-03-2024 reads as 2 March.)
+**Pandas check:**
+```python
+import pandas as pd
+c = pd.DataFrame({"Emp":[" asha ","Asha","Ravi","Ravi","Meena",None],
+    "Date":["01-03-2024","01/03/2024","02-03-2024","02-03-2024","03-03-2024","03-03-2024"],
+    "Status":["P","P","A","A","L","P"], "Hrs":["8.5","8.5","n/a","n/a","0","8"]})
+c["Emp"]=c.Emp.str.strip().str.title()
+c["Date"]=pd.to_datetime(c.Date.str.replace("/","-"),format="%d-%m-%Y")
+c["Hrs"]=pd.to_numeric(c.Hrs,errors="coerce")
+c=c.dropna(subset=["Emp"]).drop_duplicates()
+print(c.to_string(index=False))
+```
+Printed 3 rows: (Asha, 2024-03-01, P, 8.5), (Ravi, 2024-03-02, A, NaN), (Meena, 2024-03-03, L, 0.0).
+**Version / licensing note:** From memory, unverified (exact menu names such as "Using Locale" were not checked).
+**Edge cases:** Dates read in the wrong locale (month and day swapped); duplicates differing by a space; hidden rows in Excel.
+**Likely follow-ups:** 1) *Remove Duplicates risk?* It can delete genuine repeats; choose key columns. 2) *Many monthly files?* Folder combine (Q47).
+**Common mistakes:** Cleaning by hand in Excel each month; changing type before fixing text; wrong date locale.
+
+### Q22 ⭐⭐ 🟢 How would you show the hiring funnel (applied, screened, interviewed, offered, joined) in Power BI?
+**Asked at:** commonly asked (no company-specific report found); HR-flavoured, not seen as a question in a source.
+**What the interviewer is checking:** Choosing a funnel visual and showing conversion at each stage, with stages in the right order.
+**Say this in the interview:** "I use a funnel chart or a bar chart with stages in a fixed order, and show counts plus conversion from the previous stage and from the start, so recruiters see where candidates drop."
+**Explain simply:**
+- **Funnel chart:** bars shrinking from top to bottom, one per stage.
+- Stages sort alphabetically by default, so give each stage a **sort order column** and sort by it.
+- **Conversion %:** stage count divided by the previous stage (or by Applied).
+- If each candidate has one row with a current stage, you need counts of "reached at least this stage"; a stage-history table makes it simple.
+**Example:** 1,000 applied, 36 joined: overall conversion 3.6%. The lowest stage-to-stage conversion is Interviewed to Offered at 30%; Offered to Joined is 80%, so 9 of 45 offers did not join (offer drop-outs).
+**Sample data:** Table `Funnel`:
+
+| Stage | Order | Candidates |
+|---|---|---|
+| Applied | 1 | 1000 |
+| Screened | 2 | 400 |
+| Interviewed | 3 | 150 |
+| Offered | 4 | 45 |
+| Joined | 5 | 36 |
+
+**DAX / Steps:** Not run here.
+```dax
+Candidates = SUM ( Funnel[Candidates] )
+
+% of Applied =
+DIVIDE ( [Candidates], CALCULATE ( [Candidates], Funnel[Stage] = "Applied", ALL ( Funnel[Stage] ) ) )
+
+% of Previous Stage =
+VAR cur = MAX ( Funnel[Order] )
+RETURN
+    DIVIDE (
+        [Candidates],
+        CALCULATE ( SUM ( Funnel[Candidates] ), ALL ( Funnel ), Funnel[Order] = cur - 1 )
+    )
+```
+Click-path: Visualizations > Funnel; Axis = Stage, Values = Candidates; select Stage column > Column tools > Sort by column > Order.
+**Alternative:** A bar chart plus a table of conversion percentages is easier to read when stages are many.
+**Result:** Reproduced with pandas (DAX not run): % of Applied = 100, 40, 15, 4.5, 3.6; % of previous = blank, 40, 37.5, 30, 80.
+**Pandas check:**
+```python
+import pandas as pd
+f = pd.DataFrame({"Stage":["Applied","Screened","Interviewed","Offered","Joined"], "Cand":[1000,400,150,45,36]})
+f["% of Applied"]=(f.Cand/1000*100).round(1); f["% of prev"]=(f.Cand/f.Cand.shift()*100).round(1)
+print(f.to_string(index=False))
+```
+Printed the values listed above.
+**Version / licensing note:** From memory, unverified.
+**Edge cases:** Candidates who skip a stage; the first stage has no previous (blank); filter by role or source will re-scale the percentages. On the total row (no single stage in context) MAX of Order is 5, so `% of Previous Stage` would compare against stage 4; hide it there or wrap it in `IF ( HASONEVALUE ( Funnel[Stage] ), ... )`.
+**Likely follow-ups:** 1) *Time between stages?* Needs dates per stage (Q50). 2) *Funnel vs bar?* Bars compare better.
+**Common mistakes:** Stages alphabetically sorted; dividing by wrong base; counting current stage instead of reached-stage.
+
+### Q23 ⭐⭐ 🟢 How would you show the top 5 products or regions by sales in a Power BI report?
+**Asked at:** commonly asked (no company-specific report found); a Telegram snippet lists Top N tasks (low quality).
+**What the interviewer is checking:** Whether you know the Top N visual filter and its limits.
+**Say this in the interview:** "I put a bar chart of sales by product, then in the Filters pane set a Top N filter on product: Top 5 by the Sales measure. It stays correct as slicers change."
+**Explain simply:**
+- **Top N filter:** a built-in filter that keeps only the N biggest items by a chosen value.
+- It recalculates for the current slicers, so the top 5 can change per region.
+- Sort the bar chart descending so the biggest is on top.
+- To show Others as well, see Q67.
+**Example:** Eight products; Top 5 are C 300, E 210, H 180, F 150, A 120, total 960 of 1,170 (82%).
+**Sample data:** Table `ProductSales`:
+
+| Product | Sales |
+|---|---|
+| A | 120 |
+| B | 95 |
+| C | 300 |
+| D | 40 |
+| E | 210 |
+| F | 150 |
+| G | 75 |
+| H | 180 |
+
+**DAX / Steps:** Not run here. Click-path: Visualizations > Clustered bar chart > Axis = Product, Values = Sales > Filters pane > Product > Filter type Top N > Show items Top 5 > By value Sales > Apply filter.
+```dax
+Total Sales = SUM ( ProductSales[Sales] )
+Product Rank = RANKX ( ALL ( ProductSales[Product] ), [Total Sales] )
+Top 5 Sales = CALCULATE ( [Total Sales], FILTER ( VALUES ( ProductSales[Product] ), [Product Rank] <= 5 ) )
+```
+**Alternative:** A rank measure (above) used as a visual-level filter "is less than or equal to 5"; also usable in tables.
+**Result:** Reproduced with pandas: top 5 = C, E, H, F, A; their sales 960 of 1,170 total.
+**Pandas check:**
+```python
+import pandas as pd
+p = pd.DataFrame({"Product":list("ABCDEFGH"), "Sales":[120,95,300,40,210,150,75,180]})
+top5 = p.nlargest(5,"Sales")
+print(top5.to_string(index=False))
+print(top5.Sales.sum(), p.Sales.sum())   # 960 1170
+```
+Printed C 300, E 210, H 180, F 150, A 120; 960 and 1170.
+**Version / licensing note:** From memory, unverified.
+**Edge cases:** Ties at 5th place (Top N may include extras or cut one); RANKX with ALL ignores slicers on product but respects others only if you structure it so.
+**Likely follow-ups:** 1) *Bottom 5?* Same filter, choose Bottom. 2) *Top 5 per region?* Rank within each region (use ALLEXCEPT).
+**Common mistakes:** Applying Top N on the wrong field; forgetting sort; not realising totals show only visible items.
+
+### Q24 ⭐⭐ 🟢 Which visual would you use to show monthly sales against target, and why?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Matching the visual to the message: actual versus a reference, over time.
+**Say this in the interview:** "A clustered column for actual sales with a line for target, using the Line and clustered column chart, because it shows each month's gap and the trend in one view. I add achievement % in a tooltip or a table below."
+**Explain simply:**
+- **Columns** = actuals per month; **line** = target per month.
+- Alternatives: a **bullet chart** or KPI visual for one period; a gauge only for a single month's number.
+- Colour columns by whether they hit target (conditional formatting).
+- Always add data labels for the key months.
+**Example:** Jan 92 vs 100 (92.0%), Feb 110 vs 100 (110.0%), Mar 98 vs 105 (93.3%), Apr 125 vs 120 (104.2%). Year to date 425 vs 425, 100.0% overall even though two months missed.
+**Sample data:** Table `SalesTarget` (in lakhs):
+
+| Month | Sales | Target |
+|---|---|---|
+| Jan | 92 | 100 |
+| Feb | 110 | 100 |
+| Mar | 98 | 105 |
+| Apr | 125 | 120 |
+
+**DAX / Steps:** Not run here. Click-path: Visualizations > Line and clustered column chart > X-axis Month, Column y-axis Sales, Line y-axis Target. Measure: `Achievement % = DIVIDE ( SUM ( SalesTarget[Sales] ), SUM ( SalesTarget[Target] ) )`.
+**Alternative:** KPI visual (shows value, target, trend) or a bar-in-bar for few periods.
+**Result:** Reproduced with pandas: achievement 92.0, 110.0, 93.3, 104.2; variances -8, +10, -7, +5; overall 100.0%.
+**Pandas check:**
+```python
+import pandas as pd
+m = pd.DataFrame({"Month":["Jan","Feb","Mar","Apr"], "Sales":[92,110,98,125], "Target":[100,100,105,120]})
+m["Ach%"]=(m.Sales/m.Target*100).round(1); m["Var"]=m.Sales-m.Target
+print(m.to_string(index=False))
+print(round(m.Sales.sum()/m.Target.sum()*100,1))   # total ratio
+```
+Printed the values listed above; total ratio 100.0.
+**Version / licensing note:** From memory, unverified.
+**Edge cases:** Targets stored at a different grain (yearly) must be allocated; missing target months give a blank line.
+**Likely follow-ups:** 1) *Why not a pie?* No time or target. 2) *Why not a gauge?* Shows a single value only.
+**Common mistakes:** Dual axes with different scales; cluttered labels; target on a different unit.
+
+### Q25 ⭐⭐ 🟢 How would you build a department-wise attendance summary showing present, absent and leave percentage?
+**Asked at:** commonly asked (no company-specific report found); written for the HR reader, not seen in a source.
+**What the interviewer is checking:** Counting rows by status and dividing by the right base.
+**Say this in the interview:** "One row per employee per day with a status. For each department I count rows by status and divide by total marked days, using a matrix with department on rows and percentages on values."
+**Explain simply:**
+- **Matrix:** a pivot-style table in Power BI.
+- Percentage = status days divided by all days for that department, using DIVIDE.
+- Decide the base: total working days, or total rows marked (state it).
+- Weekends and holidays should not count; filter them out (Q34).
+**Example:** Sales has 3 attendance rows (2 present, 1 absent) so Present 66.7%, Absent 33.3%.
+**Sample data:** Table `Attendance`:
+
+| Dept | Emp | Status |
+|---|---|---|
+| Sales | a | Present |
+| Sales | a | Absent |
+| Sales | b | Present |
+| IT | c | Present |
+| IT | c | Leave |
+| IT | d | Present |
+| HR | e | Present |
+| HR | e | Present |
+
+**DAX / Steps:** Not run here.
+```dax
+Marked Days = COUNTROWS ( Attendance )
+Present % = DIVIDE ( CALCULATE ( [Marked Days], Attendance[Status] = "Present" ), [Marked Days] )
+Absent %  = DIVIDE ( CALCULATE ( [Marked Days], Attendance[Status] = "Absent" ), [Marked Days] )
+Leave %   = DIVIDE ( CALCULATE ( [Marked Days], Attendance[Status] = "Leave" ), [Marked Days] )
+```
+Click-path: Visualizations > Matrix > Rows Dept, Values the three measures; Format > Cell elements for data bars if wanted.
+**Alternative:** Put Status in matrix columns and show Values as "% of row total".
+**Result:** Reproduced with pandas: HR present 100.0%; IT present 66.7%, leave 33.3%; Sales present 66.7%, absent 33.3%.
+**Pandas check:**
+```python
+import pandas as pd
+at = pd.DataFrame({"Dept":["Sales"]*3+["IT"]*3+["HR"]*2,
+    "Status":["Present","Absent","Present","Present","Leave","Present","Present","Present"]})
+print((pd.crosstab(at.Dept, at.Status, normalize="index")*100).round(1))
+```
+Printed values as listed.
+**Version / licensing note:** From memory, unverified.
+**Edge cases:** Half-days; missing days for absent staff (no row at all) cause inflated Present %; part-time staff.
+**Likely follow-ups:** 1) *Overall total?* Total row recalculates over all rows. 2) *Late marks?* Add a status.
+**Common mistakes:** Dividing by headcount instead of marked days; counting weekends; missing absent rows.
+
+### Q26 ⭐⭐ 🟢 How do you make one slicer filter every visual on a page, and stop one visual from responding?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Knowing slicer behaviour, Edit interactions and sync slicers.
+**Say this in the interview:** "A slicer filters every visual on its page by default if the field is related to the data. To stop one visual, I select the slicer, turn on Edit interactions, and click the None icon on that visual. To apply a slicer across pages I use Sync slicers."
+**Explain simply:**
+- **Slicer:** a filter control users click.
+- **Edit interactions:** per-visual setting for Filter, Highlight, or None.
+- A visual that ignores the slicer often is not related to the slicer's table (check the model).
+- **Sync slicers** copies one slicer's selection across other pages.
+**Example:** A Department slicer filters all charts, but the "Company total headcount" card should stay fixed; set None on the card.
+**DAX / Steps:** Not run here. Click-path: select the slicer > Format tab > Edit interactions > on each other visual choose Filter (funnel icon) or None (circle slash). Sync: View tab > Sync slicers pane.
+**Alternative:** Use ALL ( ) or REMOVEFILTERS inside the measure so a card always ignores the slicer.
+**Version / licensing note:** From memory, unverified (menu names change between releases).
+**Edge cases:** Slicer on a column from an unrelated table does nothing; hidden visuals still respond; filters pane filters differ from slicers.
+**Likely follow-ups:** 1) *Slicer across pages?* Sync slicers. 2) *Keep a card unfiltered?* REMOVEFILTERS in the measure.
+**Common mistakes:** Forgetting Edit interactions is per slicer; using a slicer field that is not in the model's related table.
+
+### Q27 ⭐⭐ 🟢 A stakeholder says your dashboard is too cluttered: what would you change?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Design judgement and willingness to simplify.
+**Say this in the interview:** "I ask what decision they make from it, then cut anything that does not support it: fewer visuals per page, one key message per page, consistent colours, clear titles, details moved to drill-through or tooltips, and filters tidied into a panel."
+**Explain simply:**
+- Keep about 5 to 7 visuals per page; split topics across pages.
+- Put the most important KPIs top-left in cards.
+- Use one or two colours with meaning (red only for bad).
+- Remove gridlines, repeated labels, 3D and pie charts with many slices.
+- Move detail to **drill-through** (a detail page opened by right-click) or **tooltip pages** (a mini-chart on hover).
+**Example:** A page with 16 visuals becomes a 6-visual summary plus a detail page; viewers find the answer in seconds.
+**DAX / Steps:** Not run here. Click-path: select visual > Format pane (turn off unneeded titles/gridlines); Page > duplicate > split content; Visualizations > Drill through fields.
+**Alternative:** Bookmarks and buttons to toggle views on one page.
+**Version / licensing note:** From memory, unverified (Microsoft's optimisation guide mentions that fewer visuals also help speed; not re-read).
+**Edge cases:** Different stakeholders want different detail; create separate pages by audience.
+**Likely follow-ups:** 1) *Remove without losing info?* Move it to drill-through. 2) *How do you test?* Ask a user to find a number in 10 seconds.
+**Common mistakes:** Adding more explanations; shrinking visuals instead of removing; rainbow colours.
+
+### Q28 ⭐⭐ 🟢 How would you schedule the report so the sales dashboard shows yesterday's data every morning?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Knowing scheduled refresh, gateways and timing relative to the source.
+**Say this in the interview:** "After publishing, I open the semantic model settings in the Service, enter data source credentials, set a gateway if the source is on-premises, and schedule a daily refresh a bit after the source finishes its overnight load, say 6 am, with failure notifications on."
+**Explain simply:**
+- **Semantic model** (older name: dataset) = the data and model behind a report in the Service.
+- **Gateway** = a small program on a company server that lets the cloud reach on-premises data.
+- **Scheduled refresh** = a timer that reloads the data.
+- Run the refresh after the source's data is ready; otherwise you load yesterday-minus-one.
+- Show "last refreshed" on the report.
+**Example:** Source database finishes nightly load by 3 am. Refresh at 5:30 am; managers open the dashboard at 9 am and see yesterday's sales.
+**DAX / Steps:** Not run here. Click-path: Power BI Service > Workspace > semantic model > Settings > Data source credentials (sign in) > Gateway connection (if needed) > Scheduled refresh > turn On > Frequency Daily, Time, Time zone > Send refresh failure notifications > Apply.
+**Alternative:** Incremental refresh (refresh only recent partitions) for large tables, or a Power Automate trigger after the source load.
+**Version / licensing note:** Pro (shared capacity) allows up to 8 scheduled refreshes a day, PPU and Premium/Fabric capacity up to 48 (Microsoft's refresh pages, per a web search result, Dec 2026); check before quoting.
+**Edge cases:** Time zone settings; expired credentials; file on a personal laptop cannot refresh when it is off; a "yesterday" filter may be computed in UTC.
+**Likely follow-ups:** 1) *Need hourly?* Check licence limits. 2) *Refresh fails?* Q13.
+**Common mistakes:** Scheduling before the source loads; forgetting credentials; no gateway for on-premises data.
+
+### Q29 ⭐⭐ 🟢 You are using a Mac: how can you build and publish Power BI reports?
+**Asked at:** commonly asked (no company-specific report found); the Mac limitation is general knowledge.
+**What the interviewer is checking:** Awareness that Power BI Desktop is Windows-only and of the practical workarounds.
+**Say this in the interview:** "Power BI Desktop runs on Windows only, so on a Mac I would use a Windows virtual machine or a cloud Windows desktop, or build in the Power BI Service in the browser, which has fewer features. Then publish from there."
+**Explain simply:**
+- **Desktop** is the full authoring app; I believe it is Windows-only (from memory).
+- **Options:** 1) Windows in a virtual machine (Parallels or similar; Boot Camp is not available on newer Apple chips); 2) a cloud Windows PC (Windows 365 or Azure Virtual Desktop); 3) the Service in a browser: create or edit reports and do some data modelling; it has less than Desktop, and the web features keep growing.
+- Publishing from the Service needs a work or school account.
+**Example:** A Mac-using analyst keeps a company Windows virtual desktop to build the .pbix and uses the browser to review it.
+**DAX / Steps:** Not run here. Browser path: app.powerbi.com > Workspace > New > Report (or semantic model upload) > pick data > build visuals > Save.
+**Alternative:** Ask the team for a shared Windows machine, or use Excel/Power Pivot for light modelling.
+**Version / licensing note:** From memory, unverified. Windows-only status, Service authoring limits and licence need to be checked on Microsoft's system-requirements and Service pages before quoting.
+**Edge cases:** Some corporate policies block VMs; performance on Apple silicon VMs varies.
+**Likely follow-ups:** 1) *Is there a Mac app?* Not for authoring, to my knowledge (unverified). 2) *Free licence?* Sharing needs a paid licence.
+**Common mistakes:** Saying Desktop works natively on Mac; promising full modelling in the browser.
+
+### Q30 ⭐⭐ 🟢 How would you handle sales returns and cancellations so the dashboard shows net revenue?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Can you define net revenue and keep returns and cancellations out of or subtracted from sales?
+**Say this in the interview:** "I agree the definition with finance, then model returns as negative lines (or a separate Returns table) and exclude cancelled orders, so Net Revenue equals gross sales plus returns, with cancellations never counted. Gross, returns and net each get a measure so the bridge is visible."
+**Explain simply:**
+- **Gross sales:** all valid sales lines. **Returns:** money given back, stored negative. **Cancelled:** orders that never completed, not revenue at all.
+- Returns can fall in a later month than the sale; decide whether you show them in the return month (usual) or the original month.
+- Keep a Type or Status column and filter on it in measures.
+**Example:** Four sales lines total 14,000; one return of -1,200; one cancelled order of 2,000 is excluded. Net revenue = 12,800.
+**Sample data:** Table `OrderLines`:
+
+| Line | Type | Amount |
+|---|---|---|
+| 1 | Sale | 5000 |
+| 2 | Sale | 3000 |
+| 3 | Sale | 2000 |
+| 4 | Sale | 4000 |
+| 5 | Return | -1200 |
+| 6 | Cancelled | 0 (original 2000) |
+
+**DAX / Steps:** Not run here.
+```dax
+Gross Sales = CALCULATE ( SUM ( OrderLines[Amount] ), OrderLines[Type] = "Sale" )
+Returns = CALCULATE ( SUM ( OrderLines[Amount] ), OrderLines[Type] = "Return" )
+Net Revenue = [Gross Sales] + [Returns]
+```
+**Alternative:** One `Net Revenue = SUM ( OrderLines[Amount] )` measure if cancelled lines are zero or already removed in Power Query; filter them out upstream.
+**Result:** Reproduced with pandas (DAX not run): Gross 14,000; Returns -1,200; Net 12,800; cancelled amounts excluded.
+**Pandas check:**
+```python
+import pandas as pd
+o = pd.DataFrame({"Line":range(1,7), "Type":["Sale"]*4+["Return","Cancelled"], "Amt":[5000,3000,2000,4000,-1200,0]})
+gross=o[o.Type=="Sale"].Amt.sum(); ret=o[o.Type=="Return"].Amt.sum(); print(gross, ret, gross+ret)
+```
+Printed 14000 -1200 12800 (return rate 8.6%).
+**Version / licensing note:** From memory, unverified.
+**Edge cases:** Partial returns; refunds in a later period; tax; cancelled after dispatch; currency.
+**Likely follow-ups:** 1) *Return rate?* Returns divided by gross sales (here 8.6%). 2) *Which month?* Agree with finance.
+**Common mistakes:** Counting cancelled orders; adding returns as positive; mixing gross and net on one chart.
+
+### Q31 ⭐⭐ 🟢 How would you handle employees with a blank department or a missing joining date in your report?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Do you protect the headcount from silent data loss, and flag bad data instead of hiding it?
+**Say this in the interview:** "I never drop those people. A blank department becomes an 'Unassigned' group so headcount still adds up, and a missing joining date is flagged on a data-quality list for HR to fix, and left out only of tenure calculations."
+**Explain simply:**
+- A blank (null) department makes a row show as "(Blank)" in charts, or vanish from a matrix, so department totals no longer add up to company headcount.
+- Fix it in Power Query (the data-cleaning step before the model): replace null and empty or spaces-only text with "Unassigned". Do it once, in one place.
+- A missing joining date breaks tenure, joiner counts and date relationships. Keep the row for headcount, but exclude it from tenure and show how many were excluded.
+- Add a "Data issues" page or card so HR can correct the source. Cleaning the report is not a fix for the HRMS (HR system).
+**Example:** 8 employees, 2 with no department, 2 with no joining date. Unassigned shows 2, so departments add up to 8; the average tenure is based on 6 people, and a card says "2 missing join dates".
+**Sample data:**
+
+Table `Employees` (blank = missing in source):
+
+| EmpID | Dept | JoinDate |
+|---|---|---|
+| E1 | Sales | 2022-04-11 |
+| E2 | Sales | 2023-01-05 |
+| E3 | HR |  |
+| E4 |  | 2021-07-19 |
+| E5 | IT | 2024-02-12 |
+| E6 |    | 2020-09-01 |
+| E7 | IT | 2025-06-02 |
+| E8 | HR |  |
+
+**DAX / Steps (Power Query M, not run here):**
+```m
+// Power Query (Transform data > Employees): not run here
+= Table.TransformColumns(
+    Source,
+    {{"Dept", each if _ = null or Text.Trim(_) = "" then "Unassigned" else Text.Trim(_), type text}}
+  )
+```
+**DAX (not run here):**
+```dax
+Headcount = COUNTROWS ( Employees )
+Missing Join Date = COUNTROWS ( FILTER ( Employees, ISBLANK ( Employees[JoinDate] ) ) )
+Avg Tenure (Years) =
+AVERAGEX (
+    FILTER ( Employees, NOT ISBLANK ( Employees[JoinDate] ) ),
+    DIVIDE ( DATEDIFF ( Employees[JoinDate], TODAY (), DAY ), 365.25 )
+)
+```
+**Alternative:** Instead of "Unassigned", keep the null and filter it out (visual-level filter). Simpler, but headcount then no longer matches HR's total, so I only do this if the business agrees.
+**Result (reproduced with pandas, not a DAX engine):** Unassigned 2, HR 2, IT 2, Sales 2 (total 8); missing join dates 2; average tenure 3.41 years over 6 people (reproduced with pandas, using 31-Mar-2026 as "today").
+**Pandas check:**
+```python
+import pandas as pd
+emp = pd.DataFrame({
+ "EmpID": ["E1","E2","E3","E4","E5","E6","E7","E8"],
+ "Dept": ["Sales","Sales","HR",None,"IT","  ","IT","HR"],
+ "JoinDate": pd.to_datetime(["2022-04-11","2023-01-05",None,"2021-07-19","2024-02-12","2020-09-01","2025-06-02",None])})
+blank = emp["Dept"].fillna("").str.strip() == ""
+emp["DeptClean"] = emp["Dept"].mask(blank, "Unassigned")
+print(emp.groupby("DeptClean").size().rename("Headcount"))
+print("Missing join date:", emp["JoinDate"].isna().sum())
+asof = pd.Timestamp("2026-03-31")
+ten = ((asof - emp["JoinDate"]).dt.days / 365.25).dropna()
+print("Avg tenure (rows with a date only):", round(ten.mean(), 2), "years over", len(ten), "people")
+```
+Printed output:
+```
+DeptClean
+HR            2
+IT            2
+Sales         2
+Unassigned    2
+Name: Headcount, dtype: int64
+Missing join date: 2
+Avg tenure (rows with a date only): 3.41 years over 6 people
+```
+**Version / licensing note:** DAX and M are not run here. Everything here is from memory, unverified.
+**Edge cases:** Empty text "" and null look the same on screen but are different; trim both. A department that exists only as "Unassigned" should not be hidden by a "remove blanks" slicer setting. Future joining dates (offer accepted, not yet joined) are valid, not errors.
+**Likely follow-ups:** 1) Why not delete those rows? Headcount and payroll would silently drop real people. 2) Where do you fix the root cause? In the HR system, with a monthly list sent to the HR data owner.
+**Common mistakes:** Filtering out blanks to make the chart "clean"; leaving "" and null as two different groups; using TODAY() on a missing date and getting a 100-year tenure.
+
+### Q32 ⭐⭐ 🟡 Write a DAX measure for target achievement percentage (actual sales vs target).
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Can you write a safe ratio, and do you know a total must be sum divided by sum, not an average of percentages?
+**Say this in the interview:** "Target achievement is actual divided by target. I write it with DIVIDE so a zero or blank target does not give an error, and format it as a percentage."
+**Explain simply:**
+- Actual Sales and Target are two separate measures. The percentage is a third measure that divides them.
+- DIVIDE(numerator, denominator) returns BLANK (or a value you choose) instead of an error when the denominator is zero.
+- Because it is a measure, the grand total recalculates: total actual divided by total target, which is the correct overall figure.
+- Format the measure as Percentage in Measure tools. Targets usually sit at a coarser grain (region and month) than orders, so relate both tables to a shared Region and Date table.
+**Example:** North sold 350 against a target of 360 (97.2%), South 150 of 200 (75%), West 240 of 240 (100%). Company: 740 of 800 = 92.5%, not the 90.7% you get by averaging the three percentages.
+**Sample data:**
+
+Table `Sales` (one row per order line):
+
+| Region | Month | Amount |
+|---|---|---|
+| North | Jan | 120 |
+| North | Jan | 80 |
+| North | Feb | 150 |
+| South | Jan | 90 |
+| South | Feb | 60 |
+| West | Jan | 100 |
+| West | Feb | 140 |
+
+Table `Targets` (one row per region and month):
+
+| Region | Month | Target |
+|---|---|---|
+| North | Jan | 200 |
+| North | Feb | 160 |
+| South | Jan | 100 |
+| South | Feb | 100 |
+| West | Jan | 90 |
+| West | Feb | 150 |
+
+**DAX / Steps (not run here):**
+```dax
+Actual Sales = SUM ( Sales[Amount] )
+Target = SUM ( Targets[Target] )
+Target Achievement % = DIVIDE ( [Actual Sales], [Target] )   -- format as 0.0%
+```
+**Alternative:** `IF ( [Target] > 0, [Actual Sales] / [Target] )` does the same but DIVIDE is shorter. Add a third argument, `DIVIDE([Actual Sales],[Target],0)`, if you want 0 rather than blank.
+**Result (reproduced with pandas, not a DAX engine):** North 97.2%, South 75.0%, West 100.0%, Total 92.5%; averaging the regional percentages would wrongly give 90.7% (reproduced with pandas).
+**Pandas check:**
+```python
+import pandas as pd
+sales = pd.DataFrame({"Region":["North","North","North","South","South","West","West"],
+ "Month":["Jan","Jan","Feb","Jan","Feb","Jan","Feb"],"Amount":[120,80,150,90,60,100,140]})
+target = pd.DataFrame({"Region":["North","North","South","South","West","West"],
+ "Month":["Jan","Feb","Jan","Feb","Jan","Feb"],"Target":[200,160,100,100,90,150]})
+a = sales.groupby("Region")["Amount"].sum(); t = target.groupby("Region")["Target"].sum()
+out = pd.DataFrame({"Actual":a,"Target":t}); out["Achievement %"] = (out.Actual/out.Target*100).round(1)
+print(out)
+print("Total achievement % (sum/sum):", round(a.sum()/t.sum()*100,1))
+print("Wrong: average of region %:", round(out["Achievement %"].mean(),1))
+```
+Printed output:
+```
+        Actual  Target  Achievement %
+Region                               
+North      350     360           97.2
+South      150     200           75.0
+West       240     240          100.0
+Total achievement % (sum/sum): 92.5
+Wrong: average of region %: 90.7
+```
+**Version / licensing note:** DAX is not run here. Everything here is from memory, unverified.
+**Edge cases:** Target missing for a region gives a BLANK percentage, which is honest; do not show 0%. If targets are yearly but sales are monthly, spread the target to months first. Do not put Actual and Target in one table by merging rows, or the target repeats per order.
+**Likely follow-ups:** 1) Why is the total different from the average of rows? A measure divides total by total, which weights big regions properly. 2) How do you colour it red/amber/green? Conditional formatting on the card or table using the measure.
+**Common mistakes:** Using `/` (errors on zero); averaging percentages; storing the target on every sales row so it adds up many times.
+
+### Q33 ⭐⭐ 🟡 Write a DAX measure for the average tenure of employees in years.
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Can you compute a duration row by row (an iterator) and handle people who have already left?
+**Say this in the interview:** "For each employee I take days from joining date to exit date, or to today if still active, divide by 365.25, then average across employees with AVERAGEX."
+**Explain simply:**
+- Tenure means how long a person has worked here, here in years.
+- AVERAGEX is an "iterator": it goes row by row through a table, calculates something for each row, then averages the results.
+- DATEDIFF counts days between two dates. COALESCE returns the first non-blank value, so a blank exit date becomes today.
+- Dividing days by 365.25 gives years (the .25 allows for leap years).
+- A blank joining date must be excluded or it spoils the average.
+**Example:** Five employees: 6.00, 3.25, 2.04, 1.23 years and one with no joining date. Average of the four known = 3.13 years; current employees only = 3.09 years.
+**Sample data:**
+
+Table `Employees`:
+
+| EmpID | JoinDate | ExitDate |
+|---|---|---|
+| E1 | 2020-04-01 |  |
+| E2 | 2022-10-01 | 2025-12-31 |
+| E3 | 2024-03-15 |  |
+| E4 | 2025-01-06 |  |
+| E5 |  |  |
+
+**DAX / Steps (not run here):**
+```dax
+Avg Tenure (Years) =
+AVERAGEX (
+    FILTER ( Employees, NOT ISBLANK ( Employees[JoinDate] ) ),
+    DIVIDE (
+        DATEDIFF ( Employees[JoinDate], COALESCE ( Employees[ExitDate], TODAY () ), DAY ),
+        365.25
+    )
+)
+```
+**Alternative:** Use `DATEDIFF(..., MONTH) / 12`, simpler to explain but it counts whole months only. For current staff only, wrap the table in `FILTER(Employees, ISBLANK(Employees[ExitDate]))`.
+**Result (reproduced with pandas, not a DAX engine):** All employees with a joining date: 3.13 years; current employees only: 3.09 years (reproduced with pandas, with 31-Mar-2026 standing in for TODAY()).
+**Pandas check:**
+```python
+import pandas as pd
+emp = pd.DataFrame({"EmpID":["E1","E2","E3","E4","E5"],
+ "JoinDate":pd.to_datetime(["2020-04-01","2022-10-01","2024-03-15","2025-01-06",None]),
+ "ExitDate":pd.to_datetime([None,"2025-12-31",None,None,None])})
+asof = pd.Timestamp("2026-03-31")           # stands in for TODAY()
+end = emp["ExitDate"].fillna(asof)
+emp["TenureYears"] = ((end - emp["JoinDate"]).dt.days / 365.25).round(2)
+print(emp)
+print("Average (blank join date skipped):", round(emp["TenureYears"].mean(),2))
+cur = emp[emp.ExitDate.isna()]
+print("Average, current employees only:", round(cur["TenureYears"].mean(),2))
+```
+Printed output:
+```
+  EmpID   JoinDate   ExitDate  TenureYears
+0    E1 2020-04-01        NaT         6.00
+1    E2 2022-10-01 2025-12-31         3.25
+2    E3 2024-03-15        NaT         2.04
+3    E4 2025-01-06        NaT         1.23
+4    E5        NaT        NaT          NaN
+Average (blank join date skipped): 3.13
+Average, current employees only: 3.09
+```
+**Version / licensing note:** DAX is not run here. Everything here is from memory, unverified.
+**Edge cases:** TODAY() changes daily, so a published number drifts; for a month-end report use a fixed as-of date from the date table. Exit date before joining date is bad data. Rehires may have two rows; decide whether tenure is continuous.
+**Likely follow-ups:** 1) Why not AVERAGE on a column? There is no tenure column; the measure builds it per row. 2) How do you show tenure bands? A calculated column with SWITCH(TRUE(), ...), see Q44.
+**Common mistakes:** Subtracting dates and forgetting the unit; using TODAY() for people who already left; dividing by 365 and calling it exact.
+
+### Q34 ⭐⭐ 🟡 How would you count working days per employee while excluding weekends and holidays?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Do you know DAX has no NETWORKDAYS and that a date table with a working-day flag is the standard fix?
+**Say this in the interview:** "I add a Working Day flag to the date table: 1 when the day is Monday to Friday and not in a holiday list. Then I count date-table rows between each employee's start and end where the flag is 1."
+**Explain simply:**
+- Excel has NETWORKDAYS; DAX does not. We build the same thing from a calendar table.
+- A Holidays table (company holidays, per location if needed) feeds the flag. Weekday rule: WEEKDAY(date, 2) gives Monday = 1 to Sunday = 7, so 1 to 5 are weekdays.
+- The measure uses SUMX over employees so the total row adds each person, not one wide date range.
+- Weekend rules differ (alternate Saturdays); put that rule in the flag, not in the measure.
+**Example:** March 2026 with holidays on 4 and 19 March. E1 (1 to 31 March) = 20 working days, E2 (10 to 31 March) = 15, E3 (16 to 20 March) = 4. Total 39.
+**Sample data:**
+
+Table `Employees`:
+
+| EmpID | StartDate | EndDate |
+|---|---|---|
+| E1 | 2026-03-01 | 2026-03-31 |
+| E2 | 2026-03-10 | 2026-03-31 |
+| E3 | 2026-03-16 | 2026-03-20 |
+
+Table `Holidays` (fictional dates for the example):
+
+| Date | Name |
+|---|---|
+| 2026-03-04 | Holiday 1 |
+| 2026-03-19 | Holiday 2 |
+
+**DAX / Steps (not run here):**
+```dax
+-- Calculated column in 'Date'
+IsWorkingDay =
+IF ( WEEKDAY ( 'Date'[Date], 2 ) <= 5 && NOT ( 'Date'[Date] IN VALUES ( Holidays[Date] ) ), 1, 0 )
+
+-- Measure (works per employee and in the total row)
+Working Days =
+SUMX (
+    Employees,
+    CALCULATE (
+        COUNTROWS ( 'Date' ),
+        'Date'[IsWorkingDay] = 1,
+        DATESBETWEEN ( 'Date'[Date], Employees[StartDate], Employees[EndDate] )
+    )
+)
+```
+**Alternative:** Do it in Power Query or the source SQL with a day list and filter; or, if the data is only in Excel, use `NETWORKDAYS(start, end, holidays)` there and import the number.
+**Result (reproduced with pandas, not a DAX engine):** E1 = 20, E2 = 15, E3 = 4, total 39. Checked two ways in pandas (NumPy business-day count and a day-by-day calendar walk); both agree.
+**Pandas check:**
+```python
+import pandas as pd, numpy as np
+holidays = ["2026-03-04","2026-03-19"]
+emp = pd.DataFrame({"EmpID":["E1","E2","E3"],"StartDate":["2026-03-01","2026-03-10","2026-03-16"],"EndDate":["2026-03-31","2026-03-31","2026-03-20"]})
+emp["WorkingDays"] = [int(np.busday_count(s, (pd.Timestamp(e)+pd.Timedelta(days=1)).date(), holidays=holidays))
+                      for s, e in zip(emp.StartDate, emp.EndDate)]
+# independent check: walk the calendar day by day like the Date table does
+cal = pd.DataFrame({"Date": pd.date_range("2026-03-01","2026-03-31")})
+cal["IsWorkingDay"] = (cal.Date.dt.weekday < 5) & (~cal.Date.isin(pd.to_datetime(holidays)))
+emp["Check"] = [int(cal[(cal.Date>=s)&(cal.Date<=e)].IsWorkingDay.sum()) for s, e in zip(emp.StartDate, emp.EndDate)]
+print(emp); print("Total:", emp.WorkingDays.sum())
+```
+Printed output:
+```
+  EmpID   StartDate     EndDate  WorkingDays  Check
+0    E1  2026-03-01  2026-03-31           20     20
+1    E2  2026-03-10  2026-03-31           15     15
+2    E3  2026-03-16  2026-03-20            4      4
+Total: 39
+```
+**Version / licensing note:** DAX is not run here. Whether the measure behaves exactly as I describe (context transition inside SUMX) is from memory, unverified; test it on one employee against Excel NETWORKDAYS first. Everything here is from memory, unverified.
+**Edge cases:** Start after end gives blank or zero. Holidays on a weekend are not double-removed (the flag already says 0). Leave and absence days are a separate subtraction. Multi-city companies need holiday tables per location.
+**Likely follow-ups:** 1) How do you subtract approved leave? Count leave days that fall on working days and subtract. 2) Can the date table be inactive? Yes; the measure does not need a relationship.
+**Common mistakes:** Counting calendar days; hard-coding holidays inside the measure; using the total row's overall MIN/MAX range.
+
+### Q35 ⭐⭐ 🟡 Your model has a fact table of millions of rows and the report is slow: what do you change in the model?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you reach for model design (star schema, fewer columns, lower cardinality) before blaming DAX or hardware?
 **Say this in the interview:** "I shrink and reshape the model: a star schema with a narrow fact table, remove unused columns, cut high-cardinality columns, use numeric keys, avoid calculated columns, and if it is still too big use aggregations or incremental refresh. I measure first with Performance Analyzer."
@@ -1150,7 +1307,7 @@ dtype: int64
 **Likely follow-ups:** 1) How do you see what is large? DAX Studio / VertiPaq Analyzer or Tabular Editor show column sizes (external tools, from memory). 2) When would you use DirectQuery? When data must be near real time or too large to import; accept slower visuals.
 **Common mistakes:** Importing every column "just in case"; one giant flat table; fixing speed with more visuals-level tweaks while the model is bloated.
 
-### Q31 ⭐⭐ 🟡 The .pbix file has grown to 500 MB: how do you reduce its size?
+### Q36 ⭐⭐ 🟡 The .pbix file has grown to 500 MB: how do you reduce its size?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you list practical size reducers in order of impact?
 **Say this in the interview:** "I remove columns and rows I do not need, aggregate where detail is not used, fix data types, drop high-cardinality text, move work out of calculated columns, and consider incremental refresh. I check column sizes to see what actually dominates."
@@ -1168,24 +1325,7 @@ dtype: int64
 **Likely follow-ups:** 1) Does file size equal speed? Not directly, but a smaller model usually loads and queries faster. 2) Where to find the biggest columns? An external tool such as DAX Studio (from memory).
 **Common mistakes:** Deleting columns that a measure or relationship needs; keeping 10 years of rows nobody opens; leaving Auto date/time on.
 
-### Q32 ⭐⭐ 🟡 Your scheduled refresh in the Power BI service is failing: how do you troubleshoot it?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Do you troubleshoot in a sensible order: error message, credentials, gateway, source change, timeout?
-**Say this in the interview:** "I open the refresh history, read the error, then check credentials, gateway connection and the data source name, whether the source or a column changed, and whether it timed out. I fix the cause, refresh manually to confirm, then enable failure notifications."
-**Explain simply:**
-- Open the workspace, the semantic model (the data behind a report), then Refresh history. The failure message usually tells the category.
-- Common causes: expired or changed password, gateway offline or not mapped to the source, source moved or renamed, a column or sheet renamed, timeout or capacity limits, or data now violating a type.
-- A gateway is the small program that lets the cloud service reach on-premises data (for example an Excel file on a server share).
-- Fix the cause, then use Refresh now to test, rather than waiting for the next scheduled time.
-**Example:** Overnight refresh of the payroll report fails. Error says "credentials invalid": the service account password was rotated. Update the data source credentials in Settings, refresh now, success.
-**DAX / Steps:** 1. Power BI service > Workspace > semantic model > Refresh history, read the error. 2. Settings > Data source credentials: sign in again. 3. Settings > Gateway connection: check the gateway is online and the data source is mapped. 4. Open the .pbix in Desktop and refresh to see if it works locally. 5. Refresh now, then set Refresh failure notifications. (Click-paths not run here.)
-**Alternative:** If one step stopped folding or is slow, fix the query; if it is too large, move to incremental refresh.
-**Version / licensing note:** Refresh frequency and time limits differ by licence (Pro versus Premium or Fabric): Everything here is from memory, unverified.
-**Edge cases:** Desktop refresh working but Service failing points to credentials, gateway or privacy-level settings. Schedules in the wrong time zone confuse "yesterday's data". A refresh that succeeded with an empty source also looks fine.
-**Likely follow-ups:** 1) Who gets told? Refresh failure notification emails go to the owner by default (from memory); add contacts. 2) What if a column was renamed? See {{Q44}}.
-**Common mistakes:** Re-publishing the file as a first reaction; not reading the error text; ignoring that the gateway machine is switched off.
-
-### Q33 ⭐⭐ 🟡 A visual shows wrong or blank values after you add a slicer: how do you debug the measure?
+### Q37 ⭐⭐ 🟡 A visual shows wrong or blank values after you add a slicer: how do you debug the measure?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you understand filter context: what a slicer does to a measure and what ALL, ALLSELECTED and missing relationships do?
 **Say this in the interview:** "I click the slicer, then test the measure alone in a table. Common causes: the slicer's table has no relationship to the fact, the measure uses ALL which wipes the slicer filter, or the slicer value has no matching rows so the measure is BLANK. I fix the relationship or the filter function."
@@ -1240,7 +1380,7 @@ Share with nothing selected (both give): {'North': 50.0, 'South': 30.0, 'West': 
 **Likely follow-ups:** 1) What is the difference between ALL and ALLSELECTED? ALL clears all filters; ALLSELECTED keeps slicer and page filters but clears the row/column ones. 2) Why total differs? Context in the total row has no row filter.
 **Common mistakes:** Editing the measure before checking the model relationship; leaving ALL in a measure from a copy-paste; testing only in the card, never in a table.
 
-### Q34 ⭐⭐ 🟡 Two tables have no usable relationship and your numbers are inflated: how do you fix it?
+### Q38 ⭐⭐ 🟡 Two tables have no usable relationship and your numbers are inflated: how do you fix it?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you recognise the many-to-many or cross-join inflation and fix it with a shared dimension?
 **Say this in the interview:** "Numbers inflate when two tables are joined on a column that repeats in both. I add a small dimension (for example Region) with unique values, relate both tables to it as one-to-many, and filter from the dimension. If needed I use TREATAS inside a measure."
@@ -1310,7 +1450,7 @@ Via one Region dimension, each side filtered once: 1150
 **Likely follow-ups:** 1) Why not a many-to-many relationship? It works but hides inflation; the dimension is clearer. 2) What if the grain differs (monthly targets, daily sales)? Relate both to Date at their own grain.
 **Common mistakes:** Switching the relationship to "both directions" to make it look right; summing a repeated target; using the fact table as the slicer source.
 
-### Q35 ⭐⭐ 🟡 A chart shows a (Blank) category: what does it mean and how do you fix it?
+### Q39 ⭐⭐ 🟡 A chart shows a (Blank) category: what does it mean and how do you fix it?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know (Blank) comes from null keys or orphan keys, and that it is a model problem, not a chart problem?
 **Say this in the interview:** "(Blank) means some rows have no matching category: either the key is empty, or it exists in the fact table but not in the dimension. I find those rows, fix or add the missing dimension row, and keep an Unknown row so totals still reconcile."
@@ -1372,7 +1512,7 @@ Null keys in Sales: 1
 **Likely follow-ups:** 1) Is the total wrong? No, the blank rows are still counted. 2) How do you stop it recurring? Validate keys in Power Query on every refresh.
 **Common mistakes:** Hiding (Blank) with a filter so the chart no longer adds to the KPI; deleting rows; blaming the visual.
 
-### Q36 ⭐⭐ 🟡 How do you build a proper date table, and why does a sales dashboard need one?
+### Q40 ⭐⭐ 🟡 How do you build a proper date table, and why does a sales dashboard need one?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you build a contiguous date table, mark it, and know time intelligence needs it?
 **Say this in the interview:** "A proper date table has one row for every day with no gaps, from the first to the last year in the data, with year, month and fiscal columns, related to the fact date and marked as the date table. Time-intelligence functions like YTD and same-period-last-year need it."
@@ -1425,7 +1565,7 @@ Contiguous (every gap = 1 day): True
 **Likely follow-ups:** 1) CALENDAR versus CALENDARAUTO? CALENDAR takes a start and end you choose; CALENDARAUTO reads the model. 2) Why not use Auto date/time? One hidden table per date column; inflexible and harder to control.
 **Common mistakes:** Using the fact's date column directly for time intelligence; leaving gaps; forgetting Sort by column; not marking the table.
 
-### Q37 ⭐⭐ 🟡 How would you handle an April-to-March fiscal year in a sales or HR dashboard?
+### Q41 ⭐⭐ 🟡 How would you handle an April-to-March fiscal year in a sales or HR dashboard?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you build Indian fiscal-year columns and make YTD respect a 31 March year end?
 **Say this in the interview:** "I add fiscal columns to the date table: FY label, fiscal month number (April = 1), and use a year-end of 31 March in YTD measures, so FY2026-27 runs April 2026 to March 2027."
@@ -1479,7 +1619,7 @@ Calendar-year 2027 YTD (wrong for FY): 120
 **Likely follow-ups:** 1) How do you compare with last FY? SAMEPERIODLASTYEAR still works on the date table. 2) Why not just filter April to March? YTD and sorting would still be wrong.
 **Common mistakes:** Using calendar Year as FY; sorting months alphabetically; hard-coding "FY2026" in measures.
 
-### Q38 ⭐⭐ 🟡 The Excel pivot report is being replaced by Power BI: how do you migrate it and prove the numbers match?
+### Q42 ⭐⭐ 🟡 The Excel pivot report is being replaced by Power BI: how do you migrate it and prove the numbers match?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you have a systematic migration and reconciliation plan instead of eyeballing totals?
 **Say this in the interview:** "I list every number and filter in the Excel pivot, rebuild them as measures from the same source, then compare totals and row-level breakdowns side by side, investigating every difference until it is explained and signed off by the report owner."
@@ -1527,7 +1667,7 @@ Rows to investigate: ['IT']
 **Likely follow-ups:** 1) How do you prove it to the business? A reconciliation sheet with each total from both, difference and reason. 2) What if Excel is wrong? Document it and get the owner to agree before the switch.
 **Common mistakes:** Comparing only the grand total; forgetting hidden filters; migrating the logic but not the data cleaning steps.
 
-### Q39 ⭐⭐ 🟡 How would you build a payroll cost dashboard (gross, deductions, net by department and month)?
+### Q43 ⭐⭐ 🟡 How would you build a payroll cost dashboard (gross, deductions, net by department and month)?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you model payroll as gross minus deductions at the right grain, with totals that reconcile?
 **Say this in the interview:** "I keep payroll as a fact table at employee and month grain, build Gross and Deductions as sums, and Net as Gross minus Deductions, then slice by department and month from the dimension and date tables."
@@ -1584,7 +1724,7 @@ Grand total: {'Gross': 387000, 'Deductions': 65950, 'Net': 321050}
 **Likely follow-ups:** 1) Who may see this? Restrict by role (RLS) and keep individual salaries out of general reports. 2) Net or CTC? Clarify: CTC (cost to company) includes employer costs.
 **Common mistakes:** Summing net from a column that is not additive; mixing employee and employer contributions; showing individual pay without access control.
 
-### Q40 ⭐⭐ 🟡 How would you analyse why employees leave, by tenure band, department and manager?
+### Q44 ⭐⭐ 🟡 How would you analyse why employees leave, by tenure band, department and manager?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you segment attrition by band, department and manager, and watch for small numbers and survivor bias?
 **Say this in the interview:** "I add a tenure band to each employee, then compute exit rate for each band, department and manager with the same measure, and look for where it clusters. I also check group sizes so I do not over-read small teams."
@@ -1668,7 +1808,7 @@ Rao           3        2         66.7
 **Likely follow-ups:** 1) How do you avoid bias? Use the same period, a minimum group size and cohort survival. 2) Regretted attrition? Needs a flag from HR for good performers.
 **Common mistakes:** Comparing band rates without noting the group size; blaming a manager from tiny numbers; bands computed with today's date for leavers.
 
-### Q41 ⭐⭐ 🟡 How would you show current month against previous month with an up or down indicator?
+### Q45 ⭐⭐ 🟡 How would you show current month against previous month with an up or down indicator?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you do a month-on-month comparison with DATEADD and display it with a clear indicator?
 **Say this in the interview:** "A previous-month measure with DATEADD, a percentage change with DIVIDE, and a small measure that returns an up or down arrow, which I use in a card or table with conditional formatting."
@@ -1719,7 +1859,7 @@ Apr    456      456.0       0.0  FLAT
 **Likely follow-ups:** 1) Same month last year? SAMEPERIODLASTYEAR. 2) Why blank for Jan? No earlier month in the data.
 **Common mistakes:** Using the fact's date instead of the date table in DATEADD; comparing a partial current month with a full previous month.
 
-### Q42 ⭐⭐ 🟡 How would you let users switch between Sales, Profit and Quantity in the same visual?
+### Q46 ⭐⭐ 🟡 How would you let users switch between Sales, Profit and Quantity in the same visual?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know field parameters or a disconnected table with SWITCH for a measure selector?
 **Say this in the interview:** "I build a field parameter (or a small disconnected table of metric names with a SWITCH measure), put it on a slicer and in the visual's value, so the same chart shows Sales, Profit or Quantity."
@@ -1780,7 +1920,7 @@ Quantity {'Bag': 5, 'Book': 10, 'Pen': 25}
 **Likely follow-ups:** 1) What is the difference between the two ways? A field parameter swaps fields; SWITCH controls the logic in one measure. 2) How to show the selected metric in the title? A text measure with the same SELECTEDVALUE.
 **Common mistakes:** Relating the selector table to the model; forgetting the default argument; leaving a mixed-unit axis without a title.
 
-### Q43 ⭐⭐ 🟡 How would you combine monthly Excel files dropped into a folder so the report updates automatically?
+### Q47 ⭐⭐ 🟡 How would you combine monthly Excel files dropped into a folder so the report updates automatically?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know the Folder connector, Combine files, and how to make the process robust?
 **Say this in the interview:** "I use Get Data > Folder, point it at the folder, choose Combine and Transform, and Power Query builds a sample query and a function that is applied to every file. New files dropped in the folder are picked up on the next refresh."
@@ -1815,11 +1955,11 @@ print(allr.groupby("Name").size()); print("Total rows:",len(allr))
 ```
 Printed January 2, February 3, total 5.
 **Version / licensing note:** Connector, gateway and scheduled-refresh facts: Everything here is from memory, unverified.
-**Edge cases:** Different sheet names across files, extra header rows, files open (lock files starting with ~$), duplicates or corrected re-sends of the same month (see {{Q48}}). Columns added later in new files are dropped unless expanded.
+**Edge cases:** Different sheet names across files, extra header rows, files open (lock files starting with ~$), duplicates or corrected re-sends of the same month (see Q20). Columns added later in new files are dropped unless expanded.
 **Likely follow-ups:** 1) What if one file has a different column? That file errors or loses a column; standardise or select columns defensively. 2) Can it refresh online? Yes with the right gateway or SharePoint source.
 **Common mistakes:** Using the first file's sample to hard-code sheet names; leaving a backup copy in the folder; no filter on extension.
 
-### Q44 ⭐⭐ 🟡 A source column was renamed and the refresh now fails: how do you fix it without breaking the report?
+### Q48 ⭐⭐ 🟡 A source column was renamed and the refresh now fails: how do you fix it without breaking the report?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you fix schema drift at the query step and make queries tolerant, not just re-point the report?
 **Say this in the interview:** "I open Power Query, find the failing step (usually Changed Type or a Rename/Select step that names the old column), update the name, and make the query tolerant to future changes, then check the downstream measures still bind."
@@ -1854,7 +1994,7 @@ Printed `['EmpID', 'Dept'] ['EmpID', 'Dept']`.
 **Likely follow-ups:** 1) Why rename in Power Query not in the model? Model measures and relationships are keyed to model names. 2) How to detect it earlier? A refresh failure alert and a header-check query.
 **Common mistakes:** Editing every measure; deleting and re-adding the query (loses relationships); leaving the failing step in the middle of the query.
 
-### Q45 ⭐⭐ 🟡 Your colleague cannot open the report you shared: what do you check?
+### Q49 ⭐⭐ 🟡 Your colleague cannot open the report you shared: what do you check?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Do you know access, licence, workspace and RLS are separate gates?
 **Say this in the interview:** "I check four things: do they have a licence that lets them view (Pro or Premium/Fabric capacity), are they in the workspace or app audience, does the semantic model share permissions or RLS block them, and are they using the right link or app?"
@@ -1872,25 +2012,7 @@ Printed `['EmpID', 'Dept'] ['EmpID', 'Dept']`.
 **Likely follow-ups:** 1) Free user can view? Only in some capacity setups (from memory, unverified); check the licence page. 2) What is the best sharing method for many users? An app with audiences.
 **Common mistakes:** Sending the workspace link instead of the app; granting workspace Contributor to viewers; forgetting RLS.
 
-### Q46 ⭐⭐ 🟡 The numbers on the dashboard changed since yesterday though nobody edited the report: what could explain it?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Do you consider data, refresh, filters, definitions and time-based logic, not only report edits?
-**Say this in the interview:** "If nobody edited the report, the data changed: a scheduled refresh ran, the source was corrected, late records or backdated entries arrived, a source file was replaced, or the measure uses TODAY() or a rolling window. I compare yesterday's and today's numbers by source and date to find which."
-**Explain simply:**
-- Scheduled refresh updates the report with the latest source data; a "yesterday" number can legitimately change when late data lands.
-- Source changes: corrected rows, new duplicate files, a master data change (employee moved departments), or a changed filter at the source.
-- Time-based logic: TODAY()/NOW(), relative date filters (last 30 days), or as-of dates change numbers by themselves.
-- Other causes: a model or gateway change by someone else, a sensitivity/RLS change, or a different user's view (RLS).
-- Method: check refresh history times, compare a snapshot, filter by load date, and look at changed rows.
-**Example:** Headcount fell from 1,204 to 1,198 overnight. Refresh history shows a 6 am refresh; HR corrected six exits dated last week. The report did not change, the data did.
-**DAX / Steps:** Not applicable (a diagnosis answer; nothing run here). Click-path to start: Service > Workspace > semantic model > Refresh history, then compare row counts and sums by load date.
-**Alternative:** Keep a daily snapshot table (date, headcount) so past numbers are fixed, and show "data as of" on the report.
-**Version / licensing note:** Refresh behaviour and history: Everything here is from memory, unverified.
-**Edge cases:** Time zone: the service runs in UTC but users in India; an end-of-day cut-off shifts. A different person opened it with RLS applied. Dashboard tiles cache and can show older values than the report.
-**Likely follow-ups:** 1) How do you stop surprises? Add "Last refreshed" and keep snapshots for month-end figures. 2) How do you prove it was data? Compare row counts and sums by load date.
-**Common mistakes:** Assuming the report is wrong; not checking refresh history; trusting a live headcount for a closed month.
-
-### Q47 ⭐⭐ 🟡 Write the DAX for average time to hire (days from application to joining) and show it by department.
+### Q50 ⭐⭐ 🟡 Write the DAX for average time to hire (days from application to joining) and show it by department.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Can you write a date-difference measure at row grain and show it correctly by department?
 **Say this in the interview:** "I take the average of days between application date and joining date across hires with AVERAGEX and DATEDIFF; because it is a measure it recalculates for each department in the visual. I exclude candidates who have not joined."
@@ -1960,58 +2082,7 @@ Overall: 41.0 (mean of rows, skips the not-yet-joined row)
 **Likely follow-ups:** 1) Time to hire versus time to fill? Time to fill counts from job opening, time to hire from the candidate's application (definitions vary, state yours). 2) How to show the trend? Put the month of joining on the axis.
 **Common mistakes:** Averaging rows that have no joining date; averaging department averages; mixing dates and datetimes.
 
-### Q48 ⭐⭐ 🟡 Sales doubled after a colleague saved a corrected copy of a monthly file into the source folder: why, and how do you stop it happening?
-**Asked at:** commonly asked (no company-specific report found); a practical failure mode, not seen as a question in any source.
-**What the interviewer is checking:** Do you understand that a folder source loads every file in it, and can you find and prevent duplicates?
-**Say this in the interview:** "A folder connection appends every file it finds. The corrected copy was loaded next to the original, so February was counted twice. I would filter to the right files, remove duplicate orders by their ID, and agree a naming and archive rule so corrections replace files rather than sit beside them."
-**Explain simply:**
-- The Folder connector (Get Data > Folder) reads all files in a folder and stacks them into one table (Power Query "Combine"). It does not know that `Sales_Feb_corrected` replaces `Sales_Feb`.
-- Diagnose: in Power Query keep the `Source.Name` column and count rows per file; the two February files will show the same orders.
-- Fix 1: process rule, with a `Corrected` or `Archive` sub-folder and only the live folder as the source.
-- Fix 2: in Power Query, filter on file name, or remove duplicates on the business key (OrderID). Sort so the latest file wins before removing duplicates.
-- Fix 3: add a check measure, rows loaded versus distinct OrderIDs, that goes red when they differ.
-**Example:** January 3,000, February 4,000 (orders B1 1,500 and B2 2,500 plus the same two again in the corrected file), March 3,000. Report shows 14,000 instead of 10,000.
-**Sample data:** Table `Combined` (after folder combine):
-
-| File | Order | Amount |
-|---|---|---|
-| Sales_Jan.xlsx | A1 | 1,000 |
-| Sales_Jan.xlsx | A2 | 2,000 |
-| Sales_Feb.xlsx | B1 | 1,500 |
-| Sales_Feb.xlsx | B2 | 2,500 |
-| Sales_Feb_corrected.xlsx | B1 | 1,500 |
-| Sales_Feb_corrected.xlsx | B2 | 2,500 |
-| Sales_Mar.xlsx | C1 | 3,000 |
-
-**DAX / Steps:** (Power Query M and DAX, not run here)
-```m
-// last step of the combined query: Table.Distinct keeps the FIRST row it meets per Order
-// (to let the newest file win, sort by Date modified descending and Table.Buffer before this step)
-= Table.Distinct(PreviousStep, {"Order"})
-```
-```dax
-Rows Loaded = COUNTROWS(Combined)
-Distinct Orders = DISTINCTCOUNT(Combined[Order])
-Duplicate Rows = [Rows Loaded] - [Distinct Orders]
-```
-**Alternative:** Keep a strict rule on file names (for example, filter out any name containing "_corrected" and instead replace the original file), or move to a database or SharePoint list as the single source.
-**Result:** reproduced with pandas: total with duplicates 14,000 (Feb shows 8,000); after removing duplicate OrderIDs 10,000.
-**Pandas check:**
-```python
-import pandas as pd
-rows=pd.DataFrame({"file":["Sales_Jan.xlsx"]*2+["Sales_Feb.xlsx"]*2+["Sales_Feb_corrected.xlsx"]*2+["Sales_Mar.xlsx"],
- "Order":["A1","A2","B1","B2","B1","B2","C1"],"Amount":[1000,2000,1500,2500,1500,2500,3000]})
-rows["Month"]=rows.file.str.extract(r"Sales_(\w{3})")
-print(rows.groupby("Month").Amount.sum(), "total", rows.Amount.sum())
-print("deduped total", rows.drop_duplicates(["Order"],keep="last").Amount.sum())
-```
-Output (run): Feb 8000, Jan 3000, Mar 3000, total 14000; deduped total 10000.
-**Version / licensing note:** from memory, unverified (Microsoft's pages were not opened). Folder connector works in Desktop; scheduled refresh in the Service on files needs a gateway for local folders (from memory, unverified).
-**Edge cases:** A genuine correction may change amounts, so dedupe by key and keep the newest, not just any copy. Temp files like `~$Sales.xlsx` also get loaded. Date-in-filename conventions help.
-**Likely follow-ups:** 1) *How to keep only the latest file?* Sort by Date modified, then Table.Distinct on the key. 2) *Why not just delete the file?* You can, but a data check protects you from the next one.
-**Common mistakes:** Hiding the double count with a visual filter; removing duplicates on all columns when the correction changed an amount; never adding a row-count check.
-
-### Q49 ⭐⭐ 🔴 Your DirectQuery report is slow: what options do you have?
+### Q51 ⭐⭐ 🔴 Your DirectQuery report is slow: what options do you have?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Do you know that DirectQuery sends a live query to the source on every click, and the usual ways around the slowness?
 **Say this in the interview:** "In DirectQuery every visual fires a query at the database, so I first find which visual is slow with Performance Analyzer. Then I reduce queries, tune the source, summarise with aggregations, or move parts to Import in a composite model."
@@ -2035,33 +2106,7 @@ Output (run): Feb 8000, Jan 3000, Mar 3000, total 14000; deduped total 10000.
 **Likely follow-ups:** 1) *What is Dual mode?* A table that can act as Import or DirectQuery depending on the query. 2) *Does DirectQuery refresh?* No scheduled refresh for the data, results are live.
 **Common mistakes:** Adding more visuals; blaming Power BI without checking the source database; building a flat wide table instead of a star schema.
 
-### Q50 ⭐⭐ 🔴 Power BI revenue is 2 percent off the finance ledger: how do you reconcile it step by step?
-**Asked at:** commonly asked (no company-specific report found); the sources list "inconsistent sources" as a general scenario theme only.
-**What the interviewer is checking:** A calm, systematic method: agree definitions, then bisect the difference, not guess.
-**Say this in the interview:** "First I agree what 'revenue' means with finance, then I compare totals at a coarse level and drill down until the gap sits in one month, one entity or one set of rows, and explain it row by row."
-**Explain simply:**
-- Step 1, definitions: gross or net of discounts, tax included or not, invoice date or booking date, currency and exchange rate, returns and credit notes.
-- Step 2, scope: same date range, same entities (company codes, regions), same cut-off and time zone.
-- Step 3, bisect: compare by month, then entity, then product or customer; find where the variance concentrates.
-- Step 4, row-level: export both sides to a table and anti-join on invoice number to list items in one and missing in the other.
-- Step 5, model causes: duplicates (see {{Q48}}), filters left on a visual, bad relationships, rows dropped in Power Query, blank dates falling outside the date table, rounding.
-- Step 6, document the reconciliation and add a permanent check measure (Power BI total minus ledger total).
-**Example:** Ledger 1,000,000; Power BI 1,020,000, so Power BI is 20,000 (2%) higher. By month the gap is all in March; by invoice, 12 credit notes totalling -20,000 were dropped by a Power Query filter "Amount > 0". Removing negative rows makes revenue look bigger than it is.
-**Sample data:** Illustrative only: ledger revenue 1,000,000; Power BI revenue 1,020,000; gap in March, from 12 credit notes totalling -20,000.
-**DAX / Steps:** (not run here; `[Power BI Revenue]` and `[Ledger Revenue]` stand for your two total measures)
-```dax
-Variance = [Power BI Revenue] - [Ledger Revenue]
-Variance % = DIVIDE([Variance], [Ledger Revenue])
-```
-**Alternative:** Reverse the direction: start from the ledger and check which invoices exist in Power BI with an anti-join in Power Query (Merge > Left Anti).
-**Result:** arithmetic only: 1,000,000 - (-20,000) = 1,020,000; gap +20,000, which is 2.0% of the ledger (checked with Python).
-**Pandas check:** `print(1_020_000-1_000_000, (1_020_000-1_000_000)/1_000_000*100)` printed `20000 2.0` (plain arithmetic; no DataFrame needed).
-**Version / licensing note:** no version dependency; from memory, unverified.
-**Edge cases:** Rounding on thousands of small lines can explain a tiny gap; timing differences (ledger posts later) move revenue between months; multi-currency uses different rates.
-**Likely follow-ups:** 1) *What if both are right?* Then the definitions differ; document and show both. 2) *How to prevent it?* A reconciliation page showing both totals.
-**Common mistakes:** Changing measures until the number matches; not agreeing definitions first; ignoring credit notes and returns.
-
-### Q51 ⭐⭐ 🔴 How do you test that row-level security works before publishing, and where does it not protect the data?
+### Q52 ⭐⭐ 🔴 How do you test that row-level security works before publishing, and where does it not protect the data?
 **Asked at:** Row-level security (RLS) was reportedly asked in a Deloitte round (Sept 2025) and in an older Cognizant report from 2022 (research/interview_processes.md, Glassdoor snippets, unverified). This exact testing question: no company-specific report found.
 **What the interviewer is checking:** Do you know View as, dynamic RLS testing, and the limits of RLS (owners, exports, Build permission)?
 **Say this in the interview:** "I use View as roles in Desktop with a test user, then test again in the Service after publishing and assigning members. RLS only filters rows in the model; people with edit or Build rights, workspace Admins/Members/Contributors, or those who see the raw file, are not restricted the same way."
@@ -2070,7 +2115,7 @@ Variance % = DIVIDE([Variance], [Ledger Revenue])
 - Test in Desktop: Modeling > View as > pick role (and, for dynamic RLS, Other user to type an email). Check that totals change, and that a user in two roles sees both.
 - Test in the Service: semantic model > Security > Test as role; then assign users or groups to the role.
 - Not protected: workspace Admin, Member and Contributor roles bypass RLS (they can edit the model), anyone with Build permission can query the model through Analyze in Excel, and data already exported or emailed. The raw source and the .pbix file are not protected by RLS at all.
-- RLS hides rows, not columns; to hide a column use object-level security (see {{Q65}}).
+- RLS hides rows, not columns; to hide a column use object-level security (see Q65).
 **Example:** HR report with `Region` rule: a Hyderabad manager should see 120 employees, not the company's 900. After View as, the headcount card must show 120.
 **DAX / Steps:** (not run here)
 ```dax
@@ -2085,51 +2130,6 @@ Variance % = DIVIDE([Variance], [Ledger Revenue])
 **Edge cases:** A user with no role assigned sees nothing (or, if they are an editor, everything); DirectQuery RLS runs at the source; test with a user who has no matching row.
 **Likely follow-ups:** 1) *Static vs dynamic?* Static hard-codes a value per role; dynamic uses USERPRINCIPALNAME. 2) *Does RLS work on a free licence?* Sharing needs paid licences or capacity (from memory, unverified).
 **Common mistakes:** Testing only as the author (who sees everything); forgetting to assign members after publishing; believing RLS protects exported Excel files.
-
-### Q52 ⭐⭐ 🔴 You get three raw Excel files of sales, products and customers: build a sales dashboard with a date slicer and a year-over-year comparison, and explain your steps.
-**Asked at:** commonly asked (no company-specific report found); an end-to-end build task, not seen in a source.
-**What the interviewer is checking:** Whether you can run the whole path: clean, model as a star, write measures, design the page.
-**Say this in the interview:** "I load the three files, clean them in Power Query, create a date table, relate sales to products, customers and dates in a star shape, write a total sales and a prior-year measure, then build cards, a trend line and a date slicer."
-**Explain simply:**
-- Load and clean: Get Data > Excel; fix types, trim text, remove duplicates and blank rows; promote headers.
-- Model: Sales is the fact table (transactions); Products and Customers are dimension tables (descriptions). One-to-many relationships from dimension to fact. Add a Date table (CALENDAR) and mark it as the date table.
-- Measures: Total Sales, Sales Last Year with SAMEPERIODLASTYEAR, YoY %.
-- Visuals: KPI cards, line chart by month with both years, bar by category, Date slicer (Between or relative date) from the Date table column, not the raw sales column.
-- Check: reconcile card total with the Excel total.
-**Example:** 2024 revenue 220 and 2025 revenue 280 (in lakhs) gives YoY of 27.3%.
-**Sample data:** Table `Sales` (simplified, quarterly totals; a real Sales table would carry an order date related to the Date table, which SAMEPERIODLASTYEAR needs):
-
-| Year | Quarter | Revenue |
-|---|---|---|
-| 2024 | 1 | 100 |
-| 2024 | 2 | 120 |
-| 2025 | 1 | 130 |
-| 2025 | 2 | 150 |
-
-**DAX / Steps:** (not run here)
-```dax
-Date = CALENDAR(DATE(2023,1,1), DATE(2026,12,31))
-Total Sales = SUM(Sales[Revenue])
-Sales LY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Date'[Date]))
-YoY % = DIVIDE([Total Sales] - [Sales LY], [Sales LY])
-```
-1. Home > Get data > Excel (three files) > Transform data.
-2. Home > Close & Apply; Model view: drag Products[ProductID] to Sales[ProductID], same for customers and Date.
-3. Table tools > Mark as date table.
-4. Visualizations: slicer with Date[Date] (Between), card, line chart (Month on axis).
-**Alternative:** Year-to-date comparison with TOTALYTD, or DATEADD('Date'[Date], -1, YEAR).
-**Result:** reproduced with pandas: 2024 = 220, 2025 = 280, YoY = 27.3%. The DAX itself is not run here.
-**Pandas check:**
-```python
-import pandas as pd
-s=pd.DataFrame({'Year':[2024,2024,2025,2025],'Q':[1,2,1,2],'Rev':[100,120,130,150]})
-y=s.groupby('Year').Rev.sum(); print(y.to_dict(), round((y[2025]-y[2024])/y[2024]*100,1))
-```
-Output (run): `{2024: 220, 2025: 280} 27.3`
-**Version / licensing note:** from memory, unverified (Microsoft's pages were not opened). The build happens in Power BI Desktop (Windows); sharing needs a paid licence.
-**Edge cases:** Date table must cover all dates and have no gaps; SAMEPERIODLASTYEAR needs a proper date column; a partial current year makes YoY misleading (compare year to date); blank prior year gives blank, not zero, with DIVIDE.
-**Likely follow-ups:** 1) *Why a separate date table?* Time intelligence functions need a continuous date column. 2) *Why not one flat table?* Slower, error-prone, hard to extend.
-**Common mistakes:** Slicing on the sales date column instead of the date table; many-to-many relationships; no check of totals against the source.
 
 ### Q53 ⭐ 🟢 How would you plan a dashboard project when the deadline is two weeks?
 **Asked at:** commonly asked (no company-specific report found).
@@ -2169,7 +2169,7 @@ Output (run): `{2024: 220, 2025: 280} 27.3`
 **Alternative:** Use bookmarks or a guided navigation page to tour the report live.
 **Version / licensing note:** no version dependency; Service sharing features depend on licence (from memory, unverified).
 **Edge cases:** Conflicting requests from two leaders: ask the owner to decide; sensitive data: check access before screen sharing.
-**Likely follow-ups:** 1) *What if the number disagrees with their Excel?* Reconcile together (see {{Q50}}). 2) *How do you measure adoption?* Usage metrics in the Service (from memory, unverified).
+**Likely follow-ups:** 1) *What if the number disagrees with their Excel?* Reconcile together (see Q12). 2) *How do you measure adoption?* Usage metrics in the Service (from memory, unverified).
 **Common mistakes:** Showing how it was built instead of what it says; accepting every request; changing numbers silently.
 
 ### Q55 ⭐ 🟢 What documentation would you hand over with a report you built for a colleague to maintain?
@@ -2446,7 +2446,7 @@ print(e[m].Emp.tolist(), m.sum())
 ```
 Output (run): `['E1', 'E2', 'E3'] 3`
 **Version / licensing note:** from memory, unverified (Microsoft's pages were not opened).
-**Edge cases:** "Last 90 days" boundary (>= vs >) must be agreed; TODAY() changes daily, so a report that looks stable will change (see {{Q46}}); extended probations make the status column better than a date rule.
+**Edge cases:** "Last 90 days" boundary (>= vs >) must be agreed; TODAY() changes daily, so a report that looks stable will change (see Q16); extended probations make the status column better than a date rule.
 **Likely follow-ups:** 1) *Why not rely on 90 days alone?* Probation length differs by grade. 2) *Slicer-driven version?* Use the date table's MAX date as AsOf.
 **Common mistakes:** Forgetting leavers; using >= on a boundary and counting 91 days; mixing a date-time column so the time part breaks the comparison.
 
@@ -2482,7 +2482,7 @@ Then use Format style: Field value, based on `Overtime Colour`.
 - Executive page: headline KPIs (headcount, attrition %, open roles), a trend, one breakdown; little text.
 - Drill-through: a hidden detail page that receives a filter when you right-click a data point.
 - Add a Back button; keep detail pages hidden from the tab bar.
-- Respect privacy: employee-level pages should be restricted (see {{Q65}}).
+- Respect privacy: employee-level pages should be restricted (see Q65).
 **Example:** Right-click the Sales bar showing 15% attrition, choose Drill through > Employee Detail, to see the 18 leavers listed.
 **DAX / Steps:** (click-path, not run here)
 1. Add a page "Employee Detail" with a table: name, ID, joined, status.
@@ -2703,7 +2703,7 @@ Output (run): 2025-01: 4, 3, 3, 2; 2025-02: 4, 3, 2, 1.
 1. Open the report in the Service > Edit > View > Performance analyzer (from earlier research notes; not re-verified).
 2. Test as the slow user (Test as role) and compare.
 3. Check gateway server CPU/memory and connection mode.
-4. Reduce visuals, add Apply buttons, summarise data ({{Q49}}).
+4. Reduce visuals, add Apply buttons, summarise data (Q51).
 5. Ask the admin about capacity load and data region.
 **Alternative:** Schedule off-peak refresh, enable caching, or upgrade capacity.
 **Version / licensing note:** from memory, unverified (Microsoft's pages were not opened). Performance Analyzer in the Service edit mode and capacity metrics are noted from Microsoft pages in earlier research, not re-read here.

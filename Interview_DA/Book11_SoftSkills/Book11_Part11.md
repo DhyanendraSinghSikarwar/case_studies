@@ -3,140 +3,7 @@
 **Target:** 30 questions | **Actual:** 38 questions
 **Scope:** Amazon Leadership Principle behavioural questions (STAR) as asked in Amazon GCC business analyst and BIE rounds in India, plus how to prepare, reuse and defend stories; the project end-to-end walkthrough stays in Book 8 Part 8.
 
-### Q1 ⭐⭐⭐ 🟢 Tell me about a time you dived deep into data or a process to find the real cause of a problem. (Dive Deep)
-**Asked at:** Dive Deep prompts like this appear in prep-site and anonymous-review samples for Amazon business analyst and BIE loops (unverified, no Amazon-confirmed India question bank). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you look past the surface number, check the detail yourself, and prove the cause with evidence.
-**Say this in the interview:** one problem, the numbers you pulled, the cause you proved, the fix, and a measured result, all in "I".
-
-**Weak answer (what not to say):** "There were errors in our payroll, so we checked everything again and fixed it."
-**Why it is weak:** no method, no evidence, no number, and "we" hides your part.
-**Strong answer (template, speak it in your own words):** "In [month/year], [problem, with its size, for example X of Y records wrong]. I was responsible for [your task]. Instead of fixing each case, I [pulled the raw data / compared two sources]. I grouped the errors by [shift, site, code, date] and found that [number or share] came from [one cause]. I confirmed it by [test or sample check]. Then I [fix] and added [check so it does not return]. After that, errors went from [before] to [after] over [period]."
-**Illustrative example, replace with your own true story:** 38 of 600 payslips (6.3%) had wrong overtime. I exported the raw attendance, grouped the 38 by shift code, and saw 33 were night shift. The night-shift code was mapped to the wrong overtime rule. I corrected the mapping, re-ran a sample of 50 payslips by hand, and added a monthly check. Next month only 3 of 600 (0.5%) had errors.
-**STAR breakdown:** Situation: 38 of 600 payslips wrong. Task: find why and stop it. Action: I grouped by shift code, traced the mapping, tested a sample, added a check. Result: 6.3% down to 0.5%.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a course or personal dataset where you traced an odd number to its cause, and say it was a course project. Or describe your steps: check the source, split the number by groups, test your guess, then fix.
-
-**Likely follow-ups:**
-- "How did you know that was the real cause?" I tested it on a sample and the errors matched.
-- "What would you do differently?" Add the check earlier.
-
-**Common mistakes:** describing the fix but not the digging; no number; saying "we"; claiming a cause you never tested.
-
-### Q2 ⭐⭐⭐ 🟢 Tell me about a time you went above and beyond for a customer, internal or external. (Customer Obsession)
-**Asked at:** Customer Obsession-style prompts recur in prep-site samples for Amazon loops (unverified; no frequency data). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you start from the user's need and keep going beyond the minimum, with proof of effect.
-**Say this in the interview:** name the customer (an employee or manager counts), what they needed, the extra step you chose, and what improved for them.
-
-**Weak answer (what not to say):** "I always try to keep employees happy and I answer all their queries."
-**Why it is weak:** a claim, not a story; no extra effort shown and no result.
-**Strong answer (template, speak it in your own words):** "My customer was [who]. They were struggling with [problem]. Answering each request was my job, but I noticed [pattern, for example the same question repeated]. I decided to [extra action nobody asked for], and I [how you checked it helped them]. As a result, [measurable change for them] and [what happened to your own workload or their satisfaction]."
-**Illustrative example, replace with your own true story:** Employees sent about 40 leave-balance queries a week. I noticed most asked the same three things. I wrote a one-page guide with screenshots and shared the leave balance sheet monthly. Queries dropped to 14 a week (a 65% cut), and employees stopped waiting for replies.
-**STAR breakdown:** Situation: 40 repeat queries a week. Task: serve employees, which was my job. Action: I spotted the pattern and built a guide plus a monthly sheet. Result: 40 to 14 a week.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a college club, a family business, or a volunteer role where you served a real person, and name what you did beyond the minimum. Or explain how you would find a user's real need: ask, observe, then fix the cause.
-
-**Likely follow-ups:**
-- "Who was the customer?" Name them specifically.
-- "How did you know it helped?" Point to the 40 to 14 count.
-
-**Common mistakes:** a story about being nice, with no result; confusing "customer" with "boss"; the extra effort was actually part of the job.
-
-### Q3 ⭐⭐⭐ 🟢 Tell me about a time you took ownership of something that was not strictly your job. (Ownership)
-**Asked at:** Ownership prompts recur in prep-site and review samples for Amazon loops (unverified; no frequency data). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you act on problems nobody assigned you and see them through, without blaming others.
-**Say this in the interview:** say why nobody else owned it, what you took on, and how you saw it finished.
-
-**Weak answer (what not to say):** "It was not my department, but I told my manager about it and she took care of it."
-**Why it is weak:** reporting is not owning; you did nothing yourself.
-**Strong answer (template, speak it in your own words):** "I noticed [gap] that belonged to [nobody / another team]. It was not part of my role, but it was hurting [who]. I asked [owner] and agreed I would [what you took on]. I [steps], kept [people] updated, and finished it by [date]. The result was [measurable change], and I handed over [document / process] so it would not depend on me."
-**Illustrative example, replace with your own true story:** Exit interview notes sat in separate files with no summary. Nobody owned them. I compiled 45 exits from three months into one sheet and found 18 (40%) mentioned a long commute. I shared it with my manager and the transport team. A shuttle pilot started for that route.
-**STAR breakdown:** Situation: exit notes scattered, no owner. Task: none assigned; I chose to take it. Action: I compiled 45 exits and analysed reasons. Result: 40% cited commute; a pilot started.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a college or volunteer task that nobody was assigned. Or say how you would act: check it is safe, tell the owner, offer to do the work, and finish it.
-
-**Likely follow-ups:**
-- "Did you tell your manager first?" Yes, I agreed the scope before starting.
-- "Did you drop your own work?" No, I did it after core tasks.
-
-**Common mistakes:** picking something that was your job; stopping at "I escalated it"; no result.
-
-### Q4 ⭐⭐⭐ 🟢 Tell me about a time you made a decision quickly with incomplete information. (Bias for Action)
-**Asked at:** Bias for Action appears in prep-site samples and a mentorcruise guide (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you move without waiting for perfect data, and manage the risk of being wrong.
-**Say this in the interview:** state what you knew, what you did not, why waiting was costly, the step you took, and how you limited the risk.
-
-**Weak answer (what not to say):** "I waited until I had all the data, because I do not like to make mistakes."
-**Why it is weak:** it shows the opposite of speed, and gives no example of a decision.
-**Strong answer (template, speak it in your own words):** "[Decision] was needed by [deadline], but I only had [what you had] and was missing [what was missing]. Waiting would have meant [cost]. I made a call: [decision], based on [reasoning]. I told [people] the assumptions, and set [a check or reversal step]. Result: [outcome, with a number if true], and when the full data arrived [how close you were]."
-**Illustrative example, replace with your own true story:** A manager needed a headcount estimate in two hours. Three of four site reports were in. I used the three and the last month's figure for the fourth, and flagged it as an estimate. My estimate was 112; the final count was 118, a 5.1% gap. The manager made the decision on time.
-**STAR breakdown:** Situation: 2-hour deadline, one source missing. Task: give a headcount estimate. Action: I used three sources plus last month's figure and stated the assumption. Result: 112 against 118 actual (5.1% gap), decision on time.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a college or personal decision made with limited information. Or explain your rule: if a decision is reversible, move fast with stated assumptions; if not, check more.
-
-**Likely follow-ups:**
-- "What if you were wrong?" I had a way to correct it.
-- "How did you decide it was safe?" It was reversible and low cost.
-
-**Common mistakes:** describing a reckless guess; no risk control; not mentioning what happened next.
-
-### Q5 ⭐⭐⭐ 🟢 Tell me about a time you delivered a result despite a serious obstacle or tight deadline. (Deliver Results)
-**Asked at:** Deliver Results appears in prep-site samples for Amazon loops (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you hit outcomes under pressure by planning and removing blocks, not by luck.
-**Say this in the interview:** the goal and deadline, the obstacle, the steps you chose, and the result against the target.
-
-**Weak answer (what not to say):** "We had a tight deadline, so we all worked late and got it done."
-**Why it is weak:** effort only; no obstacle, no method, no number.
-**Strong answer (template, speak it in your own words):** "I had to deliver [output] by [deadline] when [obstacle]. I broke the work into [parts], decided to [what you cut or automated], and [removed the block by doing X]. I checked [quality step]. I delivered [on time / early], and [measurable result, for example hours saved or errors]."
-**Illustrative example, replace with your own true story:** 420 attendance records had to be reconciled in two days. By hand at about 12 records an hour it would take 35 hours. I wrote a lookup that matched records to the biometric export, which cleared about 105 an hour on my machine, so the matching took about 4 hours, and I checked 40 flagged cases by hand. I finished a day early with zero payroll disputes.
-**STAR breakdown:** Situation: 420 records, 2 days. Task: reconcile them. Action: I built a lookup and hand-checked flagged cases. Result: 35 hours of manual work cut to about 4; finished a day early.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a college deadline or personal project, labelled as such. Or describe your steps: list the must-haves, cut the rest, remove the biggest block, and check quality before delivery.
-
-**Likely follow-ups:**
-- "What did you cut?" Name what and why.
-- "What would you do with more time?" A cleaner process.
-
-**Common mistakes:** "we worked late" as the whole story; no target to compare with; overstated numbers.
-
-### Q6 ⭐⭐⭐ 🟢 Tell me about a time you disagreed with your manager or a senior colleague and how it ended. (Have Backbone; Disagree and Commit)
-**Asked at:** disagree-and-commit prompts appear in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you say a respectful, evidence-based no, and then move on professionally.
-**Say this in the interview:** show you disagreed with data and respect, listened, and either changed the decision or committed fully.
-
-**Weak answer (what not to say):** "I never disagree with my manager. I always follow instructions." Or: "My manager was wrong, so I did it my way."
-**Why it is weak:** the first shows no backbone, the second shows no respect or commitment.
-**Strong answer (template, speak it in your own words):** "My manager wanted [decision]. I disagreed because [data or reason]. I asked for [time] and showed [evidence] privately. [She listened and we changed X / she kept her decision for reason Y]. I [committed and did it fully / supported the new approach]. The result was [outcome with a number]."
-**Illustrative example, replace with your own true story:** My manager wanted to report average tenure of leavers. I showed that three very long-tenure exits pulled the average up, so the typical leaver was gone sooner. I showed the median alongside the average. She agreed to report both, and the retention discussion focused on the first-year drop.
-**STAR breakdown:** Situation: tenure report using averages. Task: give an accurate picture. Action: I showed the data privately and suggested the median. Result: both were reported; the discussion moved to year one.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a disagreement with a teammate or mentor in college or volunteering. Or explain your approach: raise it privately, bring evidence, listen, then commit once decided.
-
-**Likely follow-ups:**
-- "What if the manager had said no?" I would have committed and delivered.
-- "Have you ever been proven wrong?" Have a short honest example.
-
-**Common mistakes:** a story where you simply "won"; attacking the person; saying you never disagree.
-
-### Q7 ⭐⭐⭐ 🟢 Tell me about a time you had to earn the trust of a team or stakeholder who did not know you. (Earn Trust)
-**Asked at:** earn-trust prompts appear in prep-site samples (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you build trust through small kept promises, openness and honesty, not charm.
-**Say this in the interview:** who did not know you, what you did to prove reliability, and how the relationship changed.
-
-**Weak answer (what not to say):** "I am friendly, so people trust me quickly."
-**Why it is weak:** a trait, not evidence.
-**Strong answer (template, speak it in your own words):** "When I joined [team/site], [stakeholder] did not know me and [sign of low trust]. I [met them / asked what they needed]. I made one small promise, [promise], and [kept it by date]. When I made a mistake with [thing], I told them first. Over [period], [result: faster replies, more requests, a measurable change]."
-**Illustrative example, replace with your own true story:** At a new site with 60 employees, supervisors sent HR queries to the old contact. I spent a week asking what they needed and promised replies within one working day, then kept it. When I gave a wrong policy answer once, I corrected it the same day. Average reply time fell from 3 days to 1, and supervisors began contacting me directly.
-**STAR breakdown:** Situation: new site, supervisors did not know me. Task: become their trusted contact. Action: I asked, promised one-day replies, owned an error. Result: replies 3 days to 1.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a new class group, internship or volunteer team. Or explain how you would do it: small promises, kept, with honest updates.
-
-**Likely follow-ups:**
-- "How long did it take?" Give an honest period.
-- "Did you ever break that trust?" Share the corrected mistake.
-
-**Common mistakes:** "I just worked hard"; hiding the mistake in the story; no result.
-
-### Q8 ⭐⭐⭐ 🟢 Amazon asks for a STAR answer. What do Situation, Task, Action and Result each contain, and why do interviewers keep saying "focus on I, not we"?
+### Q1 ⭐⭐⭐ 🟢 Amazon asks for a STAR answer. What do Situation, Task, Action and Result each contain, and why do interviewers keep saying "focus on I, not we"?
 **Asked at:** commonly asked; Amazon's own interview tips (snippet only, not opened) describe STAR and "I not we" (unverified; check Amazon's pages).
 **What the interviewer is checking:** whether you can tell a clear story and own your part.
 **Say this in the interview:** "I keep Situation and Task short, spend most time on what I did, and end with a number. I say 'I' because they are hiring me, not my team."
@@ -163,7 +30,64 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** "we" throughout; long Situation; no Result; making up a number.
 
-### Q9 ⭐⭐⭐ 🟢 Interviewers will ask a follow-up such as "What exactly did YOU do?" or "What was the number?". How do you prepare your story to survive three or four layers of probing?
+### Q2 ⭐⭐⭐ 🟢 Tell me about a time you dived deep into data or a process to find the real cause of a problem. (Dive Deep)
+**Asked at:** Dive Deep prompts like this appear in prep-site and anonymous-review samples for Amazon business analyst and BIE loops (unverified, no Amazon-confirmed India question bank). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you look past the surface number, check the detail yourself, and prove the cause with evidence.
+**Say this in the interview:** one problem, the numbers you pulled, the cause you proved, the fix, and a measured result, all in "I".
+
+**Weak answer (what not to say):** "There were errors in our payroll, so we checked everything again and fixed it."
+**Why it is weak:** no method, no evidence, no number, and "we" hides your part.
+**Strong answer (template, speak it in your own words):** "In [month/year], [problem, with its size, for example X of Y records wrong]. I was responsible for [your task]. Instead of fixing each case, I [pulled the raw data / compared two sources]. I grouped the errors by [shift, site, code, date] and found that [number or share] came from [one cause]. I confirmed it by [test or sample check]. Then I [fix] and added [check so it does not return]. After that, errors went from [before] to [after] over [period]."
+**Illustrative example, replace with your own true story:** 38 of 600 payslips (6.3%) had wrong overtime. I exported the raw attendance, grouped the 38 by shift code, and saw 33 were night shift. The night-shift code was mapped to the wrong overtime rule. I corrected the mapping, re-ran a sample of 50 payslips by hand, and added a monthly check. Next month only 3 of 600 (0.5%) had errors.
+**STAR breakdown:** Situation: 38 of 600 payslips wrong. Task: find why and stop it. Action: I grouped by shift code, traced the mapping, tested a sample, added a check. Result: 6.3% down to 0.5%.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a course or personal dataset where you traced an odd number to its cause, and say it was a course project. Or describe your steps: check the source, split the number by groups, test your guess, then fix.
+
+**Likely follow-ups:**
+- "How did you know that was the real cause?" I tested it on a sample and the errors matched.
+- "What would you do differently?" Add the check earlier.
+
+**Common mistakes:** describing the fix but not the digging; no number; saying "we"; claiming a cause you never tested.
+
+### Q3 ⭐⭐⭐ 🟢 Tell me about a time you went above and beyond for a customer, internal or external. (Customer Obsession)
+**Asked at:** Customer Obsession-style prompts recur in prep-site samples for Amazon loops (unverified; no frequency data). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you start from the user's need and keep going beyond the minimum, with proof of effect.
+**Say this in the interview:** name the customer (an employee or manager counts), what they needed, the extra step you chose, and what improved for them.
+
+**Weak answer (what not to say):** "I always try to keep employees happy and I answer all their queries."
+**Why it is weak:** a claim, not a story; no extra effort shown and no result.
+**Strong answer (template, speak it in your own words):** "My customer was [who]. They were struggling with [problem]. Answering each request was my job, but I noticed [pattern, for example the same question repeated]. I decided to [extra action nobody asked for], and I [how you checked it helped them]. As a result, [measurable change for them] and [what happened to your own workload or their satisfaction]."
+**Illustrative example, replace with your own true story:** Employees sent about 40 leave-balance queries a week. I noticed most asked the same three things. I wrote a one-page guide with screenshots and shared the leave balance sheet monthly. Queries dropped to 14 a week (a 65% cut), and employees stopped waiting for replies.
+**STAR breakdown:** Situation: 40 repeat queries a week. Task: serve employees, which was my job. Action: I spotted the pattern and built a guide plus a monthly sheet. Result: 40 to 14 a week.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a college club, a family business, or a volunteer role where you served a real person, and name what you did beyond the minimum. Or explain how you would find a user's real need: ask, observe, then fix the cause.
+
+**Likely follow-ups:**
+- "Who was the customer?" Name them specifically.
+- "How did you know it helped?" Point to the 40 to 14 count.
+
+**Common mistakes:** a story about being nice, with no result; confusing "customer" with "boss"; the extra effort was actually part of the job.
+
+### Q4 ⭐⭐⭐ 🟢 Tell me about a time you took ownership of something that was not strictly your job. (Ownership)
+**Asked at:** Ownership prompts recur in prep-site and review samples for Amazon loops (unverified; no frequency data). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you act on problems nobody assigned you and see them through, without blaming others.
+**Say this in the interview:** say why nobody else owned it, what you took on, and how you saw it finished.
+
+**Weak answer (what not to say):** "It was not my department, but I told my manager about it and she took care of it."
+**Why it is weak:** reporting is not owning; you did nothing yourself.
+**Strong answer (template, speak it in your own words):** "I noticed [gap] that belonged to [nobody / another team]. It was not part of my role, but it was hurting [who]. I asked [owner] and agreed I would [what you took on]. I [steps], kept [people] updated, and finished it by [date]. The result was [measurable change], and I handed over [document / process] so it would not depend on me."
+**Illustrative example, replace with your own true story:** Exit interview notes sat in separate files with no summary. Nobody owned them. I compiled 45 exits from three months into one sheet and found 18 (40%) mentioned a long commute. I shared it with my manager and the transport team. A shuttle pilot started for that route.
+**STAR breakdown:** Situation: exit notes scattered, no owner. Task: none assigned; I chose to take it. Action: I compiled 45 exits and analysed reasons. Result: 40% cited commute; a pilot started.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a college or volunteer task that nobody was assigned. Or say how you would act: check it is safe, tell the owner, offer to do the work, and finish it.
+
+**Likely follow-ups:**
+- "Did you tell your manager first?" Yes, I agreed the scope before starting.
+- "Did you drop your own work?" No, I did it after core tasks.
+
+**Common mistakes:** picking something that was your job; stopping at "I escalated it"; no result.
+
+### Q5 ⭐⭐⭐ 🟢 Interviewers will ask a follow-up such as "What exactly did YOU do?" or "What was the number?". How do you prepare your story to survive three or four layers of probing?
 **Asked at:** commonly asked; reviews say interviewers dig into stories (anonymous candidate reviews, snippet only, unverified).
 **What the interviewer is checking:** whether the story is true and you really know it in detail.
 **Say this in the interview:** "I prepare each story with the facts behind it, so any follow-up has a real answer."
@@ -188,7 +112,197 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** memorising a script; changing numbers; forgetting your own role; overclaiming.
 
-### Q10 ⭐⭐⭐ 🟢 You have never worked in an analytics job. Which kinds of experience (HR work, college, a course project, volunteering) can you use for Amazon Leadership Principle stories, and which should you avoid?
+### Q6 ⭐⭐⭐ 🟢 Tell me about a time you delivered a result despite a serious obstacle or tight deadline. (Deliver Results)
+**Asked at:** Deliver Results appears in prep-site samples for Amazon loops (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you hit outcomes under pressure by planning and removing blocks, not by luck.
+**Say this in the interview:** the goal and deadline, the obstacle, the steps you chose, and the result against the target.
+
+**Weak answer (what not to say):** "We had a tight deadline, so we all worked late and got it done."
+**Why it is weak:** effort only; no obstacle, no method, no number.
+**Strong answer (template, speak it in your own words):** "I had to deliver [output] by [deadline] when [obstacle]. I broke the work into [parts], decided to [what you cut or automated], and [removed the block by doing X]. I checked [quality step]. I delivered [on time / early], and [measurable result, for example hours saved or errors]."
+**Illustrative example, replace with your own true story:** 420 attendance records had to be reconciled in two days. By hand at about 12 records an hour it would take 35 hours. I wrote a lookup that matched records to the biometric export, which cleared about 105 an hour on my machine, so the matching took about 4 hours, and I checked 40 flagged cases by hand. I finished a day early with zero payroll disputes.
+**STAR breakdown:** Situation: 420 records, 2 days. Task: reconcile them. Action: I built a lookup and hand-checked flagged cases. Result: 35 hours of manual work cut to about 4; finished a day early.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a college deadline or personal project, labelled as such. Or describe your steps: list the must-haves, cut the rest, remove the biggest block, and check quality before delivery.
+
+**Likely follow-ups:**
+- "What did you cut?" Name what and why.
+- "What would you do with more time?" A cleaner process.
+
+**Common mistakes:** "we worked late" as the whole story; no target to compare with; overstated numbers.
+
+### Q7 ⭐⭐⭐ 🟡 Tell me about a time you found a mistake in your own work after you had shared it. What did you do? (Ownership; Earn Trust)
+**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you own errors quickly and fix the process, not hide or blame.
+**Say this in the interview:** "I told the people who used it right away, fixed it, and added a check."
+
+**Weak answer (what not to say):** "I have never made a serious mistake." Or: "A tool caused it, not me."
+**Why it is weak:** no honesty, no ownership.
+**Strong answer (template, speak it in your own words):** "After I shared [report], I found [mistake]. I [told the people who used it that day], explained [impact], and sent [corrected version]. I found the cause: [cause]. I added [check]. Since then, [result: no repeat in X months]."
+**Illustrative example, replace with your own true story:** I shared an attrition summary showing 13.75% (33 exits over 240 headcount). Later I saw the correct average headcount was 300, so the rate was 11%. I emailed the manager the same day with the correction and the reason, and added a headcount check to my template. No repeat in six months.
+**STAR breakdown:** Situation: wrong attrition rate shared. Task: correct it quickly. Action: I told the reader, corrected 13.75% to 11%, added a check. Result: no repeat in six months.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a college or course mistake, and describe the correction. Or say how you would handle it: tell people at once, fix, find the cause, add a check.
+
+**Likely follow-ups:**
+- "Who was affected?" Be specific and honest.
+- "How did they react?" Say it plainly.
+
+**Common mistakes:** choosing a trivial mistake; blaming others; no process fix.
+
+### Q8 ⭐⭐⭐ 🟡 Tell me about a time you failed. What did you learn and what changed afterwards? (Learn and Be Curious; Ownership)
+**Asked at:** wording modelled on failure prompts (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you accept a real failure and changed something concrete.
+**Say this in the interview:** "A real failure, my share of it, and what I do differently now."
+
+**Weak answer (what not to say):** "My biggest failure is that I work too hard."
+**Why it is weak:** a disguised strength; not a failure.
+**Strong answer (template, speak it in your own words):** "In [time], I [failed at X] because I [my mistake]. The impact was [consequence]. I [fixed what I could], and I learned [lesson]. Since then I [concrete change], and in [later case], [evidence it worked]."
+**Illustrative example, replace with your own true story:** I missed a cut-off date for a benefits claim and 6 employees got late payment. I raised it, helped them get it processed, and built a calendar of cut-offs with reminders. In the next four months no deadline was missed.
+**STAR breakdown:** Situation: missed claim deadline. Task: fix it and prevent a repeat. Action: I told the team, helped the 6, built a reminder calendar. Result: zero misses in four months.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a real study or personal setback, honestly, and say what changed.
+
+**Likely follow-ups:**
+- "Whose fault was it?" Mine, and say how.
+- "Would you do it differently?" Name the change.
+
+**Common mistakes:** a fake failure; blaming others; no change after.
+
+### Q9 ⭐⭐⭐ 🟢 Tell me about a time you made a decision quickly with incomplete information. (Bias for Action)
+**Asked at:** Bias for Action appears in prep-site samples and a mentorcruise guide (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you move without waiting for perfect data, and manage the risk of being wrong.
+**Say this in the interview:** state what you knew, what you did not, why waiting was costly, the step you took, and how you limited the risk.
+
+**Weak answer (what not to say):** "I waited until I had all the data, because I do not like to make mistakes."
+**Why it is weak:** it shows the opposite of speed, and gives no example of a decision.
+**Strong answer (template, speak it in your own words):** "[Decision] was needed by [deadline], but I only had [what you had] and was missing [what was missing]. Waiting would have meant [cost]. I made a call: [decision], based on [reasoning]. I told [people] the assumptions, and set [a check or reversal step]. Result: [outcome, with a number if true], and when the full data arrived [how close you were]."
+**Illustrative example, replace with your own true story:** A manager needed a headcount estimate in two hours. Three of four site reports were in. I used the three and the last month's figure for the fourth, and flagged it as an estimate. My estimate was 112; the final count was 118, a 5.1% gap. The manager made the decision on time.
+**STAR breakdown:** Situation: 2-hour deadline, one source missing. Task: give a headcount estimate. Action: I used three sources plus last month's figure and stated the assumption. Result: 112 against 118 actual (5.1% gap), decision on time.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a college or personal decision made with limited information. Or explain your rule: if a decision is reversible, move fast with stated assumptions; if not, check more.
+
+**Likely follow-ups:**
+- "What if you were wrong?" I had a way to correct it.
+- "How did you decide it was safe?" It was reversible and low cost.
+
+**Common mistakes:** describing a reckless guess; no risk control; not mentioning what happened next.
+
+### Q10 ⭐⭐⭐ 🟢 Tell me about a time you disagreed with your manager or a senior colleague and how it ended. (Have Backbone; Disagree and Commit)
+**Asked at:** disagree-and-commit prompts appear in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you say a respectful, evidence-based no, and then move on professionally.
+**Say this in the interview:** show you disagreed with data and respect, listened, and either changed the decision or committed fully.
+
+**Weak answer (what not to say):** "I never disagree with my manager. I always follow instructions." Or: "My manager was wrong, so I did it my way."
+**Why it is weak:** the first shows no backbone, the second shows no respect or commitment.
+**Strong answer (template, speak it in your own words):** "My manager wanted [decision]. I disagreed because [data or reason]. I asked for [time] and showed [evidence] privately. [She listened and we changed X / she kept her decision for reason Y]. I [committed and did it fully / supported the new approach]. The result was [outcome with a number]."
+**Illustrative example, replace with your own true story:** My manager wanted to report average tenure of leavers. I showed that three very long-tenure exits pulled the average up, so the typical leaver was gone sooner. I showed the median alongside the average. She agreed to report both, and the retention discussion focused on the first-year drop.
+**STAR breakdown:** Situation: tenure report using averages. Task: give an accurate picture. Action: I showed the data privately and suggested the median. Result: both were reported; the discussion moved to year one.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a disagreement with a teammate or mentor in college or volunteering. Or explain your approach: raise it privately, bring evidence, listen, then commit once decided.
+
+**Likely follow-ups:**
+- "What if the manager had said no?" I would have committed and delivered.
+- "Have you ever been proven wrong?" Have a short honest example.
+
+**Common mistakes:** a story where you simply "won"; attacking the person; saying you never disagree.
+
+### Q11 ⭐⭐⭐ 🟢 Tell me about a time you had to earn the trust of a team or stakeholder who did not know you. (Earn Trust)
+**Asked at:** earn-trust prompts appear in prep-site samples (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you build trust through small kept promises, openness and honesty, not charm.
+**Say this in the interview:** who did not know you, what you did to prove reliability, and how the relationship changed.
+
+**Weak answer (what not to say):** "I am friendly, so people trust me quickly."
+**Why it is weak:** a trait, not evidence.
+**Strong answer (template, speak it in your own words):** "When I joined [team/site], [stakeholder] did not know me and [sign of low trust]. I [met them / asked what they needed]. I made one small promise, [promise], and [kept it by date]. When I made a mistake with [thing], I told them first. Over [period], [result: faster replies, more requests, a measurable change]."
+**Illustrative example, replace with your own true story:** At a new site with 60 employees, supervisors sent HR queries to the old contact. I spent a week asking what they needed and promised replies within one working day, then kept it. When I gave a wrong policy answer once, I corrected it the same day. Average reply time fell from 3 days to 1, and supervisors began contacting me directly.
+**STAR breakdown:** Situation: new site, supervisors did not know me. Task: become their trusted contact. Action: I asked, promised one-day replies, owned an error. Result: replies 3 days to 1.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a new class group, internship or volunteer team. Or explain how you would do it: small promises, kept, with honest updates.
+
+**Likely follow-ups:**
+- "How long did it take?" Give an honest period.
+- "Did you ever break that trust?" Share the corrected mistake.
+
+**Common mistakes:** "I just worked hard"; hiding the mistake in the story; no result.
+
+### Q12 ⭐⭐⭐ 🟡 Tell me about a time you had two urgent requests from different people and could not do both. How did you prioritise? (Deliver Results; Customer Obsession)
+**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you prioritise by impact and communicate, not by who shouts loudest.
+**Say this in the interview:** "I compared impact and deadline, told both people, and agreed a plan."
+
+**Weak answer (what not to say):** "I worked late and did both, so nobody was upset."
+**Why it is weak:** avoids the question; no prioritising shown.
+**Strong answer (template, speak it in your own words):** "I had [request A] from [person] and [request B] from [person], both due [time]. I asked what happens if each slips. A affected [impact], B affected [impact]. I chose [one], told the other [what and when], and agreed [fallback]. Outcome: [result for both]."
+**Illustrative example, replace with your own true story:** Payroll inputs for 1,200 employees were due the same day a manager wanted survey charts. If payroll slipped, people were paid late; the survey could wait two days. I told him, offered a draft by Thursday, and delivered both: payroll on time and the survey two days later.
+**STAR breakdown:** Situation: payroll and survey both urgent. Task: choose. Action: I compared impact, communicated, set a new date. Result: payroll on time, survey two days later.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use an exam period or club clash. Or describe your steps: impact, deadline, talk to both, agree.
+
+**Likely follow-ups:**
+- "How did the second person react?" Be honest.
+- "Did you ask your manager?" Say when you did.
+
+**Common mistakes:** "I did both"; skipping communication.
+
+### Q13 ⭐⭐⭐ 🟡 Tell me about a time a customer or internal user asked for one thing but you realised they needed something different. (Customer Obsession)
+**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you look for the real need behind a request.
+**Say this in the interview:** show you asked why, found the underlying goal, and checked that your different answer helped.
+
+**Weak answer (what not to say):** "They asked for a report, so I gave them exactly the report."
+**Why it is weak:** shows no curiosity about the real goal.
+**Strong answer (template, speak it in your own words):** "[Person] asked me for [request]. I asked what they would use it for, and learned the real goal was [real need]. I proposed [different output], explained why, and [got agreement]. I delivered [what], and [measurable result]."
+**Illustrative example, replace with your own true story:** A manager asked for a list of 30 late-comers. I asked what he wanted to do with it. He wanted to cut lateness. Checking the list, 18 of 30 (60%) came by one bus route. I gave him the route pattern. Transport changed pickup time, and late marks on that route fell the next month.
+**STAR breakdown:** Situation: request for a late-comers list. Task: serve the real goal. Action: I asked why, found the 60% route pattern. Result: transport changed pickup time; lateness fell.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a class or volunteer request where you asked "what is this for?" Or describe how you would ask: what will you do with it, what decision depends on it?
+
+**Likely follow-ups:**
+- "What if they insisted on the original?" I would deliver it too.
+- "How did you check the new answer helped?" Compare before and after.
+
+**Common mistakes:** replacing their request without asking; no result.
+
+### Q14 ⭐⭐⭐ 🟡 Tell me about a time you held a high standard when others were willing to accept good enough. (Insist on the Highest Standards)
+**Asked at:** wording modelled on principle prompts (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether your standard is about real quality, and whether you can persuade without being rigid.
+**Say this in the interview:** "I gave the evidence that good enough would cost more later, and showed how to do it within the deadline."
+
+**Weak answer (what not to say):** "I am a perfectionist, so I rechecked everything until it was perfect."
+**Why it is weak:** no tradeoff, no result; sounds slow.
+**Strong answer (template, speak it in your own words):** "The team was ready to ship [output] with [known gap]. I believed [risk of leaving it]. I [showed evidence], proposed [a fix that fit the deadline], and did [the extra work]. Result: [problems avoided, with a number]."
+**Illustrative example, replace with your own true story:** A monthly report had about 5% of records unreconciled and the team wanted to send it. I showed that two of those cases were high-value payments. I spent one extra day matching them. The report went out one day late, but with zero payment disputes that month.
+**STAR breakdown:** Situation: 5% unreconciled, team willing to ship. Task: protect accuracy. Action: I showed the risk and did the extra matching. Result: one day late, zero disputes.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a course or volunteer example. Or explain your rule: raise the standard where the cost of error is high.
+
+**Likely follow-ups:**
+- "How did you decide what mattered?" Cost of being wrong.
+- "Was anyone unhappy?" Be honest.
+
+**Common mistakes:** perfectionism with no payoff; ignoring the deadline.
+
+### Q15 ⭐⭐⭐ 🟡 Tell me about a time you worked with little or no data to solve a problem. (Bias for Action; Are Right, A Lot)
+**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
+**What the interviewer is checking:** whether you can reason, find proxies and still be careful about being right.
+**Say this in the interview:** say what was missing, which proxies you used, how you stated the uncertainty, and how you checked later.
+
+**Weak answer (what not to say):** "There was no data, so I used my gut and it worked."
+**Why it is weak:** no method; luck is not judgement.
+**Strong answer (template, speak it in your own words):** "The team needed [decision] but there was no [data]. I looked for [proxies: related data, experts, small sample]. I [collected a small sample / asked three people], built an estimate of [value] with a range, and stated the assumptions. I recommended [action], tracked [metric], and [outcome, how close the estimate was]."
+**Illustrative example, replace with your own true story:** Planning hiring for a new city office with no history. I used three proxies: another office's attrition (12%), a recruiter's call-back rate, and 10 phone checks. I recommended 20 offers for 15 seats, with a range. Six months later, 14 of 15 seats were filled.
+**STAR breakdown:** Situation: new city office, no history. Task: size the hiring. Action: I used three proxies and stated assumptions. Result: 14 of 15 seats filled.
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+**If you have no direct experience:** use a course exercise where you estimated something. Or describe the steps: define the decision, find proxies, estimate a range, test small, update.
+
+**Likely follow-ups:**
+- "How confident were you?" I gave a range.
+- "What did you check afterwards?" The actual outcome.
+
+**Common mistakes:** "gut feeling"; no range; no follow-up check.
+
+### Q16 ⭐⭐⭐ 🟢 You have never worked in an analytics job. Which kinds of experience (HR work, college, a course project, volunteering) can you use for Amazon Leadership Principle stories, and which should you avoid?
 **Asked at:** commonly asked of career switchers; Amazon's interview tips mention career-changers and early-career examples (snippet only, unverified).
 **What the interviewer is checking:** whether you can draw real evidence from any honest setting.
 **Say this in the interview:** "I use real HR work first, because the skills are the same; I label course or volunteer examples clearly."
@@ -214,120 +328,6 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 - "Can I use a personal story?" Yes if it shows the principle with a result.
 
 **Common mistakes:** hiding that it was a course; using someone else's story; skipping HR work as "not analytical".
-
-### Q11 ⭐⭐⭐ 🟡 Tell me about a time a customer or internal user asked for one thing but you realised they needed something different. (Customer Obsession)
-**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you look for the real need behind a request.
-**Say this in the interview:** show you asked why, found the underlying goal, and checked that your different answer helped.
-
-**Weak answer (what not to say):** "They asked for a report, so I gave them exactly the report."
-**Why it is weak:** shows no curiosity about the real goal.
-**Strong answer (template, speak it in your own words):** "[Person] asked me for [request]. I asked what they would use it for, and learned the real goal was [real need]. I proposed [different output], explained why, and [got agreement]. I delivered [what], and [measurable result]."
-**Illustrative example, replace with your own true story:** A manager asked for a list of 30 late-comers. I asked what he wanted to do with it. He wanted to cut lateness. Checking the list, 18 of 30 (60%) came by one bus route. I gave him the route pattern. Transport changed pickup time, and late marks on that route fell the next month.
-**STAR breakdown:** Situation: request for a late-comers list. Task: serve the real goal. Action: I asked why, found the 60% route pattern. Result: transport changed pickup time; lateness fell.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a class or volunteer request where you asked "what is this for?" Or describe how you would ask: what will you do with it, what decision depends on it?
-
-**Likely follow-ups:**
-- "What if they insisted on the original?" I would deliver it too.
-- "How did you check the new answer helped?" Compare before and after.
-
-**Common mistakes:** replacing their request without asking; no result.
-
-### Q12 ⭐⭐⭐ 🟡 Tell me about a time you worked with little or no data to solve a problem. (Bias for Action; Are Right, A Lot)
-**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you can reason, find proxies and still be careful about being right.
-**Say this in the interview:** say what was missing, which proxies you used, how you stated the uncertainty, and how you checked later.
-
-**Weak answer (what not to say):** "There was no data, so I used my gut and it worked."
-**Why it is weak:** no method; luck is not judgement.
-**Strong answer (template, speak it in your own words):** "The team needed [decision] but there was no [data]. I looked for [proxies: related data, experts, small sample]. I [collected a small sample / asked three people], built an estimate of [value] with a range, and stated the assumptions. I recommended [action], tracked [metric], and [outcome, how close the estimate was]."
-**Illustrative example, replace with your own true story:** Planning hiring for a new city office with no history. I used three proxies: another office's attrition (12%), a recruiter's call-back rate, and 10 phone checks. I recommended 20 offers for 15 seats, with a range. Six months later, 14 of 15 seats were filled.
-**STAR breakdown:** Situation: new city office, no history. Task: size the hiring. Action: I used three proxies and stated assumptions. Result: 14 of 15 seats filled.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a course exercise where you estimated something. Or describe the steps: define the decision, find proxies, estimate a range, test small, update.
-
-**Likely follow-ups:**
-- "How confident were you?" I gave a range.
-- "What did you check afterwards?" The actual outcome.
-
-**Common mistakes:** "gut feeling"; no range; no follow-up check.
-
-### Q13 ⭐⭐⭐ 🟡 Tell me about a time you found a mistake in your own work after you had shared it. What did you do? (Ownership; Earn Trust)
-**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you own errors quickly and fix the process, not hide or blame.
-**Say this in the interview:** "I told the people who used it right away, fixed it, and added a check."
-
-**Weak answer (what not to say):** "I have never made a serious mistake." Or: "A tool caused it, not me."
-**Why it is weak:** no honesty, no ownership.
-**Strong answer (template, speak it in your own words):** "After I shared [report], I found [mistake]. I [told the people who used it that day], explained [impact], and sent [corrected version]. I found the cause: [cause]. I added [check]. Since then, [result: no repeat in X months]."
-**Illustrative example, replace with your own true story:** I shared an attrition summary showing 13.75% (33 exits over 240 headcount). Later I saw the correct average headcount was 300, so the rate was 11%. I emailed the manager the same day with the correction and the reason, and added a headcount check to my template. No repeat in six months.
-**STAR breakdown:** Situation: wrong attrition rate shared. Task: correct it quickly. Action: I told the reader, corrected 13.75% to 11%, added a check. Result: no repeat in six months.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a college or course mistake, and describe the correction. Or say how you would handle it: tell people at once, fix, find the cause, add a check.
-
-**Likely follow-ups:**
-- "Who was affected?" Be specific and honest.
-- "How did they react?" Say it plainly.
-
-**Common mistakes:** choosing a trivial mistake; blaming others; no process fix.
-
-### Q14 ⭐⭐⭐ 🟡 Tell me about a time you held a high standard when others were willing to accept good enough. (Insist on the Highest Standards)
-**Asked at:** wording modelled on principle prompts (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether your standard is about real quality, and whether you can persuade without being rigid.
-**Say this in the interview:** "I gave the evidence that good enough would cost more later, and showed how to do it within the deadline."
-
-**Weak answer (what not to say):** "I am a perfectionist, so I rechecked everything until it was perfect."
-**Why it is weak:** no tradeoff, no result; sounds slow.
-**Strong answer (template, speak it in your own words):** "The team was ready to ship [output] with [known gap]. I believed [risk of leaving it]. I [showed evidence], proposed [a fix that fit the deadline], and did [the extra work]. Result: [problems avoided, with a number]."
-**Illustrative example, replace with your own true story:** A monthly report had about 5% of records unreconciled and the team wanted to send it. I showed that two of those cases were high-value payments. I spent one extra day matching them. The report went out one day late, but with zero payment disputes that month.
-**STAR breakdown:** Situation: 5% unreconciled, team willing to ship. Task: protect accuracy. Action: I showed the risk and did the extra matching. Result: one day late, zero disputes.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a course or volunteer example. Or explain your rule: raise the standard where the cost of error is high.
-
-**Likely follow-ups:**
-- "How did you decide what mattered?" Cost of being wrong.
-- "Was anyone unhappy?" Be honest.
-
-**Common mistakes:** perfectionism with no payoff; ignoring the deadline.
-
-### Q15 ⭐⭐⭐ 🟡 Tell me about a time you failed. What did you learn and what changed afterwards? (Learn and Be Curious; Ownership)
-**Asked at:** wording modelled on failure prompts (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you accept a real failure and changed something concrete.
-**Say this in the interview:** "A real failure, my share of it, and what I do differently now."
-
-**Weak answer (what not to say):** "My biggest failure is that I work too hard."
-**Why it is weak:** a disguised strength; not a failure.
-**Strong answer (template, speak it in your own words):** "In [time], I [failed at X] because I [my mistake]. The impact was [consequence]. I [fixed what I could], and I learned [lesson]. Since then I [concrete change], and in [later case], [evidence it worked]."
-**Illustrative example, replace with your own true story:** I missed a cut-off date for a benefits claim and 6 employees got late payment. I raised it, helped them get it processed, and built a calendar of cut-offs with reminders. In the next four months no deadline was missed.
-**STAR breakdown:** Situation: missed claim deadline. Task: fix it and prevent a repeat. Action: I told the team, helped the 6, built a reminder calendar. Result: zero misses in four months.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use a real study or personal setback, honestly, and say what changed.
-
-**Likely follow-ups:**
-- "Whose fault was it?" Mine, and say how.
-- "Would you do it differently?" Name the change.
-
-**Common mistakes:** a fake failure; blaming others; no change after.
-
-### Q16 ⭐⭐⭐ 🟡 Tell me about a time you had two urgent requests from different people and could not do both. How did you prioritise? (Deliver Results; Customer Obsession)
-**Asked at:** wording modelled on prompts in prep-site samples (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
-**What the interviewer is checking:** whether you prioritise by impact and communicate, not by who shouts loudest.
-**Say this in the interview:** "I compared impact and deadline, told both people, and agreed a plan."
-
-**Weak answer (what not to say):** "I worked late and did both, so nobody was upset."
-**Why it is weak:** avoids the question; no prioritising shown.
-**Strong answer (template, speak it in your own words):** "I had [request A] from [person] and [request B] from [person], both due [time]. I asked what happens if each slips. A affected [impact], B affected [impact]. I chose [one], told the other [what and when], and agreed [fallback]. Outcome: [result for both]."
-**Illustrative example, replace with your own true story:** Payroll inputs for 1,200 employees were due the same day a manager wanted survey charts. If payroll slipped, people were paid late; the survey could wait two days. I told him, offered a draft by Thursday, and delivered both: payroll on time and the survey two days later.
-**STAR breakdown:** Situation: payroll and survey both urgent. Task: choose. Action: I compared impact, communicated, set a new date. Result: payroll on time, survey two days later.
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-**If you have no direct experience:** use an exam period or club clash. Or describe your steps: impact, deadline, talk to both, agree.
-
-**Likely follow-ups:**
-- "How did the second person react?" Be honest.
-- "Did you ask your manager?" Say when you did.
-
-**Common mistakes:** "I did both"; skipping communication.
 
 ### Q17 ⭐⭐⭐ 🟡 You have only one strong story. Is it acceptable to reuse it for several principles in the same loop, and how do you tell it differently each time?
 **Asked at:** commonly asked of candidates; anonymous reviews mention reuse of stories across a loop (unverified).
@@ -355,7 +355,37 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** same wording; one story for all; inventing new stories.
 
-### Q18 ⭐⭐ 🟢 Tell me about a time you taught yourself a new skill or tool to finish a piece of work. (Learn and Be Curious)
+### Q18 ⭐⭐ 🟡 Tell me about a time you used AI or automation to make your work more efficient. How did you check the result? (Invent and Simplify; Dive Deep)
+**Asked at:** press reports from 2025 say Amazon lets candidates discuss how they have used generative AI, but bars using it during the interview unless permitted (search snippet, unverified). The question wording is typical, not a confirmed Amazon question.
+**What the interviewer is checking:** A real gain, your own judgement about the output, and care with data.
+**Say this in the interview:** "I will say the task, what the tool did, what I did myself, how I checked it, and what it saved."
+**Weak answer (what not to say):** "I use AI for everything, so I am very fast."
+**Why it is weak:** No task, no check and no sign of your own contribution.
+**Strong answer (template, speak it in your own words):** "[Task] took [time]. I used [tool or formula you really used] to [specific step]. I did not share [confidential data]. I checked the output by [test on known rows, compare totals]. It saved [true figure]. Where it was weak: [what you corrected]."
+**Illustrative example, replace with your own true story:** Invented: drafting replies to repeat leave queries took 60 minutes a day. With a checked template drafted with an approved AI tool it took 25 minutes, saving 35 minutes (about 58%). I checked every reply against the policy before sending. Say this only if it is true for you.
+**STAR breakdown:** Situation: a slow task. Task: save time safely. Action: tool, data care, check. Result: true before and after figures.
+**If you have no direct experience:** Use a practice project and label it, or describe an automation without AI, such as a formula or template you really built.
+**Likely follow-ups:** 1) *What did you do, and what did the tool do?* Split them clearly. 2) *What if it had been wrong?* Say what your check would catch and what it might miss.
+**Common mistakes:** Claiming savings you did not measure; pasting private data; using AI live in the interview when it is not allowed.
+
+### Q19 ⭐⭐ 🟢 What is the Bar Raiser in an Amazon interview, and does it change how you answer?
+**Asked at:** Amazon loops; Amazon's own site describes the Bar Raiser (search snippet, page not opened). Candidates more often need to understand it than are asked it.
+**What the interviewer is checking:** Nothing is scored on this definition; it helps you prepare for probing from someone outside the hiring team.
+**Say this in the interview:** "I understand a Bar Raiser is an interviewer brought in from outside the hiring team, so I prepare stories that make sense to someone who does not know HR."
+**Explain simply:**
+- Amazon describes this person as an objective interviewer who looks after its Leadership Principles.
+- They sit inside the interview loop (the set of interviews), and you may not be told which interviewer it is.
+- So treat every interviewer the same way.
+**Plan / steps:**
+1. Remove office short forms from your stories.
+2. State the problem and why it mattered in two lines.
+3. Prepare the facts behind each number (see Q5).
+4. Practise with a friend outside HR who keeps asking "why?".
+**Worked example or script:** "Our HR system (the software holding employee records) showed two different joining dates for some people." Say a real problem of your own this plainly.
+**Likely follow-ups:** 1) *Why does that matter?* Answer with the effect on a person or a decision. 2) *What would you do differently?* One honest change.
+**Common mistakes:** Trying to guess who the Bar Raiser is; changing your facts between interviewers; assuming it is a separate final round.
+
+### Q20 ⭐⭐ 🟢 Tell me about a time you taught yourself a new skill or tool to finish a piece of work. (Learn and Be Curious)
 **Asked at:** commonly asked (no company-specific report found); principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** whether you learn quickly, on your own, and apply it with a result.
 **Say this in the interview:** "I needed X, did not know it, learned it in Y, and used it to deliver Z."
@@ -374,7 +404,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** listing courses with no use; no result.
 
-### Q19 ⭐⭐ 🟢 Tell me about a time you simplified a process or report that was slow, manual or confusing. (Invent and Simplify)
+### Q21 ⭐⭐ 🟢 Tell me about a time you simplified a process or report that was slow, manual or confusing. (Invent and Simplify)
 **Asked at:** commonly asked (no company-specific report found); Amazon Leadership Principle prompts appear in Amazon BA/BIE loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Invent and Simplify: that you look for a simpler way, not just work harder at the old one, and can prove the saving.
 **Say this in the interview:** "I timed the old process, removed the steps that added no value, and showed the before and after in minutes."
@@ -388,7 +418,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *How did you know the new output was right?* I compared it with the old one for a past period. 2) *Did anyone resist?* Say what you actually did, honestly.
 **Common mistakes:** Calling a cosmetic change "simplified"; no before and after number; saying "we" for the whole thing.
 
-### Q20 ⭐⭐ 🟢 Tell me about a time you achieved more with fewer resources, such as less time, budget or people. (Frugality)
+### Q22 ⭐⭐ 🟢 Tell me about a time you achieved more with fewer resources, such as less time, budget or people. (Frugality)
 **Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Frugality: resourcefulness under limits, not simply cutting corners.
 **Say this in the interview:** "I had [less than needed], so I picked the one thing that mattered most, used what we already had, and still met the goal."
@@ -402,7 +432,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What did you give up?* Name the dropped item honestly. 2) *Would you do it again?* Yes, and say what you would change.
 **Common mistakes:** Treating frugality as cheapness; inflating savings; no mention of quality.
 
-### Q21 ⭐⭐ 🟢 Tell me about a time you helped a colleague grow or coached someone newer than you. (Hire and Develop the Best)
+### Q23 ⭐⭐ 🟢 Tell me about a time you helped a colleague grow or coached someone newer than you. (Hire and Develop the Best)
 **Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Hire and Develop the Best: that you build other people's skill, not just your own, and can show the person improved.
 **Say this in the interview:** "I saw what they needed, showed them once, let them try, gave specific feedback, and the error rate came down."
@@ -416,7 +446,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What if they did not improve?* Say what you changed in your approach. 2) *How did you pick the feedback points?* Two or three, specific, not a long list.
 **Common mistakes:** Doing their work for them; no measurable change; making yourself the hero.
 
-### Q22 ⭐⭐ 🟢 Which two Amazon Leadership Principles do you think are your strongest, and which one is your weakest? Give evidence for each.
+### Q24 ⭐⭐ 🟢 Which two Amazon Leadership Principles do you think are your strongest, and which one is your weakest? Give evidence for each.
 **Asked at:** commonly asked (no company-specific report found); self-assessment prompts appear on prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Self-awareness and honesty, backed by evidence, not a list of buzzwords.
 **Say this in the interview:** "Two strengths, each with one real example, then one honest weakness with what I am doing about it."
@@ -430,7 +460,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *Why not Customer Obsession?* Answer from a real example, not a guess about what they want. 2) *Does the weakness matter in this role?* Say honestly how you manage it.
 **Common mistakes:** Naming a fake weakness; picking a weakness the role needs most with no plan; no evidence.
 
-### Q23 ⭐⭐ 🟡 Tell me about a time you were wrong about something and changed your mind because of new data. (Are Right, A Lot)
+### Q25 ⭐⭐ 🟡 Tell me about a time you were wrong about something and changed your mind because of new data. (Are Right, A Lot)
 **Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Are Right, A Lot: good judgement, which includes seeking evidence and updating when it disagrees with you.
 **Say this in the interview:** "I believed X, tested it, the data said Y, so I changed my view and acted on Y."
@@ -444,7 +474,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *How did others react?* Be honest. 2) *How do you avoid being wrong again?* Check data early.
 **Common mistakes:** A fake mistake; defending the old view; blaming the data.
 
-### Q24 ⭐⭐ 🟡 Tell me about a time you disagreed with a decision, lost the argument, and still committed fully to the outcome. (Have Backbone; Disagree and Commit)
+### Q26 ⭐⭐ 🟡 Tell me about a time you disagreed with a decision, lost the argument, and still committed fully to the outcome. (Have Backbone; Disagree and Commit)
 **Asked at:** commonly asked (no company-specific report found); "disagree and commit" prompts appear on prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** That you speak up with evidence, and once the decision is made, you work for it honestly, not half-heartedly.
 **Say this in the interview:** "I put my view and my evidence forward, I lost, and then I did my part fully; here is what happened."
@@ -458,7 +488,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *Were you right?* Answer honestly either way. 2) *What if the decision was unethical?* Then it is not "commit"; escalate.
 **Common mistakes:** Pretending you won; quiet sabotage; never actually disagreeing.
 
-### Q25 ⭐⭐ 🟡 Tell me about a time you thought of a better way to do something and convinced others to try it. (Invent and Simplify)
+### Q27 ⭐⭐ 🟡 Tell me about a time you thought of a better way to do something and convinced others to try it. (Invent and Simplify)
 **Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Invent and Simplify: an idea of your own, plus the skill to bring others along with proof, not just push.
 **Say this in the interview:** "I tried my idea on a small piece first, showed the numbers, and that is what convinced them."
@@ -472,7 +502,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *Who opposed it, and why?* Respect their concern. 2) *What did not work?* Mention one honest issue.
 **Common mistakes:** Calling a tool you copied your "invention"; no pilot; saying "we" throughout.
 
-### Q26 ⭐⭐ 🟡 Tell me about a time you spotted a data or process error that nobody else had noticed. (Dive Deep; Insist on the Highest Standards)
+### Q28 ⭐⭐ 🟡 Tell me about a time you spotted a data or process error that nobody else had noticed. (Dive Deep; Insist on the Highest Standards)
 **Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Dive Deep: you looked beyond the summary. Highest Standards: you would not let a small error pass.
 **Say this in the interview:** "The total looked fine, but something felt off, so I checked the detail and found the cause."
@@ -486,7 +516,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *Why did nobody else notice?* Do not criticise others; say what you did differently. 2) *Was it your job?* Yes or no, honestly.
 **Common mistakes:** Making others look careless; no size of impact; no prevention step.
 
-### Q27 ⭐⭐ 🟡 Tell me about a time you gave honest, difficult feedback to someone and how they responded. (Earn Trust; Have Backbone)
+### Q29 ⭐⭐ 🟡 Tell me about a time you gave honest, difficult feedback to someone and how they responded. (Earn Trust; Have Backbone)
 **Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Earn Trust: you are direct and respectful. Have Backbone: you do not avoid hard conversations.
 **Say this in the interview:** "I spoke to them privately, about the work not the person, with a specific example, and then listened."
@@ -500,7 +530,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What if they got angry?* Stay calm, restate the example, give time. 2) *Did you tell your manager?* Only if needed, and say why.
 **Common mistakes:** Feedback about personality; telling a story where you were gentle but nothing changed; no result.
 
-### Q28 ⭐⭐ 🟡 Interviewers sometimes ask when Bias for Action and Dive Deep conflict. Describe a time you had to balance speed against checking the detail.
+### Q30 ⭐⭐ 🟡 Interviewers sometimes ask when Bias for Action and Dive Deep conflict. Describe a time you had to balance speed against checking the detail.
 **Asked at:** commonly asked (no company-specific report found); tensions between principles are mentioned on prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Judgement: do you know which decisions are quick and reversible, and which need a careful check?
 **Say this in the interview:** "I asked how costly a mistake would be and how fast I could check. If it was cheap to reverse, I moved; if not, I checked the key part first."
@@ -514,7 +544,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What if it was irreversible?* Then I slow down. 2) *How do you decide which part to check?* The part with the biggest impact on the decision.
 **Common mistakes:** Pretending there is no conflict; hiding what was unchecked; always picking one side.
 
-### Q29 ⭐⭐ 🔴 Tell me about the toughest customer-facing or stakeholder situation you handled where the outcome was uncertain until the end. (Customer Obsession; Deliver Results)
+### Q31 ⭐⭐ 🔴 Tell me about the toughest customer-facing or stakeholder situation you handled where the outcome was uncertain until the end. (Customer Obsession; Deliver Results)
 **Asked at:** commonly asked (no company-specific report found); "difficult customer" prompts appear on prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Calm under uncertainty, focus on what the stakeholder really needs, and an honest result, including partial results.
 **Say this in the interview:** "I listened first, agreed the real need, kept them updated, and I will tell you the outcome honestly, including what fell short."
@@ -528,7 +558,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What if you had failed?* Say what you would have told them. 2) *Why was it uncertain?* Name the real risk.
 **Common mistakes:** Turning the stakeholder into a villain; a perfect ending that sounds invented; no "I".
 
-### Q30 ⭐⭐ 🔴 Tell me about a time you were under pressure and had to make a trade-off that you knew had a cost. (Deliver Results; Ownership)
+### Q32 ⭐⭐ 🔴 Tell me about a time you were under pressure and had to make a trade-off that you knew had a cost. (Deliver Results; Ownership)
 **Asked at:** commonly asked (no company-specific report found); LP questions appear in Amazon loops per prep sites (unverified). Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** That you choose deliberately, name the cost, and take responsibility for it.
 **Say this in the interview:** "I could not have everything. I chose X over Y, told people what it cost, and took ownership of fixing that later."
@@ -542,7 +572,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *Did anyone disagree?* Say honestly. 2) *Was it the right call?* Give a real view.
 **Common mistakes:** Claiming no cost; hiding the cost from stakeholders; choosing by convenience.
 
-### Q31 ⭐ 🟢 Tell me about a time you thought bigger than the task you were given. (Think Big)
+### Q33 ⭐ 🟢 Tell me about a time you thought bigger than the task you were given. (Think Big)
 **Asked at:** commonly asked (no company-specific report found); lower frequency on prep sites (unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Think Big: can you see beyond the narrow request while still finishing it?
 **Say this in the interview:** "I did the task asked, but I also asked what bigger problem it belonged to, and proposed something with wider benefit."
@@ -556,7 +586,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What if your idea was rejected?* Say what you learned. 2) *Did the main task suffer?* No, say how you protected it.
 **Common mistakes:** Grand talk with no first step; skipping the assigned task; invented scale.
 
-### Q32 ⭐ 🟢 Tell me about a time you made your team or workplace better for the people in it. (Strive to be Earth's Best Employer)
+### Q34 ⭐ 🟢 Tell me about a time you made your team or workplace better for the people in it. (Strive to be Earth's Best Employer)
 **Asked at:** commonly asked (no company-specific report found); a newer principle, little question-bank evidence (unverified, judgement). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Care for people's working life, with a real, specific change. This is a natural place for HR experience.
 **Say this in the interview:** "I noticed something that made work harder for people, I fixed it in a small way, and I checked that it helped."
@@ -570,7 +600,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *How do you know it helped?* Feedback or numbers. 2) *Did anyone not benefit?* Be honest.
 **Common mistakes:** Events instead of fixes; no evidence; claiming credit for what the team did.
 
-### Q33 ⭐ 🟡 Tell me about a time you considered the wider effect of your work on other teams, people or the community, beyond your own deliverable. (Success and Scale Bring Broad Responsibility)
+### Q35 ⭐ 🟡 Tell me about a time you considered the wider effect of your work on other teams, people or the community, beyond your own deliverable. (Success and Scale Bring Broad Responsibility)
 **Asked at:** commonly asked (no company-specific report found); a newer principle, little question-bank evidence (unverified, judgement). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Awareness of side effects: fairness, privacy, effect on others, not only your own target.
 **Say this in the interview:** "I met my deliverable, but I stopped to ask who else it affects, and I adjusted to protect them."
@@ -584,7 +614,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What if your manager disagreed?* Escalate respectfully with reasons. 2) *Is this about law?* Partly; I would confirm specifics with the right team.
 **Common mistakes:** Vague ethics talk; claiming legal knowledge you cannot check; no concrete change.
 
-### Q34 ⭐ 🟡 Tell me about a time you raised the bar when hiring or selecting someone, such as for a team role, an intern or a vendor. (Hire and Develop the Best)
+### Q36 ⭐ 🟡 Tell me about a time you raised the bar when hiring or selecting someone, such as for a team role, an intern or a vendor. (Hire and Develop the Best)
 **Asked at:** commonly asked (no company-specific report found); more relevant to senior roles (judgement, unverified). Principle name matches search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** Whether you pick people on evidence and standards, not convenience. An HR candidate can use real selection work.
 **Say this in the interview:** "I defined what good looks like first, tested for it, and held to it, even when it took longer."
@@ -598,7 +628,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *Were you biased?* Describe how scoring reduced it. 2) *What if the manager disagreed?* Show the evidence.
 **Common mistakes:** Gut-feel selection; sharing candidate personal details; claiming sole decision when it was a panel.
 
-### Q35 ⭐ 🟡 You are an HR professional moving to Amazon analytics. Where in your HR work (hiring, attrition, payroll accuracy, attendance, onboarding) have you shown Dive Deep or Customer Obsession, as an HR person?
+### Q37 ⭐ 🟡 You are an HR professional moving to Amazon analytics. Where in your HR work (hiring, attrition, payroll accuracy, attendance, onboarding) have you shown Dive Deep or Customer Obsession, as an HR person?
 **Asked at:** commonly asked (no company-specific report found); this question is a career-switch framing written for this book, not a reported Amazon prompt. Principle names match search snippets of Amazon's Leadership Principles pages, Dec 2026; page not opened.
 **What the interviewer is checking:** That your HR work already contains analytical habits and customer focus, and you can say so with true, specific cases.
 **Say this in the interview:** "In HR my customers are employees and managers. Here is one case where I dug into the data for them, with the number."
@@ -612,7 +642,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *What is the gap from HR to analytics?* Larger data and tools; I am closing it with [real study]. 2) *Which is stronger?* Pick one honestly.
 **Common mistakes:** Treating HR as "soft"; no counts; inventing technical experience you do not have.
 
-### Q36 ⭐ 🔴 The interviewer says, "That sounds like what your team did. What was your own contribution, and what would have happened without you?" How do you respond without sounding defensive?
+### Q38 ⭐ 🔴 The interviewer says, "That sounds like what your team did. What was your own contribution, and what would have happened without you?" How do you respond without sounding defensive?
 **Asked at:** commonly asked (no company-specific report found); Amazon official guidance on "I, not we" appears in snippets only (unverified). Amazon's scoring is not known to me; do not claim to know it.
 **What the interviewer is checking:** Your real individual contribution and honesty, with no inflated claims and no defensiveness.
 **Say this in the interview:** "Fair question. Here is exactly what I did, and here is what the team did. Without my part, [honest effect]."
@@ -625,33 +655,3 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **If you have no direct experience:** Pick a smaller story where your part is clear. A small, honest contribution beats a large, vague one.
 **Likely follow-ups:** 1) *Who else was involved?* Name them fairly. 2) *What was the exact number you changed?* Have it ready; if you do not know, say so.
 **Common mistakes:** Getting defensive; saying "we" for everything; exaggerating to sound important.
-
-### Q37 ⭐⭐ 🟢 What is the Bar Raiser in an Amazon interview, and does it change how you answer?
-**Asked at:** Amazon loops; Amazon's own site describes the Bar Raiser (search snippet, page not opened). Candidates more often need to understand it than are asked it.
-**What the interviewer is checking:** Nothing is scored on this definition; it helps you prepare for probing from someone outside the hiring team.
-**Say this in the interview:** "I understand a Bar Raiser is an interviewer brought in from outside the hiring team, so I prepare stories that make sense to someone who does not know HR."
-**Explain simply:**
-- Amazon describes this person as an objective interviewer who looks after its Leadership Principles.
-- They sit inside the interview loop (the set of interviews), and you may not be told which interviewer it is.
-- So treat every interviewer the same way.
-**Plan / steps:**
-1. Remove office short forms from your stories.
-2. State the problem and why it mattered in two lines.
-3. Prepare the facts behind each number (see {{Q9}}).
-4. Practise with a friend outside HR who keeps asking "why?".
-**Worked example or script:** "Our HR system (the software holding employee records) showed two different joining dates for some people." Say a real problem of your own this plainly.
-**Likely follow-ups:** 1) *Why does that matter?* Answer with the effect on a person or a decision. 2) *What would you do differently?* One honest change.
-**Common mistakes:** Trying to guess who the Bar Raiser is; changing your facts between interviewers; assuming it is a separate final round.
-
-### Q38 ⭐⭐ 🟡 Tell me about a time you used AI or automation to make your work more efficient. How did you check the result? (Invent and Simplify; Dive Deep)
-**Asked at:** press reports from 2025 say Amazon lets candidates discuss how they have used generative AI, but bars using it during the interview unless permitted (search snippet, unverified). The question wording is typical, not a confirmed Amazon question.
-**What the interviewer is checking:** A real gain, your own judgement about the output, and care with data.
-**Say this in the interview:** "I will say the task, what the tool did, what I did myself, how I checked it, and what it saved."
-**Weak answer (what not to say):** "I use AI for everything, so I am very fast."
-**Why it is weak:** No task, no check and no sign of your own contribution.
-**Strong answer (template, speak it in your own words):** "[Task] took [time]. I used [tool or formula you really used] to [specific step]. I did not share [confidential data]. I checked the output by [test on known rows, compare totals]. It saved [true figure]. Where it was weak: [what you corrected]."
-**Illustrative example, replace with your own true story:** Invented: drafting replies to repeat leave queries took 60 minutes a day. With a checked template drafted with an approved AI tool it took 25 minutes, saving 35 minutes (about 58%). I checked every reply against the policy before sending. Say this only if it is true for you.
-**STAR breakdown:** Situation: a slow task. Task: save time safely. Action: tool, data care, check. Result: true before and after figures.
-**If you have no direct experience:** Use a practice project and label it, or describe an automation without AI, such as a formula or template you really built.
-**Likely follow-ups:** 1) *What did you do, and what did the tool do?* Split them clearly. 2) *What if it had been wrong?* Say what your check would catch and what it might miss.
-**Common mistakes:** Claiming savings you did not measure; pasting private data; using AI live in the interview when it is not allowed.

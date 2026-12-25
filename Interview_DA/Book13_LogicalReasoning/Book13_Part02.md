@@ -43,7 +43,24 @@
 **Likely follow-ups:** 1) *Does "Some dashboards are reports" follow?* Yes, all reports are dashboards and reports exist, so at least one dashboard is a report. 2) *Does "All dashboards are reports" follow?* No (the reverse of "all" is not valid).
 **Common mistakes / traps:** Picking I because reports are "inside" dashboards, which feels connected to charts. Being inside the bigger circle does not mean touching the chart circle.
 
-### Q3 ⭐⭐⭐ 🟢 What is the contrapositive of "if a payment is late, a fee applies", and is it equivalent to the original statement?
+### Q3 ⭐⭐⭐ 🟢 Statement: "All invoices in the batch are valid." Which of these is its negation? (a) No invoice in the batch is valid. (b) Some invoice in the batch is not valid. (c) All invoices in the batch are invalid. (d) Some invoices in the batch are valid.
+**Asked at:** commonly asked (no company-specific report found); negation of "all" is a standard trap in deductive tests (unverified).
+**What the interviewer is checking:** Negating "all" properly.
+**Say this in the interview:** "To deny 'all are valid' I only need one invalid invoice. So the negation is 'at least one invoice is not valid', option (b)."
+**Answer:** **(b)**
+**Step-by-step reasoning:**
+1. "All are valid" is broken by a single invalid invoice.
+2. So its negation is "some invoice is not valid".
+3. (a) and (c) are far too strong: they say every invoice is invalid. If one invoice is valid and one is not, "all valid" is false, but (a) and (c) are also false.
+4. (d) is compatible with "all valid", so it cannot be its negation.
+**Check:** Hand-checked with a batch of two invoices (one valid, one invalid): "all valid" is false, (b) is true, (a), (c) are false.
+**Explain simply:**
+- The negation of a statement is true exactly when the statement is false.
+- Negation of "all" is "some not"; negation of "some" is "none".
+**Likely follow-ups:** 1) *Negate "Some invoices are valid".* No invoice is valid. 2) *Negate "No invoice is valid".* Some invoice is valid.
+**Common mistakes / traps:** Choosing "none are valid" (the opposite, not the negation).
+
+### Q4 ⭐⭐⭐ 🟢 What is the contrapositive of "if a payment is late, a fee applies", and is it equivalent to the original statement?
 **Asked at:** commonly asked (no company-specific report found); the contrapositive is listed as the one valid rewrite of an if-then in prep sites (unverified).
 **What the interviewer is checking:** Whether you can flip and negate both parts correctly.
 **Say this in the interview:** "The contrapositive is: if no fee applies, then the payment is not late. It is exactly equivalent to the original, because if lateness always brings a fee, a missing fee proves there was no lateness."
@@ -61,7 +78,7 @@
 **Likely follow-ups:** 1) *Is "If a fee applies, the payment is late" equivalent?* No, that is the converse; the fee could apply for another reason. 2) *Is "If the payment is not late, no fee applies" equivalent?* No, that is the inverse.
 **Common mistakes / traps:** Only swapping (that is the converse) or only negating (that is the inverse). Both are not equivalent to the original.
 
-### Q4 ⭐⭐⭐ 🟢 For the statement "If P then Q", what are its converse, inverse and contrapositive, and which of them are logically equivalent to the original?
+### Q5 ⭐⭐⭐ 🟢 For the statement "If P then Q", what are its converse, inverse and contrapositive, and which of them are logically equivalent to the original?
 **Asked at:** commonly asked (no company-specific report found); a standard topic in deductive-reasoning prep material (unverified).
 **What the interviewer is checking:** Precise vocabulary for the three rewrites and which one preserves meaning.
 **Say this in the interview:** "Converse swaps: if Q then P. Inverse negates: if not P then not Q. Contrapositive does both: if not Q then not P. Only the contrapositive is equivalent to the original; the converse and the inverse are equivalent to each other but not to the original."
@@ -74,7 +91,7 @@
 **Likely follow-ups:** 1) *What name has the mistake of treating the converse as true?* Affirming the consequent. 2) *And treating the inverse as true?* Denying the antecedent.
 **Common mistakes / traps:** Thinking "converse" or "inverse" keep the meaning because they "sound the same". A true statement can have a false converse (square and rectangle).
 
-### Q5 ⭐⭐⭐ 🟢 What does "Only A are B" mean, how does it differ from "All A are B", and which Venn diagram does it give?
+### Q6 ⭐⭐⭐ 🟢 What does "Only A are B" mean, how does it differ from "All A are B", and which Venn diagram does it give?
 **Asked at:** commonly asked (no company-specific report found); "only" statements are listed as a standard syllogism variant on prep sites (unverified).
 **What the interviewer is checking:** Whether you reverse "only" correctly.
 **Say this in the interview:** "'Only A are B' means every B is an A, so B sits inside A. 'All A are B' is the opposite way round: A sits inside B. 'Only' reverses the direction."
@@ -87,19 +104,6 @@
 **Check:** Hand-checked with a 60-person example: if 36 are managers and all of them are analysts, then at most 36 of the 45 analysts are managers, which is consistent; the reverse reading would force 45 managers.
 **Likely follow-ups:** 1) *What does "Only A are B" say about people who are not A?* None of them is B. 2) *Is "Only A are B" the same as "No non-A is B"?* Yes.
 **Common mistakes / traps:** Reading "only A are B" as "all A are B". This is the most common slip in "only" questions.
-
-### Q6 ⭐⭐⭐ 🟢 What is the difference between a conclusion that "follows" (definitely true) and one that is only "possible", and how do you decide in a Venn diagram?
-**Asked at:** commonly asked (no company-specific report found); the follows/possible distinction is core to statement-conclusion items reported for Mu Sigma (prep-site claim, unverified).
-**What the interviewer is checking:** Whether you understand "true in every case" versus "true in some case".
-**Say this in the interview:** "A conclusion follows only if it is true in every diagram that fits the statements. If I can draw one fitting diagram where it is false, it does not follow; if it is true in some diagrams and false in others, it is only possible."
-**Answer:** **Follows = true in every valid diagram. Possible only = true in some valid diagrams and false in others. A conclusion false in every diagram is contradicted.**
-**Explain simply:**
-- Draw the statements in the most spread-out way and in the most overlapping way. Test the conclusion in both.
-- Worked example: "Some analysts are auditors; some auditors are lawyers." "Some analysts are lawyers" is true if the overlaps coincide and false if they do not, so it is only possible.
-- Most statement-conclusion questions ask which "follow", so keep only conclusions true in every diagram (a few, like {{Q42}} and {{Q71}} here, ask you to classify each one as certain, possible or false).
-**Check:** Verified by script: for {{Q1}}, {{Q2}} and {{Q11}} I counted, over every model, whether each conclusion was true always, sometimes or never.
-**Likely follow-ups:** 1) *Is "all" stronger than "some"?* Yes; "all A are B" guarantees an overlap, so "some A are B" follows (given A is not empty). 2) *Can a conclusion be neither follows nor possible?* Yes: contradicted ones, where it is false in every diagram.
-**Common mistakes / traps:** Choosing a conclusion because it matches the diagram you drew first. Always try to break it with a second diagram.
 
 ### Q7 ⭐⭐⭐ 🟢 Statement: "If the audit is passed, the licence is renewed." Which of these is logically equivalent to it? (a) If the licence is renewed, the audit was passed. (b) If the audit is not passed, the licence is not renewed. (c) If the licence is not renewed, the audit was not passed. (d) The licence is renewed only if the audit is not passed.
 **Asked at:** commonly asked (no company-specific report found); equivalence-spotting among converse/inverse/contrapositive is the typical conditional item (prep-site topic, unverified).
@@ -137,22 +141,18 @@
 **Likely follow-ups:** 1) *Give another counter-example.* 15 or 21. 2) *Is the original rule true for all numbers?* Yes, since 6 = 2 x 3.
 **Common mistakes / traps:** Choosing a number divisible by 6, because it fits the original rule and not the converse.
 
-### Q9 ⭐⭐⭐ 🟢 Statement: "All invoices in the batch are valid." Which of these is its negation? (a) No invoice in the batch is valid. (b) Some invoice in the batch is not valid. (c) All invoices in the batch are invalid. (d) Some invoices in the batch are valid.
-**Asked at:** commonly asked (no company-specific report found); negation of "all" is a standard trap in deductive tests (unverified).
-**What the interviewer is checking:** Negating "all" properly.
-**Say this in the interview:** "To deny 'all are valid' I only need one invalid invoice. So the negation is 'at least one invoice is not valid', option (b)."
-**Answer:** **(b)**
-**Step-by-step reasoning:**
-1. "All are valid" is broken by a single invalid invoice.
-2. So its negation is "some invoice is not valid".
-3. (a) and (c) are far too strong: they say every invoice is invalid. If one invoice is valid and one is not, "all valid" is false, but (a) and (c) are also false.
-4. (d) is compatible with "all valid", so it cannot be its negation.
-**Check:** Hand-checked with a batch of two invoices (one valid, one invalid): "all valid" is false, (b) is true, (a), (c) are false.
+### Q9 ⭐⭐⭐ 🟢 What is the difference between a conclusion that "follows" (definitely true) and one that is only "possible", and how do you decide in a Venn diagram?
+**Asked at:** commonly asked (no company-specific report found); the follows/possible distinction is core to statement-conclusion items reported for Mu Sigma (prep-site claim, unverified).
+**What the interviewer is checking:** Whether you understand "true in every case" versus "true in some case".
+**Say this in the interview:** "A conclusion follows only if it is true in every diagram that fits the statements. If I can draw one fitting diagram where it is false, it does not follow; if it is true in some diagrams and false in others, it is only possible."
+**Answer:** **Follows = true in every valid diagram. Possible only = true in some valid diagrams and false in others. A conclusion false in every diagram is contradicted.**
 **Explain simply:**
-- The negation of a statement is true exactly when the statement is false.
-- Negation of "all" is "some not"; negation of "some" is "none".
-**Likely follow-ups:** 1) *Negate "Some invoices are valid".* No invoice is valid. 2) *Negate "No invoice is valid".* Some invoice is valid.
-**Common mistakes / traps:** Choosing "none are valid" (the opposite, not the negation).
+- Draw the statements in the most spread-out way and in the most overlapping way. Test the conclusion in both.
+- Worked example: "Some analysts are auditors; some auditors are lawyers." "Some analysts are lawyers" is true if the overlaps coincide and false if they do not, so it is only possible.
+- Most statement-conclusion questions ask which "follow", so keep only conclusions true in every diagram (a few, like Q42 and Q71 here, ask you to classify each one as certain, possible or false).
+**Check:** Verified by script: for Q1, Q2 and Q11 I counted, over every model, whether each conclusion was true always, sometimes or never.
+**Likely follow-ups:** 1) *Is "all" stronger than "some"?* Yes; "all A are B" guarantees an overlap, so "some A are B" follows (given A is not empty). 2) *Can a conclusion be neither follows nor possible?* Yes: contradicted ones, where it is false in every diagram.
+**Common mistakes / traps:** Choosing a conclusion because it matches the diagram you drew first. Always try to break it with a second diagram.
 
 ### Q10 ⭐⭐⭐ 🟢 In a firm of 60 employees, 36 are managers, 45 are analysts, and the rule "Only analysts are managers" holds. How many analysts are not managers?
 **Asked at:** commonly asked (no company-specific report found); set-and-count with an "only" statement is a typical gate item (unverified).
@@ -167,7 +167,7 @@
 5. The total of 60 is not needed for this; it just tells us there are 60 - 45 = 15 non-analysts.
 **Check:** Verified by arithmetic script and by hand: 36 + 9 + 15 = 60, consistent.
 **Explain simply:**
-- "Only" reverses the direction (see {{Q5}}).
+- "Only" reverses the direction (see Q6).
 - When one group is inside another, the difference of the counts is the leftover.
 **Likely follow-ups:** 1) *If the rule were "All analysts are managers", what would happen?* 45 analysts would all be managers, and there would be 36 managers in total, which is impossible (45 > 36). 2) *How many employees are neither analysts nor managers?* 15.
 **Common mistakes / traps:** Answering 60 - 36 = 24 or 60 - 45 = 15, or letting the 60 mislead you.
@@ -248,7 +248,7 @@
 **Asked at:** commonly asked (no company-specific report found); "some not plus all" items are a known trap (prep-site topic, unverified).
 **What the interviewer is checking:** Not turning "some bags are not cups" into anything about plates.
 **Say this in the interview:** "The bags that are not cups may or may not be plates, since the 'all' statement only covers cups. So I, II and III each fail in some picture. No single conclusion follows."
-**Answer:** **None of I, II, III follows by itself.** (Remark: I and II are the opposite-type pair for bags and plates; at least one of "some bags are not plates" or "some bags are plates" is always true, but both can be true together, so this is not a strict either-or. Many Indian exam keys still mark such a "some" / "some not" pair on the same two groups as "either I or II", so pick that if it is offered; see {{Q17}}.)
+**Answer:** **None of I, II, III follows by itself.** (Remark: I and II are the opposite-type pair for bags and plates; at least one of "some bags are not plates" or "some bags are plates" is always true, but both can be true together, so this is not a strict either-or. Many Indian exam keys still mark such a "some" / "some not" pair on the same two groups as "either I or II", so pick that if it is offered; see Q16.)
 **Step-by-step reasoning:**
 1. Cups are inside plates. The bags that are not cups sit outside the cup circle.
 2. They may be inside the plate circle (then I could be false) or outside it (then II could be false).
@@ -262,7 +262,25 @@
 **Likely follow-ups:** 1) *Does "Some bags are not cups" reverse?* No, a "some not" statement cannot be reversed. 2) *Would "Some plates are not bags" follow?* No (check by drawing).
 **Common mistakes / traps:** Choosing I because "not cups" feels like "not plates". Or marking II/III as true because plates are a big group.
 
-### Q16 ⭐⭐⭐ 🟡 How do you test whether a conclusion follows from two "some" statements, for example "Some analysts are auditors" and "Some auditors are lawyers"?
+### Q16 ⭐⭐⭐ 🟡 When does the "either-or" case apply in a syllogism question, and how do you check it quickly?
+**Asked at:** commonly asked (no company-specific report found); the either-or option appears in statement-conclusion items on Indian prep sites (prep-site claim, unverified).
+**What the interviewer is checking:** Whether you can spot a complementary pair of conclusions and avoid wrongly saying "neither follows".
+**Say this in the interview:** "Either-or applies when neither conclusion follows alone, both are about the same two groups, and between them they cover every case, so one of them must be true. Typical pairs are 'Some' with 'No', and 'All' with 'Some not'."
+**Answer:** **The either-or case applies when (1) neither conclusion follows on its own, (2) both have the same subject and the same predicate, and (3) they are contradictories (one is the exact negation of the other), so exactly one is true in every possible picture.**
+**Step-by-step reasoning:**
+1. First test each conclusion alone. If one definitely follows, you are done; no either-or.
+2. If neither follows, check the pair has the same two groups in the same order.
+3. Check the pair is a contradictory pair: "Some A are B" with "No A is B", or "All A are B" with "Some A are not B".
+4. If yes, answer "either I or II follows". If the pair is "All" with "No" (both can be false) or the groups differ, answer "neither".
+**Fast method (30 seconds):** Ask: "Can both be false?" For a contradictory pair it never happens. Example: Statements "Some A are B; some B are C". I. Some A are C. II. No A is C. Neither is certain, and one of them must be true, so it is either-or. Script check: in all 160 models one of the two holds.
+**Check:** verified by script: "Some A are C or No A are C" holds in all 160 models; "All A are C or No A are C" fails in some (so no either-or there).
+**Explain simply:**
+- Contradictory means "exact opposite": if one is true the other is false, and vice versa.
+- Many exams also treat "Some A are B" with "Some A are not B" as either-or because with A non-empty at least one of them is always true (script-verified); they can both be true, so say which reading your test uses.
+**Likely follow-ups:** 1) *Does either-or apply to "All A are B" and "No A are B"?* No: both are false when A partly overlaps B. 2) *If conclusion I already follows, is it either-or?* No, then I alone is the answer.
+**Common mistakes / traps:** Picking either-or when the two conclusions involve different groups; choosing "neither" when the pair is complementary; forgetting to check each one alone first.
+
+### Q17 ⭐⭐⭐ 🟡 How do you test whether a conclusion follows from two "some" statements, for example "Some analysts are auditors" and "Some auditors are lawyers"?
 **Asked at:** commonly asked (no company-specific report found); statement-and-conclusion syllogisms are reported on prep sites for TCS NQT, Infosys, Wipro and Mu Sigma (prep-site claims, unverified).
 **What the interviewer is checking:** Whether you know that two "some" statements never chain, and that you test by trying to break the conclusion rather than by feel.
 **Say this in the interview:** "Two 'some' statements give no link between the outer groups. Analysts and lawyers can overlap or not, so 'some analysts are lawyers' is only possible, not certain. Only the direct restatements follow."
@@ -282,43 +300,7 @@
 **Likely follow-ups:** 1) *What if the second statement were "All auditors are lawyers"?* Then the analyst auditor is also a lawyer, so "Some analysts are lawyers" follows (script-verified). 2) *Does "Some lawyers are analysts" follow in the original?* No, same reasoning with the letters swapped.
 **Common mistakes / traps:** Reading "some A are B, some B are C" as "so some A are C" (it feels like a chain, but it is not). Also, rejecting the conclusion as "false": it is only *not certain* (possible).
 
-### Q17 ⭐⭐⭐ 🟡 When does the "either-or" case apply in a syllogism question, and how do you check it quickly?
-**Asked at:** commonly asked (no company-specific report found); the either-or option appears in statement-conclusion items on Indian prep sites (prep-site claim, unverified).
-**What the interviewer is checking:** Whether you can spot a complementary pair of conclusions and avoid wrongly saying "neither follows".
-**Say this in the interview:** "Either-or applies when neither conclusion follows alone, both are about the same two groups, and between them they cover every case, so one of them must be true. Typical pairs are 'Some' with 'No', and 'All' with 'Some not'."
-**Answer:** **The either-or case applies when (1) neither conclusion follows on its own, (2) both have the same subject and the same predicate, and (3) they are contradictories (one is the exact negation of the other), so exactly one is true in every possible picture.**
-**Step-by-step reasoning:**
-1. First test each conclusion alone. If one definitely follows, you are done; no either-or.
-2. If neither follows, check the pair has the same two groups in the same order.
-3. Check the pair is a contradictory pair: "Some A are B" with "No A is B", or "All A are B" with "Some A are not B".
-4. If yes, answer "either I or II follows". If the pair is "All" with "No" (both can be false) or the groups differ, answer "neither".
-**Fast method (30 seconds):** Ask: "Can both be false?" For a contradictory pair it never happens. Example: Statements "Some A are B; some B are C". I. Some A are C. II. No A is C. Neither is certain, and one of them must be true, so it is either-or. Script check: in all 160 models one of the two holds.
-**Check:** verified by script: "Some A are C or No A are C" holds in all 160 models; "All A are C or No A are C" fails in some (so no either-or there).
-**Explain simply:**
-- Contradictory means "exact opposite": if one is true the other is false, and vice versa.
-- Many exams also treat "Some A are B" with "Some A are not B" as either-or because with A non-empty at least one of them is always true (script-verified); they can both be true, so say which reading your test uses.
-**Likely follow-ups:** 1) *Does either-or apply to "All A are B" and "No A are B"?* No: both are false when A partly overlaps B. 2) *If conclusion I already follows, is it either-or?* No, then I alone is the answer.
-**Common mistakes / traps:** Picking either-or when the two conclusions involve different groups; choosing "neither" when the pair is complementary; forgetting to check each one alone first.
-
-### Q18 ⭐⭐⭐ 🟡 Rule: "If a record has a missing customer ID, it is flagged. If a record is flagged, it is sent to manual review. A record sent to manual review is not loaded to the warehouse." Record X was loaded to the warehouse. Which of these must be true: I. X has no missing customer ID. II. X was flagged. III. X was sent to manual review?
-**Asked at:** commonly asked (no company-specific report found); chained rules like this mirror data-validation logic and prep-site "conditional chain" items (unverified).
-**What the interviewer is checking:** Can you run a chain backwards using the contrapositive, and avoid concluding things the rules do not force.
-**Say this in the interview:** "Forward the chain is missing ID, flagged, manual review, not loaded. X was loaded, so working backwards X was not reviewed, so not flagged, so no missing ID. Only statement I must be true."
-**Answer:** **Only I: X has no missing customer ID. (II and III are false.)**
-**Step-by-step reasoning:**
-1. Chain: missing ID then flagged; flagged then review; review then not loaded.
-2. X was loaded. "Review then not loaded" has the contrapositive "loaded then not reviewed". So III (sent to review) is false.
-3. "Flagged then review" has the contrapositive "not reviewed then not flagged". So X was not flagged: II is false.
-4. "Missing ID then flagged" has the contrapositive "not flagged then no missing ID". So I is true.
-**Fast method (30 seconds):** Start from the fact and walk the arrows backwards, flipping each into "not B then not A". Everything upstream of the known fact is denied.
-**Check:** verified by script: of the 16 true/false combinations of the four facts, exactly 1 fits the rules with X loaded; in it, missing ID is false, flagged is false, review is false.
-**Explain simply:**
-- Contrapositive: "If P then Q" is equivalent to "If not Q then not P". It is the only safe way to reverse a rule.
-- Denying the end of the chain (loaded means not reviewed) lets you deny every earlier link.
-**Likely follow-ups:** 1) *Record Y was flagged: what follows?* Y was sent to review and not loaded; whether it had a missing ID is unknown (a record could be flagged for another reason). 2) *Record Z has no missing ID: can it be loaded?* Not decided by these rules.
-**Common mistakes / traps:** Adding the converse "no missing ID means it gets loaded" (the rules do not say that); or calling II or III "possibly true" (once X is loaded they are definitely false).
-
-### Q19 ⭐⭐⭐ 🟡 Statement: "A claim is paid only if the policy is active." Which of these is equivalent? (a) If the policy is active, the claim is paid. (b) If the claim is paid, the policy is active. (c) If the policy is not active, the claim is paid. (d) The claim is paid if and only if the policy is active.
+### Q18 ⭐⭐⭐ 🟡 Statement: "A claim is paid only if the policy is active." Which of these is equivalent? (a) If the policy is active, the claim is paid. (b) If the claim is paid, the policy is active. (c) If the policy is not active, the claim is paid. (d) The claim is paid if and only if the policy is active.
 **Asked at:** commonly asked (no company-specific report found); "only if" wording is a standard trap in prep-site deductive sections (unverified).
 **What the interviewer is checking:** Whether you put the arrow the right way round for "only if".
 **Say this in the interview:** "'A only if B' means A needs B. A claim being paid requires an active policy, so: if paid, then active. That is option (b)."
@@ -337,7 +319,7 @@
 **Likely follow-ups:** 1) *Policy active, claim not paid: does this break the rule?* No. 2) *Policy inactive: what follows?* The claim is not paid (contrapositive of (b)).
 **Common mistakes / traps:** Reading "only if" as "if" and picking (a); picking (d) because "only if" sounds like "exactly when".
 
-### Q20 ⭐⭐⭐ 🟡 Rule: "Unless the manager approves, the refund is not processed." The refund was processed. Which of these must be true: I. The manager approved. II. Every request the manager approves is processed. III. The customer was eligible for the refund?
+### Q19 ⭐⭐⭐ 🟡 Rule: "Unless the manager approves, the refund is not processed." The refund was processed. Which of these must be true: I. The manager approved. II. Every request the manager approves is processed. III. The customer was eligible for the refund?
 **Asked at:** commonly asked (no company-specific report found); "unless" wording is a standard conditional trap on prep sites (unverified).
 **What the interviewer is checking:** Translating "unless" correctly and not over-reading the rule.
 **Say this in the interview:** "'Unless the manager approves, no refund' means: if not approved, then not processed. Contrapositive: if processed, then approved. So I is certain. II is the reverse and III is never mentioned."
@@ -355,6 +337,24 @@
 - Do not add facts the rule does not contain (eligibility).
 **Likely follow-ups:** 1) *Manager did not approve: was it processed?* No. 2) *Manager approved: was it processed?* Unknown.
 **Common mistakes / traps:** Treating "unless" as "if and only if" and ticking II; assuming a processed refund must have been eligible.
+
+### Q20 ⭐⭐⭐ 🟡 Rule: "If a record has a missing customer ID, it is flagged. If a record is flagged, it is sent to manual review. A record sent to manual review is not loaded to the warehouse." Record X was loaded to the warehouse. Which of these must be true: I. X has no missing customer ID. II. X was flagged. III. X was sent to manual review?
+**Asked at:** commonly asked (no company-specific report found); chained rules like this mirror data-validation logic and prep-site "conditional chain" items (unverified).
+**What the interviewer is checking:** Can you run a chain backwards using the contrapositive, and avoid concluding things the rules do not force.
+**Say this in the interview:** "Forward the chain is missing ID, flagged, manual review, not loaded. X was loaded, so working backwards X was not reviewed, so not flagged, so no missing ID. Only statement I must be true."
+**Answer:** **Only I: X has no missing customer ID. (II and III are false.)**
+**Step-by-step reasoning:**
+1. Chain: missing ID then flagged; flagged then review; review then not loaded.
+2. X was loaded. "Review then not loaded" has the contrapositive "loaded then not reviewed". So III (sent to review) is false.
+3. "Flagged then review" has the contrapositive "not reviewed then not flagged". So X was not flagged: II is false.
+4. "Missing ID then flagged" has the contrapositive "not flagged then no missing ID". So I is true.
+**Fast method (30 seconds):** Start from the fact and walk the arrows backwards, flipping each into "not B then not A". Everything upstream of the known fact is denied.
+**Check:** verified by script: of the 16 true/false combinations of the four facts, exactly 1 fits the rules with X loaded; in it, missing ID is false, flagged is false, review is false.
+**Explain simply:**
+- Contrapositive: "If P then Q" is equivalent to "If not Q then not P". It is the only safe way to reverse a rule.
+- Denying the end of the chain (loaded means not reviewed) lets you deny every earlier link.
+**Likely follow-ups:** 1) *Record Y was flagged: what follows?* Y was sent to review and not loaded; whether it had a missing ID is unknown (a record could be flagged for another reason). 2) *Record Z has no missing ID: can it be loaded?* Not decided by these rules.
+**Common mistakes / traps:** Adding the converse "no missing ID means it gets loaded" (the rules do not say that); or calling II or III "possibly true" (once X is loaded they are definitely false).
 
 ### Q21 ⭐⭐⭐ 🟡 Rule: "A bonus is paid only if the employee has rating 4 or 5 and zero warnings." How many employees in the table below violate the rule?
 
@@ -399,7 +399,7 @@
 | E7 | 4 | 0 | 2 | Yes |
 | E8 | 3 | 2 | 1 | No |
 
-**Asked at:** commonly asked (no company-specific report found); same family as the "only if" table item {{Q21}} (unverified).
+**Asked at:** commonly asked (no company-specific report found); same family as the "only if" table item Q21 (unverified).
 **What the interviewer is checking:** That you test the rule exactly where its "if" part is satisfied and the "then" part fails.
 **Say this in the interview:** "A violation needs tenure over 2, rating at least 4, and no bonus. Only E6 fits: 3 years, rating 5, bonus not paid."
 **Answer:** **E6 is the only violation.**
@@ -434,43 +434,7 @@
 **Likely follow-ups:** 1) *Sana is certified: did she sign off?* Unknown. 2) *Nobody signed off: is the statement false?* No, it is still true (nothing broke it).
 **Common mistakes / traps:** Reversing it into "all certified analysts sign off" and ticking II; forgetting III follows by contrapositive.
 
-### Q24 ⭐⭐ 🟢 Statements: All rows are columns. All tables are columns. Conclusions: I. All rows are tables. II. Some rows are tables. III. Some columns are rows. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
-**Asked at:** commonly asked (no company-specific report found); the "two All statements share the predicate" pattern is a standard syllogism trap on prep sites (unverified).
-**What the interviewer is checking:** Spotting that two groups both inside a third group have no forced link to each other.
-**Say this in the interview:** "Rows and tables both sit inside columns, but they may or may not overlap. So I and II are only possible. III follows because rows are a non-empty part of columns."
-**Answer:** **Only III follows.**
-**Step-by-step reasoning:**
-1. Convention: "some" means at least one; all named groups are non-empty.
-2. Draw a big circle for Columns. Draw Rows inside it and Tables inside it. Nothing says how Rows and Tables relate.
-3. I (all rows are tables): can fail when Rows and Tables are separate circles. Does not follow.
-4. II (some rows are tables): can fail in the same picture. Does not follow.
-5. III (some columns are rows): rows are non-empty and all are columns, so at least one column is a row. Follows.
-**Fast method (30 seconds):** "All A are B" and "All C are B" (middle term is the *predicate* of both): no link between A and C. Only the reversed statements ("Some B are A", "Some B are C") are safe.
-**Check:** verified by script over Venn-region models (20 models fit): I and II are true in some, false in others; III is true in all 20.
-**Explain simply:**
-- Undistributed middle: the shared group (columns) is not fully covered by either statement, so it cannot connect the others.
-- "Some columns are rows" is the safe reverse of "All rows are columns", valid because rows are assumed non-empty.
-**Likely follow-ups:** 1) *Does "Some tables are columns" follow?* Yes, same reason as III. 2) *Does "No rows are tables" follow?* No, equally uncertain (possible).
-**Common mistakes / traps:** Thinking "both are columns, so rows are tables"; ticking II because it "looks mild".
-
-### Q25 ⭐⭐ 🟢 Does "All A are B" logically imply "Some A are B"? Explain why the answer depends on whether the group A may be empty, and what convention reasoning tests usually assume.
-**Asked at:** commonly asked (no company-specific report found); the empty-group convention matters in reasoning-test instructions (unverified).
-**What the interviewer is checking:** Whether you know the hidden assumption behind "All implies Some".
-**Say this in the interview:** "In modern logic 'All A are B' is true even if A is empty, so it does not imply 'Some A are B'. Reasoning tests assume every named group has members, so under that convention it does. Check the test's instructions."
-**Answer:** **Not necessarily. It implies "Some A are B" only if A is assumed non-empty. Reasoning tests normally state or assume that, so there the answer is yes.**
-**Step-by-step reasoning:**
-1. "All A are B" says: no A lies outside B.
-2. If A has no members, that is true automatically (nothing can lie outside B). Yet "Some A are B" needs at least one A, so it is false.
-3. So with empty groups allowed, "All" does not imply "Some". With non-empty groups assumed, it does.
-4. Real-world example: "All employees with more than 10 warnings are on a watch list" can be true in a firm where nobody has more than 10 warnings; it does not mean such an employee exists.
-**Explain simply:**
-- Vacuous truth: a rule about "all X" is automatically true when there is no X.
-- Existential import: the assumption that named groups have at least one member. Most aptitude tests use it; formal logic software often does not.
-**Check:** verified by script: over all models of two groups with empty groups allowed (8 models fit "All A are B"), "Some A are B" is false in some; over models with both groups non-empty (4 models), it is true in all.
-**Likely follow-ups:** 1) *Does "No A is B" imply "Some A are not B"?* Same story: yes if A is non-empty. 2) *What should you do if the test does not say?* Ask or follow the stated convention; in the usual aptitude format assume non-empty.
-**Common mistakes / traps:** Saying "yes always" without the convention, or "never" without noting that tests assume non-empty groups.
-
-### Q26 ⭐⭐ 🟢 What is the correct negation of each of the four statement forms: "All A are B", "No A is B", "Some A are B" and "Some A are not B"?
+### Q24 ⭐⭐ 🟢 What is the correct negation of each of the four statement forms: "All A are B", "No A is B", "Some A are B" and "Some A are not B"?
 **Asked at:** commonly asked (no company-specific report found); negation of quantified statements is core to deductive prep and to SQL filter logic (unverified).
 **What the interviewer is checking:** Whether you separate a true negation from a mere opposite.
 **Say this in the interview:** "The negation flips truth in every case. All A are B negates to Some A are not B; No A is B negates to Some A are B; and the other two are the reverse."
@@ -493,9 +457,9 @@
 - Negating "all" gives "some not": one counter-example kills a universal claim.
 - Data link: a filter "NOT (all rows pass)" means at least one row fails.
 **Likely follow-ups:** 1) *Negate "Some invoices are paid".* No invoice is paid. 2) *Negate "All invoices are valid".* Some invoice is not valid.
-**Common mistakes / traps:** Choosing "No A is B" as the negation of "All A are B" (the classic wrong option in {{Q9}} style questions).
+**Common mistakes / traps:** Choosing "No A is B" as the negation of "All A are B" (the classic wrong option in Q3 style questions).
 
-### Q27 ⭐⭐ 🟢 How do you translate "A if B", "A only if B", "A if and only if B" and "A unless B" into if-then form?
+### Q25 ⭐⭐ 🟢 How do you translate "A if B", "A only if B", "A if and only if B" and "A unless B" into if-then form?
 **Asked at:** commonly asked (no company-specific report found); translating if/only if/unless is a standard prep item (unverified).
 **What the interviewer is checking:** Writing the arrow in the right direction for each wording.
 **Say this in the interview:** "'A if B' is B then A. 'A only if B' is A then B. 'A if and only if B' is both directions. 'A unless B' is: if not B, then A."
@@ -517,58 +481,46 @@
 **Explain simply:**
 - Sufficient: enough by itself. Necessary: required but maybe not enough.
 - "Unless" is usually read as one-way (only the exception is guaranteed to allow it); some writers mean "if and only if", so look at context.
-**Likely follow-ups:** 1) *"Refund is not processed unless manager approves"?* Processed then approved ({{Q20}}). 2) *Is "A if B" the same as "A only if B"?* No, they are converses.
+**Likely follow-ups:** 1) *"Refund is not processed unless manager approves"?* Processed then approved (Q19). 2) *Is "A if B" the same as "A only if B"?* No, they are converses.
 **Common mistakes / traps:** Treating "only if" like "if"; treating "unless" as "if" without the "not".
 
-### Q28 ⭐⭐ 🟢 Which of the four statement forms can be converted simply ("All", "No", "Some", "Some not"), and which cannot? Give one example where the reversed statement is wrong.
-**Asked at:** commonly asked (no company-specific report found); conversion is core syllogism theory on prep sites (unverified).
-**What the interviewer is checking:** Whether you know which reversals are safe.
-**Say this in the interview:** "'No' and 'Some' reverse safely. 'All' and 'Some not' do not. All A are B does not give All B are A."
-**Answer:**
-| Form | Reverse safe? |
-|---|---|
-| All A are B | **No** (only "Some B are A" follows, if A is non-empty) |
-| No A is B | **Yes** (No B is A) |
-| Some A are B | **Yes** (Some B are A) |
-| Some A are not B | **No** |
-
-**Worked example of a wrong reversal:** Analysts = {Ann, Bob}, managers = {Ann}. "Some analysts are not managers" is true (Bob). Reversed, "Some managers are not analysts" is false (the only manager is an analyst). Likewise "All managers are analysts" is true but "All analysts are managers" is false.
-**Check:** verified by script over Venn models with non-empty groups: reversing "No" and "Some" never fails; reversing "All" or "Some not" fails in some models; "All A are B" always gives "Some B are A".
-**Explain simply:**
-- "Some" and "No" are symmetric: overlap or no overlap between A and B is the same fact from either side.
-- "All" and "Some not" are one-way: they describe A relative to B only.
-**Likely follow-ups:** 1) *Reverse "All dogs are animals".* Some animals are dogs (safe), not "All animals are dogs". 2) *Reverse "No A is B".* No B is A.
-**Common mistakes / traps:** Reversing "All A are B" into "All B are A"; assuming "Some not" is symmetric.
-
-### Q29 ⭐⭐ 🟢 You get a set of 4 statements and 5 conclusions in a syllogism question and about 90 seconds. What is a time-efficient step-by-step method, and when should you skip?
-**Asked at:** commonly asked (no company-specific report found); prep sites report about 2 syllogisms in a 20-question, 25-minute TCS NQT reasoning section (prep-site claim, unverified); timings below are our suggestion, not a research finding.
-**What the interviewer is checking:** Structured, calm method under time pressure, and judgement about when to move on.
-**Say this in the interview:** "I draw one combined diagram, then test each conclusion by asking whether I can make it false. About 14 seconds each. If the diagram needs more than three groups and I am stuck, I guess and move on."
-**Answer:** **Our suggested 90-second routine: 20 seconds to build the diagram, about 14 seconds per conclusion, and a skip rule for tangled sets.**
+### Q26 ⭐⭐ 🟢 Statements: All rows are columns. All tables are columns. Conclusions: I. All rows are tables. II. Some rows are tables. III. Some columns are rows. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
+**Asked at:** commonly asked (no company-specific report found); the "two All statements share the predicate" pattern is a standard syllogism trap on prep sites (unverified).
+**What the interviewer is checking:** Spotting that two groups both inside a third group have no forced link to each other.
+**Say this in the interview:** "Rows and tables both sit inside columns, but they may or may not overlap. So I and II are only possible. III follows because rows are a non-empty part of columns."
+**Answer:** **Only III follows.**
 **Step-by-step reasoning:**
-1. Read all statements; note the convention (some = at least one; groups non-empty).
-2. Combine statements with the quick rules (below) and draw the *most spread-out* picture, where nothing overlaps unless forced.
-3. For each conclusion, ask "Is it true in every picture?" Try to break it by moving circles apart or together.
-4. Tick conclusions that survive; mark the rest.
-5. Check the either-or case for any untouched pair of conclusions about the same two groups ({{Q17}}).
-6. Pick the option that matches the ticked set.
-**Fast method (quick rules, each verified by script):**
-- All A are B + All B are C gives All A are C.
-- Some A are B + All B are C gives Some A are C.
-- All A are B + No B is C gives No A is C.
-- Some A are B + No B is C gives Some A are not C.
-- No A is B + All B are C gives Some C are not A.
-- Two "some", two "no", or "All A are B + All C are B" give no link.
-**Worked example:** All A are B; Some B are C; All C are D; No D is E. Script-checked: "Some B are D", "No C is E", "Some B are not E" and "Some D are not E" follow; "Some A are C" and "All A are D" do not.
-**When to skip (our suggestion):** More than three groups with several "some" statements, or you are past 30 seconds on one conclusion. Guess and return if time remains. If there is negative marking, weigh the guess first.
-**Check:** the rules and the worked example were verified by script over Venn-region models; the timings are a rule of thumb.
+1. Convention: "some" means at least one; all named groups are non-empty.
+2. Draw a big circle for Columns. Draw Rows inside it and Tables inside it. Nothing says how Rows and Tables relate.
+3. I (all rows are tables): can fail when Rows and Tables are separate circles. Does not follow.
+4. II (some rows are tables): can fail in the same picture. Does not follow.
+5. III (some columns are rows): rows are non-empty and all are columns, so at least one column is a row. Follows.
+**Fast method (30 seconds):** "All A are B" and "All C are B" (middle term is the *predicate* of both): no link between A and C. Only the reversed statements ("Some B are A", "Some B are C") are safe.
+**Check:** verified by script over Venn-region models (20 models fit): I and II are true in some, false in others; III is true in all 20.
 **Explain simply:**
-- Drawing the loosest picture forces you to see what is *not* guaranteed.
-- A conclusion is certain only if no valid picture breaks it.
-**Likely follow-ups:** 1) *Which conclusion do you test first?* The one that uses the fewest groups. 2) *What if two conclusions are complementary?* Check either-or.
-**Common mistakes / traps:** Drawing one picture and accepting every conclusion true in it; spending 60 seconds on one conclusion; forgetting the either-or check.
+- Undistributed middle: the shared group (columns) is not fully covered by either statement, so it cannot connect the others.
+- "Some columns are rows" is the safe reverse of "All rows are columns", valid because rows are assumed non-empty.
+**Likely follow-ups:** 1) *Does "Some tables are columns" follow?* Yes, same reason as III. 2) *Does "No rows are tables" follow?* No, equally uncertain (possible).
+**Common mistakes / traps:** Thinking "both are columns, so rows are tables"; ticking II because it "looks mild".
 
-### Q30 ⭐⭐ 🟢 What is the negation of "If a ticket is closed, the customer has confirmed"? (a) If a ticket is not closed, the customer has not confirmed. (b) A ticket is closed and the customer has not confirmed. (c) If the customer has confirmed, the ticket is closed. (d) A ticket is not closed and the customer has confirmed.
+### Q27 ⭐⭐ 🟢 Does "All A are B" logically imply "Some A are B"? Explain why the answer depends on whether the group A may be empty, and what convention reasoning tests usually assume.
+**Asked at:** commonly asked (no company-specific report found); the empty-group convention matters in reasoning-test instructions (unverified).
+**What the interviewer is checking:** Whether you know the hidden assumption behind "All implies Some".
+**Say this in the interview:** "In modern logic 'All A are B' is true even if A is empty, so it does not imply 'Some A are B'. Reasoning tests assume every named group has members, so under that convention it does. Check the test's instructions."
+**Answer:** **Not necessarily. It implies "Some A are B" only if A is assumed non-empty. Reasoning tests normally state or assume that, so there the answer is yes.**
+**Step-by-step reasoning:**
+1. "All A are B" says: no A lies outside B.
+2. If A has no members, that is true automatically (nothing can lie outside B). Yet "Some A are B" needs at least one A, so it is false.
+3. So with empty groups allowed, "All" does not imply "Some". With non-empty groups assumed, it does.
+4. Real-world example: "All employees with more than 10 warnings are on a watch list" can be true in a firm where nobody has more than 10 warnings; it does not mean such an employee exists.
+**Explain simply:**
+- Vacuous truth: a rule about "all X" is automatically true when there is no X.
+- Existential import: the assumption that named groups have at least one member. Most aptitude tests use it; formal logic software often does not.
+**Check:** verified by script: over all models of two groups with empty groups allowed (8 models fit "All A are B"), "Some A are B" is false in some; over models with both groups non-empty (4 models), it is true in all.
+**Likely follow-ups:** 1) *Does "No A is B" imply "Some A are not B"?* Same story: yes if A is non-empty. 2) *What should you do if the test does not say?* Ask or follow the stated convention; in the usual aptitude format assume non-empty.
+**Common mistakes / traps:** Saying "yes always" without the convention, or "never" without noting that tests assume non-empty groups.
+
+### Q28 ⭐⭐ 🟢 What is the negation of "If a ticket is closed, the customer has confirmed"? (a) If a ticket is not closed, the customer has not confirmed. (b) A ticket is closed and the customer has not confirmed. (c) If the customer has confirmed, the ticket is closed. (d) A ticket is not closed and the customer has confirmed.
 **Asked at:** commonly asked (no company-specific report found); negating an if-then is a standard trap on prep sites (unverified).
 **What the interviewer is checking:** Knowing that the negation of a rule is a counter-example, not another rule.
 **Say this in the interview:** "A rule 'if P then Q' is broken only when P is true and Q is false. So the negation is: the ticket is closed and the customer has not confirmed. That is (b)."
@@ -587,7 +539,35 @@
 **Likely follow-ups:** 1) *Negate "If an order ships, an invoice is sent".* An order ships and no invoice is sent. 2) *Is the inverse of the rule equivalent to its converse?* Yes (both are the same rule logically), but neither is equivalent to the original.
 **Common mistakes / traps:** Choosing (a) the inverse because it "sounds opposite"; writing a new if-then as the negation.
 
-### Q31 ⭐⭐ 🟢 "Our five top-selling reps all attend the 8 a.m. huddle, so the huddle makes people top sellers." Which fallacy is this? (a) affirming the consequent (b) false cause (confusing correlation with causation) (c) circular reasoning (d) false dilemma
+### Q29 ⭐⭐ 🟢 You get a set of 4 statements and 5 conclusions in a syllogism question and about 90 seconds. What is a time-efficient step-by-step method, and when should you skip?
+**Asked at:** commonly asked (no company-specific report found); prep sites report about 2 syllogisms in a 20-question, 25-minute TCS NQT reasoning section (prep-site claim, unverified); timings below are our suggestion, not a research finding.
+**What the interviewer is checking:** Structured, calm method under time pressure, and judgement about when to move on.
+**Say this in the interview:** "I draw one combined diagram, then test each conclusion by asking whether I can make it false. About 14 seconds each. If the diagram needs more than three groups and I am stuck, I guess and move on."
+**Answer:** **Our suggested 90-second routine: 20 seconds to build the diagram, about 14 seconds per conclusion, and a skip rule for tangled sets.**
+**Step-by-step reasoning:**
+1. Read all statements; note the convention (some = at least one; groups non-empty).
+2. Combine statements with the quick rules (below) and draw the *most spread-out* picture, where nothing overlaps unless forced.
+3. For each conclusion, ask "Is it true in every picture?" Try to break it by moving circles apart or together.
+4. Tick conclusions that survive; mark the rest.
+5. Check the either-or case for any untouched pair of conclusions about the same two groups (Q16).
+6. Pick the option that matches the ticked set.
+**Fast method (quick rules, each verified by script):**
+- All A are B + All B are C gives All A are C.
+- Some A are B + All B are C gives Some A are C.
+- All A are B + No B is C gives No A is C.
+- Some A are B + No B is C gives Some A are not C.
+- No A is B + All B are C gives Some C are not A.
+- Two "some", two "no", or "All A are B + All C are B" give no link.
+**Worked example:** All A are B; Some B are C; All C are D; No D is E. Script-checked: "Some B are D", "No C is E", "Some B are not E" and "Some D are not E" follow; "Some A are C" and "All A are D" do not.
+**When to skip (our suggestion):** More than three groups with several "some" statements, or you are past 30 seconds on one conclusion. Guess and return if time remains. If there is negative marking, weigh the guess first.
+**Check:** the rules and the worked example were verified by script over Venn-region models; the timings are a rule of thumb.
+**Explain simply:**
+- Drawing the loosest picture forces you to see what is *not* guaranteed.
+- A conclusion is certain only if no valid picture breaks it.
+**Likely follow-ups:** 1) *Which conclusion do you test first?* The one that uses the fewest groups. 2) *What if two conclusions are complementary?* Check either-or.
+**Common mistakes / traps:** Drawing one picture and accepting every conclusion true in it; spending 60 seconds on one conclusion; forgetting the either-or check.
+
+### Q30 ⭐⭐ 🟢 "Our five top-selling reps all attend the 8 a.m. huddle, so the huddle makes people top sellers." Which fallacy is this? (a) affirming the consequent (b) false cause (confusing correlation with causation) (c) circular reasoning (d) false dilemma
 **Asked at:** commonly asked (no company-specific report found); named fallacies appear in prep-site deductive-reasoning topic lists (unverified).
 **What the interviewer is checking:** Whether you separate "two things go together" from "one causes the other", the core habit of a good analyst.
 **Say this in the interview:** "Five top sellers attending is a correlation. It does not show the huddle caused their sales; keen people may simply be the ones who attend. That is false cause. Answer (b)."
@@ -605,7 +585,7 @@
 **Likely follow-ups:** 1) *What data would help?* Compare sales of similar reps who attend and who do not, before and after they start attending. 2) *Could the huddle still help?* Yes; the argument is not proved, not disproved.
 **Common mistakes / traps:** Picking (a) because the sentence sounds like "top sellers, so huddle" (reversed logic). The tempting label is right only for if-then rules; here the error is about cause.
 
-### Q32 ⭐⭐ 🟢 "If an employee is a data analyst, she knows Excel. Kavya knows Excel, so Kavya is a data analyst." What is the error, and is the conclusion valid?
+### Q31 ⭐⭐ 🟢 "If an employee is a data analyst, she knows Excel. Kavya knows Excel, so Kavya is a data analyst." What is the error, and is the conclusion valid?
 **Asked at:** commonly asked (no company-specific report found); the converse trap is named in conditional-reasoning prep pages (unverified).
 **What the interviewer is checking:** Whether you can spot a reversed if-then rule.
 **Say this in the interview:** "The rule runs analyst to Excel, not Excel to analyst. Knowing Excel is the result, and many non-analysts know it. This is affirming the consequent, so the conclusion is not valid."
@@ -623,6 +603,26 @@
 - "Invalid" means the conclusion is not forced by the premises; it does not mean the conclusion is false.
 **Likely follow-ups:** 1) *What can we conclude if Kavya does not know Excel?* She is not a data analyst (contrapositive, valid). 2) *What if the rule said "if and only if"?* Then the reverse would hold too.
 **Common mistakes / traps:** Saying "the conclusion is false". It is unproven, not disproved.
+
+### Q32 ⭐⭐ 🟢 Which of the four statement forms can be converted simply ("All", "No", "Some", "Some not"), and which cannot? Give one example where the reversed statement is wrong.
+**Asked at:** commonly asked (no company-specific report found); conversion is core syllogism theory on prep sites (unverified).
+**What the interviewer is checking:** Whether you know which reversals are safe.
+**Say this in the interview:** "'No' and 'Some' reverse safely. 'All' and 'Some not' do not. All A are B does not give All B are A."
+**Answer:**
+| Form | Reverse safe? |
+|---|---|
+| All A are B | **No** (only "Some B are A" follows, if A is non-empty) |
+| No A is B | **Yes** (No B is A) |
+| Some A are B | **Yes** (Some B are A) |
+| Some A are not B | **No** |
+
+**Worked example of a wrong reversal:** Analysts = {Ann, Bob}, managers = {Ann}. "Some analysts are not managers" is true (Bob). Reversed, "Some managers are not analysts" is false (the only manager is an analyst). Likewise "All managers are analysts" is true but "All analysts are managers" is false.
+**Check:** verified by script over Venn models with non-empty groups: reversing "No" and "Some" never fails; reversing "All" or "Some not" fails in some models; "All A are B" always gives "Some B are A".
+**Explain simply:**
+- "Some" and "No" are symmetric: overlap or no overlap between A and B is the same fact from either side.
+- "All" and "Some not" are one-way: they describe A relative to B only.
+**Likely follow-ups:** 1) *Reverse "All dogs are animals".* Some animals are dogs (safe), not "All animals are dogs". 2) *Reverse "No A is B".* No B is A.
+**Common mistakes / traps:** Reversing "All A are B" into "All B are A"; assuming "Some not" is symmetric.
 
 ### Q33 ⭐⭐ 🟢 "Do not trust the churn analysis; its author was reprimanded last year." Which fallacy is this? (a) ad hominem (b) straw man (c) circular reasoning (d) hasty generalisation
 **Asked at:** commonly asked (no company-specific report found); named fallacies appear in prep-site lists (unverified).
@@ -678,24 +678,22 @@
 **Likely follow-ups:** 1) *What counts as independent evidence?* On-time delivery rate from past orders, customer references. 2) *Is a vendor's self-report useless?* It is a claim to verify, not proof.
 **Common mistakes / traps:** Choosing (c) appeal to ignorance ("no one proved it unreliable"); that is not what the sentence says.
 
-### Q36 ⭐⭐ 🟡 Statements: All leads are seniors. Some agents are not seniors. Conclusions: I. Some agents are not leads. II. No agents are leads. III. Some seniors are not agents. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
-**Asked at:** commonly asked (no company-specific report found); syllogisms appear in prep-site lists for TCS, Infosys, Wipro and Mu Sigma (unverified).
-**What the interviewer is checking:** Whether you can derive only what is forced, no more.
-**Say this in the interview:** "Some agents are outside seniors, and every lead is inside seniors, so those agents are outside leads. Only conclusion I follows."
-**Answer:** **Only I follows.**
+### Q36 ⭐⭐ 🟡 Statements: All juniors are analysts. Some analysts are interns. Conclusions: I. Some juniors are interns. II. Some analysts are not juniors. III. Some interns are analysts. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
+**Asked at:** commonly asked (no company-specific report found); syllogisms appear in prep-site lists for TCS, Infosys and Wipro (unverified).
+**What the interviewer is checking:** Telling a simple reversal of "some" (valid) from a link through a shared group (invalid).
+**Say this in the interview:** "Some analysts are interns, which reverses to some interns are analysts: III. The interns might not be the juniors, and the analysts might all be juniors, so I and II are not forced."
+**Answer:** **Only III follows.**
 **Step-by-step reasoning:**
-1. Draw a big circle for seniors; draw leads fully inside it.
-2. Some agents are not seniors: those agents sit outside the senior circle.
-3. Leads are all inside seniors, so those outside agents cannot be leads. So some agents are not leads: I follows.
-4. II says no agent is a lead. The statements do not exclude other agents who are also seniors and leads. Counter-model: one agent who is a lead plus one agent who is not a senior; both statements hold, II fails.
-5. III says some seniors are not agents. A model where every senior is also an agent satisfies both statements, so III is not forced.
-**Fast method (30 seconds):** "All A are B" plus "some C are not B" gives "some C are not A" (what is outside the bigger group is outside the smaller group). Then test each remaining conclusion with one counter-model.
-**Check:** Verified by script: all 24 possible region-occupancy models (every group non-empty) were enumerated. I true in 24 of 24; II true in 8 of 24; III true in 20 of 24.
+1. "Some analysts are interns" means at least one person is in both groups, so "some interns are analysts" follows: III. ("Some" statements can be turned around.)
+2. I: juniors sit inside analysts, but the analyst-interns may be outside the juniors. Not forced.
+3. II: all analysts could be juniors (the juniors circle could fill the analysts circle). Not forced.
+**Fast method (30 seconds):** Reverse the "some" statement first; those are the safe conclusions. For the rest ask "can I draw it so it fails?"
+**Check:** Verified by script over 40 valid models: I true in 32, II true in 32, III true in 40.
 **Explain simply:**
-- "Follows" means true in every possible picture that fits the statements.
-- One picture where the conclusion fails is enough to reject it.
-**Likely follow-ups:** 1) *If the second statement were "Some agents are seniors", what follows?* Nothing about leads; leads could be none of those agents. 2) *What is "some not" in plain words?* At least one is outside.
-**Common mistakes / traps:** Accepting III or II because they "sound" compatible; possible is not the same as forced.
+- "All juniors are analysts" says juniors are a part of analysts, not that they are all of them.
+- A "some" link between analysts and interns says nothing about the juniors part.
+**Likely follow-ups:** 1) *Would "Some juniors are not interns" follow?* No; all juniors could be interns. 2) *If the second statement were "All analysts are interns", what follows?* All juniors are interns.
+**Common mistakes / traps:** Accepting I by chaining juniors to analysts to interns; the "some" breaks the chain.
 
 ### Q37 ⭐⭐ 🟡 Statements: All vendors are suppliers. Some suppliers are partners. No partners are buyers. Conclusions: I. Some vendors are partners. II. Some suppliers are not buyers. III. No vendors are buyers. IV. Some suppliers are vendors. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
 **Asked at:** commonly asked (no company-specific report found); multi-statement syllogisms appear in prep-site lists (unverified).
@@ -715,42 +713,26 @@
 **Likely follow-ups:** 1) *If vendors could be empty, does IV still follow?* No; it would then fail. 2) *Would "Some partners are vendors" follow?* No.
 **Common mistakes / traps:** Accepting I because vendors and partners are both "inside suppliers"; sharing a big group does not make two small groups overlap.
 
-### Q38 ⭐⭐ 🟡 Statements: No kit is a tool. No tool is a box. Conclusions: I. No kit is a box. II. Some kits are boxes. Which is correct: (a) only I follows, (b) only II follows, (c) either I or II follows, (d) neither follows and there is no either-or? (Treat "some" as "at least one" and assume every named group has at least one member.)
-**Asked at:** commonly asked (no company-specific report found); "either-or" syllogism items are a standard prep-site pattern (unverified).
-**What the interviewer is checking:** Whether you recognise two negative premises give nothing, and that two opposite conclusions together cover everything.
-**Say this in the interview:** "Two negative premises force nothing about kits and boxes. But 'no kit is a box' and 'some kits are boxes' are exact opposites, so one of them must be true. Answer (c)."
-**Answer:** **(c) either I or II follows.**
+### Q38 ⭐⭐ 🟡 Statements: All leads are seniors. Some agents are not seniors. Conclusions: I. Some agents are not leads. II. No agents are leads. III. Some seniors are not agents. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
+**Asked at:** commonly asked (no company-specific report found); syllogisms appear in prep-site lists for TCS, Infosys, Wipro and Mu Sigma (unverified).
+**What the interviewer is checking:** Whether you can derive only what is forced, no more.
+**Say this in the interview:** "Some agents are outside seniors, and every lead is inside seniors, so those agents are outside leads. Only conclusion I follows."
+**Answer:** **Only I follows.**
 **Step-by-step reasoning:**
-1. Draw three separate-looking circles: kits do not meet tools, tools do not meet boxes.
-2. Kits and boxes may overlap or may not; both pictures obey the statements. So neither I nor II is forced.
-3. I ("No kit is a box") and II ("Some kits are boxes") are contradictories: exactly one is true in any picture.
-4. So at least one of them always holds, which is the "either-or" case.
-**Fast method (30 seconds):** Both premises negative means no definite conclusion. If the two conclusions are "No A is B" and "Some A is B", pick "either-or" (when the statements leave the pair undecided).
-**Check:** Verified by script over 10 valid models: I true in 2, II true in 8, and I or II true in all 10. Neither alone is always true.
+1. Draw a big circle for seniors; draw leads fully inside it.
+2. Some agents are not seniors: those agents sit outside the senior circle.
+3. Leads are all inside seniors, so those outside agents cannot be leads. So some agents are not leads: I follows.
+4. II says no agent is a lead. The statements do not exclude other agents who are also seniors and leads. Counter-model: one agent who is a lead plus one agent who is not a senior; both statements hold, II fails.
+5. III says some seniors are not agents. A model where every senior is also an agent satisfies both statements, so III is not forced.
+**Fast method (30 seconds):** "All A are B" plus "some C are not B" gives "some C are not A" (what is outside the bigger group is outside the smaller group). Then test each remaining conclusion with one counter-model.
+**Check:** Verified by script: all 24 possible region-occupancy models (every group non-empty) were enumerated. I true in 24 of 24; II true in 8 of 24; III true in 20 of 24.
 **Explain simply:**
-- "Either-or" is correct only when the two conclusions are contradictories (one must be true) and neither is forced alone.
-- A contradictory pair covers all cases: "none" versus "at least one".
-**Likely follow-ups:** 1) *Would it still be either-or if the conclusions were "No kit is a box" and "All kits are boxes"?* No; both could be false (some kits are boxes and some are not). 2) *What if the first statement were "All kits are tools"?* Then I follows (kits inside tools, tools outside boxes).
-**Common mistakes / traps:** Choosing (a) because "no, no" feels like it chains; two negatives prove nothing.
+- "Follows" means true in every possible picture that fits the statements.
+- One picture where the conclusion fails is enough to reject it.
+**Likely follow-ups:** 1) *If the second statement were "Some agents are seniors", what follows?* Nothing about leads; leads could be none of those agents. 2) *What is "some not" in plain words?* At least one is outside.
+**Common mistakes / traps:** Accepting III or II because they "sound" compatible; possible is not the same as forced.
 
-### Q39 ⭐⭐ 🟡 Statements: All juniors are analysts. Some analysts are interns. Conclusions: I. Some juniors are interns. II. Some analysts are not juniors. III. Some interns are analysts. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
-**Asked at:** commonly asked (no company-specific report found); syllogisms appear in prep-site lists for TCS, Infosys and Wipro (unverified).
-**What the interviewer is checking:** Telling a simple reversal of "some" (valid) from a link through a shared group (invalid).
-**Say this in the interview:** "Some analysts are interns, which reverses to some interns are analysts: III. The interns might not be the juniors, and the analysts might all be juniors, so I and II are not forced."
-**Answer:** **Only III follows.**
-**Step-by-step reasoning:**
-1. "Some analysts are interns" means at least one person is in both groups, so "some interns are analysts" follows: III. ("Some" statements can be turned around.)
-2. I: juniors sit inside analysts, but the analyst-interns may be outside the juniors. Not forced.
-3. II: all analysts could be juniors (the juniors circle could fill the analysts circle). Not forced.
-**Fast method (30 seconds):** Reverse the "some" statement first; those are the safe conclusions. For the rest ask "can I draw it so it fails?"
-**Check:** Verified by script over 40 valid models: I true in 32, II true in 32, III true in 40.
-**Explain simply:**
-- "All juniors are analysts" says juniors are a part of analysts, not that they are all of them.
-- A "some" link between analysts and interns says nothing about the juniors part.
-**Likely follow-ups:** 1) *Would "Some juniors are not interns" follow?* No; all juniors could be interns. 2) *If the second statement were "All analysts are interns", what follows?* All juniors are interns.
-**Common mistakes / traps:** Accepting I by chaining juniors to analysts to interns; the "some" breaks the chain.
-
-### Q40 ⭐⭐ 🟡 Statements: Some alpha are beta. All alpha are gamma. Conclusions: I. Some beta are gamma. II. Some gamma are beta. III. All beta are gamma. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
+### Q39 ⭐⭐ 🟡 Statements: Some alpha are beta. All alpha are gamma. Conclusions: I. Some beta are gamma. II. Some gamma are beta. III. All beta are gamma. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
 **Asked at:** commonly asked (no company-specific report found); this some-plus-all pattern is the most common valid pair in prep-site syllogism sets (unverified).
 **What the interviewer is checking:** Recognising the valid "some + all gives some" pattern and refusing the "all" overreach.
 **Say this in the interview:** "The alpha that are beta are also gamma, so some beta are gamma and some gamma are beta. 'All beta' is not forced. I and II follow."
@@ -768,6 +750,24 @@
 **Likely follow-ups:** 1) *Would "Some beta are not gamma" follow?* No; that is possible but not forced. 2) *If statement 2 were "Some alpha are gamma"?* Nothing follows about beta and gamma.
 **Common mistakes / traps:** Choosing III because beta "looks" tied to gamma through alpha.
 
+### Q40 ⭐⭐ 🟡 Statements: No kit is a tool. No tool is a box. Conclusions: I. No kit is a box. II. Some kits are boxes. Which is correct: (a) only I follows, (b) only II follows, (c) either I or II follows, (d) neither follows and there is no either-or? (Treat "some" as "at least one" and assume every named group has at least one member.)
+**Asked at:** commonly asked (no company-specific report found); "either-or" syllogism items are a standard prep-site pattern (unverified).
+**What the interviewer is checking:** Whether you recognise two negative premises give nothing, and that two opposite conclusions together cover everything.
+**Say this in the interview:** "Two negative premises force nothing about kits and boxes. But 'no kit is a box' and 'some kits are boxes' are exact opposites, so one of them must be true. Answer (c)."
+**Answer:** **(c) either I or II follows.**
+**Step-by-step reasoning:**
+1. Draw three separate-looking circles: kits do not meet tools, tools do not meet boxes.
+2. Kits and boxes may overlap or may not; both pictures obey the statements. So neither I nor II is forced.
+3. I ("No kit is a box") and II ("Some kits are boxes") are contradictories: exactly one is true in any picture.
+4. So at least one of them always holds, which is the "either-or" case.
+**Fast method (30 seconds):** Both premises negative means no definite conclusion. If the two conclusions are "No A is B" and "Some A is B", pick "either-or" (when the statements leave the pair undecided).
+**Check:** Verified by script over 10 valid models: I true in 2, II true in 8, and I or II true in all 10. Neither alone is always true.
+**Explain simply:**
+- "Either-or" is correct only when the two conclusions are contradictories (one must be true) and neither is forced alone.
+- A contradictory pair covers all cases: "none" versus "at least one".
+**Likely follow-ups:** 1) *Would it still be either-or if the conclusions were "No kit is a box" and "All kits are boxes"?* No; both could be false (some kits are boxes and some are not). 2) *What if the first statement were "All kits are tools"?* Then I follows (kits inside tools, tools outside boxes).
+**Common mistakes / traps:** Choosing (a) because "no, no" feels like it chains; two negatives prove nothing.
+
 ### Q41 ⭐⭐ 🟡 Statements: No clients are buyers. Some sellers are not buyers. Conclusions: I. Some sellers are not clients. II. Some sellers are clients. III. Some buyers are sellers. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
 **Asked at:** commonly asked (no company-specific report found); "none follow" items appear in prep-site syllogism sets (unverified).
 **What the interviewer is checking:** Realising that two statements which both exclude "buyers" give no link between the other two groups.
@@ -779,7 +779,7 @@
 3. Or they could all be non-clients. Then II fails.
 4. III: all sellers could be non-buyers (statement 2 only needs one), so no buyer need be a seller; III fails.
 5. So each conclusion is possible but none is forced.
-**Fast method (30 seconds):** The middle group (buyers) is excluded in both statements: negative plus negative gives nothing. Say "none follow" unless an either-or pair is offered. Here I and II are not contradictories (both can be true together), so strictly this is not either-or. Many exam keys still treat a "some" / "some not" pair on the same two groups as "either I or II", so choose that if it is offered (see {{Q17}}).
+**Fast method (30 seconds):** The middle group (buyers) is excluded in both statements: negative plus negative gives nothing. Say "none follow" unless an either-or pair is offered. Here I and II are not contradictories (both can be true together), so strictly this is not either-or. Many exam keys still treat a "some" / "some not" pair on the same two groups as "either I or II", so choose that if it is offered (see Q16).
 **Check:** Verified by script over 30 valid models: I true in 26, II true in 24, III true in 20; none true in all.
 **Explain simply:**
 - A group named in both statements (the "middle" term) must connect them; here it is excluded in both, so no link.
@@ -804,7 +804,245 @@
 **Likely follow-ups:** 1) *Does "Some scripts are tools" follow?* It is possible, not certain. 2) *Does "No tool is a script" hold?* It is possible, not certain: it is the opposite of II, which is also only possible.
 **Common mistakes / traps:** Calling II "false" because macros are not scripts; macros are only some of the tools.
 
-### Q43 ⭐⭐ 🟡 What are the rules that make a two-premise syllogism valid (for example: what goes wrong with two negative premises, two "some" premises, or an undistributed middle term)?
+### Q43 ⭐⭐ 🟡 What are modus ponens and modus tollens, and why is modus tollens valid while "denying the antecedent" is not?
+**Asked at:** commonly asked (no company-specific report found); sources list denying the antecedent and affirming the consequent as classic traps (prep sites, reported, unverified).
+**What the interviewer is checking:** correct handling of "if P then Q" and its contrapositive.
+**Say this in the interview:** "Modus ponens: if P then Q, P is true, so Q. Modus tollens: if P then Q, Q is false, so P is false. Denying the antecedent says P is false so Q is false, which is invalid because Q can be true for another reason."
+**Answer:** **Modus ponens (affirm P, get Q) and modus tollens (deny Q, get not-P) are valid. Denying the antecedent (not P, so not Q) is invalid.**
+**Explain simply:**
+- In "If P then Q", P is the antecedent (the condition) and Q the consequent (the result). Modus ponens means "method of affirming"; modus tollens means "method of denying".
+- Modus tollens is the contrapositive in action: "if P then Q" is the same claim as "if not Q then not P". If Q failed, P cannot have been true, or Q would have happened.
+- Denying the antecedent uses the inverse "if not P then not Q", which is NOT the same claim. It leaves room for Q to arrive another way.
+**Worked mini-example:** Rule: if it is a bonus month (P), payroll is late (Q). Payroll is on time, so it is not a bonus month (valid). It is not a bonus month, so payroll is on time (invalid: payroll can be late for another reason). Truth table check by script: modus ponens and modus tollens have no counter-row; denying the antecedent fails in the row P false, Q true.
+**Likely follow-ups:** Name the fallacy "Q is true so P is true". Affirming the consequent (also invalid, same failing row). Which one statement is always equivalent to the rule? Only the contrapositive.
+**Common mistakes / traps:** Treating the inverse or converse as equivalent to the rule; thinking "if" means "if and only if".
+
+### Q44 ⭐⭐ 🟡 How do you prove that a conclusion does NOT follow from given statements, using a counter-example Venn diagram or a small data set?
+**Asked at:** commonly asked (no company-specific report found); the Venn method is described by prep sites (reported, unverified).
+**What the interviewer is checking:** whether you know that "follows" means "true in EVERY possible situation", so one bad situation kills a conclusion.
+**Say this in the interview:** "A conclusion follows only if it holds in every situation that fits the statements. So I build one small situation where all the statements are true but the conclusion is false. One such example is enough to reject it."
+**Answer:** **Build one counter-example: a Venn diagram or tiny table where every statement is true and the conclusion is false. That single case proves the conclusion does not follow.**
+**Step-by-step reasoning:**
+1. Write each statement as a rule on groups ("All A are B" means every A is also a B).
+2. Draw or list a tiny world (2-5 items) that obeys all the statements.
+3. Check the conclusion in that world. If it is false there, stop: it does not follow.
+4. If you cannot build such a world after trying, the conclusion probably follows; confirm by checking every possible region.
+**Worked example:** Statements: Some tasks are jobs; all jobs are shifts; all roles are shifts. Conclusion: "Some shifts are not jobs." Small data set: Task1 = job and shift; Role1 = job and shift (a role that is also a job). Every statement is true, but no shift is outside "job". So the conclusion does not follow (brute force over all Venn-region models confirmed a counter-model exists).
+**Check:** the worked example was verified by script (enumeration of all region models).
+**Explain simply:**
+- "Follows" (valid) means forced in every possible world; "could be true" is weaker.
+- A counter-example needs all statements true at once and the conclusion false.
+- A counter-example proves "does not follow"; a single example that fits can never prove "follows".
+**Likely follow-ups:** Does one example where the conclusion is true prove it follows? No; you must show it holds in all worlds. Can the counter-world be silly? Yes, as long as it obeys every statement and the "every group is non-empty" convention.
+**Common mistakes / traps:** Using a world that breaks a statement; testing only one friendly world and declaring the conclusion proven; forgetting that groups must be non-empty.
+
+### Q45 ⭐⭐ 🟡 Why is "If it is a bonus month, payroll is late; payroll is late; so it is a bonus month" invalid, and what is the name of the error?
+**Asked at:** commonly asked (no company-specific report found); affirming the consequent is named in conditional-reasoning prep pages (unverified).
+**What the interviewer is checking:** Spotting the reversed conditional in a workplace setting.
+**Say this in the interview:** "The rule says bonus month leads to late payroll, not the other way round. Payroll could be late for other reasons, such as a system fault. This is affirming the consequent, so the conclusion is not valid."
+**Answer:** **Invalid; the error is "affirming the consequent" (also called the converse error).**
+**Step-by-step reasoning:**
+1. Rule: B then L (B = bonus month, L = payroll late).
+2. Fact: L is true.
+3. Conclusion: B. This reverses the arrow.
+4. Counter-example: a month with no bonus where a bank holiday delays payroll. Rule true, L true, B false.
+5. Only two moves are safe: B is true so L is true (modus ponens), or L is false so B is false (contrapositive).
+**Check:** Truth table by hand: with B false and L true the rule "if B then L" is true, the premise L is true, and the conclusion B is false. That single row proves invalidity.
+**Explain simply:**
+- The rule gives a sufficient cause (bonus month is enough for late payroll), not a necessary one (late payroll can arise otherwise).
+- Related forms: converse "If late then bonus" (not equivalent), inverse "If not bonus then not late" (not equivalent), contrapositive "If not late then not bonus" (equivalent).
+**Likely follow-ups:** 1) *What if the payroll is on time?* Then it is not a bonus month (contrapositive). 2) *What if it is not a bonus month?* Nothing follows ("denying the antecedent" would be wrong).
+**Common mistakes / traps:** Saying "the conclusion is false"; it may be true, just unproven.
+
+### Q46 ⭐⭐ 🟡 Rule: "If the server is down, the dashboard shows an error." Which argument is valid? (a) The dashboard shows an error, so the server is down. (b) The server is not down, so the dashboard shows no error. (c) The dashboard shows no error, so the server is not down. (d) The server is up, so the dashboard shows an error.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** applying the contrapositive and rejecting the converse and inverse.
+**Say this in the interview:** "Only (c) is valid. It is modus tollens: if the server being down forces an error, no error means the server cannot be down."
+**Answer:** **(c)**
+**Step-by-step reasoning:**
+1. P = server down, Q = dashboard shows error. Rule: P then Q.
+2. (a) Q so P: the converse (affirming the consequent). Invalid; a bug can also cause an error.
+3. (b) not P so not Q: the inverse (denying the antecedent). Invalid.
+4. (c) not Q so not P: the contrapositive. Valid.
+5. (d) not P so Q: does not even follow the rule's direction; invalid.
+**Fast method (30 seconds):** the only valid move after the rule is to affirm the first part or deny the second part; (c) denies the second part.
+**Check:** verified by script over all four truth-table rows: only (c) has no counter-row.
+**Explain simply:**
+- Contrapositive: flip and negate both parts, and it says the same thing as the rule.
+- Converse (flip only) and inverse (negate only) are different claims.
+**Likely follow-ups:** If the dashboard shows an error, what can you say? Nothing certain about the server. Which fallacy is (a)? Affirming the consequent.
+**Common mistakes / traps:** Picking (a) because error and downtime "go together" in real life; logic only uses what the rule states.
+
+### Q47 ⭐⭐ 🟡 Rule: "Every invoice above 50,000 must carry two approvals." You see four cards, each showing one side of an invoice: (1) amount 80,000, (2) amount 20,000, (3) two approvals, (4) one approval. Which cards must you turn over to check the rule, and which need not be checked?
+**Asked at:** commonly asked (no company-specific report found); this is a Wason-style rule-check, a standard reasoning puzzle.
+**What the interviewer is checking:** whether you test for rule violations (P true and Q false) instead of confirming examples.
+**Say this in the interview:** "The rule is broken only by a big invoice with fewer than two approvals. So I turn over the 80,000 card and the one-approval card, and nothing else."
+**Answer:** **Turn over cards (1) 80,000 and (4) one approval. Cards (2) and (3) need not be checked.**
+**Step-by-step reasoning:**
+1. The only violation is: amount above 50,000 AND not two approvals.
+2. Card 1 (80,000): the hidden side could be one approval, a violation. Check.
+3. Card 2 (20,000): the rule says nothing about small invoices, whatever they carry. Skip.
+4. Card 3 (two approvals): whatever the amount, the rule is not broken. Skip.
+5. Card 4 (one approval): the hidden amount could be above 50,000, a violation. Check.
+**Fast method (30 seconds):** ask of each card "could the hidden side make a violation?" Only the cards showing "P" and "not Q" can.
+**Check:** verified by script: only cards 1 and 4 have a hidden value that can create a violation.
+**Explain simply:**
+- A rule "if P then Q" is broken only by P together with not-Q.
+- Card 3 feels tempting but "two approvals" with a small amount is perfectly legal; the rule is not "only big invoices have two approvals".
+**Likely follow-ups:** If the rule were "if and only if", which cards? All four, since small invoices with two approvals would then also be violations. Which card is the classic mistake? Card 3.
+**Common mistakes / traps:** Turning the "two approvals" card (confirming, not testing) and skipping the "one approval" card.
+
+### Q48 ⭐⭐ 🟡 Rules: "A candidate is shortlisted if and only if she clears the test and has at least 2 years of experience." Meera cleared the test but was not shortlisted. What follows about Meera, and what would follow if instead Meera had not cleared the test?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** reading "if and only if" with a two-part condition and negating "A and B" correctly.
+**Say this in the interview:** "Shortlisted means both conditions hold, and both holding means shortlisted. Meera passed the test but was not shortlisted, so she must lack the 2 years of experience. If she had not cleared the test, she would be not shortlisted, and we would learn nothing about her experience."
+**Answer:** **Case 1: Meera has fewer than 2 years of experience. Case 2 (test not cleared): she is not shortlisted, and her experience cannot be determined.**
+**Step-by-step reasoning:**
+1. "If and only if" works both ways: shortlisted exactly when (test AND experience).
+2. Not shortlisted therefore means NOT (test AND experience), i.e. test failed OR experience below 2 years (or both).
+3. Meera passed the test, so the "test failed" option is gone; experience must be below 2 years.
+4. If she failed the test, the AND is already broken, so not shortlisted regardless of experience.
+**Check:** verified by script over all 8 true/false combinations: case 1 forces experience short; case 2 leaves both experience values possible.
+**Explain simply:**
+- Not (A and B) means at least one is missing, not that both are.
+- "If and only if" is "if" plus "only if" combined.
+**Likely follow-ups:** If Radha is shortlisted, what follows? She cleared the test and has 2 or more years. If Sam has 3 years and was not shortlisted? He did not clear the test.
+**Common mistakes / traps:** Concluding "Meera failed the test" or "Meera has no experience at all"; only "less than 2 years" is certain.
+
+### Q49 ⭐⭐ 🟡 Rule: "If a batch is corrupted, the load fails. If the load fails, the alert fires." Today the alert did not fire. Which of these must be true: I. The load did not fail. II. The batch was not corrupted. III. The batch was clean and the load was run?
+**Asked at:** commonly asked (no company-specific report found); chained-conditional style appears in prep sites (reported, unverified).
+**What the interviewer is checking:** chaining contrapositives backwards and refusing to add unstated facts.
+**Say this in the interview:** "Alert did not fire, so the load did not fail, so the batch was not corrupted. That gives I and II. III adds that the load was run, which nothing tells us."
+**Answer:** **I and II only.**
+**Step-by-step reasoning:**
+1. Chain: corrupted, then load fails, then alert fires.
+2. Alert did not fire: by contrapositive of rule 2, the load did not fail (I true).
+3. Load did not fail: by contrapositive of rule 1, the batch was not corrupted (II true).
+4. III says the load was run. "Did not fail" is also true if the load never ran, so III is not forced.
+**Check:** verified by script over all 16 combinations of corrupted, failed, alert, run: I and II hold in every consistent one; III fails when the load was not run.
+**Explain simply:**
+- Run the chain in reverse: the last link missing means every earlier link is missing.
+- "Did not fail" is not the same as "ran successfully".
+**Likely follow-ups:** If the alert fired, was the batch corrupted? Not necessarily; other causes may fail the load.
+**Common mistakes / traps:** Accepting III because "clean batch" sounds right; the "load was run" part is an extra claim.
+
+### Q50 ⭐⭐ 🟡 Rule: "If a customer is Gold and has an open ticket, the ticket is prioritised." Customer Z is Gold and none of Z's tickets is prioritised. What follows about Z?
+**Asked at:** commonly asked (no company-specific report found); conditional rules underlie data-validation questions (prep-site reasoning, unverified).
+**What the interviewer is checking:** applying the contrapositive to a rule with a compound condition.
+**Say this in the interview:** "Z is Gold, and no ticket is prioritised, so by contrapositive none of Z's tickets can be open. Z has no open ticket."
+**Answer:** **Z has no open ticket (any tickets Z has are closed, or Z has none).**
+**Step-by-step reasoning:**
+1. Rule: (Gold AND open) leads to prioritised, for each ticket.
+2. Contrapositive: not prioritised leads to not (Gold AND open), i.e. not Gold OR not open.
+3. Z is Gold, so "not Gold" is out; the ticket must be not open.
+4. This holds for every ticket of Z.
+**Check:** verified by script over every combination of up to 3 tickets: the only consistent situations have no open ticket.
+**Explain simply:**
+- You cannot say Z has no tickets at all, only none open.
+- The rule only speaks about Gold customers with open tickets.
+**Likely follow-ups:** If Z were not Gold, what follows? Nothing about the open tickets. Could Z have a closed ticket? Yes.
+**Common mistakes / traps:** Concluding "Z has no ticket" or "Z is not Gold"; Z's Gold status is given, so it cannot be the fact that changes.
+
+### Q51 ⭐⭐ 🟡 Statement: "None but data staff attended the workshop." Neha is data staff. Ravi attended the workshop. Which of these must be true: I. Ravi is data staff. II. Neha attended the workshop. III. Anyone who is not data staff did not attend?
+**Asked at:** commonly asked (no company-specific report found); "only" statements are a standard syllogism variant on prep sites (unverified).
+**What the interviewer is checking:** decoding "none but" as "only", which points from attended to data staff.
+**Say this in the interview:** "'None but data staff attended' means attendance requires being data staff. Ravi attended, so he is data staff (I). Neha being data staff does not mean she attended, so II fails. III is the same rule said backwards, so it holds."
+**Answer:** **I and III.**
+**Step-by-step reasoning:**
+1. "None but X did Y" equals "only X did Y": if attended, then data staff.
+2. I: Ravi attended, so Ravi is data staff. True.
+3. II: the rule does not say all data staff attended. Not forced.
+4. III: not data staff leads to did not attend; that is the contrapositive. True.
+**Fast method (30 seconds):** write "attended leads to data staff" and use only that arrow: forward use (I) and contrapositive (III) are fine; reversed use (II) is not.
+**Check:** hand-checked (II verified false by a quick enumeration where Neha did not attend).
+**Explain simply:**
+- "Only" names a necessary condition, not a guarantee.
+- Contrapositive: the same rule, flipped and negated.
+**Likely follow-ups:** What if the statement were "All data staff attended"? Then II would follow, I would not.
+**Common mistakes / traps:** Reading "only data staff" as "all data staff attended".
+
+### Q52 ⭐⭐ 🟡 Of 25 invoices, all but three carry a purchase order (PO), and the rule "Only invoices with a PO are paid" holds. If 19 invoices are paid, how many invoices with a PO are unpaid?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** translating "all but three" and "only" into set sizes.
+**Say this in the interview:** "22 invoices have a PO. Only PO invoices are paid, so all 19 paid ones are inside the 22. That leaves 3 PO invoices unpaid."
+**Answer:** **3**
+**Step-by-step reasoning:**
+1. All but three carry a PO: 25 - 3 = 22 with a PO.
+2. "Only PO invoices are paid": paid is a subset of PO.
+3. So all 19 paid invoices have a PO; 22 - 19 = 3 PO invoices are unpaid.
+4. Total unpaid is 25 - 19 = 6: the 3 without PO plus these 3.
+**Check:** verified by script (22 - 19 = 3) and by 25 - 19 = 6 unpaid in total, 3 of them without PO.
+**Explain simply:**
+- "All but three" means exactly three lack the property.
+- "Only A are B" means B is inside A.
+**Likely follow-ups:** If 23 were paid? Impossible: only 22 can be paid.
+**Common mistakes / traps:** Answering 6 (all unpaid) or 25 - 19 without removing the non-PO invoices.
+
+### Q53 ⭐⭐ 🟡 Of 15 analysts, 9 use SQL and 8 use Excel. Every analyst uses at least one of the two tools. What is the smallest and what is the largest possible number who use both?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** inclusion-exclusion and noticing when a range collapses to one value.
+**Say this in the interview:** "Both = SQL + Excel - total when everyone uses at least one: 9 + 8 - 15 = 2. The count is forced, so smallest and largest are both 2."
+**Answer:** **Smallest = 2 and largest = 2 (exactly 2 use both).**
+**Step-by-step reasoning:**
+1. Union = SQL + Excel - both.
+2. Everyone uses at least one tool, so union = 15.
+3. 15 = 9 + 8 - both, so both = 2.
+4. Nothing is left free, so no range exists. Premise note: the question suggests a range, but the "everyone uses a tool" condition pins the answer.
+**Check:** verified by script over every possible overlap from 0 to 15: only 2 gives a union of 15.
+**Explain simply:**
+- Adding 9 and 8 counts the overlap twice; subtracting the total removes that double-count.
+- A range appears only if some analysts could use neither tool.
+**Likely follow-ups:** If analysts could use neither, what is the range of "both"? The overlap runs from at least 2 up to at most 8 (smallest 2, largest 8; verified by script).
+**Common mistakes / traps:** Giving 0 to 8 without using the "at least one" condition.
+
+### Q54 ⭐⭐ 🟡 "All auditors are careful. All pilots are careful. So all pilots are auditors." Which error is this? (a) undistributed middle (b) ad hominem (c) false cause (d) hasty generalisation
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** recognising the middle-term error in a syllogism.
+**Say this in the interview:** "It is (a), undistributed middle. 'Careful' is the middle term and neither premise says it covers all careful people, so auditors and pilots can be separate groups inside it."
+**Answer:** **(a) undistributed middle**
+**Step-by-step reasoning:**
+1. Middle term = "careful", present in both premises but absent from the conclusion.
+2. In both premises it is the predicate of an "All" statement, so neither premise talks about ALL careful people.
+3. Counter-world: auditors and pilots are two separate groups, both inside "careful". Both premises hold, conclusion false.
+4. Other options: ad hominem attacks a person; false cause confuses correlation with cause; hasty generalisation draws a broad rule from too few cases.
+**Check:** verified by script: a model exists with both premises true and the conclusion false.
+**Explain simply:**
+- Being in the same bigger group does not make two groups the same group.
+- Same shape: "All dogs are animals; all cats are animals; so all cats are dogs".
+**Likely follow-ups:** What would make it valid? "All auditors are careful; all careful people are pilots" gives all auditors are pilots.
+**Common mistakes / traps:** Choosing false cause because of the "so".
+
+### Q55 ⭐⭐ 🟡 "If a model is overfit, its training accuracy is high. Model Y is not overfit, so its training accuracy is not high." Is this valid? Name the error or the rule.
+**Asked at:** commonly asked (no company-specific report found); analytics-flavoured version of a classic fallacy.
+**What the interviewer is checking:** spotting denying the antecedent in a data-science setting.
+**Say this in the interview:** "Not valid. It denies the antecedent: the rule says overfit leads to high training accuracy, not that high training accuracy happens only when overfit. A good model can also have high training accuracy."
+**Answer:** **Invalid; the error is denying the antecedent (also called the inverse error).**
+**Step-by-step reasoning:**
+1. P = overfit, Q = high training accuracy. Rule: P then Q.
+2. The argument says: not P, therefore not Q.
+3. That form fails when P is false and Q is true: a well-fitted model with high training accuracy.
+4. The valid partner would be modus tollens: training accuracy not high, so not overfit.
+**Check:** verified by script: the form fails in the row P false, Q true.
+**Explain simply:**
+- The rule gives overfit a consequence; it does not say only overfit models score high.
+- Overfitting is really judged by a gap between training and test accuracy, but logic only needs the rule as stated.
+**Likely follow-ups:** What valid conclusion can you draw if training accuracy is low? Model is not overfit.
+**Common mistakes / traps:** Calling it modus tollens because it "looks negative".
+
+### Q56 ⭐⭐ 🟡 Can a conclusion be logically valid and still false in the real world? Explain the difference between a valid conclusion and a true conclusion, using a small example.
+**Asked at:** commonly asked (no company-specific report found); the validity versus truth distinction is standard logic teaching (unverified for specific companies).
+**What the interviewer is checking:** Whether you know that logic checks the link between statements and conclusion, not the facts.
+**Say this in the interview:** "Yes. Valid means the conclusion must be true IF the statements are true. If a statement is false in the real world, a valid conclusion can still be false. In syllogism tests we accept the statements as given."
+**Answer:** **Yes. A valid conclusion is forced by the premises; a true conclusion matches the real world. They are different questions.**
+**Explain simply:**
+- Valid is about structure: if all premises were true, the conclusion could not be false.
+- True is about facts: does it match reality?
+- Sound argument = valid structure AND true premises; only then is the conclusion guaranteed true.
+**Worked mini-example:** "All cats are dogs. Tom is a cat. So Tom is a dog." The structure is valid (it is "All A are B; x is A; so x is B"). The conclusion is false in the real world because the first premise is false. The reverse also happens: "Some analysts are tall; some tall people are managers; so some analysts are managers" may sound plausible, and may even be true in a real office, but it is invalid because it is not forced. (Hand-checked.)
+**Likely follow-ups:** 1) *In a test, should I use real-world knowledge?* No; use only the given statements. 2) *Can an invalid argument have a true conclusion?* Yes, by luck; it just is not proven.
+**Common mistakes / traps:** Rejecting a valid conclusion because it sounds silly in real life.
+
+### Q57 ⭐⭐ 🟡 What are the rules that make a two-premise syllogism valid (for example: what goes wrong with two negative premises, two "some" premises, or an undistributed middle term)?
 **Asked at:** commonly asked (no company-specific report found); the rules are standard textbook logic, and syllogisms recur in prep-site lists (unverified).
 **What the interviewer is checking:** Whether you understand why the shortcuts work, not only the shortcuts.
 **Say this in the interview:** "A valid pair needs a middle group that links both statements. Two negatives, two 'some' statements, or a middle term that never covers its whole group give no safe link."
@@ -824,263 +1062,7 @@
 **Likely follow-ups:** 1) *Why does "All A are B, all C are B" fail?* Middle B is never fully covered. 2) *Is "All A are B, all B are C, so all A are C" valid?* Yes; B is fully covered in the second premise.
 **Common mistakes / traps:** Treating "All A are B" as meaning "all B are A", and forgetting that these rules assume every group has members (the convention here).
 
-### Q44 ⭐⭐ 🟡 Why is "If it is a bonus month, payroll is late; payroll is late; so it is a bonus month" invalid, and what is the name of the error?
-**Asked at:** commonly asked (no company-specific report found); affirming the consequent is named in conditional-reasoning prep pages (unverified).
-**What the interviewer is checking:** Spotting the reversed conditional in a workplace setting.
-**Say this in the interview:** "The rule says bonus month leads to late payroll, not the other way round. Payroll could be late for other reasons, such as a system fault. This is affirming the consequent, so the conclusion is not valid."
-**Answer:** **Invalid; the error is "affirming the consequent" (also called the converse error).**
-**Step-by-step reasoning:**
-1. Rule: B then L (B = bonus month, L = payroll late).
-2. Fact: L is true.
-3. Conclusion: B. This reverses the arrow.
-4. Counter-example: a month with no bonus where a bank holiday delays payroll. Rule true, L true, B false.
-5. Only two moves are safe: B is true so L is true (modus ponens), or L is false so B is false (contrapositive).
-**Check:** Truth table by hand: with B false and L true the rule "if B then L" is true, the premise L is true, and the conclusion B is false. That single row proves invalidity.
-**Explain simply:**
-- The rule gives a sufficient cause (bonus month is enough for late payroll), not a necessary one (late payroll can arise otherwise).
-- Related forms: converse "If late then bonus" (not equivalent), inverse "If not bonus then not late" (not equivalent), contrapositive "If not late then not bonus" (equivalent).
-**Likely follow-ups:** 1) *What if the payroll is on time?* Then it is not a bonus month (contrapositive). 2) *What if it is not a bonus month?* Nothing follows ("denying the antecedent" would be wrong).
-**Common mistakes / traps:** Saying "the conclusion is false"; it may be true, just unproven.
-
-### Q45 ⭐⭐ 🟡 Can a conclusion be logically valid and still false in the real world? Explain the difference between a valid conclusion and a true conclusion, using a small example.
-**Asked at:** commonly asked (no company-specific report found); the validity versus truth distinction is standard logic teaching (unverified for specific companies).
-**What the interviewer is checking:** Whether you know that logic checks the link between statements and conclusion, not the facts.
-**Say this in the interview:** "Yes. Valid means the conclusion must be true IF the statements are true. If a statement is false in the real world, a valid conclusion can still be false. In syllogism tests we accept the statements as given."
-**Answer:** **Yes. A valid conclusion is forced by the premises; a true conclusion matches the real world. They are different questions.**
-**Explain simply:**
-- Valid is about structure: if all premises were true, the conclusion could not be false.
-- True is about facts: does it match reality?
-- Sound argument = valid structure AND true premises; only then is the conclusion guaranteed true.
-**Worked mini-example:** "All cats are dogs. Tom is a cat. So Tom is a dog." The structure is valid (it is "All A are B; x is A; so x is B"). The conclusion is false in the real world because the first premise is false. The reverse also happens: "Some analysts are tall; some tall people are managers; so some analysts are managers" may sound plausible, and may even be true in a real office, but it is invalid because it is not forced. (Hand-checked.)
-**Likely follow-ups:** 1) *In a test, should I use real-world knowledge?* No; use only the given statements. 2) *Can an invalid argument have a true conclusion?* Yes, by luck; it just is not proven.
-**Common mistakes / traps:** Rejecting a valid conclusion because it sounds silly in real life.
-
-### Q46 ⭐⭐ 🟡 How do you prove that a conclusion does NOT follow from given statements, using a counter-example Venn diagram or a small data set?
-**Asked at:** commonly asked (no company-specific report found); the Venn method is described by prep sites (reported, unverified).
-**What the interviewer is checking:** whether you know that "follows" means "true in EVERY possible situation", so one bad situation kills a conclusion.
-**Say this in the interview:** "A conclusion follows only if it holds in every situation that fits the statements. So I build one small situation where all the statements are true but the conclusion is false. One such example is enough to reject it."
-**Answer:** **Build one counter-example: a Venn diagram or tiny table where every statement is true and the conclusion is false. That single case proves the conclusion does not follow.**
-**Step-by-step reasoning:**
-1. Write each statement as a rule on groups ("All A are B" means every A is also a B).
-2. Draw or list a tiny world (2-5 items) that obeys all the statements.
-3. Check the conclusion in that world. If it is false there, stop: it does not follow.
-4. If you cannot build such a world after trying, the conclusion probably follows; confirm by checking every possible region.
-**Worked example:** Statements: Some tasks are jobs; all jobs are shifts; all roles are shifts. Conclusion: "Some shifts are not jobs." Small data set: Task1 = job and shift; Role1 = job and shift (a role that is also a job). Every statement is true, but no shift is outside "job". So the conclusion does not follow (brute force over all Venn-region models confirmed a counter-model exists).
-**Check:** the worked example was verified by script (enumeration of all region models).
-**Explain simply:**
-- "Follows" (valid) means forced in every possible world; "could be true" is weaker.
-- A counter-example needs all statements true at once and the conclusion false.
-- A counter-example proves "does not follow"; a single example that fits can never prove "follows".
-**Likely follow-ups:** Does one example where the conclusion is true prove it follows? No; you must show it holds in all worlds. Can the counter-world be silly? Yes, as long as it obeys every statement and the "every group is non-empty" convention.
-**Common mistakes / traps:** Using a world that breaks a statement; testing only one friendly world and declaring the conclusion proven; forgetting that groups must be non-empty.
-
-### Q47 ⭐⭐ 🟡 What are modus ponens and modus tollens, and why is modus tollens valid while "denying the antecedent" is not?
-**Asked at:** commonly asked (no company-specific report found); sources list denying the antecedent and affirming the consequent as classic traps (prep sites, reported, unverified).
-**What the interviewer is checking:** correct handling of "if P then Q" and its contrapositive.
-**Say this in the interview:** "Modus ponens: if P then Q, P is true, so Q. Modus tollens: if P then Q, Q is false, so P is false. Denying the antecedent says P is false so Q is false, which is invalid because Q can be true for another reason."
-**Answer:** **Modus ponens (affirm P, get Q) and modus tollens (deny Q, get not-P) are valid. Denying the antecedent (not P, so not Q) is invalid.**
-**Explain simply:**
-- In "If P then Q", P is the antecedent (the condition) and Q the consequent (the result). Modus ponens means "method of affirming"; modus tollens means "method of denying".
-- Modus tollens is the contrapositive in action: "if P then Q" is the same claim as "if not Q then not P". If Q failed, P cannot have been true, or Q would have happened.
-- Denying the antecedent uses the inverse "if not P then not Q", which is NOT the same claim. It leaves room for Q to arrive another way.
-**Worked mini-example:** Rule: if it is a bonus month (P), payroll is late (Q). Payroll is on time, so it is not a bonus month (valid). It is not a bonus month, so payroll is on time (invalid: payroll can be late for another reason). Truth table check by script: modus ponens and modus tollens have no counter-row; denying the antecedent fails in the row P false, Q true.
-**Likely follow-ups:** Name the fallacy "Q is true so P is true". Affirming the consequent (also invalid, same failing row). Which one statement is always equivalent to the rule? Only the contrapositive.
-**Common mistakes / traps:** Treating the inverse or converse as equivalent to the rule; thinking "if" means "if and only if".
-
-### Q48 ⭐⭐ 🟡 Rule: "Every invoice above 50,000 must carry two approvals." You see four cards, each showing one side of an invoice: (1) amount 80,000, (2) amount 20,000, (3) two approvals, (4) one approval. Which cards must you turn over to check the rule, and which need not be checked?
-**Asked at:** commonly asked (no company-specific report found); this is a Wason-style rule-check, a standard reasoning puzzle.
-**What the interviewer is checking:** whether you test for rule violations (P true and Q false) instead of confirming examples.
-**Say this in the interview:** "The rule is broken only by a big invoice with fewer than two approvals. So I turn over the 80,000 card and the one-approval card, and nothing else."
-**Answer:** **Turn over cards (1) 80,000 and (4) one approval. Cards (2) and (3) need not be checked.**
-**Step-by-step reasoning:**
-1. The only violation is: amount above 50,000 AND not two approvals.
-2. Card 1 (80,000): the hidden side could be one approval, a violation. Check.
-3. Card 2 (20,000): the rule says nothing about small invoices, whatever they carry. Skip.
-4. Card 3 (two approvals): whatever the amount, the rule is not broken. Skip.
-5. Card 4 (one approval): the hidden amount could be above 50,000, a violation. Check.
-**Fast method (30 seconds):** ask of each card "could the hidden side make a violation?" Only the cards showing "P" and "not Q" can.
-**Check:** verified by script: only cards 1 and 4 have a hidden value that can create a violation.
-**Explain simply:**
-- A rule "if P then Q" is broken only by P together with not-Q.
-- Card 3 feels tempting but "two approvals" with a small amount is perfectly legal; the rule is not "only big invoices have two approvals".
-**Likely follow-ups:** If the rule were "if and only if", which cards? All four, since small invoices with two approvals would then also be violations. Which card is the classic mistake? Card 3.
-**Common mistakes / traps:** Turning the "two approvals" card (confirming, not testing) and skipping the "one approval" card.
-
-### Q49 ⭐⭐ 🟡 Rule: "If the server is down, the dashboard shows an error." Which argument is valid? (a) The dashboard shows an error, so the server is down. (b) The server is not down, so the dashboard shows no error. (c) The dashboard shows no error, so the server is not down. (d) The server is up, so the dashboard shows an error.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** applying the contrapositive and rejecting the converse and inverse.
-**Say this in the interview:** "Only (c) is valid. It is modus tollens: if the server being down forces an error, no error means the server cannot be down."
-**Answer:** **(c)**
-**Step-by-step reasoning:**
-1. P = server down, Q = dashboard shows error. Rule: P then Q.
-2. (a) Q so P: the converse (affirming the consequent). Invalid; a bug can also cause an error.
-3. (b) not P so not Q: the inverse (denying the antecedent). Invalid.
-4. (c) not Q so not P: the contrapositive. Valid.
-5. (d) not P so Q: does not even follow the rule's direction; invalid.
-**Fast method (30 seconds):** the only valid move after the rule is to affirm the first part or deny the second part; (c) denies the second part.
-**Check:** verified by script over all four truth-table rows: only (c) has no counter-row.
-**Explain simply:**
-- Contrapositive: flip and negate both parts, and it says the same thing as the rule.
-- Converse (flip only) and inverse (negate only) are different claims.
-**Likely follow-ups:** If the dashboard shows an error, what can you say? Nothing certain about the server. Which fallacy is (a)? Affirming the consequent.
-**Common mistakes / traps:** Picking (a) because error and downtime "go together" in real life; logic only uses what the rule states.
-
-### Q50 ⭐⭐ 🟡 Rules: "A candidate is shortlisted if and only if she clears the test and has at least 2 years of experience." Meera cleared the test but was not shortlisted. What follows about Meera, and what would follow if instead Meera had not cleared the test?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** reading "if and only if" with a two-part condition and negating "A and B" correctly.
-**Say this in the interview:** "Shortlisted means both conditions hold, and both holding means shortlisted. Meera passed the test but was not shortlisted, so she must lack the 2 years of experience. If she had not cleared the test, she would be not shortlisted, and we would learn nothing about her experience."
-**Answer:** **Case 1: Meera has fewer than 2 years of experience. Case 2 (test not cleared): she is not shortlisted, and her experience cannot be determined.**
-**Step-by-step reasoning:**
-1. "If and only if" works both ways: shortlisted exactly when (test AND experience).
-2. Not shortlisted therefore means NOT (test AND experience), i.e. test failed OR experience below 2 years (or both).
-3. Meera passed the test, so the "test failed" option is gone; experience must be below 2 years.
-4. If she failed the test, the AND is already broken, so not shortlisted regardless of experience.
-**Check:** verified by script over all 8 true/false combinations: case 1 forces experience short; case 2 leaves both experience values possible.
-**Explain simply:**
-- Not (A and B) means at least one is missing, not that both are.
-- "If and only if" is "if" plus "only if" combined.
-**Likely follow-ups:** If Radha is shortlisted, what follows? She cleared the test and has 2 or more years. If Sam has 3 years and was not shortlisted? He did not clear the test.
-**Common mistakes / traps:** Concluding "Meera failed the test" or "Meera has no experience at all"; only "less than 2 years" is certain.
-
-### Q51 ⭐⭐ 🟡 Rule: "If a customer is Gold and has an open ticket, the ticket is prioritised." Customer Z is Gold and none of Z's tickets is prioritised. What follows about Z?
-**Asked at:** commonly asked (no company-specific report found); conditional rules underlie data-validation questions (prep-site reasoning, unverified).
-**What the interviewer is checking:** applying the contrapositive to a rule with a compound condition.
-**Say this in the interview:** "Z is Gold, and no ticket is prioritised, so by contrapositive none of Z's tickets can be open. Z has no open ticket."
-**Answer:** **Z has no open ticket (any tickets Z has are closed, or Z has none).**
-**Step-by-step reasoning:**
-1. Rule: (Gold AND open) leads to prioritised, for each ticket.
-2. Contrapositive: not prioritised leads to not (Gold AND open), i.e. not Gold OR not open.
-3. Z is Gold, so "not Gold" is out; the ticket must be not open.
-4. This holds for every ticket of Z.
-**Check:** verified by script over every combination of up to 3 tickets: the only consistent situations have no open ticket.
-**Explain simply:**
-- You cannot say Z has no tickets at all, only none open.
-- The rule only speaks about Gold customers with open tickets.
-**Likely follow-ups:** If Z were not Gold, what follows? Nothing about the open tickets. Could Z have a closed ticket? Yes.
-**Common mistakes / traps:** Concluding "Z has no ticket" or "Z is not Gold"; Z's Gold status is given, so it cannot be the fact that changes.
-
-### Q52 ⭐⭐ 🟡 Rule: "If a batch is corrupted, the load fails. If the load fails, the alert fires." Today the alert did not fire. Which of these must be true: I. The load did not fail. II. The batch was not corrupted. III. The batch was clean and the load was run?
-**Asked at:** commonly asked (no company-specific report found); chained-conditional style appears in prep sites (reported, unverified).
-**What the interviewer is checking:** chaining contrapositives backwards and refusing to add unstated facts.
-**Say this in the interview:** "Alert did not fire, so the load did not fail, so the batch was not corrupted. That gives I and II. III adds that the load was run, which nothing tells us."
-**Answer:** **I and II only.**
-**Step-by-step reasoning:**
-1. Chain: corrupted, then load fails, then alert fires.
-2. Alert did not fire: by contrapositive of rule 2, the load did not fail (I true).
-3. Load did not fail: by contrapositive of rule 1, the batch was not corrupted (II true).
-4. III says the load was run. "Did not fail" is also true if the load never ran, so III is not forced.
-**Check:** verified by script over all 16 combinations of corrupted, failed, alert, run: I and II hold in every consistent one; III fails when the load was not run.
-**Explain simply:**
-- Run the chain in reverse: the last link missing means every earlier link is missing.
-- "Did not fail" is not the same as "ran successfully".
-**Likely follow-ups:** If the alert fired, was the batch corrupted? Not necessarily; other causes may fail the load.
-**Common mistakes / traps:** Accepting III because "clean batch" sounds right; the "load was run" part is an extra claim.
-
-### Q53 ⭐⭐ 🟡 Statement: "None but data staff attended the workshop." Neha is data staff. Ravi attended the workshop. Which of these must be true: I. Ravi is data staff. II. Neha attended the workshop. III. Anyone who is not data staff did not attend?
-**Asked at:** commonly asked (no company-specific report found); "only" statements are a standard syllogism variant on prep sites (unverified).
-**What the interviewer is checking:** decoding "none but" as "only", which points from attended to data staff.
-**Say this in the interview:** "'None but data staff attended' means attendance requires being data staff. Ravi attended, so he is data staff (I). Neha being data staff does not mean she attended, so II fails. III is the same rule said backwards, so it holds."
-**Answer:** **I and III.**
-**Step-by-step reasoning:**
-1. "None but X did Y" equals "only X did Y": if attended, then data staff.
-2. I: Ravi attended, so Ravi is data staff. True.
-3. II: the rule does not say all data staff attended. Not forced.
-4. III: not data staff leads to did not attend; that is the contrapositive. True.
-**Fast method (30 seconds):** write "attended leads to data staff" and use only that arrow: forward use (I) and contrapositive (III) are fine; reversed use (II) is not.
-**Check:** hand-checked (II verified false by a quick enumeration where Neha did not attend).
-**Explain simply:**
-- "Only" names a necessary condition, not a guarantee.
-- Contrapositive: the same rule, flipped and negated.
-**Likely follow-ups:** What if the statement were "All data staff attended"? Then II would follow, I would not.
-**Common mistakes / traps:** Reading "only data staff" as "all data staff attended".
-
-### Q54 ⭐⭐ 🟡 Of 25 invoices, all but three carry a purchase order (PO), and the rule "Only invoices with a PO are paid" holds. If 19 invoices are paid, how many invoices with a PO are unpaid?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** translating "all but three" and "only" into set sizes.
-**Say this in the interview:** "22 invoices have a PO. Only PO invoices are paid, so all 19 paid ones are inside the 22. That leaves 3 PO invoices unpaid."
-**Answer:** **3**
-**Step-by-step reasoning:**
-1. All but three carry a PO: 25 - 3 = 22 with a PO.
-2. "Only PO invoices are paid": paid is a subset of PO.
-3. So all 19 paid invoices have a PO; 22 - 19 = 3 PO invoices are unpaid.
-4. Total unpaid is 25 - 19 = 6: the 3 without PO plus these 3.
-**Check:** verified by script (22 - 19 = 3) and by 25 - 19 = 6 unpaid in total, 3 of them without PO.
-**Explain simply:**
-- "All but three" means exactly three lack the property.
-- "Only A are B" means B is inside A.
-**Likely follow-ups:** If 23 were paid? Impossible: only 22 can be paid.
-**Common mistakes / traps:** Answering 6 (all unpaid) or 25 - 19 without removing the non-PO invoices.
-
-### Q55 ⭐⭐ 🟡 Of 15 analysts, 9 use SQL and 8 use Excel. Every analyst uses at least one of the two tools. What is the smallest and what is the largest possible number who use both?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** inclusion-exclusion and noticing when a range collapses to one value.
-**Say this in the interview:** "Both = SQL + Excel - total when everyone uses at least one: 9 + 8 - 15 = 2. The count is forced, so smallest and largest are both 2."
-**Answer:** **Smallest = 2 and largest = 2 (exactly 2 use both).**
-**Step-by-step reasoning:**
-1. Union = SQL + Excel - both.
-2. Everyone uses at least one tool, so union = 15.
-3. 15 = 9 + 8 - both, so both = 2.
-4. Nothing is left free, so no range exists. Premise note: the question suggests a range, but the "everyone uses a tool" condition pins the answer.
-**Check:** verified by script over every possible overlap from 0 to 15: only 2 gives a union of 15.
-**Explain simply:**
-- Adding 9 and 8 counts the overlap twice; subtracting the total removes that double-count.
-- A range appears only if some analysts could use neither tool.
-**Likely follow-ups:** If analysts could use neither, what is the range of "both"? The overlap runs from at least 2 up to at most 8 (smallest 2, largest 8; verified by script).
-**Common mistakes / traps:** Giving 0 to 8 without using the "at least one" condition.
-
-### Q56 ⭐⭐ 🟡 "If a model is overfit, its training accuracy is high. Model Y is not overfit, so its training accuracy is not high." Is this valid? Name the error or the rule.
-**Asked at:** commonly asked (no company-specific report found); analytics-flavoured version of a classic fallacy.
-**What the interviewer is checking:** spotting denying the antecedent in a data-science setting.
-**Say this in the interview:** "Not valid. It denies the antecedent: the rule says overfit leads to high training accuracy, not that high training accuracy happens only when overfit. A good model can also have high training accuracy."
-**Answer:** **Invalid; the error is denying the antecedent (also called the inverse error).**
-**Step-by-step reasoning:**
-1. P = overfit, Q = high training accuracy. Rule: P then Q.
-2. The argument says: not P, therefore not Q.
-3. That form fails when P is false and Q is true: a well-fitted model with high training accuracy.
-4. The valid partner would be modus tollens: training accuracy not high, so not overfit.
-**Check:** verified by script: the form fails in the row P false, Q true.
-**Explain simply:**
-- The rule gives overfit a consequence; it does not say only overfit models score high.
-- Overfitting is really judged by a gap between training and test accuracy, but logic only needs the rule as stated.
-**Likely follow-ups:** What valid conclusion can you draw if training accuracy is low? Model is not overfit.
-**Common mistakes / traps:** Calling it modus tollens because it "looks negative".
-
-### Q57 ⭐⭐ 🟡 "All auditors are careful. All pilots are careful. So all pilots are auditors." Which error is this? (a) undistributed middle (b) ad hominem (c) false cause (d) hasty generalisation
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** recognising the middle-term error in a syllogism.
-**Say this in the interview:** "It is (a), undistributed middle. 'Careful' is the middle term and neither premise says it covers all careful people, so auditors and pilots can be separate groups inside it."
-**Answer:** **(a) undistributed middle**
-**Step-by-step reasoning:**
-1. Middle term = "careful", present in both premises but absent from the conclusion.
-2. In both premises it is the predicate of an "All" statement, so neither premise talks about ALL careful people.
-3. Counter-world: auditors and pilots are two separate groups, both inside "careful". Both premises hold, conclusion false.
-4. Other options: ad hominem attacks a person; false cause confuses correlation with cause; hasty generalisation draws a broad rule from too few cases.
-**Check:** verified by script: a model exists with both premises true and the conclusion false.
-**Explain simply:**
-- Being in the same bigger group does not make two groups the same group.
-- Same shape: "All dogs are animals; all cats are animals; so all cats are dogs".
-**Likely follow-ups:** What would make it valid? "All auditors are careful; all careful people are pilots" gives all auditors are pilots.
-**Common mistakes / traps:** Choosing false cause because of the "so".
-
-### Q58 ⭐⭐ 🔴 Statements: Some tasks are jobs. All jobs are shifts. All roles are shifts. Conclusions: I. Some tasks are shifts. II. All tasks are shifts. III. Some shifts are roles. IV. Some shifts are not jobs. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
-**Asked at:** commonly asked (no company-specific report found); statement-conclusion items are reported for Mu Sigma and Indian campus tests by prep sites (unverified).
-**What the interviewer is checking:** separating "must be true" from "could be true", including a conclusion that uses the non-empty convention.
-**Say this in the interview:** "I follows by chaining: a task that is a job is a shift. III follows because roles exist and all of them are shifts. II and IV only might be true, so they do not follow."
-**Answer:** **Only I and III follow.**
-**Step-by-step reasoning:**
-1. Some task is a job; every job is a shift; so that task is a shift. I follows.
-2. II: only the job-tasks are guaranteed to be shifts; other tasks are unconstrained. Fails.
-3. III: roles are non-empty by convention and all roles are shifts, so at least one shift is a role. Follows.
-4. IV: shifts could all be jobs (roles that are also jobs, nothing else). A counter-world exists, so it fails.
-**Fast method (30 seconds):** draw jobs inside shifts, roles inside shifts, and one task dot in jobs. Then test each conclusion by moving things around: II and IV break easily.
-**Check:** checked by brute force over all 736 region-occupancy models (every group non-empty): I and III hold in all, II and IV fail in some.
-**Explain simply:**
-- Follows = true in every model; II and IV are possible but not certain.
-- "All roles are shifts" plus a non-empty roles group gives "some shifts are roles".
-**Likely follow-ups:** Does "some roles are jobs" follow? No; roles and jobs may not overlap. Does "some tasks are not roles" follow? No (checked: possible but not forced).
-**Common mistakes / traps:** Accepting II by reading "some tasks are jobs, jobs are shifts" as a rule for all tasks; rejecting III because "no statement links roles to anything else", forgetting the convention.
-
-### Q59 ⭐⭐ 🔴 Statements: All phones are tablets. No tablets are cables. Some screens are phones. Conclusions: I. Some screens are not cables. II. No phones are cables. III. Some screens are tablets. IV. Some cables are not screens. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
+### Q58 ⭐⭐ 🔴 Statements: All phones are tablets. No tablets are cables. Some screens are phones. Conclusions: I. Some screens are not cables. II. No phones are cables. III. Some screens are tablets. IV. Some cables are not screens. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** chaining three statements and handling a negative "some not" conclusion.
 **Say this in the interview:** "Phones are tablets and tablets are never cables, so phones are never cables (II). A screen that is a phone is then a tablet (III) and not a cable (I). IV is about cables outside screens, which nothing forces."
@@ -1097,6 +1079,24 @@
 - A "some" statement can be carried along an "all" chain, so the screen-phone overlap becomes a screen-tablet overlap.
 **Likely follow-ups:** What if the third statement were "All screens are phones"? Then IV would follow: cables exist, cannot be tablets, so cannot be phones or screens, so some cables are not screens (verified by script).
 **Common mistakes / traps:** Marking IV true because cables "feel" different from screens; marking I false because the statements never mention screens and cables together.
+
+### Q59 ⭐⭐ 🔴 Statements: Some tasks are jobs. All jobs are shifts. All roles are shifts. Conclusions: I. Some tasks are shifts. II. All tasks are shifts. III. Some shifts are roles. IV. Some shifts are not jobs. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
+**Asked at:** commonly asked (no company-specific report found); statement-conclusion items are reported for Mu Sigma and Indian campus tests by prep sites (unverified).
+**What the interviewer is checking:** separating "must be true" from "could be true", including a conclusion that uses the non-empty convention.
+**Say this in the interview:** "I follows by chaining: a task that is a job is a shift. III follows because roles exist and all of them are shifts. II and IV only might be true, so they do not follow."
+**Answer:** **Only I and III follow.**
+**Step-by-step reasoning:**
+1. Some task is a job; every job is a shift; so that task is a shift. I follows.
+2. II: only the job-tasks are guaranteed to be shifts; other tasks are unconstrained. Fails.
+3. III: roles are non-empty by convention and all roles are shifts, so at least one shift is a role. Follows.
+4. IV: shifts could all be jobs (roles that are also jobs, nothing else). A counter-world exists, so it fails.
+**Fast method (30 seconds):** draw jobs inside shifts, roles inside shifts, and one task dot in jobs. Then test each conclusion by moving things around: II and IV break easily.
+**Check:** checked by brute force over all 736 region-occupancy models (every group non-empty): I and III hold in all, II and IV fail in some.
+**Explain simply:**
+- Follows = true in every model; II and IV are possible but not certain.
+- "All roles are shifts" plus a non-empty roles group gives "some shifts are roles".
+**Likely follow-ups:** Does "some roles are jobs" follow? No; roles and jobs may not overlap. Does "some tasks are not roles" follow? No (checked: possible but not forced).
+**Common mistakes / traps:** Accepting II by reading "some tasks are jobs, jobs are shifts" as a rule for all tasks; rejecting III because "no statement links roles to anything else", forgetting the convention.
 
 ### Q60 ⭐⭐ 🔴 Statements: All engineers are analysts. All coders are engineers. No analysts are testers. Conclusions: I. All coders are analysts. II. No coders are testers. III. Some testers are not coders. IV. Some analysts are coders. Which conclusion(s) follow? (Treat "some" as "at least one" and assume every named group has at least one member.)
 **Asked at:** commonly asked (no company-specific report found); syllogism and statement-conclusion items are listed on prep sites for TCS NQT, Infosys, Wipro and Mu Sigma (prep-site claim, unverified).
@@ -1173,23 +1173,38 @@
 **Likely follow-ups:** *If U must not be on the panel?* Zero panels remain: all 5 valid panels contain U (verified by script).
 **Common mistakes / traps:** Forgetting that rule 2 only blocks R when S is absent, or missing that rule 4 works backwards too (if T is on, S must be off).
 
-### Q64 ⭐ 🟢 "I interviewed two candidates from college X and both were weak, so graduates of college X are weak." Which fallacy is this? (a) hasty generalisation (b) straw man (c) circular reasoning (d) equivocation
-**Asked at:** commonly asked (no company-specific report found); fallacy naming appears in critical-reasoning prep lists (unverified).
-**What the interviewer is checking:** Whether you notice a tiny sample used for a sweeping claim.
-**Say this in the interview:** "Two people are far too few to judge a whole college. That is hasty generalisation."
-**Answer:** **(a) Hasty generalisation.**
+### Q64 ⭐ 🟡 Of 100 employees, 80 know SQL and 70 know Excel. What is the smallest possible and the largest possible number who know both?
+**Asked at:** commonly asked (no company-specific report found); overlap-of-sets items appear in aptitude sections.
+**What the interviewer is checking:** Bounds on overlap using total headcount.
+**Say this in the interview:** "Smallest is 80 + 70 - 100 = 50, because the two groups must overlap that much. Largest is 70, the size of the smaller group."
+**Answer:** **Smallest 50, largest 70 know both.**
 **Step-by-step reasoning:**
-1. The claim is about all graduates of college X.
-2. The evidence is two candidates.
-3. A tiny, possibly unrepresentative sample cannot support an "all" claim.
-**Check:** Hand-checked: the other options need a misquoted argument (straw man), a conclusion restating the premise (circular) or a word with two meanings (equivocation); none appears.
+1. Each person who knows SQL or Excel is counted once in the union: SQL + Excel - Both = union.
+2. The union cannot exceed 100: 80 + 70 - Both <= 100, so Both >= 50.
+3. Both cannot exceed the smaller group: Both <= 70.
+4. At Both = 70 all Excel users know SQL and the union is 80 (20 know neither SQL nor Excel); that is allowed.
+**Fast method (30 seconds):** Min overlap = sum minus total (if positive); max overlap = smaller group.
+**Check:** Verified by script: tried every Both from 0 to 100; valid values are 50 to 70.
 **Explain simply:**
-- A sample is a small group used to learn about a bigger group; it must be large and fair enough.
-- Two weak candidates could just be bad luck.
-**Likely follow-ups:** *What would fix it?* Look at many more graduates, chosen without bias.
-**Common mistakes / traps:** Calling it false cause; nothing here claims the college caused anything.
+- "Union" means people in at least one group.
+- Squeezing 150 "skills" into 100 people forces at least 50 doubles.
+**Likely follow-ups:** *If every employee knows at least one tool, what is the overlap?* Exactly 50, since 80 + 70 - Both = 100 (hand-checked).
+**Common mistakes / traps:** Answering 0 for the smallest, or 80 for the largest.
 
-### Q65 ⭐ 🟡 Why is the conditional "If P then Q" counted as true when P is false (vacuous truth), and for how many of the four true/false combinations of P and Q is it true?
+### Q65 ⭐ 🟡 How does deductive checking of a rule help in everyday analyst work, for example when validating a business rule against a table, and what is a counter-example record?
+**Asked at:** commonly asked (no company-specific report found); relevant to data validation work.
+**What the interviewer is checking:** Whether you can connect logic to real checks on data.
+**Say this in the interview:** "A business rule is an if-then. I search the table for rows where the condition is true and the result is false. Even one such row proves the rule is violated."
+**Answer:** **Checking a rule means hunting for counter-example records: rows where the condition holds but the required result does not.**
+**Explain simply:**
+- A "counter-example record" is one row that breaks the rule. One is enough to disprove "always"; but no number of confirming rows can prove it for new data you have not seen.
+- Rows where the condition is false say nothing about the rule (see vacuous truth).
+**Worked mini-example:** Rule: "every invoice above 50,000 has two approvals". Scan invoices with amount above 50,000 and count approvals; any with fewer than two is a counter-example. Invoices of 20,000 with one approval are fine. Hand-checked.
+**Check:** Applied to the Q21 and Q22 tables, filtering for condition true and result false finds the violators (Q22: E6); for an "only if" rule, filter result true and condition false (Q21: E2 and E5), both re-run by script.
+**Likely follow-ups:** *The rule says "only if". What do you filter on?* Look at the "only" side: rows with the result present and the condition false (for example, claims paid with an inactive policy).
+**Common mistakes / traps:** Checking rows that satisfy the rule and calling it proven, or checking the converse (rows with approvals) instead of rows with the condition.
+
+### Q66 ⭐ 🟡 Why is the conditional "If P then Q" counted as true when P is false (vacuous truth), and for how many of the four true/false combinations of P and Q is it true?
 **Asked at:** commonly asked (no company-specific report found); a logic-basics question.
 **What the interviewer is checking:** Whether you understand "if-then" as a promise that is only broken by one case.
 **Say this in the interview:** "An if-then statement is only false when the condition holds and the result fails. So it is true in three of the four combinations."
@@ -1210,20 +1225,39 @@
 **Likely follow-ups:** *In a table, which rows violate the rule?* Only those with P true and Q false. Table computed by script (3 true, 1 false).
 **Common mistakes / traps:** Calling the statement "false" or "unknown" when P is false, or thinking that Q must hold whenever P is false.
 
-### Q66 ⭐ 🟡 How does deductive checking of a rule help in everyday analyst work, for example when validating a business rule against a table, and what is a counter-example record?
-**Asked at:** commonly asked (no company-specific report found); relevant to data validation work.
-**What the interviewer is checking:** Whether you can connect logic to real checks on data.
-**Say this in the interview:** "A business rule is an if-then. I search the table for rows where the condition is true and the result is false. Even one such row proves the rule is violated."
-**Answer:** **Checking a rule means hunting for counter-example records: rows where the condition holds but the required result does not.**
+### Q67 ⭐ 🟡 Rule: "If a transaction is above 1 lakh, it is reviewed." A review log shows transaction T9 was reviewed. Which statement is justified? (a) T9 was above 1 lakh. (b) T9 may or may not have been above 1 lakh. (c) T9 was not above 1 lakh. (d) All transactions are reviewed.
+**Asked at:** commonly asked (no company-specific report found); affirming the consequent is a classic trap on prep sites.
+**What the interviewer is checking:** Not reversing an if-then.
+**Say this in the interview:** "The rule says above 1 lakh leads to review. It does not say only those are reviewed. So T9 could be either."
+**Answer:** **(b) T9 may or may not have been above 1 lakh.**
+**Step-by-step reasoning:**
+1. Rule: above 1 lakh (P) leads to reviewed (Q).
+2. We know Q (reviewed). Going from Q back to P is the converse, which is not guaranteed.
+3. A transaction below 1 lakh may be reviewed for other reasons (random sample).
+**Check:** Hand-checked with a counter-example: a 50,000 transaction that was reviewed satisfies the rule.
 **Explain simply:**
-- A "counter-example record" is one row that breaks the rule. One is enough to disprove "always"; but no number of confirming rows can prove it for new data you have not seen.
-- Rows where the condition is false say nothing about the rule (see vacuous truth).
-**Worked mini-example:** Rule: "every invoice above 50,000 has two approvals". Scan invoices with amount above 50,000 and count approvals; any with fewer than two is a counter-example. Invoices of 20,000 with one approval are fine. Hand-checked.
-**Check:** Applied to the {{Q21}} and {{Q22}} tables, filtering for condition true and result false finds the violators ({{Q22}}: E6); for an "only if" rule, filter result true and condition false ({{Q21}}: E2 and E5), both re-run by script.
-**Likely follow-ups:** *The rule says "only if". What do you filter on?* Look at the "only" side: rows with the result present and the condition false (for example, claims paid with an inactive policy).
-**Common mistakes / traps:** Checking rows that satisfy the rule and calling it proven, or checking the converse (rows with approvals) instead of rows with the condition.
+- 1 lakh = 100,000.
+- Seeing the result (reviewed) does not tell you the condition happened.
+**Likely follow-ups:** *If T9 was not reviewed?* Then it was not above 1 lakh (contrapositive).
+**Common mistakes / traps:** Choosing (a); that is affirming the consequent. (d) also overreaches.
 
-### Q67 ⭐ 🟡 List five logical fallacies an analyst might meet in business meetings, with a one-line example of each.
+### Q68 ⭐ 🟢 "I interviewed two candidates from college X and both were weak, so graduates of college X are weak." Which fallacy is this? (a) hasty generalisation (b) straw man (c) circular reasoning (d) equivocation
+**Asked at:** commonly asked (no company-specific report found); fallacy naming appears in critical-reasoning prep lists (unverified).
+**What the interviewer is checking:** Whether you notice a tiny sample used for a sweeping claim.
+**Say this in the interview:** "Two people are far too few to judge a whole college. That is hasty generalisation."
+**Answer:** **(a) Hasty generalisation.**
+**Step-by-step reasoning:**
+1. The claim is about all graduates of college X.
+2. The evidence is two candidates.
+3. A tiny, possibly unrepresentative sample cannot support an "all" claim.
+**Check:** Hand-checked: the other options need a misquoted argument (straw man), a conclusion restating the premise (circular) or a word with two meanings (equivocation); none appears.
+**Explain simply:**
+- A sample is a small group used to learn about a bigger group; it must be large and fair enough.
+- Two weak candidates could just be bad luck.
+**Likely follow-ups:** *What would fix it?* Look at many more graduates, chosen without bias.
+**Common mistakes / traps:** Calling it false cause; nothing here claims the college caused anything.
+
+### Q69 ⭐ 🟡 List five logical fallacies an analyst might meet in business meetings, with a one-line example of each.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Vocabulary for spotting weak arguments, plus the ability to give a business example.
 **Say this in the interview:** "I would name five: false cause, hasty generalisation, ad hominem, straw man and false dilemma, each with a meeting example."
@@ -1240,25 +1274,7 @@
 **Likely follow-ups:** *Which is affirming the consequent?* "Dashboards break when the server is down; the dashboard broke, so the server is down." (Reverses an if-then.)
 **Common mistakes / traps:** Mixing up straw man (distorting a view) with ad hominem (attacking the person).
 
-### Q68 ⭐ 🟡 Of 100 employees, 80 know SQL and 70 know Excel. What is the smallest possible and the largest possible number who know both?
-**Asked at:** commonly asked (no company-specific report found); overlap-of-sets items appear in aptitude sections.
-**What the interviewer is checking:** Bounds on overlap using total headcount.
-**Say this in the interview:** "Smallest is 80 + 70 - 100 = 50, because the two groups must overlap that much. Largest is 70, the size of the smaller group."
-**Answer:** **Smallest 50, largest 70 know both.**
-**Step-by-step reasoning:**
-1. Each person who knows SQL or Excel is counted once in the union: SQL + Excel - Both = union.
-2. The union cannot exceed 100: 80 + 70 - Both <= 100, so Both >= 50.
-3. Both cannot exceed the smaller group: Both <= 70.
-4. At Both = 70 all Excel users know SQL and the union is 80 (20 know neither SQL nor Excel); that is allowed.
-**Fast method (30 seconds):** Min overlap = sum minus total (if positive); max overlap = smaller group.
-**Check:** Verified by script: tried every Both from 0 to 100; valid values are 50 to 70.
-**Explain simply:**
-- "Union" means people in at least one group.
-- Squeezing 150 "skills" into 100 people forces at least 50 doubles.
-**Likely follow-ups:** *If every employee knows at least one tool, what is the overlap?* Exactly 50, since 80 + 70 - Both = 100 (hand-checked).
-**Common mistakes / traps:** Answering 0 for the smallest, or 80 for the largest.
-
-### Q69 ⭐ 🟡 Manager: "We should review the leave policy." Reply: "So you want to abolish leave altogether?" Which fallacy is this? (a) straw man (b) false cause (c) hasty generalisation (d) circular reasoning
+### Q70 ⭐ 🟡 Manager: "We should review the leave policy." Reply: "So you want to abolish leave altogether?" Which fallacy is this? (a) straw man (b) false cause (c) hasty generalisation (d) circular reasoning
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Spotting a distorted version of someone's claim.
 **Say this in the interview:** "Reviewing the policy is not the same as abolishing leave. The reply attacks an exaggerated version, a straw man."
@@ -1272,22 +1288,6 @@
 - Like beating up a scarecrow instead of the real person.
 **Likely follow-ups:** *How do you respond?* "I only said review, not abolish."
 **Common mistakes / traps:** Choosing "false dilemma"; it is not offered here and no either-or is given.
-
-### Q70 ⭐ 🟡 Rule: "If a transaction is above 1 lakh, it is reviewed." A review log shows transaction T9 was reviewed. Which statement is justified? (a) T9 was above 1 lakh. (b) T9 may or may not have been above 1 lakh. (c) T9 was not above 1 lakh. (d) All transactions are reviewed.
-**Asked at:** commonly asked (no company-specific report found); affirming the consequent is a classic trap on prep sites.
-**What the interviewer is checking:** Not reversing an if-then.
-**Say this in the interview:** "The rule says above 1 lakh leads to review. It does not say only those are reviewed. So T9 could be either."
-**Answer:** **(b) T9 may or may not have been above 1 lakh.**
-**Step-by-step reasoning:**
-1. Rule: above 1 lakh (P) leads to reviewed (Q).
-2. We know Q (reviewed). Going from Q back to P is the converse, which is not guaranteed.
-3. A transaction below 1 lakh may be reviewed for other reasons (random sample).
-**Check:** Hand-checked with a counter-example: a 50,000 transaction that was reviewed satisfies the rule.
-**Explain simply:**
-- 1 lakh = 100,000.
-- Seeing the result (reviewed) does not tell you the condition happened.
-**Likely follow-ups:** *If T9 was not reviewed?* Then it was not above 1 lakh (contrapositive).
-**Common mistakes / traps:** Choosing (a); that is affirming the consequent. (d) also overreaches.
 
 ### Q71 ⭐ 🔴 Statements: All rows are keys. Some keys are flags. No flag is a date. For each statement, say whether it is definitely true, possibly true but not certain, or definitely false: I. Some rows are flags. II. Some keys are not dates. III. Some rows are dates. IV. No row is a date. (Treat "some" as "at least one" and assume every named group has at least one member.)
 **Asked at:** commonly asked (no company-specific report found); possibility classification is a harder syllogism variant (judgement from the sources file, frequency unknown).

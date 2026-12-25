@@ -17,7 +17,33 @@
 **Likely follow-ups:** 1) *Did you tell your manager first?* Yes, a short heads-up first, then the wider message. 2) *What if no one had noticed?* I would still tell them; they might decide on it later.
 **Common mistakes:** Hiding it; blaming the data source; no fix for next time; inventing a heroic result.
 
-### Q2 ⭐⭐⭐ 🟢 Tell me about a time you had to learn something new quickly to finish a task.
+### Q2 ⭐⭐⭐ 🟡 Your report total does not match the number Finance has. What do you do, and who do you tell, and when?
+**Asked at:** commonly asked (no company-specific report found); report-vs-Finance mismatch is a scenario on prep sites such as Hyring (snippet only, unverified).
+**What the interviewer is checking:** Calm investigation, early communication, and no blame.
+**Say this in the interview:** "First I check my own work, then compare with Finance row by row, and I tell my manager early with what I know so far."
+**Weak answer (what not to say):** "Finance is probably wrong; I would ask them to check."
+**Why it is weak:** Assumes the other side is wrong before checking.
+**Strong answer (template, speak it in your own words):** "Step 1: I confirm I am comparing like with like: the same period, definition and cut-off date. Step 2: I check the size of the gap and compare by ID or category to find where it comes from. Step 3: I tell my manager within the day: 'Gap is [size], I am checking [likely cause], update by [time].' Step 4: I talk to Finance, asking how they define it. Step 5: I agree one definition in writing and fix the report."
+**Illustrative example, replace with your own true story:** An exercise: my headcount is 1,196 and Finance has 1,204; the gap is 8, about 0.66%. Comparing by employee ID shows 8 joiners dated after my cut-off. I tell my manager, then agree the cut-off with Finance.
+**STAR breakdown:** Point: check, locate, tell, agree. Reason: mismatches are usually definitions. Example: the 8-person gap. Link back: trust in numbers.
+**If you have no direct experience:** This is a situational question; the steps are the answer. If you add a real case, say this only if it is true for you. If you have no direct example, give the steps.
+**Likely follow-ups:** 1) *When do you tell the manager?* As soon as I know it is real, not after solving it. 2) *What if I was wrong?* Fix it, tell everyone who used it.
+**Common mistakes:** Blaming Finance; waiting until sure; not agreeing a single definition afterwards.
+
+### Q3 ⭐⭐⭐ 🟡 How do you make sure the numbers in your work are correct before you send them?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** A real checking habit, not "I am careful".
+**Say this in the interview:** "I have a short checklist: reconcile the total to the source (check that my total equals the original record's total), check counts and blanks, test a few rows by hand, and ask whether the number makes sense."
+**Weak answer (what not to say):** "I double-check everything carefully."
+**Why it is weak:** No method.
+**Strong answer (template, speak it in your own words):** "Before I send anything I do four checks. One: does my total match the source or a previously published number? Two: do counts, blanks, and duplicates look right? Three: I pick [a few] rows and verify them by hand. Four: I ask whether the result makes sense, for example a sudden jump. If I can, I ask a colleague to look over anything important. I note my definitions on the file."
+**Illustrative example, replace with your own true story:** Before sending a leave report: total employees match HRMS count (480), no blank department, five random employees verified by hand, and a sentence on the page stating the cut-off date.
+**STAR breakdown:** Point: a repeatable checklist. Reason: catches the common errors. Example: the leave report checks. Link back: trusted numbers.
+**If you have no direct experience:** Present the checklist as your method and say where you have practised it. Say this only if it is true for you. If you have no direct example, say you follow this checklist on practice projects.
+**Likely follow-ups:** 1) *What if you have no time?* Do the total reconciliation and a few spot checks at minimum. 2) *Have these checks ever caught something?* Only say yes if true.
+**Common mistakes:** Vague carefulness; checking only formulas not logic; no definitions written.
+
+### Q4 ⭐⭐⭐ 🟢 Tell me about a time you had to learn something new quickly to finish a task.
 **Asked at:** commonly asked (no company-specific report found); learning-agility prompts are common on question banks (unverified).
 **What the interviewer is checking:** That you learn in a sensible order, use the right help, and still deliver.
 **Say this in the interview:** "I worked out the smallest amount I needed to learn, found a trusted source, practised on a small sample, and checked my result before I used it."
@@ -30,46 +56,7 @@
 **Likely follow-ups:** 1) *How did you know you had learned enough?* The test sample matched a known answer. 2) *What if no one could help?* Official help and a small practice file.
 **Common mistakes:** "I am a quick learner" with no example; claiming expert level after a day; skipping the checking step.
 
-### Q3 ⭐⭐⭐ 🟢 What does ownership mean to you at work, and can you give an example?
-**Asked at:** commonly asked (no company-specific report found); Glassdoor snippets say managerial rounds probe ownership (anonymous, unverified).
-**What the interviewer is checking:** Whether you see your work through to the end, including the unglamorous parts.
-**Say this in the interview:** "Ownership means the result is my job until it is truly done, not only my part of it. If something goes wrong, I say so and fix it."
-**Weak answer (what not to say):** "I always do my work on time and never need reminders."
-**Why it is weak:** It is about discipline, not about owning an outcome or a problem.
-**Strong answer (template, speak it in your own words):** "To me ownership is three things: I own the result, not only my task; I speak up early when something is at risk; and I follow up after delivery. For example, [situation] was my responsibility. I [action that went past the minimum]. When [problem] came up I [told people and fixed it]. The outcome was [result]."
-**Illustrative example, replace with your own true story:** I prepared the monthly leave report. Beyond sending it, I checked with two managers whether it answered their question. One needed it by department, so I added that column and made it the standard version.
-**STAR breakdown:** Point: ownership is about outcomes. Reason: three habits. Example: one real case. Link back: "In this role I would own the numbers I publish."
-**If you have no direct experience:** "A time I felt real ownership was [a task, even outside work]. Here is what it showed me about how I would work as an analyst." Say this only if it is true for you. If you have no direct example, give the definition and how you would apply it to a report you own.
-**Likely follow-ups:** 1) *Where is the line with other people's work?* I flag it to the owner, not take it over. 2) *Is ownership blaming yourself?* No, it is fixing and learning.
-**Common mistakes:** Only defining it; saying "we" throughout; choosing a story where you simply obeyed instructions.
-
-### Q4 ⭐⭐⭐ 🟢 Tell me about a time you solved a problem that was not clearly yours to solve.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Initiative with good manners: did you help without stepping on others?
-**Say this in the interview:** "I noticed a problem nobody owned, checked with the right person that I could help, solved it, and handed it back."
-**Weak answer (what not to say):** "Nobody else was doing it, so I just took it over and fixed it my way."
-**Why it is weak:** It ignores the owner and the risk of changing things without asking.
-**Strong answer (template, speak it in your own words):** "I noticed [problem] in [area], which belonged to [team or person]. I asked [owner] if it was okay if I looked into it. I [what you did] in [time], without touching their data or process. I shared [findings or fix] with them and they decided [outcome]. It saved [rough time or effort]."
-**Illustrative example, replace with your own true story:** The onboarding checklist kept missing laptop requests. IT owned laptops. I asked the IT contact if I could add a reminder step on the HR side. I did, and told IT about it. Over the next month no new joiner waited for a laptop (only if true).
-**STAR breakdown:** Situation: unowned problem. Task: help without overstepping. Action: ask, solve in scope, hand back. Result: problem fixed, owner informed.
-**If you have no direct experience:** "I have not had a perfect case. Here is how I would handle it: confirm who owns it, offer help, stay inside my access, and report back." Say this only if it is true for you. If you have no direct example, use the no-experience version.
-**Likely follow-ups:** 1) *What if the owner said no?* I would respect it and share what I saw. 2) *Did it affect your own work?* Say honestly how you managed the time.
-**Common mistakes:** Taking over; not telling the owner; making yourself the hero.
-
-### Q5 ⭐⭐⭐ 🟢 Tell me about a time you missed a deadline. What happened and what did you change afterwards?
-**Asked at:** commonly asked (no company-specific report found); missed-deadline prompts appear on prep banks (unverified).
-**What the interviewer is checking:** Honesty, early warning, and a real change.
-**Say this in the interview:** "I missed it, I told the person as soon as I saw the risk, and I now do [specific change] so it does not repeat."
-**Weak answer (what not to say):** "I never miss deadlines." Or: "It was late because another team did not send their input."
-**Why it is weak:** One sounds untrue; the other blames others and shows no lesson.
-**Strong answer (template, speak it in your own words):** "I committed to [task] by [date]. I underestimated [the real cause, such as data cleaning]. I realised on [day] and told [person] straight away, with a new date. I delivered on [date], which was [X] late. Since then I [change, for example add buffer, break tasks into smaller pieces, confirm inputs earlier]. My last [few deliveries] have been on time."
-**Illustrative example, replace with your own true story:** I promised a 5-day attrition summary and delivered 2 days late (40% over my estimate) because exit data had many blanks. I told my manager on day 3 with a new date. Now I check data quality on day 1 before I give a date.
-**STAR breakdown:** Situation: promise made. Task: deliver. Action: flag risk, give new date, deliver. Result: late but honest; new habit in place.
-**If you have no direct experience:** Use a smaller miss (study, project). Never say "I have never missed one." Say this only if it is true for you. If you have no direct example, use a smaller real miss or answer as "how I would handle it: warn early, offer options, deliver partial first."
-**Likely follow-ups:** 1) *Who was affected?* Be specific and honest. 2) *How do you estimate now?* Add buffer, check data first.
-**Common mistakes:** Blame; no lesson; claiming perfection; picking a trivial example.
-
-### Q6 ⭐⭐⭐ 🟢 Tell me about a difficult problem you solved at work and how you approached it.
+### Q5 ⭐⭐⭐ 🟢 Tell me about a difficult problem you solved at work and how you approached it.
 **Asked at:** commonly asked (no company-specific report found); "describe a data problem that challenged you" appears in DataCamp and Coursera guides (snippet only).
 **What the interviewer is checking:** Your thinking order: understand, break down, test, check.
 **Say this in the interview:** "I will walk through what the problem was, how I broke it into smaller parts, what I tried, and how I knew the answer was right."
@@ -82,7 +69,57 @@
 **Likely follow-ups:** 1) *What if the first idea failed?* Say what you tried next. 2) *What would you do differently?* One honest improvement.
 **Common mistakes:** Jargon; skipping the checking; picking a problem with no obstacle.
 
-### Q7 ⭐⭐⭐ 🟢 How do you approach a problem when you do not know the answer?
+### Q6 ⭐⭐⭐ 🟡 What would you do if you realised on Friday evening that Thursday's report you sent to the leadership had a wrong figure?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Speed, honesty, and judgement about who to tell and how.
+**Say this in the interview:** "I would not wait until Monday. I would confirm the error, tell my manager tonight, and send a short correction to the leadership with the right figure."
+**Weak answer (what not to say):** "I would wait until Monday and fix it quietly."
+**Why it is weak:** Leaders may act on the wrong number over the weekend.
+**Strong answer (template, speak it in your own words):** "First I confirm the error and work out the correct figure and its size. Then I message my manager right away, with what is wrong, what it affects, and my proposed correction. With their agreement, or if they cannot be reached and the risk is real, I send a short note to the same recipients: 'The figure in Thursday's report was [wrong]. The correct figure is [right]. Corrected file attached.' On Monday I add a check to prevent a repeat."
+**Illustrative example, replace with your own true story:** An exercise: attrition was shown as 4.8% and should be 5.4%, a gap of 0.6 points. I would send my manager a three-line message, then a correction note to leaders with both numbers.
+**STAR breakdown:** Point: act now. Reason: leaders may decide on the wrong number. Example: the 4.8% versus 5.4% note. Link back: you can trust me to say when I am wrong.
+**If you have no direct experience:** Give the steps as your method. If you add a real case, say this only if it is true for you. If you have no direct example, use the steps as your answer.
+**Likely follow-ups:** 1) *What if your manager does not reply?* If the risk is real, send the correction and inform them. 2) *What if the error is tiny?* Still tell them, scaled to impact.
+**Common mistakes:** Waiting; blaming a colleague or tool; sending a long, emotional message; not saying the right figure.
+
+### Q7 ⭐⭐⭐ 🟢 What does ownership mean to you at work, and can you give an example?
+**Asked at:** commonly asked (no company-specific report found); Glassdoor snippets say managerial rounds probe ownership (anonymous, unverified).
+**What the interviewer is checking:** Whether you see your work through to the end, including the unglamorous parts.
+**Say this in the interview:** "Ownership means the result is my job until it is truly done, not only my part of it. If something goes wrong, I say so and fix it."
+**Weak answer (what not to say):** "I always do my work on time and never need reminders."
+**Why it is weak:** It is about discipline, not about owning an outcome or a problem.
+**Strong answer (template, speak it in your own words):** "To me ownership is three things: I own the result, not only my task; I speak up early when something is at risk; and I follow up after delivery. For example, [situation] was my responsibility. I [action that went past the minimum]. When [problem] came up I [told people and fixed it]. The outcome was [result]."
+**Illustrative example, replace with your own true story:** I prepared the monthly leave report. Beyond sending it, I checked with two managers whether it answered their question. One needed it by department, so I added that column and made it the standard version.
+**STAR breakdown:** Point: ownership is about outcomes. Reason: three habits. Example: one real case. Link back: "In this role I would own the numbers I publish."
+**If you have no direct experience:** "A time I felt real ownership was [a task, even outside work]. Here is what it showed me about how I would work as an analyst." Say this only if it is true for you. If you have no direct example, give the definition and how you would apply it to a report you own.
+**Likely follow-ups:** 1) *Where is the line with other people's work?* I flag it to the owner, not take it over. 2) *Is ownership blaming yourself?* No, it is fixing and learning.
+**Common mistakes:** Only defining it; saying "we" throughout; choosing a story where you simply obeyed instructions.
+
+### Q8 ⭐⭐⭐ 🟡 How do you use AI assistants to solve a work problem, and how do you check that what they tell you is correct?
+**Asked at:** commonly asked (no company-specific report found); "walk me through an analysis where you used an AI assistant, where was it wrong, and how did you check?" appears in 2026 analyst prep guides (search snippet, unverified).
+**What the interviewer is checking:** That you use AI as a helper, not as an authority, and protect data.
+**Say this in the interview:** "I use AI to speed up the first draft, such as a formula or an explanation. I never trust it blindly, and I never paste confidential employee data."
+**Weak answer (what not to say):** "I ask an AI tool and use what it gives me." Or: "I never use AI, I do everything myself."
+**Why it is weak:** The first shows no checking; the second may sound untrue or out of date.
+**Strong answer (template, speak it in your own words):** "I use [tool, only one you have really used] for [drafting a formula / explaining an error]. I give it made-up or anonymised data. I test what it gives me on a few rows where I already know the answer, and compare the total with the source. One time it was wrong: [what it got wrong, only if true], and I caught it because [check]."
+**STAR breakdown:** Situation: a task where AI helped. Task: get a correct result safely. Action: anonymise, ask, test, compare. Result: [what you delivered and what the check caught, only if true].
+**Explain simply:**
+- AI is good for drafts, formula ideas, explaining an error, and structuring a summary.
+- It can be confidently wrong, so every output needs a check.
+- Employee data is sensitive; follow the company's rule on what may be pasted (check the policy, I cannot state yours).
+**Plan / steps:**
+1. Describe the problem with dummy or anonymised data, not real names or salaries.
+2. Ask for the method and the formula, not only an answer.
+3. Test it on a small sample where you already know the right result.
+4. Compare totals and spot-check a few rows by hand.
+5. Confirm against a trusted source (official documentation, a colleague, the original file).
+6. Note in the work that AI helped, if your team expects that.
+**Worked example or script:** (Illustrative example, replace with your own true story; say this only if it is true for you.) "I wanted a formula to count absences per employee. I asked an AI tool using a made-up sample of 10 rows. It gave me a formula. I tested it on those 10 rows where I had counted by hand, and it matched. Then I ran it on the real file inside our own system, and compared the grand total with the HRMS report."
+**Likely follow-ups:** 1) *What if the AI and your check disagree?* Trust the check, find why, and do not ship until it is clear. 2) *Would you share salary data with a public AI tool?* No, not unless the company approves a tool for it.
+**More follow-ups interviewers may chain (typical, not from a named company):** 3) *Tell me one time it was wrong.* Give a real case; if you have none, say "I have not caught one yet in real work, and here is how I would" (a join that repeats rows, a made-up function name, a wrong date filter). 4) *Now do this without AI.* Explain the logic step by step in your own words. 5) *Here is an AI-written query. What would you check?* The grain of the result (what one row means), whether a join multiplied rows, filters and blanks, and whether the total matches the source.
+**Common mistakes:** Saying "I just copy the answer"; pasting real employee data; saying AI is never reliable (shows you do not use it).
+
+### Q9 ⭐⭐⭐ 🟢 How do you approach a problem when you do not know the answer?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you have a calm, repeatable method and know when to ask.
 **Say this in the interview:** "I make sure I understand the question, break it into parts, find what I can check, try the simplest idea first, and ask for help when I am stuck for too long."
@@ -95,7 +132,7 @@
 **Likely follow-ups:** 1) *How long before you ask?* A set limit; 30 to 60 minutes depending on urgency is my suggestion, not a rule. 2) *What do you bring when asking?* What I tried and what I think.
 **Common mistakes:** Panic; silently struggling; asking with no effort shown.
 
-### Q8 ⭐⭐⭐ 🟢 You have never worked in analytics. How will you learn the tools and processes of this team in your first 30 days?
+### Q10 ⭐⭐⭐ 🟢 You have never worked in analytics. How will you learn the tools and processes of this team in your first 30 days?
 **Asked at:** commonly asked (no company-specific report found); career-switch roles often get this kind of question (unverified).
 **What the interviewer is checking:** A realistic, specific plan, not "I will learn fast".
 **Say this in the interview:** "Week one I listen and map how work flows; weeks two to three I take small tasks under review; by day 30 I own one small report."
@@ -108,7 +145,7 @@
 **Likely follow-ups:** 1) *What if the tool is new to you?* Official training, a test copy, ask a buddy. 2) *How will I know you are on track?* Agreed check-ins and one finished small task.
 **Common mistakes:** Over-promising ("I will be fully productive in a week"); no mention of asking for feedback; hiding the switch.
 
-### Q9 ⭐⭐⭐ 🟡 Tell me about a time you were given a task with unclear instructions. How did you proceed?
+### Q11 ⭐⭐⭐ 🟡 Tell me about a time you were given a task with unclear instructions. How did you proceed?
 **Asked at:** commonly asked (no company-specific report found); ambiguity prompts appear on TryExponent and PracHub (snippet only, unverified).
 **What the interviewer is checking:** That you clarify and make assumptions visible, not guess in silence.
 **Say this in the interview:** "I asked a few short questions, wrote my assumptions down, and showed an early draft before building the whole thing."
@@ -121,44 +158,18 @@
 **Likely follow-ups:** 1) *What if the manager is unavailable?* Write assumptions and proceed with a label. 2) *Did you ever guess wrong?* Be honest.
 **Common mistakes:** Asking too many questions at once; not stating assumptions; waiting too long for clarity.
 
-### Q10 ⭐⭐⭐ 🟡 Tell me about a time you took initiative without being asked.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you notice and act sensibly, and keep others informed.
-**Say this in the interview:** "I noticed [problem], told my manager what I planned to do, did a small version first, and shared the result."
-**Weak answer (what not to say):** "I always do more than asked." (no example)
-**Why it is weak:** No proof.
-**Strong answer (template, speak it in your own words):** "I noticed that [repeated problem or gap]. Nobody had asked me to look at it, but it was taking [time or causing errors]. I told [manager] my idea, and built [small fix] in my own time or after my main work. I showed it to [users], collected feedback, and [outcome]."
-**Illustrative example, replace with your own true story:** Every month I rebuilt the same joiners list by hand (about 2 hours). I made a simple template with fixed formulas, tested it for one month against the manual version, and it matched.
-**STAR breakdown:** Situation: gap noticed. Task: improve it unasked. Action: propose, build small, test. Result: time saved or errors reduced (only true figures).
-**If you have no direct experience:** Use a non-work example (volunteering, study). Say this only if it is true for you. If you have no direct example, say what you would look for in your first month.
-**Likely follow-ups:** 1) *Did you ask permission?* Yes, I informed my manager. 2) *Did it work?* Be honest.
-**Common mistakes:** Acting without telling anyone; ignoring your main work; overclaiming results.
-
-### Q11 ⭐⭐⭐ 🟡 Tell me about a time you worked under a tight deadline with several tasks competing for your time.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** How you prioritise and communicate when time is short.
-**Say this in the interview:** "I listed everything with its deadline and effort, did the most urgent and important first, and told people early what would be late."
-**Weak answer (what not to say):** "I worked late and did everything."
-**Why it is weak:** Hard work alone is not a plan, and it hides the problem.
-**Strong answer (template, speak it in your own words):** "I had [number] tasks due [when]: [list]. I estimated each at about [hours] and saw that I had [available] hours. I did [most urgent] first, asked [person] if [lower priority task] could move, and told [person] clearly what would arrive late. I delivered [what and when]."
-**Illustrative example, replace with your own true story:** I had three tasks needing 3, 2 and 1.5 hours (6.5 hours in total) with only 5 hours free. I did the manager's 3-hour report first, shared the 1.5-hour clean-up with a colleague, and asked the requester of the 2-hour task for the next morning.
-**STAR breakdown:** Situation: more work than time. Task: deliver what matters. Action: list, estimate, order, negotiate. Result: key work on time, others re-planned.
-**If you have no direct experience:** Use a study or personal example, or describe your method. Say this only if it is true for you. If you have no direct example, use the no-experience version.
-**Likely follow-ups:** 1) *How do you decide priority?* Impact and deadline. 2) *What if everything is urgent?* Ask the manager to rank.
-**Common mistakes:** Silent overwork; no negotiation; no mention of what was dropped.
-
-### Q12 ⭐⭐⭐ 🟡 Your report total does not match the number Finance has. What do you do, and who do you tell, and when?
-**Asked at:** commonly asked (no company-specific report found); report-vs-Finance mismatch is a scenario on prep sites such as Hyring (snippet only, unverified).
-**What the interviewer is checking:** Calm investigation, early communication, and no blame.
-**Say this in the interview:** "First I check my own work, then compare with Finance row by row, and I tell my manager early with what I know so far."
-**Weak answer (what not to say):** "Finance is probably wrong; I would ask them to check."
-**Why it is weak:** Assumes the other side is wrong before checking.
-**Strong answer (template, speak it in your own words):** "Step 1: I confirm I am comparing like with like: the same period, definition and cut-off date. Step 2: I check the size of the gap and compare by ID or category to find where it comes from. Step 3: I tell my manager within the day: 'Gap is [size], I am checking [likely cause], update by [time].' Step 4: I talk to Finance, asking how they define it. Step 5: I agree one definition in writing and fix the report."
-**Illustrative example, replace with your own true story:** An exercise: my headcount is 1,196 and Finance has 1,204; the gap is 8, about 0.66%. Comparing by employee ID shows 8 joiners dated after my cut-off. I tell my manager, then agree the cut-off with Finance.
-**STAR breakdown:** Point: check, locate, tell, agree. Reason: mismatches are usually definitions. Example: the 8-person gap. Link back: trust in numbers.
-**If you have no direct experience:** This is a situational question; the steps are the answer. If you add a real case, say this only if it is true for you. If you have no direct example, give the steps.
-**Likely follow-ups:** 1) *When do you tell the manager?* As soon as I know it is real, not after solving it. 2) *What if I was wrong?* Fix it, tell everyone who used it.
-**Common mistakes:** Blaming Finance; waiting until sure; not agreeing a single definition afterwards.
+### Q12 ⭐⭐⭐ 🟢 Tell me about a time you missed a deadline. What happened and what did you change afterwards?
+**Asked at:** commonly asked (no company-specific report found); missed-deadline prompts appear on prep banks (unverified).
+**What the interviewer is checking:** Honesty, early warning, and a real change.
+**Say this in the interview:** "I missed it, I told the person as soon as I saw the risk, and I now do [specific change] so it does not repeat."
+**Weak answer (what not to say):** "I never miss deadlines." Or: "It was late because another team did not send their input."
+**Why it is weak:** One sounds untrue; the other blames others and shows no lesson.
+**Strong answer (template, speak it in your own words):** "I committed to [task] by [date]. I underestimated [the real cause, such as data cleaning]. I realised on [day] and told [person] straight away, with a new date. I delivered on [date], which was [X] late. Since then I [change, for example add buffer, break tasks into smaller pieces, confirm inputs earlier]. My last [few deliveries] have been on time."
+**Illustrative example, replace with your own true story:** I promised a 5-day attrition summary and delivered 2 days late (40% over my estimate) because exit data had many blanks. I told my manager on day 3 with a new date. Now I check data quality on day 1 before I give a date.
+**STAR breakdown:** Situation: promise made. Task: deliver. Action: flag risk, give new date, deliver. Result: late but honest; new habit in place.
+**If you have no direct experience:** Use a smaller miss (study, project). Never say "I have never missed one." Say this only if it is true for you. If you have no direct example, use a smaller real miss or answer as "how I would handle it: warn early, offer options, deliver partial first."
+**Likely follow-ups:** 1) *Who was affected?* Be specific and honest. 2) *How do you estimate now?* Add buffer, check data first.
+**Common mistakes:** Blame; no lesson; claiming perfection; picking a trivial example.
 
 ### Q13 ⭐⭐⭐ 🟡 Tell me about a time a process you owned went wrong. Who was affected and how did you fix it?
 **Asked at:** commonly asked (no company-specific report found).
@@ -173,20 +184,46 @@
 **Likely follow-ups:** 1) *How did you apologise?* Plainly, briefly. 2) *What check did you add?* A concrete one.
 **Common mistakes:** Shifting blame; vague fix; no prevention.
 
-### Q14 ⭐⭐⭐ 🟡 How do you make sure the numbers in your work are correct before you send them?
+### Q14 ⭐⭐⭐ 🟡 Tell me about a time you took initiative without being asked.
 **Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** A real checking habit, not "I am careful".
-**Say this in the interview:** "I have a short checklist: reconcile the total to the source (check that my total equals the original record's total), check counts and blanks, test a few rows by hand, and ask whether the number makes sense."
-**Weak answer (what not to say):** "I double-check everything carefully."
-**Why it is weak:** No method.
-**Strong answer (template, speak it in your own words):** "Before I send anything I do four checks. One: does my total match the source or a previously published number? Two: do counts, blanks, and duplicates look right? Three: I pick [a few] rows and verify them by hand. Four: I ask whether the result makes sense, for example a sudden jump. If I can, I ask a colleague to look over anything important. I note my definitions on the file."
-**Illustrative example, replace with your own true story:** Before sending a leave report: total employees match HRMS count (480), no blank department, five random employees verified by hand, and a sentence on the page stating the cut-off date.
-**STAR breakdown:** Point: a repeatable checklist. Reason: catches the common errors. Example: the leave report checks. Link back: trusted numbers.
-**If you have no direct experience:** Present the checklist as your method and say where you have practised it. Say this only if it is true for you. If you have no direct example, say you follow this checklist on practice projects.
-**Likely follow-ups:** 1) *What if you have no time?* Do the total reconciliation and a few spot checks at minimum. 2) *Have these checks ever caught something?* Only say yes if true.
-**Common mistakes:** Vague carefulness; checking only formulas not logic; no definitions written.
+**What the interviewer is checking:** Whether you notice and act sensibly, and keep others informed.
+**Say this in the interview:** "I noticed [problem], told my manager what I planned to do, did a small version first, and shared the result."
+**Weak answer (what not to say):** "I always do more than asked." (no example)
+**Why it is weak:** No proof.
+**Strong answer (template, speak it in your own words):** "I noticed that [repeated problem or gap]. Nobody had asked me to look at it, but it was taking [time or causing errors]. I told [manager] my idea, and built [small fix] in my own time or after my main work. I showed it to [users], collected feedback, and [outcome]."
+**Illustrative example, replace with your own true story:** Every month I rebuilt the same joiners list by hand (about 2 hours). I made a simple template with fixed formulas, tested it for one month against the manual version, and it matched.
+**STAR breakdown:** Situation: gap noticed. Task: improve it unasked. Action: propose, build small, test. Result: time saved or errors reduced (only true figures).
+**If you have no direct experience:** Use a non-work example (volunteering, study). Say this only if it is true for you. If you have no direct example, say what you would look for in your first month.
+**Likely follow-ups:** 1) *Did you ask permission?* Yes, I informed my manager. 2) *Did it work?* Be honest.
+**Common mistakes:** Acting without telling anyone; ignoring your main work; overclaiming results.
 
-### Q15 ⭐⭐⭐ 🟡 Tell me about a time you had to pick up a tool or skill with no one to teach you.
+### Q15 ⭐⭐⭐ 🟢 Tell me about a time you solved a problem that was not clearly yours to solve.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Initiative with good manners: did you help without stepping on others?
+**Say this in the interview:** "I noticed a problem nobody owned, checked with the right person that I could help, solved it, and handed it back."
+**Weak answer (what not to say):** "Nobody else was doing it, so I just took it over and fixed it my way."
+**Why it is weak:** It ignores the owner and the risk of changing things without asking.
+**Strong answer (template, speak it in your own words):** "I noticed [problem] in [area], which belonged to [team or person]. I asked [owner] if it was okay if I looked into it. I [what you did] in [time], without touching their data or process. I shared [findings or fix] with them and they decided [outcome]. It saved [rough time or effort]."
+**Illustrative example, replace with your own true story:** The onboarding checklist kept missing laptop requests. IT owned laptops. I asked the IT contact if I could add a reminder step on the HR side. I did, and told IT about it. Over the next month no new joiner waited for a laptop (only if true).
+**STAR breakdown:** Situation: unowned problem. Task: help without overstepping. Action: ask, solve in scope, hand back. Result: problem fixed, owner informed.
+**If you have no direct experience:** "I have not had a perfect case. Here is how I would handle it: confirm who owns it, offer help, stay inside my access, and report back." Say this only if it is true for you. If you have no direct example, use the no-experience version.
+**Likely follow-ups:** 1) *What if the owner said no?* I would respect it and share what I saw. 2) *Did it affect your own work?* Say honestly how you managed the time.
+**Common mistakes:** Taking over; not telling the owner; making yourself the hero.
+
+### Q16 ⭐⭐⭐ 🟡 Tell me about a time you worked under a tight deadline with several tasks competing for your time.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** How you prioritise and communicate when time is short.
+**Say this in the interview:** "I listed everything with its deadline and effort, did the most urgent and important first, and told people early what would be late."
+**Weak answer (what not to say):** "I worked late and did everything."
+**Why it is weak:** Hard work alone is not a plan, and it hides the problem.
+**Strong answer (template, speak it in your own words):** "I had [number] tasks due [when]: [list]. I estimated each at about [hours] and saw that I had [available] hours. I did [most urgent] first, asked [person] if [lower priority task] could move, and told [person] clearly what would arrive late. I delivered [what and when]."
+**Illustrative example, replace with your own true story:** I had three tasks needing 3, 2 and 1.5 hours (6.5 hours in total) with only 5 hours free. I did the manager's 3-hour report first, shared the 1.5-hour clean-up with a colleague, and asked the requester of the 2-hour task for the next morning.
+**STAR breakdown:** Situation: more work than time. Task: deliver what matters. Action: list, estimate, order, negotiate. Result: key work on time, others re-planned.
+**If you have no direct experience:** Use a study or personal example, or describe your method. Say this only if it is true for you. If you have no direct example, use the no-experience version.
+**Likely follow-ups:** 1) *How do you decide priority?* Impact and deadline. 2) *What if everything is urgent?* Ask the manager to rank.
+**Common mistakes:** Silent overwork; no negotiation; no mention of what was dropped.
+
+### Q17 ⭐⭐⭐ 🟡 Tell me about a time you had to pick up a tool or skill with no one to teach you.
 **Asked at:** commonly asked (no company-specific report found); self-learning prompts appear on prep banks (unverified).
 **What the interviewer is checking:** Self-directed learning and how you checked your understanding.
 **Say this in the interview:** "I used official help and a small practice file, built step by step, and tested my result against a known answer."
@@ -199,20 +236,7 @@
 **Likely follow-ups:** 1) *How did you know you understood?* Matched a known answer. 2) *Would you ask for help now?* Yes, after a fair try.
 **Common mistakes:** Listing videos only; no practice; claiming mastery.
 
-### Q16 ⭐⭐⭐ 🟡 What would you do if you realised on Friday evening that Thursday's report you sent to the leadership had a wrong figure?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Speed, honesty, and judgement about who to tell and how.
-**Say this in the interview:** "I would not wait until Monday. I would confirm the error, tell my manager tonight, and send a short correction to the leadership with the right figure."
-**Weak answer (what not to say):** "I would wait until Monday and fix it quietly."
-**Why it is weak:** Leaders may act on the wrong number over the weekend.
-**Strong answer (template, speak it in your own words):** "First I confirm the error and work out the correct figure and its size. Then I message my manager right away, with what is wrong, what it affects, and my proposed correction. With their agreement, or if they cannot be reached and the risk is real, I send a short note to the same recipients: 'The figure in Thursday's report was [wrong]. The correct figure is [right]. Corrected file attached.' On Monday I add a check to prevent a repeat."
-**Illustrative example, replace with your own true story:** An exercise: attrition was shown as 4.8% and should be 5.4%, a gap of 0.6 points. I would send my manager a three-line message, then a correction note to leaders with both numbers.
-**STAR breakdown:** Point: act now. Reason: leaders may decide on the wrong number. Example: the 4.8% versus 5.4% note. Link back: you can trust me to say when I am wrong.
-**If you have no direct experience:** Give the steps as your method. If you add a real case, say this only if it is true for you. If you have no direct example, use the steps as your answer.
-**Likely follow-ups:** 1) *What if your manager does not reply?* If the risk is real, send the correction and inform them. 2) *What if the error is tiny?* Still tell them, scaled to impact.
-**Common mistakes:** Waiting; blaming a colleague or tool; sending a long, emotional message; not saying the right figure.
-
-### Q17 ⭐⭐ 🟢 What is your biggest weakness, and what are you doing about it?
+### Q18 ⭐⭐ 🟢 What is your biggest weakness, and what are you doing about it?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Self-awareness and whether you work on gaps. They do not want a fake weakness or a fatal one.
 **Say this in the interview:** "Pick a real, fixable weakness that is not core to the job, say what it cost you once, and show the habit you built to manage it."
@@ -235,7 +259,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Disguised strengths; a weakness that disqualifies you; no action plan; naming a weakness with no real example behind it.
 
-### Q18 ⭐⭐ 🟢 What is your biggest strength as an analyst, and what proof do you have?
+### Q19 ⭐⭐ 🟢 What is your biggest strength as an analyst, and what proof do you have?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether your strength matches the job, and whether you can back a claim with a real example instead of adjectives.
 **Say this in the interview:** "One strength, one short proof, one link to what the team needs. Claim, evidence, relevance."
@@ -258,7 +282,93 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Listing five strengths; adjectives with no proof; picking a strength unrelated to the job; bragging with invented numbers.
 
-### Q19 ⭐⭐ 🟢 How do you learn best, and how do you decide what to learn first when there is too much?
+### Q20 ⭐⭐ 🟢 Tell me about something you taught yourself in the last six months.
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Real self-driven learning, and what you did with it. A switcher's learning story is expected here.
+**Say this in the interview:** "Name the skill, how you learned it step by step, and one thing you built or fixed with it."
+
+**Weak answer (what not to say):** "I did an online course on data analytics." (and nothing else)
+**Why it is weak:** A course alone is not proof; no application, no result, no detail.
+
+**Strong answer (template, speak it in your own words):** "In the last six months I taught myself [skill, for example SQL basics or Power BI]. I started because [true reason]. I used [resources you really used] for about [hours per week], and I practised on [real or sample data]. The first thing I built was [small output]. It was hard when [true difficulty], and I got past it by [what you did]. Today I can [concrete ability]. Next I want to learn [next step]."
+
+**Illustrative example, replace with your own true story:** "I taught myself pivot tables and then SQL (invented timeline). I used free tutorials about 5 hours a week and practised on a sample attrition file. My first output was a monthly leavers summary in SQL, replacing a manual count. When joins confused me, I drew the two tables on paper before writing the query."
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+
+**STAR breakdown:** Situation: why you needed the skill. Task: your learning goal. Action: resources, practice, how you handled difficulty. Result: what you can do now, with one real output.
+
+**If you have no direct experience:** If you really learned nothing new, pick what you are learning now for the switch and be honest about the stage ("I am three weeks in; here is what I have done"). Do not invent a project or a certificate.
+
+**Likely follow-ups:**
+- How do you know you understood it? "I rebuilt the output on a new file without help."
+- Can you show it? "Yes, [portfolio link or file], only if it exists."
+
+**Common mistakes:** Listing courses; claiming skills you cannot demonstrate; no output; making up dates or certificates.
+
+### Q21 ⭐⭐ 🔴 Tell me about a time you made a mistake that had a real cost, in time, money or trust. How did you handle it?
+**Asked at:** commonly asked (no company-specific report found); mistake and failure stories are common in analyst question banks (Dataford, Interview Kickstart, unverified).
+**What the interviewer is checking:** Honest ownership of a real mistake, fast containment, and a lasting fix.
+**Say this in the interview:** "I describe a real mistake, say what it cost, how I told people, how I fixed it, and what I changed so it will not happen again."
+**Weak answer (what not to say):** "I once worked too hard and it cost me sleep," or a mistake that was someone else's fault.
+**Why it is weak:** A fake or blame-shifting story shows no ownership.
+**Strong answer (template, speak it in your own words):** "In [situation], I [what I did wrong]. The cost was [time, money or trust, honestly]. I noticed it [how], told [person] the same day, and [action to contain it]. I fixed it by [steps]. Then I added [check or habit]. Since then [what has happened: no repeat]."
+**Illustrative example, replace with your own true story:** An HR executive uploaded an attendance file with the wrong month; 15 employees' pay was held until correction. She noticed on the same day, told her manager, and helped finance reverse the upload. She added a check of the month and the row count before each upload. Cost: about half a day of rework and some unhappy employees; invented numbers.
+**STAR breakdown:** Situation: a real mistake. Task: reduce harm and repair trust. Action: tell, contain, fix, prevent. Result: [cost, repair, lasting habit].
+**If you have no direct experience:** Pick a smaller true mistake (late file, wrong formula). Say this only if it is true for you. If you have no direct example, use this no-experience version: "I would tell my manager at once, contain the damage, fix it, and add a check."
+**Likely follow-ups:** 1) *Why did it happen?* Name the cause, not an excuse. 2) *Who did you tell and when?* The same day, with facts.
+**Common mistakes:** A fake mistake; blame; no cost named; no prevention.
+
+### Q22 ⭐⭐ 🟡 A payroll or attendance report you built is questioned by a manager who says the numbers are wrong. How do you respond?
+Inline data: manager says 12 of 480 employees show wrong leave balances (2.5%). You have 2 hours before the manager's meeting.
+**Asked at:** commonly asked (no company-specific report found); report-challenged scenarios appear in reporting analyst prep banks (unverified).
+**What the interviewer is checking:** Whether you stay calm, take the claim seriously, investigate fast and communicate before the meeting.
+**Say this in the interview:** "I thank them, ask for the 12 names, check those first, and tell the manager what I know before the meeting, even if I am still checking."
+**Weak answer (what not to say):** "It is only 2.5 percent, so the report is basically fine. I will look next week."
+**Why it is weak:** Leave balances affect people's pay and trust; a small share is not a small problem, and it ignores the deadline.
+**Strong answer (template, speak it in your own words):** "I would not argue. I would say, 'Thank you, please send me the 12 names so I can check them now.' Then I compare those 12 against the source: [leave policy rules, the HRMS record, the formula]. I look for a pattern, such as [joiners mid-year, carry-forward, a date format]. Within [about 60 minutes] I message the manager: 'I found [cause] / I have not found it yet, here is what I checked.' Before the meeting I send a short note: what is wrong, how many are affected, and when the fix will be ready. After that I check the other 468 for the same pattern."
+**Illustrative example, replace with your own true story:** Check: 12 of 480 is 2.5%, so 468 are not flagged. A possible two-hour plan (invented): 10 minutes to acknowledge and get the names, 50 minutes to find the pattern in the 12, 25 minutes to test the same pattern on the other 468, 20 minutes to fix or list the open items, 15 minutes to write the manager note; total 120 minutes. Suppose 9 of the 12 joined mid-year and the formula gave them a full-year quota: the cause is found, and the same check is run on all joiners.
+**STAR breakdown:** Point: take it seriously and move fast. Reason: balances affect people. Example: the 12 names, a pattern, a short note before the meeting. Link back to the role: analysts are trusted because they find and own errors quickly.
+**If you have no direct experience:** "I have not had a report questioned in an analyst role, but in HR I [true example, such as a payroll query]. I would follow the same steps." Say this only if it is true for you.
+**Likely follow-ups:** 1) *What if you cannot find the cause in two hours?* Tell the manager what is checked, what is open, and give a time for the next update. 2) *Do you tell the 12 employees?* That is the manager's or HR's call; I would offer the list and the correct values.
+**Common mistakes:** Defending instead of checking; hiding behind the percentage; silence until the meeting; fixing the 12 without checking the rest.
+
+### Q23 ⭐⭐ 🟡 Tell me about a time your analysis or conclusion turned out to be wrong. How did you find out, and what did you change?
+**Asked at:** commonly asked (no company-specific report found); "a time your analysis was wrong" appears on a generic vendor list of one-way video prompts (search snippet, unverified).
+**What the interviewer is checking:** Whether you can separate a wrong conclusion from a typing slip, own it, and improve how you reason.
+**Say this in the interview:** "I concluded X, a later check showed Y, I told the people who had relied on it, and I now test that assumption first."
+**Weak answer (what not to say):** "My analysis has never been wrong." Or: "The data was bad, so it was not my fault."
+**Why it is weak:** The first is hard to believe; the second shows no lesson.
+**Strong answer (template, speak it in your own words):** "I was looking at [question]. I concluded [first conclusion] because [evidence]. Later [who or what] showed [the new fact]. My mistake was [assumption I did not test, for example I compared two groups of very different size]. I told [who] what had changed and what it affected. Now I [specific check, for example split the data by group before I state a cause]."
+**Illustrative example, replace with your own true story:** An exercise: overall overtime went up, so I concluded every team was working more. Splitting by team showed hours rose in only 1 of 4 teams. I corrected the summary to name that team, and now I break a total into groups before I explain it. Say this only if it is true for you.
+**STAR breakdown:** Situation: a question to answer. Task: give a sound conclusion. Action: found the flaw, told the reader, corrected it. Result: [the corrected conclusion and the habit, only if true].
+**If you have no direct experience:** Use a course or practice project where your first conclusion did not hold, and say it was practice. If you have none, say so and describe the test you would run before stating a cause.
+**Likely follow-ups:** 1) *Had anyone acted on it?* Answer truthfully and say what you did about it. 2) *How would you catch it earlier?* Write the assumption down and test it before sharing. 3) *How is this different from a calculation error?* The numbers can be right and the explanation still wrong.
+**Common mistakes:** Telling a typing mistake as if it were a reasoning mistake; blaming the data; no changed habit.
+
+### Q24 ⭐⭐ 🟢 What is the most important thing you have learned from a mistake?
+**Asked at:** commonly asked (no company-specific report found; mistake and ownership prompts recur in prep-site question banks, unverified)
+**What the interviewer is checking:** Honesty, ownership, and a lesson that changed your behaviour.
+**Say this in the interview:** "A real mistake, owned in one line, then the habit it changed. No blaming, no heroic ending."
+
+**Weak answer (what not to say):** "I once trusted someone else's data and it was wrong, so now I trust nobody." Or: "I do not make mistakes."
+**Why it is weak:** One blames someone else; the other shows no self-awareness.
+
+**Strong answer (template, speak it in your own words):** "The most important lesson was [lesson, for example: check numbers against the source before sending]. It came from a mistake on [task]: I [what you did wrong, in plain words]. It caused [real, small consequence]. I [told the right person, fixed it]. Since then I always [specific habit]. I have used that habit on [similar later case]."
+
+**Illustrative example, replace with your own true story:** "I once sent a headcount summary without matching it to the payroll count (invented). The totals differed by 4, and a manager noticed. I thanked them, fixed it that day, and found a department had been double counted. Now I always reconcile to the payroll total before sending."
+Say this only if it is true for you. If you have no direct example, use the no-experience version below.
+
+**STAR breakdown:** Situation: the task. Task: what was expected. Action: what went wrong and how you corrected it. Result: the lesson and the habit that stayed.
+
+**If you have no direct example:** Use a college or personal-project mistake, even a small one. If you truly cannot recall one, say: "A recent example is [small true slip]." Avoid saying you never make mistakes.
+
+**Likely follow-ups:**
+- Did anyone else notice? "[Answer truthfully.] I told my manager myself."
+- Would it happen again? "The check I added is meant to prevent it."
+
+**Common mistakes:** Picking a trivial mistake; blaming a colleague; a mistake with no lesson; a lesson with no change in behaviour.
+
+### Q25 ⭐⭐ 🟢 How do you learn best, and how do you decide what to learn first when there is too much?
 **Asked at:** commonly asked (no company-specific report found; learning-agility prompts appear in prep-site question banks, unverified)
 **What the interviewer is checking:** That you know how you learn and can prioritise instead of chasing every course.
 **Say this in the interview:** "I learn by doing small real tasks, and I pick what to learn by asking what the job needs this month."
@@ -285,30 +395,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Saying "I learn everything"; starting five courses at once; counting hours watched as proof of learning; no link to the role.
 
-### Q20 ⭐⭐ 🟢 Tell me about something you taught yourself in the last six months.
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Real self-driven learning, and what you did with it. A switcher's learning story is expected here.
-**Say this in the interview:** "Name the skill, how you learned it step by step, and one thing you built or fixed with it."
-
-**Weak answer (what not to say):** "I did an online course on data analytics." (and nothing else)
-**Why it is weak:** A course alone is not proof; no application, no result, no detail.
-
-**Strong answer (template, speak it in your own words):** "In the last six months I taught myself [skill, for example SQL basics or Power BI]. I started because [true reason]. I used [resources you really used] for about [hours per week], and I practised on [real or sample data]. The first thing I built was [small output]. It was hard when [true difficulty], and I got past it by [what you did]. Today I can [concrete ability]. Next I want to learn [next step]."
-
-**Illustrative example, replace with your own true story:** "I taught myself pivot tables and then SQL (invented timeline). I used free tutorials about 5 hours a week and practised on a sample attrition file. My first output was a monthly leavers summary in SQL, replacing a manual count. When joins confused me, I drew the two tables on paper before writing the query."
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-
-**STAR breakdown:** Situation: why you needed the skill. Task: your learning goal. Action: resources, practice, how you handled difficulty. Result: what you can do now, with one real output.
-
-**If you have no direct experience:** If you really learned nothing new, pick what you are learning now for the switch and be honest about the stage ("I am three weeks in; here is what I have done"). Do not invent a project or a certificate.
-
-**Likely follow-ups:**
-- How do you know you understood it? "I rebuilt the output on a new file without help."
-- Can you show it? "Yes, [portfolio link or file], only if it exists."
-
-**Common mistakes:** Listing courses; claiming skills you cannot demonstrate; no output; making up dates or certificates.
-
-### Q21 ⭐⭐ 🟢 How do you stay organised when you handle many requests at the same time?
+### Q26 ⭐⭐ 🟢 How do you stay organised when you handle many requests at the same time?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** A simple, repeatable system, and that you communicate when work piles up.
 **Say this in the interview:** "I keep one list, rank by urgency and impact, tell people the order, and flag early when something cannot fit."
@@ -335,7 +422,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Saying "I just remember"; saying yes to everything; ranking silently; not telling people their request will be late.
 
-### Q22 ⭐⭐ 🟢 What do you do when you get stuck on a problem and no one is available to help?
+### Q27 ⭐⭐ 🟢 What do you do when you get stuck on a problem and no one is available to help?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Resourcefulness with a limit: you try properly, then ask well.
 **Say this in the interview:** "I break the problem down, search, test small pieces, set a time limit, and then ask with a clear question and what I already tried."
@@ -362,7 +449,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Struggling silently for days; asking with "it is not working" and nothing else; changing many things at once; claiming you never get stuck.
 
-### Q23 ⭐⭐ 🟢 When do you ask for help, and when do you keep trying on your own?
+### Q28 ⭐⭐ 🟢 When do you ask for help, and when do you keep trying on your own?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Judgement: independent but not stubborn.
 **Say this in the interview:** "I try on my own first for a set time, and I ask earlier when the risk is high: wrong numbers going to leadership, a close deadline, or sensitive data."
@@ -388,7 +475,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** "I never ask for help"; asking before trying anything; no time limit; asking vague questions.
 
-### Q24 ⭐⭐ 🟢 Tell me about a time you helped improve a process in your HR job, even in a small way.
+### Q29 ⭐⭐ 🟢 Tell me about a time you helped improve a process in your HR job, even in a small way.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you notice friction and fix it, and whether you can show a small, real result. Small is fine.
 **Say this in the interview:** "Describe one real, small improvement: what was slow or error-prone, what you changed, and what got better."
@@ -411,7 +498,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Huge claims; no measure; saying "we" for everything; fixing a process nobody asked about without telling anyone.
 
-### Q25 ⭐⭐ 🟢 What did you do in your HR role that went beyond your job description?
+### Q30 ⭐⭐ 🟢 What did you do in your HR role that went beyond your job description?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Initiative and scope: do you do only the minimum, or do you help beyond your lane safely?
 **Say this in the interview:** "One true example where I saw a need, took it on without being asked, told my manager, and it helped."
@@ -434,7 +521,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Working beyond scope without telling anyone; taking credit for team work; confidential data shared carelessly; exaggerating.
 
-### Q26 ⭐⭐ 🟢 How do you handle repetitive work, such as the same monthly report every month?
+### Q31 ⭐⭐ 🟢 How do you handle repetitive work, such as the same monthly report every month?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Discipline and care on boring work, plus a habit of simplifying it.
 **Say this in the interview:** "I do it carefully, with a checklist, and I look for steps to automate so the time goes to analysis."
@@ -460,7 +547,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Saying you love repetition, or that you hate it; no quality checks; automating without understanding; not telling anyone about the improvement.
 
-### Q27 ⭐⭐ 🟢 How do you react when your work is criticised in front of others?
+### Q32 ⭐⭐ 🟢 How do you react when your work is criticised in front of others?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Emotional control, openness to feedback and professionalism under pressure.
 **Say this in the interview:** "I stay calm, listen, clarify what is wrong, thank them, and follow up after the meeting. I do not argue in public."
@@ -483,30 +570,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Defensiveness; sulking; blaming data owners in public; saying you never feel bad.
 
-### Q28 ⭐⭐ 🟢 What is the most important thing you have learned from a mistake?
-**Asked at:** commonly asked (no company-specific report found; mistake and ownership prompts recur in prep-site question banks, unverified)
-**What the interviewer is checking:** Honesty, ownership, and a lesson that changed your behaviour.
-**Say this in the interview:** "A real mistake, owned in one line, then the habit it changed. No blaming, no heroic ending."
-
-**Weak answer (what not to say):** "I once trusted someone else's data and it was wrong, so now I trust nobody." Or: "I do not make mistakes."
-**Why it is weak:** One blames someone else; the other shows no self-awareness.
-
-**Strong answer (template, speak it in your own words):** "The most important lesson was [lesson, for example: check numbers against the source before sending]. It came from a mistake on [task]: I [what you did wrong, in plain words]. It caused [real, small consequence]. I [told the right person, fixed it]. Since then I always [specific habit]. I have used that habit on [similar later case]."
-
-**Illustrative example, replace with your own true story:** "I once sent a headcount summary without matching it to the payroll count (invented). The totals differed by 4, and a manager noticed. I thanked them, fixed it that day, and found a department had been double counted. Now I always reconcile to the payroll total before sending."
-Say this only if it is true for you. If you have no direct example, use the no-experience version below.
-
-**STAR breakdown:** Situation: the task. Task: what was expected. Action: what went wrong and how you corrected it. Result: the lesson and the habit that stayed.
-
-**If you have no direct example:** Use a college or personal-project mistake, even a small one. If you truly cannot recall one, say: "A recent example is [small true slip]." Avoid saying you never make mistakes.
-
-**Likely follow-ups:**
-- Did anyone else notice? "[Answer truthfully.] I told my manager myself."
-- Would it happen again? "The check I added is meant to prevent it."
-
-**Common mistakes:** Picking a trivial mistake; blaming a colleague; a mistake with no lesson; a lesson with no change in behaviour.
-
-### Q29 ⭐⭐ 🟡 Tell me about a time you automated or simplified something that used to be done by hand.
+### Q33 ⭐⭐ 🟡 Tell me about a time you automated or simplified something that used to be done by hand.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you look for efficiency and can show a measured result, even a simple one.
 **Say this in the interview:** "Name the manual task, what you changed, how long it took before and after, and how you made sure it was still correct."
@@ -529,7 +593,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Claiming automation with no measure; skipping the accuracy check; making something only you understand; making up the time saved.
 
-### Q30 ⭐⭐ 🟡 Tell me about a time you had to work with incomplete or messy information. What did you do?
+### Q34 ⭐⭐ 🟡 Tell me about a time you had to work with incomplete or messy information. What did you do?
 **Asked at:** commonly asked (no company-specific report found; messy-data ownership prompts appear in prep-site banks, unverified)
 **What the interviewer is checking:** Practical handling of ambiguity: you do not stop, you do not guess silently, and you state your assumptions.
 **Say this in the interview:** "I measured how bad the gaps were, fixed what I safely could, asked for what I could not, and told the reader my assumptions."
@@ -552,7 +616,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Silent guessing; deleting rows without saying; waiting for perfect data; not telling the reader about assumptions.
 
-### Q31 ⭐⭐ 🟡 Walk me through the steps you follow when someone brings you a problem you have never seen before.
+### Q35 ⭐⭐ 🟡 Walk me through the steps you follow when someone brings you a problem you have never seen before.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** A calm, clear problem-solving process, not a clever answer. (Detailed analysis methods stay in Book 8; this is the behavioural version.)
 **Say this in the interview:** "I clarify the real question, check what data I have, break it into parts, test small, and tell the person early what I find and what I need."
@@ -579,7 +643,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Jumping into the data without asking the real question; going silent until the deadline; no check of results; presenting guesses as findings.
 
-### Q32 ⭐⭐ 🟡 Tell me about a time you noticed a problem before anyone else did.
+### Q36 ⭐⭐ 🟡 Tell me about a time you noticed a problem before anyone else did.
 **Asked at:** commonly asked (no company-specific report found; "error before anyone else" prompts appear in prep-site banks, unverified)
 **What the interviewer is checking:** Attention to detail, initiative and whether you raise issues instead of staying quiet.
 **Say this in the interview:** "What I noticed, how I confirmed it, who I told, and what changed. Show you checked before you raised it."
@@ -602,7 +666,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 
 **Common mistakes:** Fixing silently; raising an alarm without checking; blaming the person who made the error; exaggerating the impact.
 
-### Q33 ⭐⭐ 🟡 Tell me about a time you had to change your approach midway because it was not working.
+### Q37 ⭐⭐ 🟡 Tell me about a time you had to change your approach midway because it was not working.
 **Asked at:** commonly asked (no company-specific report found); adaptability and problem-solving prompts appear in analyst question banks (unverified).
 **What the interviewer is checking:** Whether you notice a failing plan early, stay calm, and switch without ego.
 **Say this in the interview:** "I tell them what I tried, the signal that it was not working, what I changed, and what happened after."
@@ -615,21 +679,7 @@ Say this only if it is true for you. If you have no direct example, use the no-e
 **Likely follow-ups:** 1) *How did you know it was not working?* Name one concrete signal. 2) *Did you tell anyone?* Yes, a one-line update to the person waiting.
 **Common mistakes:** Presenting the change as luck; hiding the first failed attempt; no lesson at the end.
 
-### Q34 ⭐⭐ 🟡 A payroll or attendance report you built is questioned by a manager who says the numbers are wrong. How do you respond?
-Inline data: manager says 12 of 480 employees show wrong leave balances (2.5%). You have 2 hours before the manager's meeting.
-**Asked at:** commonly asked (no company-specific report found); report-challenged scenarios appear in reporting analyst prep banks (unverified).
-**What the interviewer is checking:** Whether you stay calm, take the claim seriously, investigate fast and communicate before the meeting.
-**Say this in the interview:** "I thank them, ask for the 12 names, check those first, and tell the manager what I know before the meeting, even if I am still checking."
-**Weak answer (what not to say):** "It is only 2.5 percent, so the report is basically fine. I will look next week."
-**Why it is weak:** Leave balances affect people's pay and trust; a small share is not a small problem, and it ignores the deadline.
-**Strong answer (template, speak it in your own words):** "I would not argue. I would say, 'Thank you, please send me the 12 names so I can check them now.' Then I compare those 12 against the source: [leave policy rules, the HRMS record, the formula]. I look for a pattern, such as [joiners mid-year, carry-forward, a date format]. Within [about 60 minutes] I message the manager: 'I found [cause] / I have not found it yet, here is what I checked.' Before the meeting I send a short note: what is wrong, how many are affected, and when the fix will be ready. After that I check the other 468 for the same pattern."
-**Illustrative example, replace with your own true story:** Check: 12 of 480 is 2.5%, so 468 are not flagged. A possible two-hour plan (invented): 10 minutes to acknowledge and get the names, 50 minutes to find the pattern in the 12, 25 minutes to test the same pattern on the other 468, 20 minutes to fix or list the open items, 15 minutes to write the manager note; total 120 minutes. Suppose 9 of the 12 joined mid-year and the formula gave them a full-year quota: the cause is found, and the same check is run on all joiners.
-**STAR breakdown:** Point: take it seriously and move fast. Reason: balances affect people. Example: the 12 names, a pattern, a short note before the meeting. Link back to the role: analysts are trusted because they find and own errors quickly.
-**If you have no direct experience:** "I have not had a report questioned in an analyst role, but in HR I [true example, such as a payroll query]. I would follow the same steps." Say this only if it is true for you.
-**Likely follow-ups:** 1) *What if you cannot find the cause in two hours?* Tell the manager what is checked, what is open, and give a time for the next update. 2) *Do you tell the 12 employees?* That is the manager's or HR's call; I would offer the list and the correct values.
-**Common mistakes:** Defending instead of checking; hiding behind the percentage; silence until the meeting; fixing the 12 without checking the rest.
-
-### Q35 ⭐⭐ 🟡 Tell me about a time you had to learn a new software system, such as an HRMS, quickly. How did you get productive?
+### Q38 ⭐⭐ 🟡 Tell me about a time you had to learn a new software system, such as an HRMS, quickly. How did you get productive?
 **Asked at:** commonly asked (no company-specific report found); "learn a new tool quickly" is a staple in question banks (unverified).
 **What the interviewer is checking:** Whether you have a repeatable way to learn, not only luck.
 **Say this in the interview:** "I learn by doing one real task in the system, then I find the people and notes that fill the gaps."
@@ -642,7 +692,7 @@ Inline data: manager says 12 of 480 employees show wrong leave balances (2.5%). 
 **Likely follow-ups:** 1) *How do you check you learned it well?* Compare your result with a known answer. 2) *What if no documentation exists?* Ask a super-user and write the notes yourself.
 **Common mistakes:** Listing features instead of method; saying you learned "by watching videos" only; no proof of a real task.
 
-### Q36 ⭐⭐ 🟡 How do you keep your skills current while working full time?
+### Q39 ⭐⭐ 🟡 How do you keep your skills current while working full time?
 **Asked at:** commonly asked (no company-specific report found); learning-agility questions are common in analyst banks (unverified).
 **What the interviewer is checking:** Whether learning is a habit with a plan, and whether it is realistic with a job.
 **Say this in the interview:** "A small fixed slot every day, one skill at a time, and I use it on real work so it sticks."
@@ -655,7 +705,7 @@ Inline data: manager says 12 of 480 employees show wrong leave balances (2.5%). 
 **Likely follow-ups:** 1) *What if work gets busy?* Drop to 15 minutes, never to zero. 2) *How do you choose what to learn?* The skill the target role asks for most often.
 **Common mistakes:** Learning five things at once; no practice; claiming unrealistic hours.
 
-### Q37 ⭐⭐ 🟡 Tell me about a time you were wrong and someone corrected you. How did you take it?
+### Q40 ⭐⭐ 🟡 Tell me about a time you were wrong and someone corrected you. How did you take it?
 **Asked at:** commonly asked (no company-specific report found); feedback and ownership prompts appear in analyst banks (unverified).
 **What the interviewer is checking:** Whether you accept correction without defensiveness and learn from it.
 **Say this in the interview:** "I say what I got wrong, thank the person, show what I changed, and say what I do now."
@@ -668,7 +718,7 @@ Inline data: manager says 12 of 480 employees show wrong leave balances (2.5%). 
 **Likely follow-ups:** 1) *What if the person was wrong?* Show your evidence politely and ask them to check it with you. 2) *How did it feel?* Honest and brief, then move to the fix.
 **Common mistakes:** Blaming the other person; a fake mistake ("I work too hard"); no change afterwards.
 
-### Q38 ⭐⭐ 🟡 Your manager gives you a task that you think is the wrong approach. What do you do?
+### Q41 ⭐⭐ 🟡 Your manager gives you a task that you think is the wrong approach. What do you do?
 **Asked at:** commonly asked (no company-specific report found); conflict-with-manager variants appear in banks (unverified).
 **What the interviewer is checking:** Whether you can disagree respectfully with evidence, then commit.
 **Say this in the interview:** "I first make sure I understand the goal, then offer my concern with a small piece of evidence and an alternative, and I follow the manager's decision."
@@ -681,7 +731,7 @@ Inline data: manager says 12 of 480 employees show wrong leave balances (2.5%). 
 **Likely follow-ups:** 1) *What if the manager insists and it fails?* Help fix it, without blame. 2) *What if it is an ethics issue?* That is different: raise it clearly and escalate as per company policy.
 **Common mistakes:** Public disagreement; no evidence; refusing to commit after the decision.
 
-### Q39 ⭐⭐ 🟡 Tell me about a time you owned a result that depended on other people. How did you make sure it got done?
+### Q42 ⭐⭐ 🟡 Tell me about a time you owned a result that depended on other people. How did you make sure it got done?
 **Asked at:** commonly asked (no company-specific report found); ownership and stakeholder questions are typical of managerial rounds (Glassdoor snippets, unverified).
 **What the interviewer is checking:** Whether you follow up without authority, and keep everyone clear on who does what by when.
 **Say this in the interview:** "I make the ask specific, agree dates, follow up early and kindly, and keep a simple tracker visible to everyone."
@@ -694,7 +744,7 @@ Inline data: manager says 12 of 480 employees show wrong leave balances (2.5%). 
 **Likely follow-ups:** 1) *What if someone ignores you?* Ask the manager for help, with facts. 2) *Do you do their part?* Only if agreed and visible.
 **Common mistakes:** Saying "we did it" with no "I"; vague asks; waiting until the due date.
 
-### Q40 ⭐⭐ 🟡 Tell me about a time you made a decision with limited information. How did you decide, and how did it turn out?
+### Q43 ⭐⭐ 🟡 Tell me about a time you made a decision with limited information. How did you decide, and how did it turn out?
 **Asked at:** commonly asked (no company-specific report found); decisions-under-ambiguity prompts appear in banks (unverified).
 **What the interviewer is checking:** Whether you reason sensibly without perfect data and review the outcome honestly.
 **Say this in the interview:** "I say what I knew, what I did not, how I reduced the risk, what I chose, and what I learned, including if it did not go well."
@@ -707,7 +757,7 @@ Inline data: manager says 12 of 480 employees show wrong leave balances (2.5%). 
 **Likely follow-ups:** 1) *What if you were wrong?* Own it and show the fix. 2) *What information would you have wanted?* Name it specifically.
 **Common mistakes:** Pretending certainty; only telling success stories; no assumptions stated.
 
-### Q41 ⭐⭐ 🟡 What would you do if you were asked to deliver something in two days that normally takes five?
+### Q44 ⭐⭐ 🟡 What would you do if you were asked to deliver something in two days that normally takes five?
 Inline data: 5 working days of effort normally; 2 days available; the requester says all parts are important.
 **Asked at:** commonly asked (no company-specific report found); compressed-deadline scenarios appear in banks (unverified).
 **What the interviewer is checking:** Whether you negotiate scope openly instead of promising the impossible or quietly cutting quality.
@@ -721,7 +771,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if the answer is still "all of it"?* Ask which risk they accept and put it in writing. 2) *Would you work extra hours?* Maybe once, but not as a plan.
 **Common mistakes:** Saying yes silently; cutting checks; no written agreement.
 
-### Q42 ⭐⭐ 🟡 You have three tasks due today: a 4-hour report for your manager, a 1-hour request from a colleague, and a 2-hour clean-up of a file. You have 6 hours. How do you decide the order and what do you say to people?
+### Q45 ⭐⭐ 🟡 You have three tasks due today: a 4-hour report for your manager, a 1-hour request from a colleague, and a 2-hour clean-up of a file. You have 6 hours. How do you decide the order and what do you say to people?
 **Asked at:** commonly asked (no company-specific report found); prioritisation role-plays appear in banks (unverified).
 **What the interviewer is checking:** Whether you see the arithmetic, decide on impact and urgency, and tell people early.
 **Say this in the interview:** "The tasks total 7 hours and I have 6, so something moves. I protect the manager's report, ask the others about their real deadlines, and speak to people before noon."
@@ -734,7 +784,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if all three are urgent?* Ask the manager to decide the order; it is their priority call. 2) *What if the colleague needs it first?* If it blocks their work and takes 1 hour, do it first.
 **Common mistakes:** Not adding up the hours; moving tasks silently; always choosing the easiest first.
 
-### Q43 ⭐⭐ 🟡 Describe a time you stayed with a problem for a long time before solving it. What kept you going and when did you ask for help?
+### Q46 ⭐⭐ 🟡 Describe a time you stayed with a problem for a long time before solving it. What kept you going and when did you ask for help?
 **Asked at:** commonly asked (no company-specific report found); persistence and help-seeking appear together in banks (unverified).
 **What the interviewer is checking:** Persistence with good judgement: you do not give up, and you do not struggle in silence.
 **Say this in the interview:** "I tell them the problem, how I narrowed it, what kept me going, and the point at which I asked for help and why that point."
@@ -747,7 +797,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *How long before asking?* A set time such as 30-60 minutes, depending on the deadline (my suggestion, not a fixed rule). 2) *What did you learn?* To share what I tried.
 **Common mistakes:** Hero stories with no help; asking too soon with no attempt; no outcome.
 
-### Q44 ⭐⭐ 🟡 What would you do in your first week if you found that the team's existing report had an error that had been there for months?
+### Q47 ⭐⭐ 🟡 What would you do in your first week if you found that the team's existing report had an error that had been there for months?
 **Asked at:** commonly asked (no company-specific report found); inherited-error scenarios appear in banks (unverified).
 **What the interviewer is checking:** Judgement as a newcomer: verify, be tactful, tell the right person, propose a fix.
 **Say this in the interview:** "I would double-check it, tell my manager privately with evidence, and offer a fix and a plan. No blame, no public announcement."
@@ -760,7 +810,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if the manager ignores it?* Ask what the next step is, document it, and escalate only if it affects decisions or money. 2) *Who tells the leadership?* The manager, normally.
 **Common mistakes:** Public blame; acting before verifying; fixing silently so no one knows.
 
-### Q45 ⭐⭐ 🟡 A teammate asks you to share your file, and you notice it contains a mistake you made last month. What do you do?
+### Q48 ⭐⭐ 🟡 A teammate asks you to share your file, and you notice it contains a mistake you made last month. What do you do?
 **Asked at:** commonly asked (no company-specific report found); integrity-in-small-moments questions appear in banks (unverified).
 **What the interviewer is checking:** Honesty when no one would notice.
 **Say this in the interview:** "I tell them before I share it, fix it, and check who used the old numbers."
@@ -773,20 +823,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if no one used last month's file?* Still fix it and note it. 2) *What if it embarrasses you?* A quick honest note is better than a hidden error.
 **Common mistakes:** Sharing first; quiet fixing; excusing the mistake.
 
-### Q46 ⭐⭐ 🔴 Tell me about a time you made a mistake that had a real cost, in time, money or trust. How did you handle it?
-**Asked at:** commonly asked (no company-specific report found); mistake and failure stories are common in analyst question banks (Dataford, Interview Kickstart, unverified).
-**What the interviewer is checking:** Honest ownership of a real mistake, fast containment, and a lasting fix.
-**Say this in the interview:** "I describe a real mistake, say what it cost, how I told people, how I fixed it, and what I changed so it will not happen again."
-**Weak answer (what not to say):** "I once worked too hard and it cost me sleep," or a mistake that was someone else's fault.
-**Why it is weak:** A fake or blame-shifting story shows no ownership.
-**Strong answer (template, speak it in your own words):** "In [situation], I [what I did wrong]. The cost was [time, money or trust, honestly]. I noticed it [how], told [person] the same day, and [action to contain it]. I fixed it by [steps]. Then I added [check or habit]. Since then [what has happened: no repeat]."
-**Illustrative example, replace with your own true story:** An HR executive uploaded an attendance file with the wrong month; 15 employees' pay was held until correction. She noticed on the same day, told her manager, and helped finance reverse the upload. She added a check of the month and the row count before each upload. Cost: about half a day of rework and some unhappy employees; invented numbers.
-**STAR breakdown:** Situation: a real mistake. Task: reduce harm and repair trust. Action: tell, contain, fix, prevent. Result: [cost, repair, lasting habit].
-**If you have no direct experience:** Pick a smaller true mistake (late file, wrong formula). Say this only if it is true for you. If you have no direct example, use this no-experience version: "I would tell my manager at once, contain the damage, fix it, and add a check."
-**Likely follow-ups:** 1) *Why did it happen?* Name the cause, not an excuse. 2) *Who did you tell and when?* The same day, with facts.
-**Common mistakes:** A fake mistake; blame; no cost named; no prevention.
-
-### Q47 ⭐⭐ 🔴 Tell me about a time you disagreed with how a problem should be solved and still had to deliver. What did you do?
+### Q49 ⭐⭐ 🔴 Tell me about a time you disagreed with how a problem should be solved and still had to deliver. What did you do?
 **Asked at:** commonly asked (no company-specific report found); disagree-and-commit prompts are standard in managerial rounds (unverified).
 **What the interviewer is checking:** Whether you can voice a view with facts, accept the decision, and deliver fully.
 **Say this in the interview:** "I shared my view with a reason, listened, accepted the decision, delivered well, and later checked who was right without gloating."
@@ -799,7 +836,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if you still believed they were wrong?* Deliver, record the concern, and review later. 2) *Would you escalate?* Only for ethics or serious harm.
 **Common mistakes:** Sulking; "I told you so"; making the other person the villain.
 
-### Q48 ⭐⭐ 🔴 What would you do if you were blamed for a mistake that was not yours?
+### Q50 ⭐⭐ 🔴 What would you do if you were blamed for a mistake that was not yours?
 **Asked at:** commonly asked (no company-specific report found); blame scenarios appear in banks (unverified).
 **What the interviewer is checking:** Calm under blame, use of facts, no counter-attack, and focus on fixing.
 **Say this in the interview:** "I stay calm, ask to look at the facts together, show what I know without attacking anyone, and help fix the problem."
@@ -812,7 +849,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if no records exist?* Keep notes from now on; say what you know; focus on the fix. 2) *What if the blame stays?* Talk to the manager privately.
 **Common mistakes:** Defensiveness; naming and shaming; skipping the fix.
 
-### Q49 ⭐⭐ 🔴 What would you do if you found a data problem that would embarrass your manager if raised publicly?
+### Q51 ⭐⭐ 🔴 What would you do if you found a data problem that would embarrass your manager if raised publicly?
 **Asked at:** commonly asked (no company-specific report found); ethics and judgement prompts appear in question banks, and managerial rounds are said to probe ownership (anonymous Glassdoor snippets, unverified).
 **What the interviewer is checking:** whether you protect the truth and the manager at the same time: you tell them early, privately, with a fix, and you do not hide the problem.
 **Say this in the interview:** "I would not hide it and I would not raise it in a meeting. I would tell my manager privately and early, with the facts and a proposed fix, so they can decide how to communicate it."
@@ -827,7 +864,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if your manager says to ignore it?* I would explain the risk calmly in writing, ask what they want to do, and if a wrong number would affect people or decisions I would raise it with the next level or the data owner through the proper channel. 2) *Who else do you tell?* Only those who used the number, and only through or with my manager's agreement.
 **Common mistakes:** staying silent; raising it in public; arriving with a problem and no proposed fix; guessing the impact instead of measuring it.
 
-### Q50 ⭐⭐ 🔴 Tell me about your biggest professional failure and what it says about you as a future analyst.
+### Q52 ⭐⭐ 🔴 Tell me about your biggest professional failure and what it says about you as a future analyst.
 **Asked at:** commonly asked (no company-specific report found); failure questions appear in every behavioural guide found (prep sites, unverified).
 **What the interviewer is checking:** honesty, ownership without excuses, and a lesson that changed your behaviour.
 **Say this in the interview:** "I will pick a real mistake that was mine, say plainly what went wrong, what I did to fix it, and the habit I changed afterwards."
@@ -842,7 +879,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *Would you do anything differently?* Yes, name the exact earlier step. 2) *Has it happened again?* Answer truthfully; if not, say how the check prevents it.
 **Common mistakes:** choosing a fake failure ("I work too hard"); blaming others; a failure so severe it raises doubts, or so trivial it sounds evasive; no habit change.
 
-### Q51 ⭐ 🟢 What does accountability mean to you?
+### Q53 ⭐ 🟢 What does accountability mean to you?
 **Asked at:** commonly asked (no company-specific report found); wording varies with "ownership" questions across guides (unverified).
 **What the interviewer is checking:** whether accountability to you means owning outcomes, including bad ones, not only doing assigned steps.
 **Say this in the interview:** "Accountability means the result is my responsibility, good or bad. I say what I committed to, tell people early if it will change, and fix my own mistakes without being chased."
@@ -859,7 +896,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *Accountability versus blame?* Accountability looks forward to the fix; blame looks backward for a person. 2) *When others fail you?* I raise it early with facts and still own my part of the result.
 **Common mistakes:** a dictionary definition with no behaviour; saying "I take blame for everything"; mixing it up with micromanaging.
 
-### Q52 ⭐ 🟢 How do you decide when your work is good enough to send?
+### Q54 ⭐ 🟢 How do you decide when your work is good enough to send?
 **Asked at:** commonly asked (no company-specific report found); a quality-versus-time judgement prompt (unverified).
 **What the interviewer is checking:** whether you have a clear standard that is neither careless nor perfectionist.
 **Say this in the interview:** "Good enough means it answers the question asked, the numbers reconcile, and I have checked the parts that would hurt most if wrong. Beyond that I stop polishing."
@@ -876,7 +913,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if the deadline is too tight to check?* I check the highest-risk numbers and label the rest as provisional. 2) *Are you a perfectionist?* I care about accuracy, and I stop when more effort would not change the decision.
 **Common mistakes:** "when my manager is happy" (no standard); endless polishing; sending without any reconciliation.
 
-### Q53 ⭐ 🟢 How do you keep yourself motivated when learning something difficult alone?
+### Q55 ⭐ 🟢 How do you keep yourself motivated when learning something difficult alone?
 **Asked at:** commonly asked (no company-specific report found); relevant to career switchers (unverified).
 **What the interviewer is checking:** whether your learning is self-driven and sustainable, with a method rather than only willpower.
 **Say this in the interview:** "I make it small and visible: a clear goal, a small daily slot, a project I care about, and a way to check progress. When I am stuck, I change the angle or ask a specific question."
@@ -894,7 +931,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if you lose motivation for a week?* I restart with a tiny task so I do not lose the habit. 2) *How do you know you are learning, not just watching?* I build something without the tutorial.
 **Common mistakes:** "I am just naturally motivated"; a vague answer with no method; claiming daily study you do not do.
 
-### Q54 ⭐ 🟢 Which book, course or resource changed how you work, and how?
+### Q56 ⭐ 🟢 Which book, course or resource changed how you work, and how?
 **Asked at:** commonly asked (no company-specific report found); a learning-habits prompt (unverified).
 **What the interviewer is checking:** whether you actually learn from resources and apply them, not only collect certificates.
 **Say this in the interview:** "I name one real resource I used, one idea I took from it, and one specific change in how I work."
@@ -909,7 +946,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What did you disagree with in it?* Have one honest point. 2) *What are you learning now?* Name your current real resource.
 **Common mistakes:** listing certificates; naming a resource you cannot discuss; no change in behaviour.
 
-### Q55 ⭐ 🟢 How do you plan your time when a deadline is near?
+### Q57 ⭐ 🟢 How do you plan your time when a deadline is near?
 **Asked at:** commonly asked (no company-specific report found); time-management prompt (unverified).
 **What the interviewer is checking:** calm prioritising, early communication, and a buffer for checking.
 **Say this in the interview:** "I list what must be done, estimate the time, do the highest-impact parts first, protect time for checking, and tell people early if something has to move."
@@ -927,7 +964,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if you are behind?* Tell the stakeholder early, offer a smaller scope or a later final. 2) *Do you work late?* Sometimes, but I prefer planning that avoids it.
 **Common mistakes:** "I just work harder"; no review time; telling people only after the deadline passed.
 
-### Q56 ⭐ 🟢 What would your last manager say about how you handle responsibility?
+### Q58 ⭐ 🟢 What would your last manager say about how you handle responsibility?
 **Asked at:** commonly asked (no company-specific report found); reference-style prompt (unverified).
 **What the interviewer is checking:** whether your self-view matches what a reference could confirm; a specific, credible answer.
 **Say this in the interview:** "I would expect them to say [one honest quality], and they would remember [specific example]. They might also say I [one honest development area]."
@@ -942,7 +979,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *Can we contact them?* Answer honestly; tell your reference beforehand. 2) *What would they say you could improve?* Give one real, non-fatal point.
 **Common mistakes:** exaggeration; no example; claiming a manager said something they did not.
 
-### Q57 ⭐ 🟢 What have you learned about yourself while switching careers?
+### Q59 ⭐ 🟢 What have you learned about yourself while switching careers?
 **Asked at:** commonly asked (no company-specific report found); a natural question for career switchers (unverified).
 **What the interviewer is checking:** self-awareness, resilience, and whether the switch was thought through.
 **Say this in the interview:** "I learned [one honest insight], and I have already acted on it: [one concrete step]."
@@ -957,7 +994,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What scares you?* Name a real, manageable concern and your plan. 2) *Why now?* Give the true trigger.
 **Common mistakes:** buzzwords; running down HR; sounding like you have no doubts (it seems unreal).
 
-### Q58 ⭐ 🟢 Describe a time you were out of your comfort zone at work.
+### Q60 ⭐ 🟢 Describe a time you were out of your comfort zone at work.
 **Asked at:** commonly asked (no company-specific report found); adaptability prompt (unverified).
 **What the interviewer is checking:** how you act when unsure: do you prepare, ask, and still deliver?
 **Say this in the interview:** "I will describe one real stretch task, how I prepared and asked for help, and what I took from it."
@@ -972,7 +1009,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *Would you do it again?* Yes, with what you now know. 2) *What would have helped?* An honest specific answer.
 **Common mistakes:** choosing a story with no real discomfort; ending with no result; claiming you felt no fear.
 
-### Q59 ⭐ 🟡 Tell me about a time you got something wrong because you did not ask a question. What would you do now?
+### Q61 ⭐ 🟡 Tell me about a time you got something wrong because you did not ask a question. What would you do now?
 **Asked at:** commonly asked (no company-specific report found); question-bank style (unverified).
 **What the interviewer is checking:** whether you now ask early, and which questions you ask.
 **Say this in the interview:** "I assumed instead of asking, it went wrong in a small way, I fixed it, and now I confirm the three or four things that matter at the start."
@@ -987,7 +1024,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if you feel it is a silly question?* I ask it anyway, in a short specific form. 2) *How do you avoid over-asking?* I do my own checks first, then ask a targeted question.
 **Common mistakes:** blaming the requester; vague "communication is important"; no list of questions you would ask now.
 
-### Q60 ⭐ 🟡 How do you handle a situation where you do not know the answer to a colleague's question?
+### Q62 ⭐ 🟡 How do you handle a situation where you do not know the answer to a colleague's question?
 **Asked at:** commonly asked (no company-specific report found); honesty-under-pressure prompt (unverified).
 **What the interviewer is checking:** honesty, resourcefulness, and follow-through; that you do not bluff.
 **Say this in the interview:** "I say honestly that I do not know yet, find out, and come back with a source and a time. I do not guess."
@@ -1004,7 +1041,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if the person is senior and wants an answer now?* Give what I do know, label what I do not, and set a clear time for the rest. 2) *What if nobody knows?* Say so, and propose how to test or find out.
 **Common mistakes:** bluffing; saying "not my job"; never following up.
 
-### Q61 ⭐ 🟡 Tell me about a time you set a goal for yourself and reached it.
+### Q63 ⭐ 🟡 Tell me about a time you set a goal for yourself and reached it.
 **Asked at:** commonly asked (no company-specific report found); a goal-setting prompt (unverified).
 **What the interviewer is checking:** whether you set clear goals, track them, and follow through without being told.
 **Say this in the interview:** "I will use one real goal, say how I made it measurable, what I did, and how I know I reached it."
@@ -1019,7 +1056,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if you had missed it?* I would review why and reset the goal. 2) *What is your next goal?* Name a real one.
 **Common mistakes:** goals with no number or date; luck-based results; claiming credit for team goals without your part.
 
-### Q62 ⭐ 🟡 How do you make sure you do not repeat the same mistake?
+### Q64 ⭐ 🟡 How do you make sure you do not repeat the same mistake?
 **Asked at:** commonly asked (no company-specific report found); a continuous-improvement prompt (unverified).
 **What the interviewer is checking:** whether you turn a mistake into a lasting change, such as a checklist, not only an apology.
 **Say this in the interview:** "I find the root cause, then change something concrete: a checklist, an automatic check or a review step. Good intentions alone do not stop a repeat."
@@ -1036,7 +1073,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *Do checklists slow you down?* A short one takes minutes and saves rework. 2) *What if it is a team mistake?* I suggest the safeguard to the team, not only for myself.
 **Common mistakes:** "I will be more careful" with no change; no root cause; a long checklist nobody uses.
 
-### Q63 ⭐ 🟡 What do you do when you disagree with a decision already made by your manager?
+### Q65 ⭐ 🟡 What do you do when you disagree with a decision already made by your manager?
 **Asked at:** commonly asked (no company-specific report found); a respectful-disagreement prompt (unverified).
 **What the interviewer is checking:** whether you can disagree respectfully, then commit, without sulking or going around your manager.
 **Say this in the interview:** "I ask to understand the reasoning, share my concern once with facts and in private, and if the decision stays, I support it fully and watch the result."
@@ -1053,7 +1090,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if you were right?* I do not say "I told you so"; I share the data and the next step. 2) *What if the decision is wrong ethically?* I raise it through the proper channel (HR or compliance), not just complain.
 **Common mistakes:** public arguments; silent resentment; sabotage by weak effort; going over the manager's head too quickly.
 
-### Q64 ⭐ 🟡 Tell me about a time you had to unlearn an old habit or way of working.
+### Q66 ⭐ 🟡 Tell me about a time you had to unlearn an old habit or way of working.
 **Asked at:** commonly asked (no company-specific report found); a learning-agility prompt (unverified).
 **What the interviewer is checking:** whether you can change a deep habit when a better way appears, which is the heart of a career switch.
 **Say this in the interview:** "I will name one real habit, why it stopped working, how I changed it, and what improved."
@@ -1068,7 +1105,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *Was it hard?* Yes; say why honestly. 2) *What habit are you trying to change now?* Name one real habit.
 **Common mistakes:** a story with no real habit; making the old way sound stupid; overclaiming results.
 
-### Q65 ⭐ 🟡 How do you balance doing a task quickly with doing it right?
+### Q67 ⭐ 🟡 How do you balance doing a task quickly with doing it right?
 **Asked at:** commonly asked (no company-specific report found); speed versus quality is a common behavioural theme in prep banks (unverified).
 **What the interviewer is checking:** Whether you have a method, not just "both are important".
 **Say this in the interview:** "I ask how the output will be used. If it drives a decision or money, accuracy comes first. If it is a rough first look, I go fast and say clearly that it is rough."
@@ -1081,31 +1118,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if the deadline is too tight to check?* Tell the requester what is checked and what is not. 2) *How do you make checking faster?* A fixed checklist and reusable checks.
 **Common mistakes:** Claiming you never make trade-offs; labelling nothing as draft; checking everything equally.
 
-### Q66 ⭐⭐⭐ 🟡 How do you use AI assistants to solve a work problem, and how do you check that what they tell you is correct?
-**Asked at:** commonly asked (no company-specific report found); "walk me through an analysis where you used an AI assistant, where was it wrong, and how did you check?" appears in 2026 analyst prep guides (search snippet, unverified).
-**What the interviewer is checking:** That you use AI as a helper, not as an authority, and protect data.
-**Say this in the interview:** "I use AI to speed up the first draft, such as a formula or an explanation. I never trust it blindly, and I never paste confidential employee data."
-**Weak answer (what not to say):** "I ask an AI tool and use what it gives me." Or: "I never use AI, I do everything myself."
-**Why it is weak:** The first shows no checking; the second may sound untrue or out of date.
-**Strong answer (template, speak it in your own words):** "I use [tool, only one you have really used] for [drafting a formula / explaining an error]. I give it made-up or anonymised data. I test what it gives me on a few rows where I already know the answer, and compare the total with the source. One time it was wrong: [what it got wrong, only if true], and I caught it because [check]."
-**STAR breakdown:** Situation: a task where AI helped. Task: get a correct result safely. Action: anonymise, ask, test, compare. Result: [what you delivered and what the check caught, only if true].
-**Explain simply:**
-- AI is good for drafts, formula ideas, explaining an error, and structuring a summary.
-- It can be confidently wrong, so every output needs a check.
-- Employee data is sensitive; follow the company's rule on what may be pasted (check the policy, I cannot state yours).
-**Plan / steps:**
-1. Describe the problem with dummy or anonymised data, not real names or salaries.
-2. Ask for the method and the formula, not only an answer.
-3. Test it on a small sample where you already know the right result.
-4. Compare totals and spot-check a few rows by hand.
-5. Confirm against a trusted source (official documentation, a colleague, the original file).
-6. Note in the work that AI helped, if your team expects that.
-**Worked example or script:** (Illustrative example, replace with your own true story; say this only if it is true for you.) "I wanted a formula to count absences per employee. I asked an AI tool using a made-up sample of 10 rows. It gave me a formula. I tested it on those 10 rows where I had counted by hand, and it matched. Then I ran it on the real file inside our own system, and compared the grand total with the HRMS report."
-**Likely follow-ups:** 1) *What if the AI and your check disagree?* Trust the check, find why, and do not ship until it is clear. 2) *Would you share salary data with a public AI tool?* No, not unless the company approves a tool for it.
-**More follow-ups interviewers may chain (typical, not from a named company):** 3) *Tell me one time it was wrong.* Give a real case; if you have none, say "I have not caught one yet in real work, and here is how I would" (a join that repeats rows, a made-up function name, a wrong date filter). 4) *Now do this without AI.* Explain the logic step by step in your own words. 5) *Here is an AI-written query. What would you check?* The grain of the result (what one row means), whether a join multiplied rows, filters and blanks, and whether the total matches the source.
-**Common mistakes:** Saying "I just copy the answer"; pasting real employee data; saying AI is never reliable (shows you do not use it).
-
-### Q67 ⭐ 🟡 If I gave you a task today with no instructions, what would you do in the first hour?
+### Q68 ⭐ 🟡 If I gave you a task today with no instructions, what would you do in the first hour?
 **Asked at:** commonly asked (no company-specific report found); ambiguity prompts appear in analyst banks (unverified).
 **What the interviewer is checking:** Whether you clarify and plan, instead of freezing or guessing.
 **Say this in the interview:** "In the first hour I would clarify the goal, look at what exists, and then send a short plan back for a quick yes."
@@ -1118,7 +1131,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if the manager is unavailable?* Write the plan, state assumptions, and start on the safe parts. 2) *What if they say "just do it"?* Do a small first version and show it early.
 **Common mistakes:** Asking ten questions at once; asking none; not writing down the assumptions.
 
-### Q68 ⭐ 🟡 What would you do if you realised you could not finish your task by the deadline you had promised?
+### Q69 ⭐ 🟡 What would you do if you realised you could not finish your task by the deadline you had promised?
 **Asked at:** commonly asked (no company-specific report found); missed-deadline handling is a recurring theme in question banks (unverified).
 **What the interviewer is checking:** Whether you warn early and offer options, instead of going silent.
 **Say this in the interview:** "I tell the person as soon as I know, not on the deadline day. I bring a new date and a smaller version they can have on time."
@@ -1131,7 +1144,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *How early is early?* The moment you see the risk. 2) *What changed in how you estimate?* Add a buffer for data cleaning.
 **Common mistakes:** Hiding it; blaming others; offering only a bad news message without options.
 
-### Q69 ⭐ 🟡 What would you do if a stakeholder asked you to change a number in your report so that it looks better?
+### Q70 ⭐ 🟡 What would you do if a stakeholder asked you to change a number in your report so that it looks better?
 **Asked at:** commonly asked (no company-specific report found); integrity under pressure appears in analyst prep banks (unverified).
 **What the interviewer is checking:** Honesty, tact, and whether you can say no without a fight.
 **Say this in the interview:** "I would not change a true number. I would understand what worries them, and offer honest ways to show context."
@@ -1144,7 +1157,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if your manager agrees with them?* Ask for the instruction in writing and escalate through the proper channel (company policy varies, check yours). 2) *Is changing the chart scale ok?* Not to mislead; keep scales honest.
 **Common mistakes:** Giving in; lecturing the stakeholder; offering no alternative.
 
-### Q70 ⭐ 🟡 Where do you see gaps in your analytics skills today, and what is your plan for each?
+### Q71 ⭐ 🟡 Where do you see gaps in your analytics skills today, and what is your plan for each?
 **Asked at:** commonly asked (no company-specific report found); self-awareness questions are common in managerial rounds (unverified).
 **What the interviewer is checking:** Honest self-assessment and a concrete plan.
 **Say this in the interview:** "I name two or three real gaps, say which matter most for this job, and give a dated plan for each."
@@ -1162,7 +1175,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if you pick a gap the JD needs?* Show progress already made. 2) *How will you measure progress?* Projects finished, not hours spent.
 **Common mistakes:** "I have no gaps"; naming a fake gap such as "I work too hard"; giving gaps with no plan.
 
-### Q71 ⭐ 🟡 Tell me about a time you asked a question you were embarrassed to ask. What happened and what did you learn?
+### Q72 ⭐ 🟡 Tell me about a time you asked a question you were embarrassed to ask. What happened and what did you learn?
 **Asked at:** commonly asked (no company-specific report found); learning-agility prompts appear in prep banks (unverified).
 **What the interviewer is checking:** Whether you ask early, or hide confusion and make errors.
 **Say this in the interview:** "I asked, it was fine, and it saved me from a bigger mistake. Now I ask earlier."
@@ -1175,7 +1188,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *How do you ask without sounding unprepared?* Say what you tried first. 2) *Do you still feel embarrassed?* A little, and I ask anyway.
 **Common mistakes:** Choosing a trivial story with no lesson; making someone else look foolish; claiming you never feel awkward.
 
-### Q72 ⭐ 🔴 Tell me about a time you took responsibility for something that was going wrong when no one else would.
+### Q73 ⭐ 🔴 Tell me about a time you took responsibility for something that was going wrong when no one else would.
 **Asked at:** commonly asked (no company-specific report found); ownership prompts appear in managerial-round snippets (unverified, anonymous reviews).
 **What the interviewer is checking:** Real ownership, without grabbing credit or ignoring others' roles.
 **Say this in the interview:** "Nobody was handling it. I picked it up, told the right people, fixed it, and made sure it did not happen again."
@@ -1188,7 +1201,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *Did you inform your manager?* Yes, early. 2) *What would you do differently?* Pick it up sooner.
 **Common mistakes:** Hero tone; saying "we" throughout so your part is invisible; no result.
 
-### Q73 ⭐ 🔴 A colleague's work you depend on is late and your deadline cannot move. What do you do?
+### Q74 ⭐ 🔴 A colleague's work you depend on is late and your deadline cannot move. What do you do?
 **Asked at:** commonly asked (no company-specific report found); dependency handling is a common situational theme (unverified).
 **What the interviewer is checking:** Whether you collaborate and escalate with care, instead of blaming or waiting.
 **Say this in the interview:** "I talk to the colleague first to understand the delay, offer help, and tell my manager early with options."
@@ -1201,7 +1214,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What if they ignore you?* Escalate with facts, not complaints. 2) *When do you tell the manager?* When the risk is clear, not on the deadline.
 **Common mistakes:** Going straight to the manager; waiting silently; blaming in writing.
 
-### Q74 ⭐ 🔴 Tell me about the hardest thing you have learned on your own, and how you know you really understood it.
+### Q75 ⭐ 🔴 Tell me about the hardest thing you have learned on your own, and how you know you really understood it.
 **Asked at:** commonly asked (no company-specific report found); "how did you learn X" prompts appear in learning-agility banks (unverified).
 **What the interviewer is checking:** That your learning is real and tested, not just "I watched videos".
 **Say this in the interview:** "I learned [skill] by doing a project. I knew I understood because I could explain it to someone else and use it on a new problem without help."
@@ -1214,7 +1227,7 @@ Inline data: 5 working days of effort normally; 2 days available; the requester 
 **Likely follow-ups:** 1) *What would you test next?* A harder dataset. 2) *Where did you get stuck?* Have one honest sticking point ready.
 **Common mistakes:** Listing certificates; no test of understanding; picking something too easy.
 
-### Q75 ⭐ 🔴 You find that a figure you reported to leadership last quarter was wrong by about 8%. Nobody has noticed. What do you do?
+### Q76 ⭐ 🔴 You find that a figure you reported to leadership last quarter was wrong by about 8%. Nobody has noticed. What do you do?
 Inline data: reported attrition 14.0%; corrected attrition 15.1%. Compute the gap in points and relative terms before answering how you would communicate it.
 **Asked at:** commonly asked (no company-specific report found); owning an analytical mistake is a standard bank question (unverified).
 **What the interviewer is checking:** Honesty and speed: do you tell, even if nobody has noticed?
@@ -1229,7 +1242,7 @@ Inline data: reported attrition 14.0%; corrected attrition 15.1%. Compute the ga
 **Likely follow-ups:** 1) *What if your manager says leave it?* Explain the risk, and escalate the right way (company policy varies, check yours). 2) *What changes after this?* A second-person check on key figures.
 **Common mistakes:** Waiting for the next cycle; blaming the tool; giving only percent or only points.
 
-### Q76 ⭐ 🔴 Give me an example of when you showed good judgement without anyone checking your work.
+### Q77 ⭐ 🔴 Give me an example of when you showed good judgement without anyone checking your work.
 **Asked at:** commonly asked (no company-specific report found); judgement and ownership prompts appear in managerial rounds (unverified).
 **What the interviewer is checking:** Whether you check your own work and make sound calls alone.
 **Say this in the interview:** "Nobody was going to review it, so I made my own checks, and I flagged what I was unsure about."
@@ -1242,7 +1255,7 @@ Inline data: reported attrition 14.0%; corrected attrition 15.1%. Compute the ga
 **Likely follow-ups:** 1) *What is on your checklist?* Totals, duplicates, blanks, sensitive data. 2) *Would you still want a reviewer?* Yes, always where possible.
 **Common mistakes:** Claiming you are never wrong; no detail on how you checked; not mentioning assumptions.
 
-### Q77 ⭐ 🔴 Tell me about a time you did not know something important in a meeting. How did you handle it?
+### Q78 ⭐ 🔴 Tell me about a time you did not know something important in a meeting. How did you handle it?
 **Asked at:** commonly asked (no company-specific report found); handling gaps in meetings is a common situational theme (unverified).
 **What the interviewer is checking:** Honesty, composure and follow-through.
 **Say this in the interview:** "I said I would check, did not bluff, and sent the answer afterwards."
@@ -1255,7 +1268,7 @@ Inline data: reported attrition 14.0%; corrected attrition 15.1%. Compute the ga
 **Likely follow-ups:** 1) *What if you were the presenter?* Same: honest, and send an answer. 2) *How do you prepare?* Guess the three likely questions.
 **Common mistakes:** Bluffing; saying "I don't know" and stopping; forgetting to follow up.
 
-### Q78 ⭐ 🔴 What would you do if you were asked to own a dashboard in a tool you have never used, with a two-week deadline?
+### Q79 ⭐ 🔴 What would you do if you were asked to own a dashboard in a tool you have never used, with a two-week deadline?
 **Asked at:** commonly asked (no company-specific report found); learning a new tool under a deadline is a common prompt (unverified).
 **What the interviewer is checking:** Whether you have a realistic plan, ask for help, and still protect quality.
 **Say this in the interview:** "I would clarify what the dashboard must show, learn the tool through a small first version, and show progress at the end of week one."
@@ -1274,7 +1287,7 @@ Inline data: reported attrition 14.0%; corrected attrition 15.1%. Compute the ga
 **Likely follow-ups:** 1) *What if you cannot finish?* Tell them in week one, and offer a smaller version. 2) *Who helps you?* A colleague, the tool's official documentation, the team's own examples.
 **Common mistakes:** Saying "I will learn it on the way" with no plan; building everything at once; showing the work only on the last day.
 
-### Q79 ⭐ 🔴 Tell me about a time you had to make a trade-off between speed and quality. What did you choose and why?
+### Q80 ⭐ 🔴 Tell me about a time you had to make a trade-off between speed and quality. What did you choose and why?
 **Asked at:** commonly asked (no company-specific report found); speed versus quality is a common behavioural theme (unverified).
 **What the interviewer is checking:** Your judgement on risk and communication of the choice.
 **Say this in the interview:** "I chose based on the risk, I told people what I traded off, and I fixed the gap afterwards."
@@ -1287,7 +1300,7 @@ Inline data: reported attrition 14.0%; corrected attrition 15.1%. Compute the ga
 **Likely follow-ups:** 1) *What if the number went to payroll?* Quality first, always. 2) *Did the trade-off backfire?* Be honest and say what you learned.
 **Common mistakes:** Pretending no trade-off was made; not telling the stakeholder; picking a story with no real stakes.
 
-### Q80 ⭐ 🔴 If you could redo one decision in your career so far, what would it be and what have you learned?
+### Q81 ⭐ 🔴 If you could redo one decision in your career so far, what would it be and what have you learned?
 **Asked at:** commonly asked (no company-specific report found); reflection questions are common in HR rounds (unverified).
 **What the interviewer is checking:** Self-awareness, learning and no bitterness.
 **Say this in the interview:** "I pick a real decision, say it plainly, and show what I do differently now."
@@ -1299,16 +1312,3 @@ Inline data: reported attrition 14.0%; corrected attrition 15.1%. Compute the ga
 **If you have no direct experience:** Use a smaller true decision. Say this only if it is true for you. Do not invent a failure or a regret to sound humble.
 **Likely follow-ups:** 1) *Why did you not change earlier?* An honest reason, without excuses. 2) *Any other regret?* Have one more small one, or say none big.
 **Common mistakes:** Blaming a boss or company; picking a trivial or fake regret; no lesson.
-
-### Q81 ⭐⭐ 🟡 Tell me about a time your analysis or conclusion turned out to be wrong. How did you find out, and what did you change?
-**Asked at:** commonly asked (no company-specific report found); "a time your analysis was wrong" appears on a generic vendor list of one-way video prompts (search snippet, unverified).
-**What the interviewer is checking:** Whether you can separate a wrong conclusion from a typing slip, own it, and improve how you reason.
-**Say this in the interview:** "I concluded X, a later check showed Y, I told the people who had relied on it, and I now test that assumption first."
-**Weak answer (what not to say):** "My analysis has never been wrong." Or: "The data was bad, so it was not my fault."
-**Why it is weak:** The first is hard to believe; the second shows no lesson.
-**Strong answer (template, speak it in your own words):** "I was looking at [question]. I concluded [first conclusion] because [evidence]. Later [who or what] showed [the new fact]. My mistake was [assumption I did not test, for example I compared two groups of very different size]. I told [who] what had changed and what it affected. Now I [specific check, for example split the data by group before I state a cause]."
-**Illustrative example, replace with your own true story:** An exercise: overall overtime went up, so I concluded every team was working more. Splitting by team showed hours rose in only 1 of 4 teams. I corrected the summary to name that team, and now I break a total into groups before I explain it. Say this only if it is true for you.
-**STAR breakdown:** Situation: a question to answer. Task: give a sound conclusion. Action: found the flaw, told the reader, corrected it. Result: [the corrected conclusion and the habit, only if true].
-**If you have no direct experience:** Use a course or practice project where your first conclusion did not hold, and say it was practice. If you have none, say so and describe the test you would run before stating a cause.
-**Likely follow-ups:** 1) *Had anyone acted on it?* Answer truthfully and say what you did about it. 2) *How would you catch it earlier?* Write the assumption down and test it before sharing. 3) *How is this different from a calculation error?* The numbers can be right and the explanation still wrong.
-**Common mistakes:** Telling a typing mistake as if it were a reasoning mistake; blaming the data; no changed habit.

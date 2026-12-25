@@ -33,7 +33,37 @@
 **Likely follow-ups:** 1) *Does S >= U follow?* Yes (S >= T = U). 2) *Does R > V follow?* No, R and V are both above U, not linked.
 **Common mistakes / traps:** Marking III true because S and V "look" like they are on the same side of the sign.
 
-### Q3 ⭐⭐⭐ 🟢 A candidate reads "P >= Q >= R" and concludes "P > R". Why is this conclusion wrong, and what is the strongest correct conclusion about P and R?
+### Q3 ⭐⭐⭐ 🟢 In a ranking of n people with no ties, how are the rank from the top and the rank from the bottom related, and how do you count the people between two ranked positions?
+**Asked at:** commonly asked (no company-specific report found); ranking variants (rank from top/bottom, total, people between) are standard prep-site topics (unverified).
+**What the interviewer is checking:** Whether you know the n + 1 rule and the "minus one" in counting between.
+**Say this in the interview:** "Rank from top plus rank from bottom equals total plus one. People between two ranks are the difference of the ranks minus one."
+**Answer:** **Rank from top + rank from bottom = n + 1. People between positions a and b (a < b) = b - a - 1.**
+**Explain simply:**
+- Why n + 1: a person at rank t from the top has t - 1 people above and, if the bottom rank is b, b - 1 people below. Add herself: (t - 1) + (b - 1) + 1 = n, so t + b = n + 1.
+- Why minus one when counting between: positions 5 and 9 are 4 apart, but the people strictly between are at positions 6, 7, 8, which is 3.
+- Worked mini-example with n = 30: 4th from the top is 30 + 1 - 4 = 27th from the bottom. People between the 7th and 15th: 15 - 7 - 1 = 7.
+- Ties are excluded here; with ties the rank rules change.
+**Likely follow-ups:** 1) *Total from two ranks?* If someone is 10th from top and 15th from bottom, n = 10 + 15 - 1 = 24. 2) *If two people are on the same side and you want the people between inclusive of both?* Use b - a + 1.
+**Common mistakes / traps:** Using n - rank instead of n + 1 - rank; forgetting the minus one, or subtracting two when it should be one.
+
+### Q4 ⭐⭐⭐ 🟢 In a hiring test, all candidates are ranked by score with no ties. Dev is 9th from the top. After a re-evaluation Dev moves down 6 places and is now 20th from the bottom. How many candidates took the test?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Updating a rank after a move, then applying the n + 1 rule.
+**Say this in the interview:** "Moving down 6 places makes Dev 15th from the top. 15th from the top and 20th from the bottom means 15 + 20 - 1 = 34 candidates."
+**Answer:** **34 candidates.**
+**Step-by-step reasoning:**
+1. New rank from the top = 9 + 6 = 15 (moving down increases the rank number).
+2. Rank from top + rank from bottom = n + 1, so 15 + 20 = n + 1.
+3. n = 34.
+**Fast method (30 seconds):** Take the final position only: new top rank plus bottom rank minus 1.
+**Check:** Verified by script: 9 + 6 + 20 - 1 = 34. Dev has 14 above and 19 below; 14 + 19 + 1 = 34.
+**Explain simply:**
+- Moving down means more people are ahead of you, so your rank from the top goes up.
+- The rank "now" is the only one that pairs with the bottom rank.
+**Likely follow-ups:** 1) *If Dev had moved up 6 places and was 20th from the bottom?* Then top rank 3, n = 3 + 20 - 1 = 22. 2) *What was Dev's original rank from the bottom?* 34 + 1 - 9 = 26.
+**Common mistakes / traps:** Using 9 + 20 - 1 = 28 (ignoring the move), or subtracting 6 instead of adding.
+
+### Q5 ⭐⭐⭐ 🟢 A candidate reads "P >= Q >= R" and concludes "P > R". Why is this conclusion wrong, and what is the strongest correct conclusion about P and R?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you notice that "greater or equal" steps can all be equalities.
 **Say this in the interview:** "Both signs allow equality, so P, Q and R could all be the same number. P > R is not guaranteed; the strongest safe statement is P >= R."
@@ -51,7 +81,7 @@
 **Likely follow-ups:** 1) *What if it were P >= Q > R?* Then P > R definitely (one strict step). 2) *Is P = R possible?* Yes, but not forced, so "P = R" does not definitely follow either.
 **Common mistakes / traps:** Treating >= as >; or saying P = R follows because the symbol "contains" an equal sign.
 
-### Q4 ⭐⭐⭐ 🟢 From the statement "P > Q < R", what can you conclude about the relation between P and R, and why does the chain break at Q?
+### Q6 ⭐⭐⭐ 🟢 From the statement "P > Q < R", what can you conclude about the relation between P and R, and why does the chain break at Q?
 **Asked at:** commonly asked (no company-specific report found); a Testbook worked example makes the same point with P < S < R < T > Q (no P-Q relation), prep-site claim.
 **What the interviewer is checking:** Recognising a "valley": two letters above the same smaller letter cannot be compared.
 **Say this in the interview:** "Q is smaller than both P and R, but that tells me nothing about P versus R. They could be equal, or either could be larger. So no relation can be concluded."
@@ -67,36 +97,6 @@
 - Everyone in a class is taller than the shortest student, but that does not rank them against each other.
 **Likely follow-ups:** 1) *What can you say about P and R in P < Q > R?* Also nothing (Q is above both). 2) *What is definite in P > Q < R?* P > Q and R > Q.
 **Common mistakes / traps:** Concluding "P > R" because P is written first; reading left to right as if it were one direction.
-
-### Q5 ⭐⭐⭐ 🟢 In a ranking of n people with no ties, how are the rank from the top and the rank from the bottom related, and how do you count the people between two ranked positions?
-**Asked at:** commonly asked (no company-specific report found); ranking variants (rank from top/bottom, total, people between) are standard prep-site topics (unverified).
-**What the interviewer is checking:** Whether you know the n + 1 rule and the "minus one" in counting between.
-**Say this in the interview:** "Rank from top plus rank from bottom equals total plus one. People between two ranks are the difference of the ranks minus one."
-**Answer:** **Rank from top + rank from bottom = n + 1. People between positions a and b (a < b) = b - a - 1.**
-**Explain simply:**
-- Why n + 1: a person at rank t from the top has t - 1 people above and, if the bottom rank is b, b - 1 people below. Add herself: (t - 1) + (b - 1) + 1 = n, so t + b = n + 1.
-- Why minus one when counting between: positions 5 and 9 are 4 apart, but the people strictly between are at positions 6, 7, 8, which is 3.
-- Worked mini-example with n = 30: 4th from the top is 30 + 1 - 4 = 27th from the bottom. People between the 7th and 15th: 15 - 7 - 1 = 7.
-- Ties are excluded here; with ties the rank rules change.
-**Likely follow-ups:** 1) *Total from two ranks?* If someone is 10th from top and 15th from bottom, n = 10 + 15 - 1 = 24. 2) *If two people are on the same side and you want the people between inclusive of both?* Use b - a + 1.
-**Common mistakes / traps:** Using n - rank instead of n + 1 - rank; forgetting the minus one, or subtracting two when it should be one.
-
-### Q6 ⭐⭐⭐ 🟢 In a hiring test, all candidates are ranked by score with no ties. Dev is 9th from the top. After a re-evaluation Dev moves down 6 places and is now 20th from the bottom. How many candidates took the test?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Updating a rank after a move, then applying the n + 1 rule.
-**Say this in the interview:** "Moving down 6 places makes Dev 15th from the top. 15th from the top and 20th from the bottom means 15 + 20 - 1 = 34 candidates."
-**Answer:** **34 candidates.**
-**Step-by-step reasoning:**
-1. New rank from the top = 9 + 6 = 15 (moving down increases the rank number).
-2. Rank from top + rank from bottom = n + 1, so 15 + 20 = n + 1.
-3. n = 34.
-**Fast method (30 seconds):** Take the final position only: new top rank plus bottom rank minus 1.
-**Check:** Verified by script: 9 + 6 + 20 - 1 = 34. Dev has 14 above and 19 below; 14 + 19 + 1 = 34.
-**Explain simply:**
-- Moving down means more people are ahead of you, so your rank from the top goes up.
-- The rank "now" is the only one that pairs with the bottom rank.
-**Likely follow-ups:** 1) *If Dev had moved up 6 places and was 20th from the bottom?* Then top rank 3, n = 3 + 20 - 1 = 22. 2) *What was Dev's original rank from the bottom?* 34 + 1 - 9 = 26.
-**Common mistakes / traps:** Using 9 + 20 - 1 = 28 (ignoring the move), or subtracting 6 instead of adding.
 
 ### Q7 ⭐⭐⭐ 🟢 Five regions sold different amounts last quarter. East sold more than South but less than North. West sold more than North. Central sold less than South. Which region sold the second-lowest amount?
 **Asked at:** commonly asked (no company-specific report found).
@@ -168,40 +168,7 @@
 **Likely follow-ups:** 1) *Does P <= S follow?* Yes (even P < S). 2) *Does P < Q follow?* No, P <= Q allows P = Q.
 **Common mistakes / traps:** Marking III true because R = S and S <= T "feels like" equality; marking P < Q true.
 
-### Q11 ⭐⭐⭐ 🟡 In a certain code, '$' means '>', '#' means '<', '@' means '>=', '%' means '<=' and '*' means '='. Statement: M % N # O * P $ Q. Conclusions: I. M < P. II. N < Q. III. O > Q. IV. M >= Q. Which conclusion(s) definitely follow?
-**Asked at:** commonly asked (no company-specific report found); coded inequalities are a named type on prep sites such as Testbook (unverified).
-**What the interviewer is checking:** Decoding symbols without slips, then testing each conclusion on the chain.
-**Say this in the interview:** "Decoded, the chain is M <= N < O = P > Q. M to P goes upward with a strict step, so I is true. O = P > Q gives III. N versus Q and M versus Q are not linked because P is a peak. So I and III."
-**Answer:** **Only I and III follow.**
-**Step-by-step reasoning:**
-1. Decode: % is <=, # is <, * is =, $ is >. So M <= N < O = P > Q.
-2. I. M <= N < O = P: strict step N < O, so M < P. True.
-3. II. N < Q? N and Q both sit below the peak O = P, so they cannot be compared. Not definite.
-4. III. O = P and P > Q give O > Q. True.
-5. IV. M >= Q? M is on the left rising side, Q on the right falling side, joined only through the peak. Not definite.
-**Fast method (30 seconds):** Rewrite the code as normal symbols first, mark the peak (O = P), and remember: letters on opposite sides of a peak cannot be compared.
-**Check:** Verified by script: brute force over integers 1 to 7 on the decoded chain; I and III always true, II and IV sometimes true.
-**Explain simply:**
-- A "peak" is a letter or group bigger than both of its neighbours; it separates the chain into two independent sides.
-- Decoding first removes the chance of reading the wrong sign mid-solution.
-**Likely follow-ups:** 1) *If the statement ended with "$ Q" replaced by "@ Q"?* Then the end is P >= Q, so O = P >= Q; III (O > Q) would no longer be definite, while I (M < P) still follows. (Hand-checked.) 2) *Would M < Q follow?* No.
-**Common mistakes / traps:** Mixing up # and $ (reading # as >); picking IV because M "is smaller than P" and Q is smaller than P.
-
-### Q12 ⭐⭐⭐ 🟡 What is the fastest reliable method for solving coded inequalities: how do you decode the symbols, rewrite the chain and check each conclusion, and what usually goes wrong?
-**Asked at:** commonly asked (no company-specific report found); Testbook and Unacademy describe the same decode, chain, check approach and call these items harder than direct ones (prep-site claims, unverified).
-**What the interviewer is checking:** Whether you have a disciplined routine rather than guessing.
-**Say this in the interview:** "First I translate every symbol into normal signs and write the chain. Then for each conclusion I find a one-direction path between the two letters and check strictness. No path, or a turn, means not definite. Last, I look for either-or pairs."
-**Answer:** **Decode, rewrite as a normal chain, test each conclusion by path and strictness, then check for either-or.**
-**Explain simply:**
-- Step 1, decode: write the code key on top ($ = >, # = <, @ = >=, % = <=, * = =) and rewrite the whole statement once in normal signs. Never decode in your head per conclusion.
-- Step 2, mark peaks and valleys: where the direction turns, the two sides cannot be compared.
-- Step 3, test each conclusion: decode it too, then find the path. Strict only if a strict step lies on the path; equal only if every step is "=".
-- Step 4, either-or: if two conclusions are about the same pair of letters, one is ">" and the other "<=" (or "<" and ">="), and neither follows alone, then one of them must be true, so "either I or II follows".
-- Worked mini-example: with the key above, A % B * C $ D means A <= B = C > D. "A < D" is not definite (A and D are across the peak at C); "B > D" is true.
-**Likely follow-ups:** 1) *How do you check the either-or case?* The two conclusions must cover all possibilities together (P > S and P <= S do). 2) *What if you are unsure?* Substitute small numbers (a quick counterexample test).
-**Common mistakes / traps:** Decoding one symbol wrongly, treating "=" in the chain as strict, mixing up conclusion symbols with statement symbols, and forgetting the either-or check when both conclusions fail.
-
-### Q13 ⭐⭐⭐ 🟡 Statement: P >= Q > R <= S. Conclusions: I. P > S. II. P <= S. Choose one: (a) only I follows, (b) only II follows, (c) either I or II follows, (d) neither follows, (e) both follow.
+### Q11 ⭐⭐⭐ 🟡 Statement: P >= Q > R <= S. Conclusions: I. P > S. II. P <= S. Choose one: (a) only I follows, (b) only II follows, (c) either I or II follows, (d) neither follows, (e) both follow.
 **Asked at:** commonly asked (no company-specific report found); either-or items are a named type on prep sites (unverified).
 **What the interviewer is checking:** Recognising the either-or pattern: two conclusions that are exact opposites on the same pair.
 **Say this in the interview:** "P and S are on opposite sides of the valley at R, so neither conclusion is definite alone. But P > S and P <= S cover every case, so exactly one of them must be true: option (c)."
@@ -220,83 +187,7 @@
 **Likely follow-ups:** 1) *What if the conclusions were I. P > S and II. P < S?* Then (d) neither, since P = S is possible. 2) *What if the statement were P >= Q > R >= S?* Then P > S definitely, so only I follows.
 **Common mistakes / traps:** Choosing (d) neither because neither alone follows; choosing (e) both, or missing that the conclusions are exact complements.
 
-### Q14 ⭐⭐⭐ 🟡 A is taller than B. C is shorter than B. D is taller than A but shorter than E. F is shorter than C. All six heights are different. Who is the third tallest?
-**Asked at:** commonly asked (no company-specific report found); comparison and ordering items appear in prep-site reasoning lists (unverified).
-**What the interviewer is checking:** Whether you can merge several "taller than" clues into one single line.
-**Say this in the interview:** "I chain the clues: E > D > A > B > C > F. Counting from the tallest, the third is A."
-**Answer:** **A is the third tallest.**
-**Step-by-step reasoning:**
-1. "A taller than B" and "C shorter than B": A > B > C.
-2. "F shorter than C": A > B > C > F.
-3. "D taller than A but shorter than E": E > D > A.
-4. Join the two pieces at A: E > D > A > B > C > F.
-5. Counting from the tallest: E (1st), D (2nd), A (3rd).
-The line is complete (every neighbouring pair is linked), so the order is unique.
-**Fast method (30 seconds):** Write each clue as a short arrow chain, then join chains on a shared letter (A and B appear twice). Once all six letters sit on one line, just count.
-**Check:** Verified by script over all 720 orderings: exactly one, E D A B C F.
-**Explain simply:**
-- "Taller than" is transitive: if X is taller than Y and Y is taller than Z, then X is taller than Z.
-- A single line of six letters is a full ranking; no guessing is needed.
-**Likely follow-ups:** 1) *Who is the shortest?* F. 2) *If the clue "F is shorter than C" were removed, who is third?* It could not be determined: F would be unlinked, and checking all orders gives A, D or F as third tallest depending on where F fits.
-**Common mistakes / traps:** Putting D below A because D is mentioned later, or stopping when two chains exist and guessing how they join.
-
-### Q15 ⭐⭐⭐ 🟡 A weighs 4 kg more than B. B weighs 3 kg less than C. D weighs 2 kg more than C. E weighs 2 kg less than A. Who is the heaviest and who is the lightest of the five?
-**Asked at:** commonly asked (no company-specific report found); topic seen in prep-site lists (unverified).
-**What the interviewer is checking:** Turning "x kg more or less" clues into numbers measured from one reference person.
-**Say this in the interview:** "I call C's weight w and express everyone relative to C. D is w+2, A is w+1, E is w-1, B is w-3. So D is heaviest and B is lightest."
-**Answer:** **Heaviest: D. Lightest: B.**
-**Step-by-step reasoning:**
-1. Pick C as the base: C = w.
-2. B weighs 3 kg less than C: B = w - 3.
-3. A weighs 4 kg more than B: A = w - 3 + 4 = w + 1.
-4. D weighs 2 kg more than C: D = w + 2.
-5. E weighs 2 kg less than A: E = w + 1 - 2 = w - 1.
-Table (relative to C): D +2, A +1, C 0, E -1, B -3.
-**Fast method (30 seconds):** Choose the person who appears most often as the base (here C, or B) and give everyone a number such as "+2" or "-3". The biggest and smallest numbers are the answer; you never need the real weights.
-**Check:** Verified by script with w = 10 (D 12, A 11, C 10, E 9, B 7): all five differ, and every clue holds.
-**Explain simply:**
-- "Relative value" means we measure everyone as a gap from one person instead of needing actual kilograms.
-- Because the gaps are fixed, the order is the same whatever C really weighs.
-**Likely follow-ups:** 1) *By how many kg does D outweigh B?* 5 kg (+2 minus -3). 2) *Who is second heaviest?* A.
-**Common mistakes / traps:** Sign slips, for example treating "B is 3 kg less than C" as C = B - 3, or computing E from B instead of A.
-
-### Q16 ⭐⭐⭐ 🟡 In a row of people, Asha is 9th from the left end and Bhaskar is 15th from the right end. Asha stands to the left of Bhaskar and exactly 12 people stand between them. How many people are in the row?
-**Asked at:** commonly asked (no company-specific report found); rank/position counting is a standard prep-site topic (unverified).
-**What the interviewer is checking:** Placing one person from the left end and using the "between" count correctly.
-**Say this in the interview:** "Asha is at position 9. Twelve people between means Bhaskar is at 9 + 12 + 1 = 22 from the left. He is 15th from the right, so the row has 22 + 15 - 1 = 36 people."
-**Answer:** **36 people.**
-**Step-by-step reasoning:**
-1. Asha is at position 9 from the left.
-2. The 12 people between them fill positions 10 to 21.
-3. So Bhaskar is at position 22 from the left.
-4. Left position + right position = total + 1 (the person is counted from both ends). So 22 + 15 = total + 1, giving total = 36.
-**Fast method (30 seconds):** Gap between two people = difference of positions minus 1. So Bhaskar = 9 + 12 + 1 = 22. Then total = left position + right position - 1. Cross-check by adding blocks: 9 (up to and including Asha) + 12 between + 15 (Bhaskar and everyone to the right) = 36.
-**Check:** In a row of 36, the 22nd from the left is 36 + 1 - 22 = 15th from the right. Positions 10 to 21 are 12 people. Verified by script.
-**Explain simply:**
-- "People between" excludes both named people, so add 1 to get the position difference.
-- Counting from the left and from the right counts the same person twice, hence the "- 1".
-**Likely follow-ups:** 1) *If only 10 people stood between them?* Bhaskar is 9 + 11 = 20th from the left, so the row has 20 + 15 - 1 = 34. 2) *How many stand to the right of Bhaskar?* 14.
-**Common mistakes / traps:** Forgetting the "+1" and getting Bhaskar at 21 (total 35); or adding the three blocks when Bhaskar is to the LEFT of Asha, where the blocks overlap.
-
-### Q17 ⭐⭐⭐ 🟡 In a certification batch, Tara is 12th from the top in the Excel test. In the SQL test she drops 10 places and is 27th from the bottom. No ties in either test. How many people are in the batch?
-**Asked at:** commonly asked (no company-specific report found); "rank changes between two tests" is a common prep-site variant (unverified).
-**What the interviewer is checking:** Updating a rank after a move, then converting top rank and bottom rank into a total.
-**Say this in the interview:** "Dropping 10 places moves her from 12th to 22nd from the top. She is also 27th from the bottom, so total = 22 + 27 - 1 = 48."
-**Answer:** **48 people.**
-**Step-by-step reasoning:**
-1. Excel rank from the top: 12.
-2. "Drops 10 places" means she moves toward the bottom: 12 + 10 = 22nd from the top in SQL.
-3. In the same SQL list she is 27th from the bottom.
-4. Total = rank from top + rank from bottom - 1 = 22 + 27 - 1 = 48.
-**Fast method (30 seconds):** Drop = add to the top rank; rise = subtract. Then use "top + bottom - 1 = total". The Excel list is only used to get the starting rank.
-**Check:** In a list of 48, 22nd from the top is 48 + 1 - 22 = 27th from the bottom. Verified by script.
-**Explain simply:**
-- Rank from the top gets bigger as you go down the list, so "drops" means a bigger number.
-- Top rank and bottom rank in the same list always add to total + 1.
-**Likely follow-ups:** 1) *What if she had climbed 10 places instead?* Top rank 2, total 2 + 27 - 1 = 28. 2) *How many scored below her in SQL?* 26.
-**Common mistakes / traps:** Subtracting 10 (12 - 10 = 2) because "drop" sounds like a smaller number; and forgetting the "- 1".
-
-### Q18 ⭐⭐⭐ 🟡 Six people P, Q, R, S, T and U stand in a queue (position 1 is the front). R is ahead of Q. S stands immediately behind P. T stands immediately behind R and ahead of P. U is at the back. Q is not 5th. Who is 3rd in the queue?
+### Q12 ⭐⭐⭐ 🟡 Six people P, Q, R, S, T and U stand in a queue (position 1 is the front). R is ahead of Q. S stands immediately behind P. T stands immediately behind R and ahead of P. U is at the back. Q is not 5th. Who is 3rd in the queue?
 **Asked at:** commonly asked (no company-specific report found); queue and order puzzles are standard prep-site items (unverified).
 **What the interviewer is checking:** Building blocks from "immediately behind" clues and fitting the loose clues around them.
 **Say this in the interview:** "R-T is a block, P-S is a block, U is last. T is ahead of P, so R T comes before P S. Q is not 5th and is behind R, which puts Q in 3rd. The queue is R, T, Q, P, S, U, so 3rd is Q."
@@ -322,7 +213,64 @@ Final queue:
 **Likely follow-ups:** 1) *Without the clue "Q is not 5th", how many queues work?* Hand-checked: Q can also be 5th (R T P S Q U), so two. 2) *Who is 4th?* P.
 **Common mistakes / traps:** Placing Q before R, or treating "ahead of P" as "immediately ahead of P".
 
-### Q19 ⭐⭐⭐ 🟡 Five candidates A, B, C, D and E are interviewed one per day from Monday to Friday. A is interviewed before C. B is interviewed the day after D. E is interviewed two days after A. C is not interviewed on Friday. D is interviewed after A. Who is interviewed on Friday?
+### Q13 ⭐⭐⭐ 🟡 A is taller than B. C is shorter than B. D is taller than A but shorter than E. F is shorter than C. All six heights are different. Who is the third tallest?
+**Asked at:** commonly asked (no company-specific report found); comparison and ordering items appear in prep-site reasoning lists (unverified).
+**What the interviewer is checking:** Whether you can merge several "taller than" clues into one single line.
+**Say this in the interview:** "I chain the clues: E > D > A > B > C > F. Counting from the tallest, the third is A."
+**Answer:** **A is the third tallest.**
+**Step-by-step reasoning:**
+1. "A taller than B" and "C shorter than B": A > B > C.
+2. "F shorter than C": A > B > C > F.
+3. "D taller than A but shorter than E": E > D > A.
+4. Join the two pieces at A: E > D > A > B > C > F.
+5. Counting from the tallest: E (1st), D (2nd), A (3rd).
+The line is complete (every neighbouring pair is linked), so the order is unique.
+**Fast method (30 seconds):** Write each clue as a short arrow chain, then join chains on a shared letter (A and B appear twice). Once all six letters sit on one line, just count.
+**Check:** Verified by script over all 720 orderings: exactly one, E D A B C F.
+**Explain simply:**
+- "Taller than" is transitive: if X is taller than Y and Y is taller than Z, then X is taller than Z.
+- A single line of six letters is a full ranking; no guessing is needed.
+**Likely follow-ups:** 1) *Who is the shortest?* F. 2) *If the clue "F is shorter than C" were removed, who is third?* It could not be determined: F would be unlinked, and checking all orders gives A, D or F as third tallest depending on where F fits.
+**Common mistakes / traps:** Putting D below A because D is mentioned later, or stopping when two chains exist and guessing how they join.
+
+### Q14 ⭐⭐⭐ 🟡 In a row of people, Asha is 9th from the left end and Bhaskar is 15th from the right end. Asha stands to the left of Bhaskar and exactly 12 people stand between them. How many people are in the row?
+**Asked at:** commonly asked (no company-specific report found); rank/position counting is a standard prep-site topic (unverified).
+**What the interviewer is checking:** Placing one person from the left end and using the "between" count correctly.
+**Say this in the interview:** "Asha is at position 9. Twelve people between means Bhaskar is at 9 + 12 + 1 = 22 from the left. He is 15th from the right, so the row has 22 + 15 - 1 = 36 people."
+**Answer:** **36 people.**
+**Step-by-step reasoning:**
+1. Asha is at position 9 from the left.
+2. The 12 people between them fill positions 10 to 21.
+3. So Bhaskar is at position 22 from the left.
+4. Left position + right position = total + 1 (the person is counted from both ends). So 22 + 15 = total + 1, giving total = 36.
+**Fast method (30 seconds):** Gap between two people = difference of positions minus 1. So Bhaskar = 9 + 12 + 1 = 22. Then total = left position + right position - 1. Cross-check by adding blocks: 9 (up to and including Asha) + 12 between + 15 (Bhaskar and everyone to the right) = 36.
+**Check:** In a row of 36, the 22nd from the left is 36 + 1 - 22 = 15th from the right. Positions 10 to 21 are 12 people. Verified by script.
+**Explain simply:**
+- "People between" excludes both named people, so add 1 to get the position difference.
+- Counting from the left and from the right counts the same person twice, hence the "- 1".
+**Likely follow-ups:** 1) *If only 10 people stood between them?* Bhaskar is 9 + 11 = 20th from the left, so the row has 20 + 15 - 1 = 34. 2) *How many stand to the right of Bhaskar?* 14.
+**Common mistakes / traps:** Forgetting the "+1" and getting Bhaskar at 21 (total 35); or adding the three blocks when Bhaskar is to the LEFT of Asha, where the blocks overlap.
+
+### Q15 ⭐⭐⭐ 🟡 In a certain code, '$' means '>', '#' means '<', '@' means '>=', '%' means '<=' and '*' means '='. Statement: M % N # O * P $ Q. Conclusions: I. M < P. II. N < Q. III. O > Q. IV. M >= Q. Which conclusion(s) definitely follow?
+**Asked at:** commonly asked (no company-specific report found); coded inequalities are a named type on prep sites such as Testbook (unverified).
+**What the interviewer is checking:** Decoding symbols without slips, then testing each conclusion on the chain.
+**Say this in the interview:** "Decoded, the chain is M <= N < O = P > Q. M to P goes upward with a strict step, so I is true. O = P > Q gives III. N versus Q and M versus Q are not linked because P is a peak. So I and III."
+**Answer:** **Only I and III follow.**
+**Step-by-step reasoning:**
+1. Decode: % is <=, # is <, * is =, $ is >. So M <= N < O = P > Q.
+2. I. M <= N < O = P: strict step N < O, so M < P. True.
+3. II. N < Q? N and Q both sit below the peak O = P, so they cannot be compared. Not definite.
+4. III. O = P and P > Q give O > Q. True.
+5. IV. M >= Q? M is on the left rising side, Q on the right falling side, joined only through the peak. Not definite.
+**Fast method (30 seconds):** Rewrite the code as normal symbols first, mark the peak (O = P), and remember: letters on opposite sides of a peak cannot be compared.
+**Check:** Verified by script: brute force over integers 1 to 7 on the decoded chain; I and III always true, II and IV sometimes true.
+**Explain simply:**
+- A "peak" is a letter or group bigger than both of its neighbours; it separates the chain into two independent sides.
+- Decoding first removes the chance of reading the wrong sign mid-solution.
+**Likely follow-ups:** 1) *If the statement ended with "$ Q" replaced by "@ Q"?* Then the end is P >= Q, so O = P >= Q; III (O > Q) would no longer be definite, while I (M < P) still follows. (Hand-checked.) 2) *Would M < Q follow?* No.
+**Common mistakes / traps:** Mixing up # and $ (reading # as >); picking IV because M "is smaller than P" and Q is smaller than P.
+
+### Q16 ⭐⭐⭐ 🟡 Five candidates A, B, C, D and E are interviewed one per day from Monday to Friday. A is interviewed before C. B is interviewed the day after D. E is interviewed two days after A. C is not interviewed on Friday. D is interviewed after A. Who is interviewed on Friday?
 **Asked at:** commonly asked (no company-specific report found); day-scheduling puzzles are a standard prep-site topic (unverified).
 **What the interviewer is checking:** Using fixed gaps ("two days after", "the day after") to limit the positions.
 **Say this in the interview:** "Number the days 1 to 5. E = A + 2, B = D + 1, and D comes after A. Trying A on day 1 gives E on day 3, so D is on day 4 and B on day 5, leaving C on day 2. Friday is B."
@@ -347,7 +295,7 @@ Final schedule:
 **Likely follow-ups:** 1) *What if the clue "D is interviewed after A" were removed?* Not unique: a second schedule appears (D, B, A, C, E, which has Friday = E), so the extra clue matters (verified by script). 2) *Who is interviewed on Wednesday?* E.
 **Common mistakes / traps:** Reading "two days after" as "the day after tomorrow's slot is free" without checking collisions, and forgetting that the "D after A" clue is what rules out the second schedule.
 
-### Q20 ⭐⭐⭐ 🟡 In a ranked list of 15 employees (no ties), C is 5th from the bottom. B ranks 3 places above C, and A ranks 4 places above B. What is A's rank from the top?
+### Q17 ⭐⭐⭐ 🟡 In a ranked list of 15 employees (no ties), C is 5th from the bottom. B ranks 3 places above C, and A ranks 4 places above B. What is A's rank from the top?
 **Asked at:** commonly asked (no company-specific report found); top/bottom rank conversion is a standard prep-site item (unverified).
 **What the interviewer is checking:** Converting bottom rank to top rank, then moving up the list by subtraction.
 **Say this in the interview:** "5th from the bottom in a list of 15 is 15 + 1 - 5 = 11th from the top. B is 3 places above, so 8th. A is 4 places above B, so 4th."
@@ -363,6 +311,58 @@ Final schedule:
 - Top rank + bottom rank = total + 1 because the person is counted from both ends.
 **Likely follow-ups:** 1) *If C were 6th from the bottom?* C is 10th from top, A is 3rd (verified). 2) *How many employees are between A and C?* 6.
 **Common mistakes / traps:** Using 15 - 5 = 10 for C's top rank, and adding instead of subtracting when moving "above".
+
+### Q18 ⭐⭐⭐ 🟡 What is the fastest reliable method for solving coded inequalities: how do you decode the symbols, rewrite the chain and check each conclusion, and what usually goes wrong?
+**Asked at:** commonly asked (no company-specific report found); Testbook and Unacademy describe the same decode, chain, check approach and call these items harder than direct ones (prep-site claims, unverified).
+**What the interviewer is checking:** Whether you have a disciplined routine rather than guessing.
+**Say this in the interview:** "First I translate every symbol into normal signs and write the chain. Then for each conclusion I find a one-direction path between the two letters and check strictness. No path, or a turn, means not definite. Last, I look for either-or pairs."
+**Answer:** **Decode, rewrite as a normal chain, test each conclusion by path and strictness, then check for either-or.**
+**Explain simply:**
+- Step 1, decode: write the code key on top ($ = >, # = <, @ = >=, % = <=, * = =) and rewrite the whole statement once in normal signs. Never decode in your head per conclusion.
+- Step 2, mark peaks and valleys: where the direction turns, the two sides cannot be compared.
+- Step 3, test each conclusion: decode it too, then find the path. Strict only if a strict step lies on the path; equal only if every step is "=".
+- Step 4, either-or: if two conclusions are about the same pair of letters, one is ">" and the other "<=" (or "<" and ">="), and neither follows alone, then one of them must be true, so "either I or II follows".
+- Worked mini-example: with the key above, A % B * C $ D means A <= B = C > D. "A < D" is not definite (A and D are across the peak at C); "B > D" is true.
+**Likely follow-ups:** 1) *How do you check the either-or case?* The two conclusions must cover all possibilities together (P > S and P <= S do). 2) *What if you are unsure?* Substitute small numbers (a quick counterexample test).
+**Common mistakes / traps:** Decoding one symbol wrongly, treating "=" in the chain as strict, mixing up conclusion symbols with statement symbols, and forgetting the either-or check when both conclusions fail.
+
+### Q19 ⭐⭐⭐ 🟡 A weighs 4 kg more than B. B weighs 3 kg less than C. D weighs 2 kg more than C. E weighs 2 kg less than A. Who is the heaviest and who is the lightest of the five?
+**Asked at:** commonly asked (no company-specific report found); topic seen in prep-site lists (unverified).
+**What the interviewer is checking:** Turning "x kg more or less" clues into numbers measured from one reference person.
+**Say this in the interview:** "I call C's weight w and express everyone relative to C. D is w+2, A is w+1, E is w-1, B is w-3. So D is heaviest and B is lightest."
+**Answer:** **Heaviest: D. Lightest: B.**
+**Step-by-step reasoning:**
+1. Pick C as the base: C = w.
+2. B weighs 3 kg less than C: B = w - 3.
+3. A weighs 4 kg more than B: A = w - 3 + 4 = w + 1.
+4. D weighs 2 kg more than C: D = w + 2.
+5. E weighs 2 kg less than A: E = w + 1 - 2 = w - 1.
+Table (relative to C): D +2, A +1, C 0, E -1, B -3.
+**Fast method (30 seconds):** Choose the person who appears most often as the base (here C, or B) and give everyone a number such as "+2" or "-3". The biggest and smallest numbers are the answer; you never need the real weights.
+**Check:** Verified by script with w = 10 (D 12, A 11, C 10, E 9, B 7): all five differ, and every clue holds.
+**Explain simply:**
+- "Relative value" means we measure everyone as a gap from one person instead of needing actual kilograms.
+- Because the gaps are fixed, the order is the same whatever C really weighs.
+**Likely follow-ups:** 1) *By how many kg does D outweigh B?* 5 kg (+2 minus -3). 2) *Who is second heaviest?* A.
+**Common mistakes / traps:** Sign slips, for example treating "B is 3 kg less than C" as C = B - 3, or computing E from B instead of A.
+
+### Q20 ⭐⭐⭐ 🟡 In a certification batch, Tara is 12th from the top in the Excel test. In the SQL test she drops 10 places and is 27th from the bottom. No ties in either test. How many people are in the batch?
+**Asked at:** commonly asked (no company-specific report found); "rank changes between two tests" is a common prep-site variant (unverified).
+**What the interviewer is checking:** Updating a rank after a move, then converting top rank and bottom rank into a total.
+**Say this in the interview:** "Dropping 10 places moves her from 12th to 22nd from the top. She is also 27th from the bottom, so total = 22 + 27 - 1 = 48."
+**Answer:** **48 people.**
+**Step-by-step reasoning:**
+1. Excel rank from the top: 12.
+2. "Drops 10 places" means she moves toward the bottom: 12 + 10 = 22nd from the top in SQL.
+3. In the same SQL list she is 27th from the bottom.
+4. Total = rank from top + rank from bottom - 1 = 22 + 27 - 1 = 48.
+**Fast method (30 seconds):** Drop = add to the top rank; rise = subtract. Then use "top + bottom - 1 = total". The Excel list is only used to get the starting rank.
+**Check:** In a list of 48, 22nd from the top is 48 + 1 - 22 = 27th from the bottom. Verified by script.
+**Explain simply:**
+- Rank from the top gets bigger as you go down the list, so "drops" means a bigger number.
+- Top rank and bottom rank in the same list always add to total + 1.
+**Likely follow-ups:** 1) *What if she had climbed 10 places instead?* Top rank 2, total 2 + 27 - 1 = 28. 2) *How many scored below her in SQL?* 26.
+**Common mistakes / traps:** Subtracting 10 (12 - 10 = 2) because "drop" sounds like a smaller number; and forgetting the "- 1".
 
 ### Q21 ⭐⭐ 🟢 Six scores were recorded: Ana 82, Bo 91, Cy 82, Di 75, Ed 91 and Fay 68. Using standard competition ranking (tied people share a rank and the next rank is skipped), what is Di's rank, and what rank does Di get under dense ranking (no ranks skipped)?
 **Asked at:** commonly asked (no company-specific report found); the same RANK versus DENSE_RANK idea is a classic analyst topic.
@@ -390,33 +390,7 @@ Table:
 **Likely follow-ups:** 1) *What are Ana's ranks?* Competition 3, dense 2 (verified). 2) *What is a third option?* Ordinal ranking gives every person a different number, breaking ties arbitrarily (e.g. by name); say which you use.
 **Common mistakes / traps:** Giving Di 4 (counting the tie pairs once under competition), or 3 under both conventions.
 
-### Q22 ⭐⭐ 🟢 A manager says, "My team's rank in the company quiz went from 10th to 5th, so our score improved." Why does this not necessarily follow, and what data would you ask for?
-**Asked at:** commonly asked (no company-specific report found); a standard "rank versus score" critical-thinking probe for analysts.
-**What the interviewer is checking:** Whether you separate relative position (rank) from absolute performance (score).
-**Say this in the interview:** "Rank only says where you stand against others. The team could have scored lower but other teams fell more, or the field changed. I would ask for the actual scores in both rounds, the number of teams, and the spread."
-**Answer:** **It does not follow: a better rank can come with the same or even a lower score. I would ask for raw scores for both rounds, the number of teams in each, the maximum possible score and the score gaps between neighbouring teams.**
-**Explain simply:**
-- Rank is relative: it depends on everyone else, not only on you.
-- Worked mini-example: Round 1, team score 70, nine teams above it score 71 to 90, so it is 10th. Round 2, the team scores 65 (lower), but five of those teams are absent or score under 65; it can now be 5th. Rank improved, score fell.
-- Other things that can change: number of teams, a different quiz with different difficulty, ties, or someone else's disqualification.
-- Better evidence: score as a percentage of the maximum, or a percentile among the same group, alongside raw scores.
-**Likely follow-ups:** 1) *Does an improved score guarantee an improved rank?* No; others may improve more. 2) *What measure would you report?* Raw score plus percentile, with the group size.
-**Common mistakes / traps:** Treating rank as a score, and ignoring that the group or test may differ between the two rounds.
-
-### Q23 ⭐⭐ 🟢 How do you handle negative clues such as "A is not first" or "B does not finish last" in an order puzzle: when do you use them and when do you hold them back?
-**Asked at:** commonly asked (no company-specific report found); a common puzzle-technique question.
-**What the interviewer is checking:** Whether you have a sensible order of attack: strong clues first, weak clues to prune.
-**Say this in the interview:** "Negative clues rule out only one slot, so they are weak. I first use the positive clues, such as 'immediately behind' or a fixed gap, to build blocks and a short list of possible arrangements. Then I use each negative clue to delete the options it forbids."
-**Answer:** **Use positive, tight clues first to build the structure; hold negative clues until you have a few candidate arrangements, then use them to eliminate. Use a negative clue early only when it directly settles a small choice.**
-**Explain simply:**
-- Positive clue ("A is immediately before C") cuts many arrangements; a negative clue ("A is not first") cuts only some.
-- Worked mini-example: 4 people, "A not first" and "B not last". With no other clue there are 24 orders; inclusion-exclusion gives 24 - 6 - 6 + 2 = 14 left (checked by script). Two negatives alone barely help.
-- In {{Q18}}, "Q is not 5th" was the last clue used: it chose between two surviving queues.
-- Good habit: keep a small grid of people against positions and cross out the banned cell the moment you read a negative clue; that costs nothing and prevents later mistakes.
-**Likely follow-ups:** 1) *Can a negative clue ever be the key one?* Yes, as the final tie-break ({{Q18}}; in {{Q19}} the plain clue "D is interviewed after A" played the same last-step role). 2) *What if all clues are negative?* Count: the arrangements left after the exclusions; use a grid.
-**Common mistakes / traps:** Forgetting a negative clue after using it once, or trying to start the puzzle from a negative clue and guessing.
-
-### Q24 ⭐⭐ 🟢 A is older than B. C is older than B. Can you say who is the oldest of the three? Explain why or why not.
+### Q22 ⭐⭐ 🟢 A is older than B. C is older than B. Can you say who is the oldest of the three? Explain why or why not.
 **Asked at:** commonly asked (no company-specific report found); a classic "cannot be determined" check.
 **What the interviewer is checking:** Whether you can tell when two clues point at the same person and give no link between the others.
 **Say this in the interview:** "Both A and C are older than B, so B is the youngest. But nothing compares A and C, so either could be oldest. The oldest cannot be determined."
@@ -429,21 +403,33 @@ Table:
 **Likely follow-ups:** 1) *Who is the youngest?* B, for sure. 2) *What one extra clue would settle it?* Any clue comparing A and C, such as "A is older than C".
 **Common mistakes / traps:** Picking A because it is named first, or answering "C" from the order in the sentence.
 
-### Q25 ⭐⭐ 🟢 You get about 45 seconds for each inequality or ranking question in an online assessment. How do you decide the order of attempt, when do you skip, and how do you avoid sign mistakes?
-**Asked at:** commonly asked (no company-specific report found); the 45-second budget is the question's own assumption, not a reported test timing.
-**What the interviewer is checking:** Whether you manage time and accuracy sensibly under a clock.
-**Say this in the interview:** "I do the quick direct items first, skip anything that stalls after about 45 seconds and return later. For signs I rewrite the chain on paper, mark the direction, and check each conclusion by tracing a path."
-**Answer:** **Our suggestion (a rule of thumb, not a research finding): attempt direct inequality and simple rank-count items first, then coded and multi-clue puzzles; skip when you are stuck at about the time budget; and protect accuracy with one fixed routine for signs.**
+### Q23 ⭐⭐ 🟢 How do you handle negative clues such as "A is not first" or "B does not finish last" in an order puzzle: when do you use them and when do you hold them back?
+**Asked at:** commonly asked (no company-specific report found); a common puzzle-technique question.
+**What the interviewer is checking:** Whether you have a sensible order of attack: strong clues first, weak clues to prune.
+**Say this in the interview:** "Negative clues rule out only one slot, so they are weak. I first use the positive clues, such as 'immediately behind' or a fixed gap, to build blocks and a short list of possible arrangements. Then I use each negative clue to delete the options it forbids."
+**Answer:** **Use positive, tight clues first to build the structure; hold negative clues until you have a few candidate arrangements, then use them to eliminate. Use a negative clue early only when it directly settles a small choice.**
 **Explain simply:**
-- Order of attempt (our suggestion): (1) direct inequality, (2) single-formula rank counts (top + bottom = total + 1), (3) coded inequality, (4) puzzles with many clues.
-- Skip rule (our suggestion): if you have no chain after about 30 to 45 seconds, mark it and move on; if negative marking applies, guess only when you can drop at least one option (check the test's own rules).
-- Sign routine: decode symbols first and write the chain in one line; a conclusion is sure only if a continuous path of same-direction signs joins the two letters; if the path needs a reversal (> then <), say "cannot be determined".
-- Worked mini-example ({{Q13}} style): P >= Q > R <= S; P and S are not on one directional path, so neither "P > S" nor "P <= S" is sure.
-- Useful sanity test: try two sets of numbers; if both conclusions can hold, it is "not determined".
-**Likely follow-ups:** 1) *How many ranking questions could you do in 10 minutes?* About 13 at 45 seconds each, arithmetic only (600 / 45 = 13.3); real speed varies. 2) *What if you finish early?* Re-check signs on the items you did fastest.
-**Common mistakes / traps:** Spending 3 minutes on one hard puzzle, and reading ">=" as ">" in the conclusion.
+- Positive clue ("A is immediately before C") cuts many arrangements; a negative clue ("A is not first") cuts only some.
+- Worked mini-example: 4 people, "A not first" and "B not last". With no other clue there are 24 orders; inclusion-exclusion gives 24 - 6 - 6 + 2 = 14 left (checked by script). Two negatives alone barely help.
+- In Q12, "Q is not 5th" was the last clue used: it chose between two surviving queues.
+- Good habit: keep a small grid of people against positions and cross out the banned cell the moment you read a negative clue; that costs nothing and prevents later mistakes.
+**Likely follow-ups:** 1) *Can a negative clue ever be the key one?* Yes, as the final tie-break (Q12; in Q16 the plain clue "D is interviewed after A" played the same last-step role). 2) *What if all clues are negative?* Count: the arrangements left after the exclusions; use a grid.
+**Common mistakes / traps:** Forgetting a negative clue after using it once, or trying to start the puzzle from a negative clue and guessing.
 
-### Q26 ⭐⭐ 🟢 What does "transitive" mean for a comparison, and which of >, >=, = and != can be chained to give a sure conclusion?
+### Q24 ⭐⭐ 🟢 A manager says, "My team's rank in the company quiz went from 10th to 5th, so our score improved." Why does this not necessarily follow, and what data would you ask for?
+**Asked at:** commonly asked (no company-specific report found); a standard "rank versus score" critical-thinking probe for analysts.
+**What the interviewer is checking:** Whether you separate relative position (rank) from absolute performance (score).
+**Say this in the interview:** "Rank only says where you stand against others. The team could have scored lower but other teams fell more, or the field changed. I would ask for the actual scores in both rounds, the number of teams, and the spread."
+**Answer:** **It does not follow: a better rank can come with the same or even a lower score. I would ask for raw scores for both rounds, the number of teams in each, the maximum possible score and the score gaps between neighbouring teams.**
+**Explain simply:**
+- Rank is relative: it depends on everyone else, not only on you.
+- Worked mini-example: Round 1, team score 70, nine teams above it score 71 to 90, so it is 10th. Round 2, the team scores 65 (lower), but five of those teams are absent or score under 65; it can now be 5th. Rank improved, score fell.
+- Other things that can change: number of teams, a different quiz with different difficulty, ties, or someone else's disqualification.
+- Better evidence: score as a percentage of the maximum, or a percentile among the same group, alongside raw scores.
+**Likely follow-ups:** 1) *Does an improved score guarantee an improved rank?* No; others may improve more. 2) *What measure would you report?* Raw score plus percentile, with the group size.
+**Common mistakes / traps:** Treating rank as a score, and ignoring that the group or test may differ between the two rounds.
+
+### Q25 ⭐⭐ 🟢 What does "transitive" mean for a comparison, and which of >, >=, = and != can be chained to give a sure conclusion?
 **Asked at:** commonly asked (no company-specific report found); the rule underlying every inequality item.
 **What the interviewer is checking:** Whether you know exactly which signs carry a conclusion through a middle term.
 **Say this in the interview:** "Transitive means if a relates to b and b relates to c in the same way, then a relates to c. Greater than, at least and equals are transitive. Not equal is not; it only chains through an equals sign."
@@ -468,7 +454,7 @@ Table:
 **Likely follow-ups:** 1) *Does a > b and a > c tell you b versus c?* No. 2) *Is "greater than" for a chain of three always safe?* Yes, a > b > c gives a > c.
 **Common mistakes / traps:** Concluding P > R from P >= Q >= R (only P >= R is sure), and chaining != through a middle term.
 
-### Q27 ⭐⭐ 🟢 For integer x, how many values satisfy both 3x - 7 > 11 and 2x + 5 <= 25?
+### Q26 ⭐⭐ 🟢 For integer x, how many values satisfy both 3x - 7 > 11 and 2x + 5 <= 25?
 **Asked at:** commonly asked (no company-specific report found); the sources file gives no report for this item.
 **What the interviewer is checking:** Whether you can solve two linear inequalities and count the whole numbers in the overlap.
 **Say this in the interview:** "First inequality gives x > 6, second gives x <= 10. Integers from 7 to 10, so 4 values."
@@ -486,6 +472,20 @@ Table:
 - ">" leaves the end value out; "<=" keeps it in.
 **Likely follow-ups:** 1) *What if the first condition were 3x - 7 >= 11?* Then x >= 6, so 6 to 10 gives 5 values (verified by script). 2) *What if x could be any real number?* Infinitely many.
 **Common mistakes / traps:** Including x = 6 (it gives exactly 11, not greater than 11) or forgetting x = 10 (it gives exactly 25, which is allowed).
+
+### Q27 ⭐⭐ 🟢 You get about 45 seconds for each inequality or ranking question in an online assessment. How do you decide the order of attempt, when do you skip, and how do you avoid sign mistakes?
+**Asked at:** commonly asked (no company-specific report found); the 45-second budget is the question's own assumption, not a reported test timing.
+**What the interviewer is checking:** Whether you manage time and accuracy sensibly under a clock.
+**Say this in the interview:** "I do the quick direct items first, skip anything that stalls after about 45 seconds and return later. For signs I rewrite the chain on paper, mark the direction, and check each conclusion by tracing a path."
+**Answer:** **Our suggestion (a rule of thumb, not a research finding): attempt direct inequality and simple rank-count items first, then coded and multi-clue puzzles; skip when you are stuck at about the time budget; and protect accuracy with one fixed routine for signs.**
+**Explain simply:**
+- Order of attempt (our suggestion): (1) direct inequality, (2) single-formula rank counts (top + bottom = total + 1), (3) coded inequality, (4) puzzles with many clues.
+- Skip rule (our suggestion): if you have no chain after about 30 to 45 seconds, mark it and move on; if negative marking applies, guess only when you can drop at least one option (check the test's own rules).
+- Sign routine: decode symbols first and write the chain in one line; a conclusion is sure only if a continuous path of same-direction signs joins the two letters; if the path needs a reversal (> then <), say "cannot be determined".
+- Worked mini-example (Q11 style): P >= Q > R <= S; P and S are not on one directional path, so neither "P > S" nor "P <= S" is sure.
+- Useful sanity test: try two sets of numbers; if both conclusions can hold, it is "not determined".
+**Likely follow-ups:** 1) *How many ranking questions could you do in 10 minutes?* About 13 at 45 seconds each, arithmetic only (600 / 45 = 13.3); real speed varies. 2) *What if you finish early?* Re-check signs on the items you did fastest.
+**Common mistakes / traps:** Spending 3 minutes on one hard puzzle, and reading ">=" as ">" in the conclusion.
 
 ### Q28 ⭐⭐ 🟡 Statement: A > B >= C < D = E, and F <= B. Which of the following is definitely true? (a) F < D (b) A > D (c) E > C (d) F <= C.
 **Asked at:** commonly asked (no company-specific report found); direct inequality items are a staple of placement reasoning lists (prep-site claim, unverified).
@@ -507,47 +507,7 @@ Table:
 **Likely follow-ups:** 1) *What if the statement had C <= D instead of C < D? Would (c) still hold?* No, E >= C only. 2) *What would make (a) definite?* A strict link such as B < D (then F <= B < D gives F < D). B <= D alone gives only F <= D.
 **Common mistakes / traps:** Treating B >= C < D as "B and D are comparable", and choosing (a) or (b) from the order of letters on the page.
 
-### Q29 ⭐⭐ 🟡 Statement: K >= L > M >= N, and K = P. Which of the following is definitely false? (a) K > N (b) P > M (c) L > P (d) N < L.
-**Asked at:** commonly asked (no company-specific report found); direct inequality items are a staple of placement reasoning lists (prep-site claim, unverified).
-**What the interviewer is checking:** Reading "definitely false" correctly: the conclusion must be impossible, not just unproven.
-**Say this in the interview:** "K = P and K >= L, so L <= P. That makes 'L > P' impossible. The other three are all forced true."
-**Answer:** **(c) L > P.**
-**Step-by-step reasoning:**
-1. The chain is K >= L > M >= N, all going downward, so every pair is comparable.
-2. (a) K >= L > M >= N, so K > N (one strict step is enough). True.
-3. (b) P = K >= L > M, so P > M. True.
-4. (c) P = K >= L, so L <= P. "L > P" is therefore always false.
-5. (d) L > M >= N, so L > N, i.e. N < L. True.
-**Fast method (30 seconds):** Replace P by K. Then read the chain: the top item K cannot be smaller than L. Any option that claims L is above K or P is false for sure.
-**Check:** Verified by brute-force enumeration: (a), (b), (d) true in every case; (c) false in every case.
-**Explain simply:**
-- Three kinds of answers exist for a conclusion: definitely true, definitely false, or undetermined.
-- If one ">" appears anywhere on a one-direction chain, the two ends are strictly ordered.
-- "=" lets you swap letters (P for K).
-**Likely follow-ups:** 1) *Is "L >= P" true?* Not definite (L could be smaller than K). Only L <= P is definite. 2) *Is "K >= N" true?* Yes, and even K > N.
-**Common mistakes / traps:** Picking an option that is merely "not proven" (for instance L >= P, which is possible but not forced) instead of one that is impossible.
-
-### Q30 ⭐⭐ 🟡 In a certain code, '+' means '>', '-' means '<', 'x' means '>=', '/' means '<=' and '=' means equal. Statement: J x K + L / M - N. Conclusions: I. J > L. II. L < N. III. K > M. IV. J > N. Which conclusion(s) definitely follow?
-**Asked at:** commonly asked (no company-specific report found); coded inequalities are described as a standard type by prep sites (unverified).
-**What the interviewer is checking:** Accurate decoding of symbols, then the same chain rules as a plain inequality.
-**Say this in the interview:** "Decoded, it reads J >= K > L <= M < N. J >= K > L gives J > L, and L <= M < N gives L < N. III and IV need a link across L, so they fail. Answer: I and II."
-**Answer:** **Only I and II follow.**
-**Step-by-step reasoning:**
-1. Decode: J x K becomes J >= K; K + L becomes K > L; L / M becomes L <= M; M - N becomes M < N.
-2. Chain: J >= K > L <= M < N.
-3. I. J >= K > L gives J > L. True.
-4. II. L <= M < N gives L < N. True.
-5. III. K > M: K is above L and M is above or equal to L, so K and M are both above L but not related to each other. Not definite.
-6. IV. J > N: the chain goes down to L and then up to N. Not definite.
-**Fast method (30 seconds):** Write the decoded chain on rough paper first; never work from the symbols. The lowest item here is L (arrows come into L from both sides), so any conclusion that compares two items on opposite sides of L is a trap.
-**Check:** Verified by brute-force enumeration: I and II true in every case; III and IV each true in some cases and false in others.
-**Explain simply:**
-- A "code" question only changes the symbols, not the logic. Decode once, carefully.
-- The smallest element (the "valley") separates the chain: items on its two sides cannot be compared.
-**Likely follow-ups:** 1) *Does "J > M" follow?* No: J is above L and M is above L, so they are unrelated. 2) *Does "J >= L" follow?* Yes, but it is weaker than the true "J > L".
-**Common mistakes / traps:** Mixing up '+' and 'x' (the code uses '+' for ">" and 'x' for ">="), and picking IV because J is "first" and N is "last".
-
-### Q31 ⭐⭐ 🟡 Five runners A, B, C, D and E finish a race with no ties. A finishes two places ahead of B. C finishes immediately after D. E does not finish first or last. B does not finish last. Who finishes third?
+### Q29 ⭐⭐ 🟡 Five runners A, B, C, D and E finish a race with no ties. A finishes two places ahead of B. C finishes immediately after D. E does not finish first or last. B does not finish last. Who finishes third?
 **Asked at:** commonly asked (no company-specific report found); order-and-ranking puzzles appear in prep-site topic lists (unverified).
 **What the interviewer is checking:** Placing a fixed-gap pair (A _ B) and a glued pair (D C) into five slots, then using the "not" clues.
 **Say this in the interview:** "A and B take slots two apart, D and C are neighbours with D first. Only A E B D C fits, so third is B."
@@ -574,7 +534,27 @@ Table:
 **Likely follow-ups:** 1) *If the clue "B does not finish last" were dropped?* Two orders fit, A E B D C and D C A E B, so third place could be B or A and the answer would no longer be unique (by script). 2) *Who finishes second?* E.
 **Common mistakes / traps:** Reading "two places ahead" as "immediately ahead", or forgetting that D must come before C, not after.
 
-### Q32 ⭐⭐ 🟡 Out of 30 candidates ranked by score with no ties, Tej scored higher than at least 8 candidates and lower than at least 5. What is the best and the worst rank (from the top) that Tej can have?
+### Q30 ⭐⭐ 🟡 Statement: K >= L > M >= N, and K = P. Which of the following is definitely false? (a) K > N (b) P > M (c) L > P (d) N < L.
+**Asked at:** commonly asked (no company-specific report found); direct inequality items are a staple of placement reasoning lists (prep-site claim, unverified).
+**What the interviewer is checking:** Reading "definitely false" correctly: the conclusion must be impossible, not just unproven.
+**Say this in the interview:** "K = P and K >= L, so L <= P. That makes 'L > P' impossible. The other three are all forced true."
+**Answer:** **(c) L > P.**
+**Step-by-step reasoning:**
+1. The chain is K >= L > M >= N, all going downward, so every pair is comparable.
+2. (a) K >= L > M >= N, so K > N (one strict step is enough). True.
+3. (b) P = K >= L > M, so P > M. True.
+4. (c) P = K >= L, so L <= P. "L > P" is therefore always false.
+5. (d) L > M >= N, so L > N, i.e. N < L. True.
+**Fast method (30 seconds):** Replace P by K. Then read the chain: the top item K cannot be smaller than L. Any option that claims L is above K or P is false for sure.
+**Check:** Verified by brute-force enumeration: (a), (b), (d) true in every case; (c) false in every case.
+**Explain simply:**
+- Three kinds of answers exist for a conclusion: definitely true, definitely false, or undetermined.
+- If one ">" appears anywhere on a one-direction chain, the two ends are strictly ordered.
+- "=" lets you swap letters (P for K).
+**Likely follow-ups:** 1) *Is "L >= P" true?* Not definite (L could be smaller than K). Only L <= P is definite. 2) *Is "K >= N" true?* Yes, and even K > N.
+**Common mistakes / traps:** Picking an option that is merely "not proven" (for instance L >= P, which is possible but not forced) instead of one that is impossible.
+
+### Q31 ⭐⭐ 🟡 Out of 30 candidates ranked by score with no ties, Tej scored higher than at least 8 candidates and lower than at least 5. What is the best and the worst rank (from the top) that Tej can have?
 **Asked at:** commonly asked (no company-specific report found); rank-range items are a variant of standard ranking questions (prep-site topic lists, unverified).
 **What the interviewer is checking:** Turning "at least" into limits on the rank, and using the "rank from top = people above + 1" idea.
 **Say this in the interview:** "At least 5 above him means rank 6 or worse. At least 8 below him means at most 22 people are at or above him (himself included), so rank 22 or better. Range 6 to 22."
@@ -593,7 +573,83 @@ Table:
 **Likely follow-ups:** 1) *What if it said "exactly 8 below"?* Then rank 22 only. 2) *How many different ranks are possible?* 17.
 **Common mistakes / traps:** Answering 5 and 23 (forgetting the +1 / the person himself), or treating "at least" as "exactly".
 
-### Q33 ⭐⭐ 🟡 In the statement P >= Q ? R = S, which one of the signs >, >=, =, <, <= placed at '?' makes the conclusion P > S definitely true?
+### Q32 ⭐⭐ 🟡 In a certain code, '+' means '>', '-' means '<', 'x' means '>=', '/' means '<=' and '=' means equal. Statement: J x K + L / M - N. Conclusions: I. J > L. II. L < N. III. K > M. IV. J > N. Which conclusion(s) definitely follow?
+**Asked at:** commonly asked (no company-specific report found); coded inequalities are described as a standard type by prep sites (unverified).
+**What the interviewer is checking:** Accurate decoding of symbols, then the same chain rules as a plain inequality.
+**Say this in the interview:** "Decoded, it reads J >= K > L <= M < N. J >= K > L gives J > L, and L <= M < N gives L < N. III and IV need a link across L, so they fail. Answer: I and II."
+**Answer:** **Only I and II follow.**
+**Step-by-step reasoning:**
+1. Decode: J x K becomes J >= K; K + L becomes K > L; L / M becomes L <= M; M - N becomes M < N.
+2. Chain: J >= K > L <= M < N.
+3. I. J >= K > L gives J > L. True.
+4. II. L <= M < N gives L < N. True.
+5. III. K > M: K is above L and M is above or equal to L, so K and M are both above L but not related to each other. Not definite.
+6. IV. J > N: the chain goes down to L and then up to N. Not definite.
+**Fast method (30 seconds):** Write the decoded chain on rough paper first; never work from the symbols. The lowest item here is L (arrows come into L from both sides), so any conclusion that compares two items on opposite sides of L is a trap.
+**Check:** Verified by brute-force enumeration: I and II true in every case; III and IV each true in some cases and false in others.
+**Explain simply:**
+- A "code" question only changes the symbols, not the logic. Decode once, carefully.
+- The smallest element (the "valley") separates the chain: items on its two sides cannot be compared.
+**Likely follow-ups:** 1) *Does "J > M" follow?* No: J is above L and M is above L, so they are unrelated. 2) *Does "J >= L" follow?* Yes, but it is weaker than the true "J > L".
+**Common mistakes / traps:** Mixing up '+' and 'x' (the code uses '+' for ">" and 'x' for ">="), and picking IV because J is "first" and N is "last".
+
+### Q33 ⭐⭐ 🟡 In a certain code, '$' means '>', '#' means '<', '@' means '>=', '%' means '<=' and '*' means '='. Statement: A $ B * C % D # E. Conclusions: I. A > C. II. E > B. III. D >= B. IV. A is not equal to E. How many of the four conclusions definitely follow?
+**Asked at:** commonly asked (no company-specific report found); coded inequalities are described as a standard type by prep sites (unverified).
+**What the interviewer is checking:** Decoding, then testing each conclusion, including the weaker "not equal" type.
+**Say this in the interview:** "Decoded: A > B = C <= D < E. I, II and III follow. IV needs a link between A and E across the valley at B and C, so it does not. Answer: 3."
+**Answer:** **3 conclusions (I, II and III).**
+**Step-by-step reasoning:**
+1. Decode: A $ B becomes A > B; B * C becomes B = C; C % D becomes C <= D; D # E becomes D < E.
+2. Chain: A > B = C <= D < E.
+3. I. A > B = C, so A > C. True.
+4. II. B = C <= D < E, so B < E, i.e. E > B. True.
+5. III. B = C <= D, so D >= B. True.
+6. IV. A and E are on opposite sides of the lowest group (B = C). A can be bigger than E or smaller than E, or equal to it, so "not equal" is not forced. Not definite.
+**Fast method (30 seconds):** Find the lowest element (here B = C). Items on the same side of it, reading away from it, can be compared; items on opposite sides cannot.
+**Check:** Verified by brute-force enumeration: I, II, III true in every case; IV true in some cases and false in others (for example A = E = 5 is allowed).
+**Explain simply:**
+- "A is not equal to E" is a claim about every possible case; one case where they are equal breaks it.
+- "=" lets you merge B and C into one item in the chain.
+**Likely follow-ups:** 1) *Does "A <= E" or "A >= E" follow?* Neither; both are open. 2) *Does "E > C" follow?* Yes, same reason as II since B = C.
+**Common mistakes / traps:** Saying IV "follows" because the two ends look different, or misreading '%' as a percent sign instead of "<=".
+
+### Q34 ⭐⭐ 🟡 Among 50 candidates ranked by test score with no ties, 18 scored more than Zoya. Yash scored less than Zoya, and 12 candidates scored less than Yash. How many candidates scored between Zoya and Yash?
+**Asked at:** commonly asked (no company-specific report found); "people between two ranks" is a listed ranking variant on prep sites (unverified).
+**What the interviewer is checking:** Converting counts above and below into ranks, then subtracting.
+**Say this in the interview:** "Zoya is 19th from the top. Yash has 12 below, so he is 50 - 12 = 38th. People strictly between are 38 - 19 - 1 = 18."
+**Answer:** **18 candidates.**
+**Step-by-step reasoning:**
+1. Zoya has 18 above her, so her rank from the top is 18 + 1 = 19.
+2. Yash has 12 below him, so his rank from the bottom is 13 and his rank from the top is 50 + 1 - 13 = 38.
+3. Yash is below Zoya (38 > 19), which matches the statement.
+4. Between them: 38 - 19 - 1 = 18 candidates.
+**Fast method (30 seconds):** Count the whole list as three blocks: 18 above Zoya, Zoya, the "between" block, Yash, 12 below Yash. Then between = 50 - 18 - 1 - 1 - 12 = 18.
+**Check:** Computed by script both ways (rank difference and block subtraction), both 18.
+**Explain simply:**
+- Rank from top + rank from bottom = total + 1, because the person is counted in both.
+- People strictly between two ranks = (difference of ranks) - 1.
+**Likely follow-ups:** 1) *What if the question said 18 scored more than Zoya and 12 scored less than Zoya?* Then there would be only 18 + 1 + 12 = 31 candidates, not 50. With no ties the facts contradict each other, so say so; always check that the counts add up to the total. 2) *How many scored below Zoya?* The 18 between, Yash and the 12 below Yash: 18 + 1 + 12 = 31 (also 50 - 19 = 31).
+**Common mistakes / traps:** Answering 19 (38 - 19) by forgetting to remove the two endpoints, or treating "18 scored more than Zoya" as Zoya's rank 18.
+
+### Q35 ⭐⭐ 🟡 State the conditions under which an "either I or II follows" answer is correct in inequality questions, and show them on a short example.
+**Asked at:** commonly asked (no company-specific report found); either-or items are listed among the harder coded-inequality types on prep sites (unverified).
+**What the interviewer is checking:** Whether you know that "either-or" is a statement about two conclusions together, not about one of them alone.
+**Say this in the interview:** "I use either-or only when both conclusions compare the same two things, neither is definitely true on its own, and between them they cover every possible case. Then one of them must be true, so I answer 'either I or II'."
+**Answer:** **All three conditions must hold: (1) both conclusions involve the same pair of elements; (2) neither conclusion follows by itself; (3) the two together are exhaustive, so at least one of them is true in every possible case.**
+**Step-by-step reasoning:**
+1. Check each conclusion alone first. If one already follows, answer that one; either-or is for when neither does.
+2. Check that both name the same pair, for example A and C.
+3. Ask: can I find a case where both are false? If not, they are exhaustive.
+4. Example: Statement A >= B <= C. Conclusions I. A > C, II. A <= C. B is the smallest, so A and C are not linked: A may be bigger, smaller or equal to C. I alone is not sure, II alone is not sure. But "A > C" or "A <= C" covers every case, so the answer is **either I or II**.
+Common exhaustive pairs: (> and <=), (>= and <), (< and >=), (<= and >). The pair (> and <) is not exhaustive because "=" is left out.
+**Check:** Enumerated all values 0 to 3 for A, B, C with A >= B <= C: A > C, A < C and A = C all occur, and "A > C or A <= C" is true in every case (verified by script).
+**Explain simply:**
+- "Exhaustive" means the two statements together leave no gap.
+- "Either-or" does not mean both are possible; it means one of them is certainly true, you just cannot say which.
+**Likely follow-ups:** 1) *Conclusions are A > C and A < C, what now?* "A = C" is still possible, so neither follows (answer "neither"). 2) *Conclusions are A >= C and A <= C?* They cover every case, so either-or is the usual exam answer (A = C makes both true, so strictly one-and-only-one is not guaranteed; how an exam treats this varies, so say your reading aloud. The usual rule of thumb is from memory, unverified).
+**Common mistakes / traps:** Using either-or when the conclusions involve different pairs; using it for > and < and forgetting that equality is a third case; picking either-or when one conclusion is already definitely true.
+
+### Q36 ⭐⭐ 🟡 In the statement P >= Q ? R = S, which one of the signs >, >=, =, <, <= placed at '?' makes the conclusion P > S definitely true?
 **Asked at:** commonly asked (no company-specific report found); "fill the sign" is a variant of the standard inequality chain (prep-site type, unverified).
 **What the interviewer is checking:** That you know a strict ">" is needed somewhere on a same-direction chain to get a strict conclusion.
 **Say this in the interview:** "I need the whole chain to run downward from P to S with at least one strict step. P >= Q is non-strict, R = S is just an equality, so the middle sign must be strict '>'."
@@ -612,7 +668,7 @@ Table:
 **Likely follow-ups:** 1) *Which signs make P >= S definite?* ">", ">=" and "=" (all keep the downward direction). 2) *Which sign makes P > S definite if the first sign were ">" instead of ">="?* Then ">", ">=" or "=" all work.
 **Common mistakes / traps:** Choosing ">=" because it "looks like" greater than, or choosing "=" thinking equals can be substituted freely (it can, but it does not create strictness).
 
-### Q34 ⭐⭐ 🟡 The digits of the number 82459361 are rearranged in descending order. How many digits keep their original position?
+### Q37 ⭐⭐ 🟡 The digits of the number 82459361 are rearranged in descending order. How many digits keep their original position?
 **Asked at:** commonly asked (no company-specific report found); "rearrange and count unchanged positions" is a standard placement item (prep-site claim, unverified).
 **What the interviewer is checking:** Careful, position-by-position comparison after sorting.
 **Say this in the interview:** "Descending order is 98654321. Comparing position by position with 82459361, the 4th, 6th and 8th digits match. So 3."
@@ -637,7 +693,7 @@ Table:
 **Likely follow-ups:** 1) *What if the digits were arranged in ascending order?* Ascending is 12345689; compared with 82459361 only position 2 (the digit 2) matches, so 1 (verified by script). 2) *What if digits repeat?* Compare place by place the same way.
 **Common mistakes / traps:** Counting digits that appear in both numbers (all 8 do), or sorting incorrectly by missing the 6.
 
-### Q35 ⭐⭐ 🟡 The letters of the word DATABASE are rearranged in alphabetical order. How many letters stay in their original position?
+### Q38 ⭐⭐ 🟡 The letters of the word DATABASE are rearranged in alphabetical order. How many letters stay in their original position?
 **Asked at:** commonly asked (no company-specific report found); a standard placement item (prep-site claim, unverified).
 **What the interviewer is checking:** Handling repeated letters in a sort and comparing positions carefully.
 **Say this in the interview:** "Alphabetical is A A A B D E S T. Against D A T A B A S E, the 2nd letter A and the 7th letter S match. Answer 2."
@@ -662,27 +718,7 @@ Table:
 **Likely follow-ups:** 1) *Reverse alphabetical order?* Sorted is T S E D B A A A; positions 5 (B) and 6 (A) match, so 2 (verified by script). 2) *What if the question asked for the letters that move?* 8 - 2 = 6.
 **Common mistakes / traps:** Forgetting that there are three A's (sorting to ABADEST-style errors), or counting the A's at positions 4 and 6 because "A is still an A".
 
-### Q36 ⭐⭐ 🟡 How many sets of three different positive integers have a sum of 12 (order does not matter)?
-**Asked at:** commonly asked (no company-specific report found); counting-sets items appear as differentiators in puzzle rounds (unverified).
-**What the interviewer is checking:** Systematic listing without duplicates (smallest number first, then increasing).
-**Say this in the interview:** "I list a < b < c with sum 12 starting from the smallest number: 1 gives four sets, 2 gives two, 3 gives one. That is 7."
-**Answer:** **7 sets.**
-**Step-by-step reasoning:**
-1. Write each set as a < b < c, so every set is counted once (order does not matter).
-2. a = 1: b + c = 11 with 1 < b < c: (2,9), (3,8), (4,7), (5,6), which is 4 sets.
-3. a = 2: b + c = 10 with 2 < b < c: (3,7), (4,6), which is 2 sets. (5,5) is out since the numbers must differ.
-4. a = 3: b + c = 9 with 3 < b < c: (4,5), 1 set.
-5. a = 4: b + c = 8 with b >= 5 and c > b: b = 5 gives c = 3, impossible. Zero.
-6. Total 4 + 2 + 1 = 7.
-**Fast method (30 seconds):** Fix the smallest number and list the pairs in order; stop when a + (a+1) + (a+2) exceeds 12 (that is when a = 4).
-**Check:** Verified by script (itertools combinations): (1,2,9), (1,3,8), (1,4,7), (1,5,6), (2,3,7), (2,4,6), (3,4,5), so 7.
-**Explain simply:**
-- A "set" has no order, so (1,2,9) and (9,2,1) are the same set.
-- Listing smallest first is a standard way to avoid counting the same set twice.
-**Likely follow-ups:** 1) *If order mattered?* Each set can be arranged in 3! = 6 ways, so 7 x 6 = 42 ordered triples. 2) *If repeats were allowed?* More sets would appear, such as (2,5,5) and (4,4,4).
-**Common mistakes / traps:** Counting (2,5,5) or (4,4,4), or counting both (1,2,9) and (2,1,9).
-
-### Q37 ⭐⭐ 🟡 Three interviewers rank four candidates. Interviewer 1: A, B, C, D. Interviewer 2: B, C, A, D. Interviewer 3: C, B, D, A (each list is best to worst). Using Borda scoring (4 points for first place, 3 for second, 2 for third, 1 for fourth), which candidate wins and with how many points?
+### Q39 ⭐⭐ 🟡 Three interviewers rank four candidates. Interviewer 1: A, B, C, D. Interviewer 2: B, C, A, D. Interviewer 3: C, B, D, A (each list is best to worst). Using Borda scoring (4 points for first place, 3 for second, 2 for third, 1 for fourth), which candidate wins and with how many points?
 **Asked at:** commonly asked (no company-specific report found); rank-aggregation is a differentiator item (unverified).
 **What the interviewer is checking:** Whether you can convert ranks to points and add them up without slips.
 **Say this in the interview:** "Borda gives 4, 3, 2, 1 points by place. B scores 3 + 4 + 3 = 10, C scores 2 + 3 + 4 = 9, A scores 7, D scores 4. B wins with 10."
@@ -709,63 +745,46 @@ Table:
 **Likely follow-ups:** 1) *Who wins by "most first places"?* A, B and C each have one first place, so it is a three-way tie; Borda breaks it. 2) *What if points were 3, 2, 1, 0?* Each candidate loses 1 point per interviewer, so totals drop by 3 and the winner stays B (7 points).
 **Common mistakes / traps:** Giving 1 point for first place, or mixing up which end of the list is "best".
 
-### Q38 ⭐⭐ 🟡 In a certain code, '$' means '>', '#' means '<', '@' means '>=', '%' means '<=' and '*' means '='. Statement: A $ B * C % D # E. Conclusions: I. A > C. II. E > B. III. D >= B. IV. A is not equal to E. How many of the four conclusions definitely follow?
-**Asked at:** commonly asked (no company-specific report found); coded inequalities are described as a standard type by prep sites (unverified).
-**What the interviewer is checking:** Decoding, then testing each conclusion, including the weaker "not equal" type.
-**Say this in the interview:** "Decoded: A > B = C <= D < E. I, II and III follow. IV needs a link between A and E across the valley at B and C, so it does not. Answer: 3."
-**Answer:** **3 conclusions (I, II and III).**
+### Q40 ⭐⭐ 🟡 How many sets of three different positive integers have a sum of 12 (order does not matter)?
+**Asked at:** commonly asked (no company-specific report found); counting-sets items appear as differentiators in puzzle rounds (unverified).
+**What the interviewer is checking:** Systematic listing without duplicates (smallest number first, then increasing).
+**Say this in the interview:** "I list a < b < c with sum 12 starting from the smallest number: 1 gives four sets, 2 gives two, 3 gives one. That is 7."
+**Answer:** **7 sets.**
 **Step-by-step reasoning:**
-1. Decode: A $ B becomes A > B; B * C becomes B = C; C % D becomes C <= D; D # E becomes D < E.
-2. Chain: A > B = C <= D < E.
-3. I. A > B = C, so A > C. True.
-4. II. B = C <= D < E, so B < E, i.e. E > B. True.
-5. III. B = C <= D, so D >= B. True.
-6. IV. A and E are on opposite sides of the lowest group (B = C). A can be bigger than E or smaller than E, or equal to it, so "not equal" is not forced. Not definite.
-**Fast method (30 seconds):** Find the lowest element (here B = C). Items on the same side of it, reading away from it, can be compared; items on opposite sides cannot.
-**Check:** Verified by brute-force enumeration: I, II, III true in every case; IV true in some cases and false in others (for example A = E = 5 is allowed).
+1. Write each set as a < b < c, so every set is counted once (order does not matter).
+2. a = 1: b + c = 11 with 1 < b < c: (2,9), (3,8), (4,7), (5,6), which is 4 sets.
+3. a = 2: b + c = 10 with 2 < b < c: (3,7), (4,6), which is 2 sets. (5,5) is out since the numbers must differ.
+4. a = 3: b + c = 9 with 3 < b < c: (4,5), 1 set.
+5. a = 4: b + c = 8 with b >= 5 and c > b: b = 5 gives c = 3, impossible. Zero.
+6. Total 4 + 2 + 1 = 7.
+**Fast method (30 seconds):** Fix the smallest number and list the pairs in order; stop when a + (a+1) + (a+2) exceeds 12 (that is when a = 4).
+**Check:** Verified by script (itertools combinations): (1,2,9), (1,3,8), (1,4,7), (1,5,6), (2,3,7), (2,4,6), (3,4,5), so 7.
 **Explain simply:**
-- "A is not equal to E" is a claim about every possible case; one case where they are equal breaks it.
-- "=" lets you merge B and C into one item in the chain.
-**Likely follow-ups:** 1) *Does "A <= E" or "A >= E" follow?* Neither; both are open. 2) *Does "E > C" follow?* Yes, same reason as II since B = C.
-**Common mistakes / traps:** Saying IV "follows" because the two ends look different, or misreading '%' as a percent sign instead of "<=".
+- A "set" has no order, so (1,2,9) and (9,2,1) are the same set.
+- Listing smallest first is a standard way to avoid counting the same set twice.
+**Likely follow-ups:** 1) *If order mattered?* Each set can be arranged in 3! = 6 ways, so 7 x 6 = 42 ordered triples. 2) *If repeats were allowed?* More sets would appear, such as (2,5,5) and (4,4,4).
+**Common mistakes / traps:** Counting (2,5,5) or (4,4,4), or counting both (1,2,9) and (2,1,9).
 
-### Q39 ⭐⭐ 🟡 Among 50 candidates ranked by test score with no ties, 18 scored more than Zoya. Yash scored less than Zoya, and 12 candidates scored less than Yash. How many candidates scored between Zoya and Yash?
-**Asked at:** commonly asked (no company-specific report found); "people between two ranks" is a listed ranking variant on prep sites (unverified).
-**What the interviewer is checking:** Converting counts above and below into ranks, then subtracting.
-**Say this in the interview:** "Zoya is 19th from the top. Yash has 12 below, so he is 50 - 12 = 38th. People strictly between are 38 - 19 - 1 = 18."
-**Answer:** **18 candidates.**
+### Q41 ⭐⭐ 🔴 Seven people A to G stand in a queue (position 1 is the front). C stands two places behind F. E stands immediately behind C. G stands immediately behind A. D is at the back. A stands ahead of F. B stands behind F. Who stands 4th?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Combining fixed gaps and "ahead/behind" clues in a queue.
+**Say this in the interview:** "I make blocks: A G together, and F _ C E (C two behind F, E right behind C). D is last. Then B must fit behind F. The queue is A, G, F, B, C, E, D, so 4th is B."
+**Answer:** **B stands 4th.**
 **Step-by-step reasoning:**
-1. Zoya has 18 above her, so her rank from the top is 18 + 1 = 19.
-2. Yash has 12 below him, so his rank from the bottom is 13 and his rank from the top is 50 + 1 - 13 = 38.
-3. Yash is below Zoya (38 > 19), which matches the statement.
-4. Between them: 38 - 19 - 1 = 18 candidates.
-**Fast method (30 seconds):** Count the whole list as three blocks: 18 above Zoya, Zoya, the "between" block, Yash, 12 below Yash. Then between = 50 - 18 - 1 - 1 - 12 = 18.
-**Check:** Computed by script both ways (rank difference and block subtraction), both 18.
+1. D is at position 7.
+2. Block 1: A then G (G right behind A). Block 2: F, one gap, C, E (positions f, f+2, f+3).
+3. A is ahead of F; B is behind F. Positions 1 to 6 hold A, G, F, C, E, B.
+4. If A G come first (positions 1, 2), F is 3, the gap is 4, C 5, E 6, and B must fill the gap at 4. B is behind F, which is true.
+5. No other placement works: A is ahead of F, so the A G pair is in front of F, which puts F at 3 or later. C and E need f+2 and f+3 to be at most 6 (D is 7th), so f is at most 3. Hence F is 3rd.
+Final queue: 1 A, 2 G, 3 F, 4 B, 5 C, 6 E, 7 D.
+**Check:** All 5040 orders tested: only one fits (verified by script).
 **Explain simply:**
-- Rank from top + rank from bottom = total + 1, because the person is counted in both.
-- People strictly between two ranks = (difference of ranks) - 1.
-**Likely follow-ups:** 1) *What if the question said 18 scored more than Zoya and 12 scored less than Zoya?* Then there would be only 18 + 1 + 12 = 31 candidates, not 50. With no ties the facts contradict each other, so say so; always check that the counts add up to the total. 2) *How many scored below Zoya?* The 18 between, Yash and the 12 below Yash: 18 + 1 + 12 = 31 (also 50 - 19 = 31).
-**Common mistakes / traps:** Answering 19 (38 - 19) by forgetting to remove the two endpoints, or treating "18 scored more than Zoya" as Zoya's rank 18.
+- "Two places behind" means a gap of one person between them.
+- The gap person must satisfy the other clues; here B fits exactly.
+**Likely follow-ups:** 1) *Who is 5th?* C. 2) *Who stands last but one?* E (6th).
+**Common mistakes / traps:** Putting E two places behind C; ignoring that the gap between F and C must be filled by someone.
 
-### Q40 ⭐⭐ 🟡 State the conditions under which an "either I or II follows" answer is correct in inequality questions, and show them on a short example.
-**Asked at:** commonly asked (no company-specific report found); either-or items are listed among the harder coded-inequality types on prep sites (unverified).
-**What the interviewer is checking:** Whether you know that "either-or" is a statement about two conclusions together, not about one of them alone.
-**Say this in the interview:** "I use either-or only when both conclusions compare the same two things, neither is definitely true on its own, and between them they cover every possible case. Then one of them must be true, so I answer 'either I or II'."
-**Answer:** **All three conditions must hold: (1) both conclusions involve the same pair of elements; (2) neither conclusion follows by itself; (3) the two together are exhaustive, so at least one of them is true in every possible case.**
-**Step-by-step reasoning:**
-1. Check each conclusion alone first. If one already follows, answer that one; either-or is for when neither does.
-2. Check that both name the same pair, for example A and C.
-3. Ask: can I find a case where both are false? If not, they are exhaustive.
-4. Example: Statement A >= B <= C. Conclusions I. A > C, II. A <= C. B is the smallest, so A and C are not linked: A may be bigger, smaller or equal to C. I alone is not sure, II alone is not sure. But "A > C" or "A <= C" covers every case, so the answer is **either I or II**.
-Common exhaustive pairs: (> and <=), (>= and <), (< and >=), (<= and >). The pair (> and <) is not exhaustive because "=" is left out.
-**Check:** Enumerated all values 0 to 3 for A, B, C with A >= B <= C: A > C, A < C and A = C all occur, and "A > C or A <= C" is true in every case (verified by script).
-**Explain simply:**
-- "Exhaustive" means the two statements together leave no gap.
-- "Either-or" does not mean both are possible; it means one of them is certainly true, you just cannot say which.
-**Likely follow-ups:** 1) *Conclusions are A > C and A < C, what now?* "A = C" is still possible, so neither follows (answer "neither"). 2) *Conclusions are A >= C and A <= C?* They cover every case, so either-or is the usual exam answer (A = C makes both true, so strictly one-and-only-one is not guaranteed; how an exam treats this varies, so say your reading aloud. The usual rule of thumb is from memory, unverified).
-**Common mistakes / traps:** Using either-or when the conclusions involve different pairs; using it for > and < and forgetting that equality is a third case; picking either-or when one conclusion is already definitely true.
-
-### Q41 ⭐⭐ 🔴 Four trainees A, B, C and D finish a certification in different positions (1st to 4th, no ties). Exactly two of these five statements are true: (1) A finished immediately ahead of C. (2) A finished ahead of C. (3) A finished ahead of B. (4) B finished ahead of C. (5) C finished last. In what order did they finish?
+### Q42 ⭐⭐ 🔴 Four trainees A, B, C and D finish a certification in different positions (1st to 4th, no ties). Exactly two of these five statements are true: (1) A finished immediately ahead of C. (2) A finished ahead of C. (3) A finished ahead of B. (4) B finished ahead of C. (5) C finished last. In what order did they finish?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Handling "exactly k statements are true" by case testing and spotting hidden links between clues.
 **Say this in the interview:** "Statement 1 implies statement 2, so they are linked. I test the cases and find only one order that gives exactly two true statements: A, D, C, B."
@@ -785,7 +804,7 @@ Common exhaustive pairs: (> and <=), (>= and <), (< and >=), (<= and >). The pai
 **Likely follow-ups:** 1) *Why is the answer unique?* The brute force over all 24 orders found just one. 2) *Which statements are true in it?* (2) and (3).
 **Common mistakes / traps:** Stopping when two statements are true without checking the rest; treating (1) and (2) as independent.
 
-### Q42 ⭐⭐ 🔴 From the statement A > B >= C = D < E <= F, for how many of the 15 pairs of letters can you say for sure which letter of the pair is strictly greater?
+### Q43 ⭐⭐ 🔴 From the statement A > B >= C = D < E <= F, for how many of the 15 pairs of letters can you say for sure which letter of the pair is strictly greater?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Telling a sure comparison from an unknown one across a mixed chain with "=" and ">=" signs.
 **Say this in the interview:** "A sure strict comparison needs a path through the chain with at least one strict sign and all signs pointing the same way. Counting pairs gives 7 of 15."
@@ -803,7 +822,7 @@ Common exhaustive pairs: (> and <=), (>= and <), (< and >=), (<= and >). The pai
 **Likely follow-ups:** 1) *Is B > E for sure?* No: B and E both sit above C and D with no path between them. 2) *If B >= C became B > C?* BC, BD become sure too: 9 pairs.
 **Common mistakes / traps:** Counting BC or BD as strict; counting CD (they are equal); counting pairs across the "valley" (A with E) that have no path.
 
-### Q43 ⭐⭐ 🔴 Eight reports A to H are reviewed one at a time in positions 1 to 8. Exactly two reports are reviewed between C and D, with C reviewed before D. A is reviewed immediately after F. G is reviewed after D. B is reviewed immediately after G. H is reviewed before C. A is reviewed before D. E is reviewed after B. Which report is reviewed 3rd?
+### Q44 ⭐⭐ 🔴 Eight reports A to H are reviewed one at a time in positions 1 to 8. Exactly two reports are reviewed between C and D, with C reviewed before D. A is reviewed immediately after F. G is reviewed after D. B is reviewed immediately after G. H is reviewed before C. A is reviewed before D. E is reviewed after B. Which report is reviewed 3rd?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Building one long order from many clues by chaining fixed-gap pairs first.
 **Say this in the interview:** "I bind the glued pairs (F-A and G-B), use the gap of two between C and D, then fit everyone. The only order is H, C, F, A, D, G, B, E, so F is 3rd."
@@ -823,59 +842,7 @@ Final arrangement: 1 H, 2 C, 3 F, 4 A, 5 D, 6 G, 7 B, 8 E.
 **Likely follow-ups:** 1) *Which report is 6th?* G. 2) *Which report is reviewed last?* E (8th).
 **Common mistakes / traps:** Reading "two between" as "two places apart" (it is a gap of 3); forgetting H must be before C.
 
-### Q44 ⭐⭐ 🔴 Seven people A to G stand in a queue (position 1 is the front). C stands two places behind F. E stands immediately behind C. G stands immediately behind A. D is at the back. A stands ahead of F. B stands behind F. Who stands 4th?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Combining fixed gaps and "ahead/behind" clues in a queue.
-**Say this in the interview:** "I make blocks: A G together, and F _ C E (C two behind F, E right behind C). D is last. Then B must fit behind F. The queue is A, G, F, B, C, E, D, so 4th is B."
-**Answer:** **B stands 4th.**
-**Step-by-step reasoning:**
-1. D is at position 7.
-2. Block 1: A then G (G right behind A). Block 2: F, one gap, C, E (positions f, f+2, f+3).
-3. A is ahead of F; B is behind F. Positions 1 to 6 hold A, G, F, C, E, B.
-4. If A G come first (positions 1, 2), F is 3, the gap is 4, C 5, E 6, and B must fill the gap at 4. B is behind F, which is true.
-5. No other placement works: A is ahead of F, so the A G pair is in front of F, which puts F at 3 or later. C and E need f+2 and f+3 to be at most 6 (D is 7th), so f is at most 3. Hence F is 3rd.
-Final queue: 1 A, 2 G, 3 F, 4 B, 5 C, 6 E, 7 D.
-**Check:** All 5040 orders tested: only one fits (verified by script).
-**Explain simply:**
-- "Two places behind" means a gap of one person between them.
-- The gap person must satisfy the other clues; here B fits exactly.
-**Likely follow-ups:** 1) *Who is 5th?* C. 2) *Who stands last but one?* E (6th).
-**Common mistakes / traps:** Putting E two places behind C; ignoring that the gap between F and C must be filled by someone.
-
-### Q45 ⭐ 🟡 Five interview slots are filled by candidates A, B, C, D and E, one per slot. A must be interviewed before B, and C before D. E can be anywhere. How many different slot orders are possible?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Counting orders under "before" constraints using symmetry.
-**Say this in the interview:** "Each independent pair is in the right order in half of all arrangements. 120 times half times half is 30."
-**Answer:** **30 orders**
-**Step-by-step reasoning:**
-1. Without rules, 5 candidates can be ordered in 5! = 120 ways.
-2. For any arrangement, A is before B or after B; swapping them flips this. So exactly half (60) have A before B.
-3. C before D is independent of A before B, so half of those again: 120 x 1/2 x 1/2 = 30.
-**Check:** Brute force over all 120 permutations gave 30 (verified by script).
-**Explain simply:**
-- "Independent" here means the two rules involve different people, so each cuts the count in half.
-- Factorial (n!) means n x (n-1) x ... x 1.
-**Likely follow-ups:** 1) *If A before B and B before C?* 120/6 = 20 (see {{Q46}}). 2) *Add D before E too (so C before D before E, and A before B)?* The order of C, D, E is fixed (1 in 6) and A before B is 1 in 2: 120/12 = 10 (brute-forced).
-**Common mistakes / traps:** Counting E as restricted; adding instead of multiplying fractions.
-
-### Q46 ⭐ 🟡 Five candidates A to E are interviewed one per slot. A must be interviewed before B and B before C; D and E are unrestricted. How many different orders are possible?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Counting orders where three people must be in a fixed relative order.
-**Say this in the interview:** "Three candidates can be ordered 3! = 6 ways but only one of those is allowed, so 120 divided by 6 is 20."
-**Answer:** **20 orders**
-**Step-by-step reasoning:**
-1. All orders: 5! = 120.
-2. Look only at the relative order of A, B, C: 6 possibilities, equally common.
-3. Only A, B, C in that exact order is allowed: 1 of 6. 120/6 = 20.
-Another way: pick 3 of 5 slots for A, B, C (they go in order): C(5,3) = 10; place D and E in the other 2 slots: 2 ways; 10 x 2 = 20.
-**Check:** Brute force over 120 permutations gave 20 (verified by script).
-**Explain simply:**
-- C(5,3) means "5 choose 3", the number of ways to pick 3 items from 5 without caring about order.
-- A fixed order of k people divides the count by k!.
-**Likely follow-ups:** 1) *If D must also be before E?* 120/(6x2) = 10. 2) *Only A before B?* 60.
-**Common mistakes / traps:** Dividing by 3 instead of 3!; thinking D and E can be placed only at the ends.
-
-### Q47 ⭐ 🟡 In how many different orders can four candidates A, B, C and D finish if A does not finish first and D does not finish last (no ties)?
+### Q45 ⭐ 🟡 In how many different orders can four candidates A, B, C and D finish if A does not finish first and D does not finish last (no ties)?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Inclusion and exclusion counting for "not" restrictions.
 **Say this in the interview:** "Total 24. Subtract orders where A is first (6) and where D is last (6), then add back where both happen (2), since I subtracted those twice. 24 - 6 - 6 + 2 = 14."
@@ -892,22 +859,40 @@ Another way: pick 3 of 5 slots for A, B, C (they go in order): C(5,3) = 10; plac
 **Likely follow-ups:** 1) *If B also may not be 2nd?* Re-count by the same method (use brute force to confirm). 2) *With 5 people, A not first, E not last?* 120 - 24 - 24 + 6 = 78.
 **Common mistakes / traps:** Subtracting 6 + 6 = 12 and answering 12; forgetting the overlap.
 
-### Q48 ⭐ 🟡 How many comparisons between two salaries are needed, at minimum, to find the highest of 16 different salaries, and why can you not do it with fewer?
+### Q46 ⭐ 🟡 Five interview slots are filled by candidates A, B, C, D and E, one per slot. A must be interviewed before B, and C before D. E can be anywhere. How many different slot orders are possible?
 **Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you can give a lower bound with a clean argument, not just a number.
-**Say this in the interview:** "15 comparisons. Every salary except the top one must lose at least one comparison, and each comparison produces only one loser, so 15 comparisons are needed and a knockout tournament does it."
-**Answer:** **15 comparisons (n - 1 for n = 16).**
+**What the interviewer is checking:** Counting orders under "before" constraints using symmetry.
+**Say this in the interview:** "Each independent pair is in the right order in half of all arrangements. 120 times half times half is 30."
+**Answer:** **30 orders**
 **Step-by-step reasoning:**
-1. Achieve it: pair the 16 up (8 comparisons), then 8 winners (4), then 4 (2), then 2 (1)... 8 + 4 + 2 + 1 = 15. The last winner is the maximum.
-2. Why not fewer: 15 salaries are not the highest, and each must be seen to lose to someone. A comparison has one loser, so you need at least 15 comparisons.
-**Check:** 8 + 4 + 2 + 1 = 15 (hand-checked); n - 1 is the known result for finding a maximum.
+1. Without rules, 5 candidates can be ordered in 5! = 120 ways.
+2. For any arrangement, A is before B or after B; swapping them flips this. So exactly half (60) have A before B.
+3. C before D is independent of A before B, so half of those again: 120 x 1/2 x 1/2 = 30.
+**Check:** Brute force over all 120 permutations gave 30 (verified by script).
 **Explain simply:**
-- A "knockout" tournament means winners meet winners.
-- If only 14 comparisons were made, two values would never have lost, and you could not tell which is bigger.
-**Likely follow-ups:** 1) *How many for 100 values?* 99. 2) *Does the order of comparisons matter?* Not for the count; any approach needs n - 1.
-**Common mistakes / traps:** Answering 16 or 4 (log2 16); the tournament depth (4 rounds) is not the comparison count.
+- "Independent" here means the two rules involve different people, so each cuts the count in half.
+- Factorial (n!) means n x (n-1) x ... x 1.
+**Likely follow-ups:** 1) *If A before B and B before C?* 120/6 = 20 (see Q47). 2) *Add D before E too (so C before D before E, and A before B)?* The order of C, D, E is fixed (1 in 6) and A before B is 1 in 2: 120/12 = 10 (brute-forced).
+**Common mistakes / traps:** Counting E as restricted; adding instead of multiplying fractions.
 
-### Q49 ⭐ 🟡 How many integer triples a < b < c are possible if every value lies between 3 and 9 inclusive?
+### Q47 ⭐ 🟡 Five candidates A to E are interviewed one per slot. A must be interviewed before B and B before C; D and E are unrestricted. How many different orders are possible?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Counting orders where three people must be in a fixed relative order.
+**Say this in the interview:** "Three candidates can be ordered 3! = 6 ways but only one of those is allowed, so 120 divided by 6 is 20."
+**Answer:** **20 orders**
+**Step-by-step reasoning:**
+1. All orders: 5! = 120.
+2. Look only at the relative order of A, B, C: 6 possibilities, equally common.
+3. Only A, B, C in that exact order is allowed: 1 of 6. 120/6 = 20.
+Another way: pick 3 of 5 slots for A, B, C (they go in order): C(5,3) = 10; place D and E in the other 2 slots: 2 ways; 10 x 2 = 20.
+**Check:** Brute force over 120 permutations gave 20 (verified by script).
+**Explain simply:**
+- C(5,3) means "5 choose 3", the number of ways to pick 3 items from 5 without caring about order.
+- A fixed order of k people divides the count by k!.
+**Likely follow-ups:** 1) *If D must also be before E?* 120/(6x2) = 10. 2) *Only A before B?* 60.
+**Common mistakes / traps:** Dividing by 3 instead of 3!; thinking D and E can be placed only at the ends.
+
+### Q48 ⭐ 🟡 How many integer triples a < b < c are possible if every value lies between 3 and 9 inclusive?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Recognising that an increasing triple is just a choice of 3 numbers.
 **Say this in the interview:** "Values 3 to 9 are 7 numbers. Any 3 different ones can be put in just one increasing order, so it is 7 choose 3 = 35."
@@ -921,6 +906,21 @@ Another way: pick 3 of 5 slots for A, B, C (they go in order): C(5,3) = 10; plac
 - Order does not matter when the order is forced to be increasing.
 **Likely follow-ups:** 1) *If values may repeat (a <= b <= c)?* C(9,3) = 84. 2) *Between 1 and 9 inclusive?* C(9,3) = 84 strictly increasing.
 **Common mistakes / traps:** Using 7 x 6 x 5 = 210 (counts orderings); using 6 numbers (forgetting that 9 is included).
+
+### Q49 ⭐ 🟡 How many comparisons between two salaries are needed, at minimum, to find the highest of 16 different salaries, and why can you not do it with fewer?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you can give a lower bound with a clean argument, not just a number.
+**Say this in the interview:** "15 comparisons. Every salary except the top one must lose at least one comparison, and each comparison produces only one loser, so 15 comparisons are needed and a knockout tournament does it."
+**Answer:** **15 comparisons (n - 1 for n = 16).**
+**Step-by-step reasoning:**
+1. Achieve it: pair the 16 up (8 comparisons), then 8 winners (4), then 4 (2), then 2 (1)... 8 + 4 + 2 + 1 = 15. The last winner is the maximum.
+2. Why not fewer: 15 salaries are not the highest, and each must be seen to lose to someone. A comparison has one loser, so you need at least 15 comparisons.
+**Check:** 8 + 4 + 2 + 1 = 15 (hand-checked); n - 1 is the known result for finding a maximum.
+**Explain simply:**
+- A "knockout" tournament means winners meet winners.
+- If only 14 comparisons were made, two values would never have lost, and you could not tell which is bigger.
+**Likely follow-ups:** 1) *How many for 100 values?* 99. 2) *Does the order of comparisons matter?* Not for the count; any approach needs n - 1.
+**Common mistakes / traps:** Answering 16 or 4 (log2 16); the tournament depth (4 rounds) is not the comparison count.
 
 ### Q50 ⭐ 🔴 What is the minimum number of pairwise comparisons needed to find both the highest and the lowest of 8 different values, and how do you achieve it?
 **Asked at:** commonly asked (no company-specific report found); the minimum-comparison puzzle is a classic algorithm item (unverified for analyst rounds).

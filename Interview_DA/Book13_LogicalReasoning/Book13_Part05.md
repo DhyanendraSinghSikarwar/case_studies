@@ -83,7 +83,7 @@ The answer is unique because every step above was forced; there was never a choi
 **Explain simply:**
 - "If Chitra, then Dev" only bites when Chitra is on the panel. A panel without Chitra never breaks it.
 - "At least one of Esha and Farah" means Esha, or Farah, or both.
-**Likely follow-ups:** 1) *How many panels are valid in all?* 5 (see {{Q12}}). 2) *Would (d) stay valid if Dev and Esha could not both serve?* No.
+**Likely follow-ups:** 1) *How many panels are valid in all?* 5 (see Q9). 2) *Would (d) stay valid if Dev and Esha could not both serve?* No.
 **Common mistakes / traps:** Reading rule 2 as "Chitra and Dev go together" (if Dev is on, Chitra need not be); marking (d) wrong because Asha seems unrelated.
 
 ### Q5 ⭐⭐⭐ 🟢 In a league, 8 teams play each other twice (home and away). How many matches are played in total?
@@ -115,7 +115,7 @@ The answer is unique because every step above was forced; there was never a choi
 - Two shortcuts: "last remaining cell" (one uncrossed cell in a row or column is the answer) and "pair elimination" (if two people can only take the same two options, nobody else can take them).
 - Merge clues about two attributes as soon as you can ("the Excel user" and "the person in Kolkata" are the same person), so you track one row, not two.
 **Worked mini-example:** Roles Analyst, Auditor for X and Y. Clue: "X is not Auditor." Cross X-Auditor, so X = Analyst, then Y = Auditor in one step.
-**Likely follow-ups:** 1) *What if no direct clue exists?* Start with the attribute pair that appears in the most clues. 2) *How do you know the answer is unique?* Every tick was forced, or you tried the alternative and met a contradiction (see {{Q14}}).
+**Likely follow-ups:** 1) *What if no direct clue exists?* Start with the attribute pair that appears in the most clues. 2) *How do you know the answer is unique?* Every tick was forced, or you tried the alternative and met a contradiction (see Q14).
 **Common mistakes / traps:** Recording only ticks and forgetting crosses; failing to link two attributes that clues say are the same person; guessing early.
 
 ### Q7 ⭐⭐⭐ 🟢 What is a reliable step-by-step method for truth-teller and liar (knight and knave) puzzles, and why does the "assume one person is a knight, then check" method work?
@@ -127,8 +127,8 @@ The answer is unique because every step above was forced; there was never a choi
 - Rule: a knight's statement is true; a knave's statement is false. So each statement ties the speaker's type to the truth of the statement.
 - Method: (1) write each statement in symbols or plain words; (2) assume A is a knight, so A's statement is true; (3) work out what that says about B and C; (4) test every other statement; (5) if all fit, record the solution; (6) if not, try A as a knave; (7) count the solutions.
 - Why it works: every person is exactly one of two types, so the two assumptions cover all cases. If "A knight" fails, "A knave" is the only way left. If both work, the puzzle has two answers; if neither, the puzzle is flawed.
-- A shortcut: a statement that can only be true (or only false) fixes the speaker at once (see {{Q3}}).
-**Worked mini-example:** A says "I am a knave." If A is a knight, the statement is true, so A is a knave: contradiction. If A is a knave, the statement is true, so a knave said something true: contradiction. No one can say it (see {{Q19}}).
+- A shortcut: a statement that can only be true (or only false) fixes the speaker at once (see Q3).
+**Worked mini-example:** A says "I am a knave." If A is a knight, the statement is true, so A is a knave: contradiction. If A is a knave, the statement is true, so a knave said something true: contradiction. No one can say it (see Q20).
 **Likely follow-ups:** 1) *With 3 people, how many cases?* 2 x 2 x 2 = 8, and you can test all 8 if you must. 2) *What if the answer depends on the starting guess?* Then there are several solutions; say so.
 **Common mistakes / traps:** Treating a knave's statement as "can be anything"; stopping at the first consistent assignment without checking the other.
 
@@ -160,77 +160,7 @@ The solution is unique: each step was forced.
 **Likely follow-ups:** 1) *What if clue 3 (Python is not Chennai) were dropped?* There would be 3 solutions, so clue 3 is needed (by script). 2) *What if clue 5 (Kim is not Excel) were dropped?* 2 solutions, so Ira and Kim could not be told apart (by script).
 **Common mistakes / traps:** Treating the city and tool tables as independent and guessing, instead of merging linked clues.
 
-### Q9 ⭐⭐⭐ 🟡 Four colleagues Meena, Naveen, Omkar and Pooja work in four different departments (HR, Finance, IT, Sales) and each commutes by a different mode (bus, metro, bike, car). Clues: (1) The IT employee is the bus commuter. (2) Naveen is the IT employee. (3) The Sales employee is the bike commuter. (4) Meena is not the Finance employee. (5) Pooja is not the Finance employee. (6) The HR employee is the car commuter. (7) Meena is not the bike commuter. Who works in Finance, and how does that person commute?
-**Asked at:** commonly asked (no company-specific report found); matching-grid puzzles are listed for several Indian service firms on prep sites (unverified).
-**What the interviewer is checking:** Chaining department-mode links and using the leftover option.
-**Say this in the interview:** "Naveen is IT and so takes the bus. Meena and Pooja are not Finance, so Omkar is Finance. HR drives, Sales bikes, so Finance gets the remaining mode, metro. Meena is not on the bike, so she is HR (car) and Pooja is Sales (bike)."
-**Answer:** **Omkar works in Finance and commutes by metro.**
-**Step-by-step reasoning:**
-1. Naveen = IT (clue 2), and IT = bus (clue 1), so Naveen takes the bus.
-2. Meena and Pooja are not Finance (4, 5) and Naveen is IT, so Omkar = Finance.
-3. Mode links: IT-bus, Sales-bike, HR-car. The only mode left is metro, which therefore belongs to Finance.
-4. So Omkar commutes by metro.
-5. Meena and Pooja share HR and Sales. Meena is not on the bike (7), so Meena = HR (car), Pooja = Sales (bike).
-
-| Person | Department | Mode |
-|---|---|---|
-| Meena | HR | car |
-| Naveen | IT | bus |
-| Omkar | Finance | metro |
-| Pooja | Sales | bike |
-
-**Fast method (30 seconds):** Three departments are tied to three modes by the clues, so the fourth department takes the fourth mode. No need to touch the person-mode clue to answer the question.
-**Check:** All 7 clues hold. Checked by brute force over 24 x 24 assignments; exactly one fits.
-**Explain simply:**
-- When every department except one is tied to a mode, the leftover department gets the leftover mode.
-- Clue 7 is only needed to separate Meena and Pooja; the question itself does not need it.
-**Likely follow-ups:** 1) *Who is the bike commuter?* Pooja. 2) *If clue 7 were dropped?* Meena and Pooja could swap (HR/Sales), so who rides the bike would be open, but the Finance answer stays Omkar-metro.
-**Common mistakes / traps:** Guessing that Meena is Finance because the name comes first; forgetting that Finance's mode is whatever is left.
-
-### Q10 ⭐⭐⭐ 🟡 Six one-hour training sessions (Excel, SQL, Python, Power BI, Statistics, Reporting) are held one after another in six slots, each topic exactly once. Clues: (1) Python is held earlier than Power BI. (2) SQL is held earlier than Reporting. (3) Reporting is held immediately before Statistics. (4) Reporting is held earlier than Python. (5) Excel is held immediately before Reporting. Which session is held 4th, and which is held last (6th)?
-**Asked at:** commonly asked (no company-specific report found); scheduling and ordering puzzles are common on prep sites (unverified).
-**What the interviewer is checking:** Building one ordered chain from "before" and "immediately before" clues.
-**Say this in the interview:** "Excel, Reporting, Statistics come as a block of three in that order. SQL is before that block. Python and Power BI come after Reporting, with Python before Power BI. So the order is SQL, Excel, Reporting, Statistics, Python, Power BI."
-**Answer:** **4th is Statistics; 6th (last) is Power BI.**
-**Step-by-step reasoning:**
-1. "Immediately before" glues sessions together: Excel, Reporting, Statistics form a block E-R-S (clues 5 and 3).
-2. SQL is before Reporting (2), and Excel is right before Reporting, so SQL is before Excel.
-3. Python is after Reporting (4); Statistics is right after Reporting, so Python is after Statistics. Power BI is after Python (1).
-4. The full chain: SQL, Excel, Reporting, Statistics, Python, Power BI.
-
-| Slot | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---|---|---|---|---|---|
-| Session | SQL | Excel | Reporting | Statistics | Python | Power BI |
-
-It is unique because the chain is complete: every pair is ordered.
-**Fast method (30 seconds):** Write the glued block first, then hang each "earlier than" clue off its ends. When the chain has a clue for every neighbour, the order is forced.
-**Check:** Checked by brute force over all 720 orderings: exactly one satisfies all five clues.
-**Explain simply:**
-- "Earlier than" only says relative order; "immediately before" means adjacent, with no gap.
-- A block of glued items behaves like one item when you place others around it.
-**Likely follow-ups:** 1) *If clue 2 (SQL before Reporting) were dropped?* 4 orders fit, so the answer would no longer be forced (by script). 2) *Which slot is Reporting?* 3rd.
-**Common mistakes / traps:** Treating "earlier than" as "immediately before"; putting Python between Reporting and Statistics (they are adjacent).
-
-### Q11 ⭐⭐⭐ 🟡 Three interview-panel members A, B and C are each a knight (always truthful) or a knave (always lying). A says: "Exactly one of us three is a knave." B says: "Exactly two of us three are knaves." C says: "All three of us are knaves." How many knights are on the panel, and who are they?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Counting-statement puzzles: at most one "exactly k" claim can be true.
-**Say this in the interview:** "The three claims say 1, 2 and 3 knaves, so at most one can be true. C's claim cannot be true (a knight cannot be among 'all knaves'), so C is a knave. If A were the knight there would be 2 knaves, not 1. If B is the only knight there are exactly 2 knaves, matching B. So B is the only knight."
-**Answer:** **One knight: B. A and C are knaves.**
-**Step-by-step reasoning:**
-1. The statements give three different counts of knaves, so at most one statement is true. So at most one knight.
-2. If C were a knight, "all three are knaves" would be true, but C is a knight: contradiction. So C is a knave.
-3. If there were no knights, all three are knaves, and C's statement would be true: a knave cannot say that. So there is exactly one knight, A or B.
-4. If A is the knight: knaves = 2, but A says exactly 1. False. Contradiction.
-5. If B is the knight: knaves = 2 (A and C), B says exactly 2. True. A's claim (exactly 1) is false and C's claim (3) is false, as knaves require.
-**Fast method (30 seconds):** Count-claims that differ cannot both hold, so at most one is true; then test who the one true speaker could be by matching "number of knaves" with "number of liars".
-**Check:** Checked by brute force over all 8 type assignments: only (A knave, B knight, C knave).
-**Explain simply:**
-- "Exactly k are knaves" is true for only one value of k, so different values contradict each other.
-- If knights = 1, knaves = 2, so the claim "exactly two" is the true one.
-**Likely follow-ups:** 1) *If there were four members each claiming exactly 1, 2, 3, 4 knaves?* The only knight would be the one saying "exactly 3" (3 knaves, 1 knight); same pattern (by hand). 2) *Why can nobody say "all are knaves"?* If a knight says it, it is false; if a knave says it, it is true.
-**Common mistakes / traps:** Thinking that if all three statements are different, all are false; forgetting that the number of knaves is 3 minus the number of knights.
-
-### Q12 ⭐⭐⭐ 🟡 A hiring panel of exactly 3 people is to be chosen from Asha, Bimal, Chitra, Dev, Esha and Farah. (1) Asha and Bimal cannot both be on the panel. (2) If Chitra is on the panel, Dev must also be on it. (3) At least one of Esha and Farah must be on the panel. (4) Dev and Farah cannot both be on the panel. How many different panels are possible?
+### Q9 ⭐⭐⭐ 🟡 A hiring panel of exactly 3 people is to be chosen from Asha, Bimal, Chitra, Dev, Esha and Farah. (1) Asha and Bimal cannot both be on the panel. (2) If Chitra is on the panel, Dev must also be on it. (3) At least one of Esha and Farah must be on the panel. (4) Dev and Farah cannot both be on the panel. How many different panels are possible?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Systematic counting under constraints, without missing or double counting.
 **Say this in the interview:** "Without rules there are 20 panels. I split by whether Esha is in. I list the valid panels case by case and get 5."
@@ -257,6 +187,76 @@ It is unique because the chain is complete: every pair is ordered.
 **Likely follow-ups:** 1) *Without rule 4?* 9 panels (by script). 2) *Panels of 4 under all four rules?* 2: (Asha, Chitra, Dev, Esha) and (Bimal, Chitra, Dev, Esha) (by script). 3) *Now add one more rule: if Bimal is chosen, Farah must be chosen.* Filter the five panels: only (Bimal, Dev, Esha) breaks it, so 4 remain (by script).
 **Common mistakes / traps:** Counting (Asha, Chitra, Esha) because "Chitra and Dev" is only one rule; forgetting Esha is forced when Farah is out.
 
+### Q10 ⭐⭐⭐ 🟡 Four colleagues Meena, Naveen, Omkar and Pooja work in four different departments (HR, Finance, IT, Sales) and each commutes by a different mode (bus, metro, bike, car). Clues: (1) The IT employee is the bus commuter. (2) Naveen is the IT employee. (3) The Sales employee is the bike commuter. (4) Meena is not the Finance employee. (5) Pooja is not the Finance employee. (6) The HR employee is the car commuter. (7) Meena is not the bike commuter. Who works in Finance, and how does that person commute?
+**Asked at:** commonly asked (no company-specific report found); matching-grid puzzles are listed for several Indian service firms on prep sites (unverified).
+**What the interviewer is checking:** Chaining department-mode links and using the leftover option.
+**Say this in the interview:** "Naveen is IT and so takes the bus. Meena and Pooja are not Finance, so Omkar is Finance. HR drives, Sales bikes, so Finance gets the remaining mode, metro. Meena is not on the bike, so she is HR (car) and Pooja is Sales (bike)."
+**Answer:** **Omkar works in Finance and commutes by metro.**
+**Step-by-step reasoning:**
+1. Naveen = IT (clue 2), and IT = bus (clue 1), so Naveen takes the bus.
+2. Meena and Pooja are not Finance (4, 5) and Naveen is IT, so Omkar = Finance.
+3. Mode links: IT-bus, Sales-bike, HR-car. The only mode left is metro, which therefore belongs to Finance.
+4. So Omkar commutes by metro.
+5. Meena and Pooja share HR and Sales. Meena is not on the bike (7), so Meena = HR (car), Pooja = Sales (bike).
+
+| Person | Department | Mode |
+|---|---|---|
+| Meena | HR | car |
+| Naveen | IT | bus |
+| Omkar | Finance | metro |
+| Pooja | Sales | bike |
+
+**Fast method (30 seconds):** Three departments are tied to three modes by the clues, so the fourth department takes the fourth mode. No need to touch the person-mode clue to answer the question.
+**Check:** All 7 clues hold. Checked by brute force over 24 x 24 assignments; exactly one fits.
+**Explain simply:**
+- When every department except one is tied to a mode, the leftover department gets the leftover mode.
+- Clue 7 is only needed to separate Meena and Pooja; the question itself does not need it.
+**Likely follow-ups:** 1) *Who is the bike commuter?* Pooja. 2) *If clue 7 were dropped?* Meena and Pooja could swap (HR/Sales), so who rides the bike would be open, but the Finance answer stays Omkar-metro.
+**Common mistakes / traps:** Guessing that Meena is Finance because the name comes first; forgetting that Finance's mode is whatever is left.
+
+### Q11 ⭐⭐⭐ 🟡 Six one-hour training sessions (Excel, SQL, Python, Power BI, Statistics, Reporting) are held one after another in six slots, each topic exactly once. Clues: (1) Python is held earlier than Power BI. (2) SQL is held earlier than Reporting. (3) Reporting is held immediately before Statistics. (4) Reporting is held earlier than Python. (5) Excel is held immediately before Reporting. Which session is held 4th, and which is held last (6th)?
+**Asked at:** commonly asked (no company-specific report found); scheduling and ordering puzzles are common on prep sites (unverified).
+**What the interviewer is checking:** Building one ordered chain from "before" and "immediately before" clues.
+**Say this in the interview:** "Excel, Reporting, Statistics come as a block of three in that order. SQL is before that block. Python and Power BI come after Reporting, with Python before Power BI. So the order is SQL, Excel, Reporting, Statistics, Python, Power BI."
+**Answer:** **4th is Statistics; 6th (last) is Power BI.**
+**Step-by-step reasoning:**
+1. "Immediately before" glues sessions together: Excel, Reporting, Statistics form a block E-R-S (clues 5 and 3).
+2. SQL is before Reporting (2), and Excel is right before Reporting, so SQL is before Excel.
+3. Python is after Reporting (4); Statistics is right after Reporting, so Python is after Statistics. Power BI is after Python (1).
+4. The full chain: SQL, Excel, Reporting, Statistics, Python, Power BI.
+
+| Slot | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Session | SQL | Excel | Reporting | Statistics | Python | Power BI |
+
+It is unique because the chain is complete: every pair is ordered.
+**Fast method (30 seconds):** Write the glued block first, then hang each "earlier than" clue off its ends. When the chain has a clue for every neighbour, the order is forced.
+**Check:** Checked by brute force over all 720 orderings: exactly one satisfies all five clues.
+**Explain simply:**
+- "Earlier than" only says relative order; "immediately before" means adjacent, with no gap.
+- A block of glued items behaves like one item when you place others around it.
+**Likely follow-ups:** 1) *If clue 2 (SQL before Reporting) were dropped?* 4 orders fit, so the answer would no longer be forced (by script). 2) *Which slot is Reporting?* 3rd.
+**Common mistakes / traps:** Treating "earlier than" as "immediately before"; putting Python between Reporting and Statistics (they are adjacent).
+
+### Q12 ⭐⭐⭐ 🟡 Three interview-panel members A, B and C are each a knight (always truthful) or a knave (always lying). A says: "Exactly one of us three is a knave." B says: "Exactly two of us three are knaves." C says: "All three of us are knaves." How many knights are on the panel, and who are they?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Counting-statement puzzles: at most one "exactly k" claim can be true.
+**Say this in the interview:** "The three claims say 1, 2 and 3 knaves, so at most one can be true. C's claim cannot be true (a knight cannot be among 'all knaves'), so C is a knave. If A were the knight there would be 2 knaves, not 1. If B is the only knight there are exactly 2 knaves, matching B. So B is the only knight."
+**Answer:** **One knight: B. A and C are knaves.**
+**Step-by-step reasoning:**
+1. The statements give three different counts of knaves, so at most one statement is true. So at most one knight.
+2. If C were a knight, "all three are knaves" would be true, but C is a knight: contradiction. So C is a knave.
+3. If there were no knights, all three are knaves, and C's statement would be true: a knave cannot say that. So there is exactly one knight, A or B.
+4. If A is the knight: knaves = 2, but A says exactly 1. False. Contradiction.
+5. If B is the knight: knaves = 2 (A and C), B says exactly 2. True. A's claim (exactly 1) is false and C's claim (3) is false, as knaves require.
+**Fast method (30 seconds):** Count-claims that differ cannot both hold, so at most one is true; then test who the one true speaker could be by matching "number of knaves" with "number of liars".
+**Check:** Checked by brute force over all 8 type assignments: only (A knave, B knight, C knave).
+**Explain simply:**
+- "Exactly k are knaves" is true for only one value of k, so different values contradict each other.
+- If knights = 1, knaves = 2, so the claim "exactly two" is the true one.
+**Likely follow-ups:** 1) *If there were four members each claiming exactly 1, 2, 3, 4 knaves?* The only knight would be the one saying "exactly 3" (3 knaves, 1 knight); same pattern (by hand). 2) *Why can nobody say "all are knaves"?* If a knight says it, it is false; if a knave says it, it is true.
+**Common mistakes / traps:** Thinking that if all three statements are different, all are false; forgetting that the number of knaves is 3 minus the number of knights.
+
 ### Q13 ⭐⭐⭐ 🟡 A hiring panel of exactly 3 people is to be chosen from Asha, Bimal, Chitra, Dev, Esha and Farah. (1) Asha and Bimal cannot both be on the panel. (2) If Chitra is on the panel, Dev must also be on it. (3) At least one of Esha and Farah must be on the panel. (4) Dev and Farah cannot both be on the panel. Which person must be on every valid panel?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** The idea of "forced" membership: appears in all valid cases.
@@ -266,7 +266,7 @@ It is unique because the chain is complete: every pair is ordered.
 1. Suppose Esha is not on the panel. Rule 3 then forces Farah in. Rule 4 removes Dev, and rule 2 then removes Chitra.
 2. That leaves only Asha, Bimal and Farah to fill 3 seats, so the panel would be Asha, Bimal, Farah, which breaks rule 1.
 3. So Esha must be on every valid panel.
-4. Confirm: each of the 5 valid panels ({{Q12}}) contains Esha, while no one else is in all five (Asha is missing from 3, Dev from 2, Farah from 3, Bimal from 3, Chitra from 4).
+4. Confirm: each of the 5 valid panels (Q9) contains Esha, while no one else is in all five (Asha is missing from 3, Dev from 2, Farah from 3, Bimal from 3, Chitra from 4).
 **Fast method (30 seconds):** Try removing a person and see whether any panel survives. Removing Esha kills them all, so Esha is forced.
 **Check:** Checked by script: intersection of all valid panels is exactly {Esha}.
 **Explain simply:**
@@ -324,58 +324,7 @@ It is unique because the chain is complete: every pair is ordered.
 **Likely follow-ups:** 1) *Could 10 players each have played exactly 5 matches?* Yes, 25 played. 2) *Could 9 players each have played exactly 5?* No: 9 x 5 = 45 is odd, so it cannot be halved.
 **Common mistakes / traps:** Forgetting to halve (answer 30 or 60), or subtracting 6 from 45.
 
-### Q17 ⭐⭐ 🟢 Among 25 employees, what is the largest number you can guarantee shares the same birth month (that is, at least how many must share a month), whatever the birthdays are?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** The pigeonhole principle: spreading things evenly to find the worst case.
-**Say this in the interview:** "12 months, 25 people. Even spreading gives 2 per month with 1 left over, so some month must have at least 3."
-**Answer:** **At least 3 employees share a birth month (guaranteed); 4 is not guaranteed.**
-**Step-by-step reasoning:**
-1. Suppose no month had 3 or more. Then each month holds at most 2.
-2. 12 months x 2 = 24 people at most.
-3. We have 25, which is more, so that is impossible; some month has at least 3.
-4. 4 is not guaranteed: 1 month with 3 and 11 months with 2 gives 3 + 22 = 25 with no month above 3.
-**Fast method (30 seconds):** Guaranteed number = ceiling of 25 / 12 = ceiling of 2.08 = 3. "Ceiling" means round up to the next whole number.
-**Check:** Verified by script (ceiling 25/12 = 3, and the 3 + 11 x 2 example reaches 25 with maximum 3).
-**Explain simply:**
-- Pigeonhole principle: if more items than boxes, some box holds more than one; in general some box holds at least the ceiling of items / boxes.
-- It talks about the worst case, not the typical case.
-**Likely follow-ups:** 1) *How many people guarantee 4 in one month?* 12 x 3 + 1 = 37. 2) *How many guarantee two share a month?* 13.
-**Common mistakes / traps:** Answering 2 (rounding 25/12 down) or 4.
-
-### Q18 ⭐⭐ 🟢 In constraint puzzles, what is the difference between "at least one", "exactly one" and "at most one" of two people, and how should you read "either A or B" when the puzzle does not say "but not both"?
-**Asked at:** commonly asked (no company-specific report found); wording of selection clues is a standard trap in panel puzzles (our observation, not a source claim).
-**What the interviewer is checking:** Precise reading of conditions before solving.
-**Say this in the interview:** "At least one allows both; exactly one forbids both and neither; at most one forbids both but allows neither. For a bare 'either A or B' I state my assumption, and if it changes the answer I say so."
-**Answer:** **At least one = 1 or 2 of them. Exactly one = precisely 1. At most one = 0 or 1. A bare "either A or B" is ambiguous; in puzzles treat it as "at least one" (inclusive) unless the text says "but not both", and always state that choice.**
-**Explain simply:**
-| Of A and B | Neither | Only A | Only B | Both |
-|---|---|---|---|---|
-| At least one | no | yes | yes | yes |
-| Exactly one | no | yes | yes | no |
-| At most one | yes | yes | yes | no |
-- "Either ... or ..." in everyday speech often means exactly one; in formal logic "or" is inclusive. Puzzle setters differ, so check whether the puzzle has a solution under both readings.
-- Worked mini-example: "at least one of Esha and Farah" accepts a panel that contains both; "exactly one" rejects it. So the reading changes which panels are valid.
-**Likely follow-ups:** 1) *"A and B cannot both be on the panel" is which one?* At most one. 2) *What is the negation of "at least one is a knave"?* Both are knights.
-**Common mistakes / traps:** Treating "at least one" as "exactly one", or forgetting that "at most one" allows nobody.
-
-### Q19 ⭐⭐ 🟢 Why can no inhabitant of a knights-and-knaves island say "I am a knave", and what would any inhabitant answer to the question "Are you a knight?"
-**Asked at:** commonly asked (no company-specific report found); a knights-and-knaves item is reported in an interview-question bank (unverified, page not read).
-**What the interviewer is checking:** Whether you can test a statement against both types of speaker.
-**Say this in the interview:** "A knight cannot say it, because it would be false. A knave cannot say it, because a lie that 'I am a knave' would mean he is a knight. And everyone answers 'yes' to 'Are you a knight?'"
-**Answer:** **Nobody can say "I am a knave"; and every inhabitant answers "Yes" to "Are you a knight?"**
-**Step-by-step reasoning:**
-1. Knight says "I am a knave": a knight must tell the truth, but the sentence is false for a knight. Impossible.
-2. Knave says "I am a knave": a knave must lie, but the sentence is true for a knave. Impossible.
-3. "Are you a knight?": a knight truthfully says yes; a knave lies about "no" and so says yes.
-**Fast method (30 seconds):** A knight's truth and a knave's lie give the same reply, "yes", so asking "Are you a knight?" tells you nothing about the type.
-**Check:** Verified by enumeration of both types against both statements.
-**Explain simply:**
-- A knight always tells the truth; a knave always lies (Smullyan's convention).
-- A statement that gives the same answer for both types carries no information.
-**Likely follow-ups:** 1) *How would you learn a person's type with one question?* Ask something whose truth you know, e.g. "Is 2 + 2 = 4?": yes means knight. 2) *What if someone says "I am a knight"?* No information, he could be either.
-**Common mistakes / traps:** Thinking a knave can call himself a knave.
-
-### Q20 ⭐⭐ 🟢 How many matches are played in a single round robin with n teams, and how many rounds are needed if every team plays at most once per round (what changes when n is odd)?
+### Q17 ⭐⭐ 🟢 How many matches are played in a single round robin with n teams, and how many rounds are needed if every team plays at most once per round (what changes when n is odd)?
 **Asked at:** commonly asked (no company-specific report found); n(n-1)/2 is the standard prep-site formula (unverified).
 **What the interviewer is checking:** Knowing the formula and reasoning about scheduling.
 **Say this in the interview:** "n times (n-1) over 2 matches. If n is even it takes n-1 rounds; if n is odd it takes n rounds because one team sits out each round."
@@ -393,7 +342,23 @@ It is unique because the chain is complete: every pair is ordered.
 **Likely follow-ups:** 1) *10 teams, home and away?* 90 matches over 18 rounds. 2) *How many matches does 11 teams give?* 55.
 **Common mistakes / traps:** Saying n - 1 rounds for odd n, and doubling the count (n(n-1)) for a single round robin.
 
-### Q21 ⭐⭐ 🟢 In grid puzzles, why are negative clues ("X is not in Pune") often as useful as positive ones, and what are the "last remaining cell" and "pair elimination" shortcuts?
+### Q18 ⭐⭐ 🟢 In constraint puzzles, what is the difference between "at least one", "exactly one" and "at most one" of two people, and how should you read "either A or B" when the puzzle does not say "but not both"?
+**Asked at:** commonly asked (no company-specific report found); wording of selection clues is a standard trap in panel puzzles (our observation, not a source claim).
+**What the interviewer is checking:** Precise reading of conditions before solving.
+**Say this in the interview:** "At least one allows both; exactly one forbids both and neither; at most one forbids both but allows neither. For a bare 'either A or B' I state my assumption, and if it changes the answer I say so."
+**Answer:** **At least one = 1 or 2 of them. Exactly one = precisely 1. At most one = 0 or 1. A bare "either A or B" is ambiguous; in puzzles treat it as "at least one" (inclusive) unless the text says "but not both", and always state that choice.**
+**Explain simply:**
+| Of A and B | Neither | Only A | Only B | Both |
+|---|---|---|---|---|
+| At least one | no | yes | yes | yes |
+| Exactly one | no | yes | yes | no |
+| At most one | yes | yes | yes | no |
+- "Either ... or ..." in everyday speech often means exactly one; in formal logic "or" is inclusive. Puzzle setters differ, so check whether the puzzle has a solution under both readings.
+- Worked mini-example: "at least one of Esha and Farah" accepts a panel that contains both; "exactly one" rejects it. So the reading changes which panels are valid.
+**Likely follow-ups:** 1) *"A and B cannot both be on the panel" is which one?* At most one. 2) *What is the negation of "at least one is a knave"?* Both are knights.
+**Common mistakes / traps:** Treating "at least one" as "exactly one", or forgetting that "at most one" allows nobody.
+
+### Q19 ⭐⭐ 🟢 In grid puzzles, why are negative clues ("X is not in Pune") often as useful as positive ones, and what are the "last remaining cell" and "pair elimination" shortcuts?
 **Asked at:** commonly asked (no company-specific report found); the elimination-grid method is described in tutorials such as Brilliant's (unverified snippet).
 **What the interviewer is checking:** Whether you have a disciplined way to record and use information.
 **Say this in the interview:** "Each negative clue crosses out a cell, and every crossed cell shrinks the choices. When a row has one open cell left, that is forced, and then I cross out the rest of its column."
@@ -405,6 +370,41 @@ It is unique because the chain is complete: every pair is ordered.
 - Mini-example: 3 people, Pune/Delhi/Kolkata. "A is not Pune", "B is not Pune", so C = Pune (last cell). If "A is not Delhi", A = Kolkata, and B = Delhi.
 **Likely follow-ups:** 1) *What if no row has a single cell left?* Make a case split: try one option and see if it leads to a contradiction. 2) *Why record negatives at all?* They are half of the clues in most puzzles.
 **Common mistakes / traps:** Only marking the positive ticks and forgetting the crosses in the matching row and column.
+
+### Q20 ⭐⭐ 🟢 Why can no inhabitant of a knights-and-knaves island say "I am a knave", and what would any inhabitant answer to the question "Are you a knight?"
+**Asked at:** commonly asked (no company-specific report found); a knights-and-knaves item is reported in an interview-question bank (unverified, page not read).
+**What the interviewer is checking:** Whether you can test a statement against both types of speaker.
+**Say this in the interview:** "A knight cannot say it, because it would be false. A knave cannot say it, because a lie that 'I am a knave' would mean he is a knight. And everyone answers 'yes' to 'Are you a knight?'"
+**Answer:** **Nobody can say "I am a knave"; and every inhabitant answers "Yes" to "Are you a knight?"**
+**Step-by-step reasoning:**
+1. Knight says "I am a knave": a knight must tell the truth, but the sentence is false for a knight. Impossible.
+2. Knave says "I am a knave": a knave must lie, but the sentence is true for a knave. Impossible.
+3. "Are you a knight?": a knight truthfully says yes; a knave lies about "no" and so says yes.
+**Fast method (30 seconds):** A knight's truth and a knave's lie give the same reply, "yes", so asking "Are you a knight?" tells you nothing about the type.
+**Check:** Verified by enumeration of both types against both statements.
+**Explain simply:**
+- A knight always tells the truth; a knave always lies (Smullyan's convention).
+- A statement that gives the same answer for both types carries no information.
+**Likely follow-ups:** 1) *How would you learn a person's type with one question?* Ask something whose truth you know, e.g. "Is 2 + 2 = 4?": yes means knight. 2) *What if someone says "I am a knight"?* No information, he could be either.
+**Common mistakes / traps:** Thinking a knave can call himself a knave.
+
+### Q21 ⭐⭐ 🟢 Among 25 employees, what is the largest number you can guarantee shares the same birth month (that is, at least how many must share a month), whatever the birthdays are?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** The pigeonhole principle: spreading things evenly to find the worst case.
+**Say this in the interview:** "12 months, 25 people. Even spreading gives 2 per month with 1 left over, so some month must have at least 3."
+**Answer:** **At least 3 employees share a birth month (guaranteed); 4 is not guaranteed.**
+**Step-by-step reasoning:**
+1. Suppose no month had 3 or more. Then each month holds at most 2.
+2. 12 months x 2 = 24 people at most.
+3. We have 25, which is more, so that is impossible; some month has at least 3.
+4. 4 is not guaranteed: 1 month with 3 and 11 months with 2 gives 3 + 22 = 25 with no month above 3.
+**Fast method (30 seconds):** Guaranteed number = ceiling of 25 / 12 = ceiling of 2.08 = 3. "Ceiling" means round up to the next whole number.
+**Check:** Verified by script (ceiling 25/12 = 3, and the 3 + 11 x 2 example reaches 25 with maximum 3).
+**Explain simply:**
+- Pigeonhole principle: if more items than boxes, some box holds more than one; in general some box holds at least the ceiling of items / boxes.
+- It talks about the worst case, not the typical case.
+**Likely follow-ups:** 1) *How many people guarantee 4 in one month?* 12 x 3 + 1 = 37. 2) *How many guarantee two share a month?* 13.
+**Common mistakes / traps:** Answering 2 (rounding 25/12 down) or 4.
 
 ### Q22 ⭐⭐ 🟡 A workshop has six sessions (Excel, SQL, Python, Power BI, Statistics, Reporting), one per slot from 1st to 6th, each topic exactly once. Clues: (1) Power BI is held immediately before Statistics. (2) Python is held earlier than Reporting. (3) SQL is held earlier than Python. (4) Reporting is held earlier than Statistics. (5) Excel is held immediately before Reporting. In which slot is the Reporting session held?
 **Asked at:** commonly asked (no company-specific report found); ordering puzzles appear in prep-site lists for TCS, Infosys and similar (unverified).
@@ -430,7 +430,24 @@ Slot:  1    2       3      4          5         6
 **Likely follow-ups:** 1) *If clue 5 were dropped?* More than one order fits, so the answer would no longer be unique. 2) *Which slot is Python?* 2nd.
 **Common mistakes / traps:** Treating "earlier than" as "immediately before".
 
-### Q23 ⭐⭐ 🟡 Five employees Anu, Bala, Chitra, Dev and Esha, from five different departments (HR, Finance, IT, Ops, Sales), each take their weekly day off on a different weekday from Monday to Friday (one person per day). Clues: (1) The HR employee has the day off the day immediately before Dev. (2) Esha has the day off the day immediately before the IT employee. (3) Chitra has the day off earlier in the week than Bala. (4) Dev has the day off the day immediately before the Finance employee. (5) Chitra has the day off the day immediately before Dev. (6) The Sales employee has the day off earlier in the week than Chitra. (7) Dev has the day off earlier in the week than the IT employee. Who is off on Wednesday, and from which department?
+### Q23 ⭐⭐ 🟡 Three colleagues A, B and C are each a knight (always truthful) or a knave (always lying). A says: "B and C are of the same type." B says: "A is a knight." C says: "Both A and B are knaves." Who is the knight?
+**Asked at:** commonly asked (no company-specific report found); a knights-and-knaves item is reported in an interview-question bank (unverified).
+**What the interviewer is checking:** Assume a type, follow the consequences, spot contradictions.
+**Say this in the interview:** "If A were a knight, B would be a knight, so C would be one too, but C's statement would then be false. So A is a knave. Then B lies, so B is a knave, and C is the knight."
+**Answer:** **C is the knight; A and B are knaves.**
+**Step-by-step reasoning:**
+1. Assume A is a knight. Then B and C are the same type. B says "A is a knight", which is true, so B is a knight, so C is a knight. But C says "A and B are knaves", which is false for a knight. Contradiction.
+2. So A is a knave. B says "A is a knight", which is false, so B is a knave.
+3. A's statement is a lie, so B and C differ; B is a knave, so C is a knight.
+4. Check C: "A and B are both knaves" is true, as a knight must say.
+**Fast method (30 seconds):** Start with B's statement, because it points straight at A; B and A match or differ in a way that forces the rest.
+**Check:** Verified by script over all 8 type assignments: exactly one consistent.
+**Explain simply:**
+- A knight's statement must be true; a knave's must be false. Test each full assignment against all three.
+**Likely follow-ups:** 1) *If C said "Both A and B are knights"?* Verified by script: then all three are knights (A's claim true, B's true, C's true). 2) *What if only B and C spoke?* Fewer clues may leave more than one answer.
+**Common mistakes / traps:** Stopping when the first assumption looks fine, without checking every statement.
+
+### Q24 ⭐⭐ 🟡 Five employees Anu, Bala, Chitra, Dev and Esha, from five different departments (HR, Finance, IT, Ops, Sales), each take their weekly day off on a different weekday from Monday to Friday (one person per day). Clues: (1) The HR employee has the day off the day immediately before Dev. (2) Esha has the day off the day immediately before the IT employee. (3) Chitra has the day off earlier in the week than Bala. (4) Dev has the day off the day immediately before the Finance employee. (5) Chitra has the day off the day immediately before Dev. (6) The Sales employee has the day off earlier in the week than Chitra. (7) Dev has the day off earlier in the week than the IT employee. Who is off on Wednesday, and from which department?
 **Asked at:** commonly asked (no company-specific report found); multi-person matching grids are listed for TCS, Accenture, Wipro and Cognizant on prep sites (unverified).
 **What the interviewer is checking:** Chaining adjacent-day clues and combining two attributes (day and department).
 **Say this in the interview:** "Chitra is just before Dev, and HR is just before Dev, so Chitra is HR. That locks the days one by one. Wednesday is Dev, from Ops."
@@ -455,7 +472,192 @@ Dept: Sales  HR     Ops   Finance  IT
 **Likely follow-ups:** 1) *Who is off on Thursday?* Esha (Finance). 2) *Which clue is needed to separate Anu and Bala?* Clue 3 together with clue 2.
 **Common mistakes / traps:** Missing that clues 1 and 5 identify Chitra as HR; leaving Sales in the wrong spot.
 
-### Q24 ⭐⭐ 🟡 A support team of five (Anu, Bala, Chitra, Dev, Esha) belongs to five different departments (HR, Finance, IT, Ops, Sales). Each person has a different weekday off, Monday to Friday, one person per day. Clues: (1) Bala has the day off the day immediately before Chitra. (2) The Sales employee has the day off earlier in the week than the IT employee. (3) The Finance employee has the day off the day immediately before the HR employee. (4) The Ops employee has the day off earlier in the week than the HR employee. (5) The Finance employee has the day off earlier in the week than Chitra. (6) Dev has the day off the day immediately before Anu. (7) Bala has the day off the day immediately before the Sales employee. Who is off on Thursday, and from which department?
+### Q25 ⭐⭐ 🟡 A laptop was stolen from the office by exactly one of five employees: Anil, Bina, Chetan, Divya or Esha. Their statements: Anil: "It was not Esha." Bina: "It was Divya." Chetan: "It was Bina." Divya: "It was not Chetan." Esha: "It was Divya." Exactly two of the five statements are true. Who stole the laptop?
+**Asked at:** commonly asked (no company-specific report found); "who is the culprit" statement puzzles are a standard analytics-interview type (prep-site claim, unverified).
+**What the interviewer is checking:** Whether you can test each suspect against a counting condition ("exactly two true") instead of guessing.
+**Say this in the interview:** "I assume each person is the thief in turn and count how many statements come out true. Only Anil gives exactly two. Answer: Anil."
+**Answer:** **Anil stole the laptop.**
+**Step-by-step reasoning:**
+1. Assume the thief is X and count true statements for each X.
+2. Anil is the thief: Anil's "not Esha" is true; Bina "Divya" false; Chetan "Bina" false; Divya "not Chetan" true; Esha "Divya" false. Total 2. Fits.
+3. Bina is the thief: Anil true, Bina false, Chetan true, Divya true, Esha false. Total 3. No.
+4. Chetan is the thief: only Anil's statement is true. Total 1. No.
+5. Divya is the thief: Anil, Bina, Divya, Esha true; Chetan false. Total 4. No.
+6. Esha is the thief: only Divya's statement is true. Total 1. No.
+7. Only one suspect gives exactly two, so the answer is unique.
+**Fast method (30 seconds):** Note that Bina and Esha say the same thing ("Divya"), so they are both true or both false. Two true statements with a matching pair means either that pair is the two true ones (thief Divya, but then Anil and Divya are also true, giving 4) or the pair is false (thief is not Divya). Then the two true ones come from Anil, Chetan, Divya, and only "Anil is the thief" leaves exactly Anil and Divya true.
+**Check:** Verified by script over all 5 possible thieves; only Anil gives a count of 2.
+**Explain simply:**
+- Statement puzzles with a count are solved by "assume, then count"; there are only as many cases as suspects.
+- A statement like "It was not Esha" is true for every suspect except Esha, so negative statements are true most of the time.
+**Likely follow-ups:** What if exactly three statements were true? Then only Bina fits (3 true), checked by script.
+**Common mistakes / traps:** Treating "exactly two true" as "at least two true" (Bina would then also fit with 3, and Divya with 4); or assuming the thief must be lying.
+
+### Q26 ⭐⭐ 🟡 Two guards stand before two doors, one leading to the exit and one to a trap. One guard always tells the truth and the other always lies, but you do not know which is which. You may ask exactly one question (any wording) to one guard of your choice. What single question lets you identify the exit door for certain?
+**Asked at:** commonly asked (no company-specific report found); a classic that Analytics India Magazine lists among standard analytics-interview puzzles (media claim, not verified in detail).
+**What the interviewer is checking:** Whether you can build a question whose answer is wrong in the same way for both guards.
+**Say this in the interview:** "I ask either guard: 'If I asked the other guard which door leads to the exit, what would he say?' Then I take the opposite door, because that answer is always a lie."
+**Answer:** **Ask one guard: "If I asked the other guard which door is the exit, which door would he point to?" Then go through the other door.**
+**Step-by-step reasoning:**
+1. Suppose the exit is the left door.
+2. You ask the truth-teller. The liar would point to the trap (right door). The truth-teller reports this honestly: "right".
+3. You ask the liar. The truth-teller would point to the exit (left door). The liar lies about it: "right".
+4. Either way the answer is "right", the trap. So you choose the opposite, the left door.
+5. If the exit were the right door, both guards would say "left", and you again take the opposite.
+**Fast method (30 seconds):** One lie plus one truth always gives a lie. Whoever you ask, the reply is the wrong door, so flip it.
+**Check:** Hand-checked over the four cases (2 guard identities x 2 exit positions); all give the trap door as the reply.
+**Explain simply:**
+- A question about what the other guard would say combines two statements: one truthful and one false. Truth then lie, or lie then truth, always ends as a lie.
+- "Any wording" lets you ask about another person, which cancels the uncertainty about who is who.
+**Likely follow-ups:** Can you ask "Are you the liar?" No: both guards answer "no", so it tells you nothing. Can you ask "Which door would you say is the exit?" No: both say the exit, since the liar lies about what he would say.
+**Common mistakes / traps:** Asking a direct question ("Which door is the exit?"), whose answer depends on which guard you picked; or forgetting to flip the answer at the end.
+
+### Q27 ⭐⭐ 🟡 Four teams A, B, C and D play a single round robin (each pair plays once). A win earns 3 points, a draw 1 point and a loss 0. Final points: A 6, B 4, C 1, D 5. Which matches were drawn, and who won the match between A and D?
+**Asked at:** commonly asked (no company-specific report found); points-table reconstruction is a standard games-and-tournaments item (prep-site claim, unverified).
+**What the interviewer is checking:** Using total points and win counts to rebuild match results.
+**Say this in the interview:** "Total points are 16 across 6 matches, so 4 matches had a winner and 2 were draws. The draws are B v D and C v D, and D beat A."
+**Answer:** **Drawn matches: B v D and C v D. D won the match against A.**
+**Step-by-step reasoning:**
+1. There are 4 x 3 / 2 = 6 matches. Total points = 6 + 4 + 1 + 5 = 16. A win match gives 3 points, a draw gives 2. With w wins and d draws, w + d = 6 and 3w + 2d = 16, so w = 4, d = 2.
+2. A has 6 points: with 3 matches, options are two wins and a loss (6) or one win and three draws (impossible with only 3 matches). So A: 2 wins, 1 loss, 0 draws.
+3. C has 1 point: exactly one draw and two losses.
+4. B has 4 = one win and one draw and a loss. D has 5 = one win and two draws.
+5. The 2 draws touch 4 team slots: C has one draw, B has one, D has two. So the draws are B v D and C v D.
+6. Then the wins: A beat B and C (A's wins), A lost to D (D's win). B beat C. Check D: win vs A, draws with B and C = 5. B: beat C, draw D, lost A = 4. C: lost to A, lost to B, drew D = 1.
+```
+A beat B, A beat C, D beat A, B beat C, B draw D, C draw D
+```
+**Fast method (30 seconds):** Use the points total (16) to count draws, then each team's points decompose into wins and draws in few ways (a team on 1 point has exactly 1 draw).
+**Check:** Verified by script over all 3^6 = 729 result combinations; exactly one gives A 6, B 4, C 1, D 5.
+**Explain simply:**
+- A decisive match gives out 3 points, a draw gives out 2, so the total points reveal the number of draws.
+- A team's points often split into wins and draws in only one way.
+**Likely follow-ups:** How many points are handed out in total? Each decisive match gives 3 and each draw gives 2, so 4 x 3 + 2 x 2 = 16, matching 6 + 4 + 1 + 5.
+**Common mistakes / traps:** Assuming A beat D because A has the most points; forgetting each team plays exactly 3 matches.
+
+### Q28 ⭐⭐ 🟡 Meena, Naveen, Omkar and Pooja are four newly hired employees placed in four different departments (HR, Finance, IT, Sales); each travels to the office by a different mode (bus, metro, bike, car). Clues: (1) Pooja is the Finance employee. (2) The Finance employee is not the metro commuter. (3) Meena is not the HR employee. (4) The IT employee is the bus commuter. (5) Omkar is not the HR employee. (6) The HR employee is the car commuter. (7) Omkar is not the bus commuter. Who is placed in IT, and how does that person travel?
+**Asked at:** commonly asked (no company-specific report found); matching grids are listed for TCS, Infosys, Wipro and Accenture in prep-site topic lists (unverified).
+**What the interviewer is checking:** Filling a who-owns-what grid with positive clues first, then eliminating.
+**Say this in the interview:** "Pooja is Finance. HR is not Meena or Omkar, so HR is Naveen. Omkar is not IT (IT travels by bus and Omkar does not), so Omkar is Sales and Meena is IT, travelling by bus."
+**Answer:** **Meena is in IT and travels by bus.**
+**Step-by-step reasoning:**
+1. Clue 1: Pooja = Finance.
+2. HR candidates: not Pooja (Finance), not Meena (3), not Omkar (5). So Naveen = HR, and clue 6 gives Naveen = car.
+3. Left: Meena and Omkar for IT and Sales. IT travels by bus (4) and Omkar is not a bus commuter (7), so Omkar is not IT. Omkar = Sales, Meena = IT, Meena = bus.
+4. Modes left: metro and bike for Pooja (Finance) and Omkar (Sales). Finance is not metro (2), so Pooja = bike, Omkar = metro.
+```
+Meena  IT      bus
+Naveen HR      car
+Omkar  Sales   metro
+Pooja  Finance bike
+```
+**Fast method (30 seconds):** Start with the elimination "HR is none of Pooja, Meena, Omkar"; a person is forced. Then link department to mode through the clues (IT = bus, HR = car).
+**Check:** Re-read all 7 clues against the table: all hold. Verified by script over all 576 department-and-mode combinations; this is the only solution.
+**Explain simply:**
+- Clues like "the IT employee is the bus commuter" glue two columns of the grid together, so solving one fills the other.
+- When three of four people are ruled out of a slot, the fourth must fill it.
+**Likely follow-ups:** If clue 7 were removed, would the answer stay unique? No: a second solution appears with Omkar in IT (bus) and Meena in Sales (metro); verified by script, 2 solutions.
+**Common mistakes / traps:** Forgetting clue 6 gives Naveen's mode; assigning Pooja metro because it remains, though clue 2 forbids it.
+
+### Q29 ⭐⭐ 🟡 What is the difference between "must be true", "could be true" and "cannot be true" questions in a constraint puzzle, and how do you answer each one efficiently?
+**Asked at:** commonly asked (no company-specific report found); this question style is the standard format of constraint-puzzle sets (prep-site material, unverified).
+**What the interviewer is checking:** Whether you treat the answer as a property of ALL valid solutions, not of the one you happened to find.
+**Say this in the interview:** "Must be true means true in every valid arrangement. Could be true means true in at least one. Cannot be true means false in every one. So I first list all valid arrangements, then check each option against the whole list."
+**Answer:** **Must = true in all valid solutions; could = true in at least one; cannot = true in none. Build the full list of valid solutions once, then test each option against it.**
+**Step-by-step reasoning:**
+1. List every arrangement that obeys all the rules (or the compact set of cases).
+2. "Must be true": look for the option that appears in every case. One counterexample kills an option.
+3. "Could be true": find one valid case where the option holds. One example is enough to prove it.
+4. "Cannot be true": show that adding the option breaks a rule in every case.
+5. Note: "must" implies "could" (if the list is non-empty), and "cannot" is the opposite of "could".
+**Worked example (verified by script):** Panel of 3 from Asha, Bimal, Chitra, Dev, Esha, Farah with the rules from Q9. Valid panels: {Asha, Dev, Esha}, {Asha, Esha, Farah}, {Bimal, Dev, Esha}, {Bimal, Esha, Farah}, {Chitra, Dev, Esha}. Esha is in all five, so "Esha must be on the panel". Chitra is in one, so "Chitra could be on it". Asha with Bimal appears in none, so "Asha and Bimal both on the panel cannot be true".
+**Explain simply:**
+- Think of the valid arrangements as a list of "possible worlds"; the question word tells you how many worlds must agree.
+- Disproving "must" needs just one counterexample; proving "could" needs just one example.
+**Likely follow-ups:** 1) *Which people cannot be on a panel with Chitra?* Asha, Bimal and Farah (Chitra needs Dev, Dev and Farah cannot be together, and Chitra, Dev plus Asha or Bimal would leave no Esha or Farah, breaking rule 3). Only {Chitra, Dev, Esha} exists. 2) *Is "not Farah" a must when Chitra is chosen?* Yes.
+**Common mistakes / traps:** Picking an option because it is true in the one solution you found; confusing "could be true" with "must be true".
+
+### Q30 ⭐⭐ 🟡 Seven interviews need meeting rooms: I1 09:00-10:30, I2 09:30-11:00, I3 10:00-11:30, I4 10:30-12:00, I5 11:00-12:30, I6 11:30-13:00, I7 12:00-13:00. A room becomes free the moment an interview in it ends, so an interview may start in a room at the exact time another ends. What is the minimum number of rooms needed?
+**Asked at:** commonly asked (no company-specific report found); meeting-room scheduling is a classic (the "meeting rooms II" family) in analytics and coding interviews (prep-site claim, unverified).
+**What the interviewer is checking:** Recognising that rooms needed equals the largest number of overlapping interviews at one moment.
+**Say this in the interview:** "I find the busiest moment. At 11:00 to 11:30 interviews I3, I4 and I5 overlap, and no moment has four. So 3 rooms."
+**Answer:** **3 rooms**
+**Step-by-step reasoning:**
+1. Count interviews running at each interesting time (a start counts after an end at the same minute).
+2. 09:30: I1, I2 (2). 10:00: I1, I2, I3 (3). 10:30 (I1 ends, I4 starts): I2, I3, I4 (3). 11:00 (I2 ends, I5 starts): I3, I4, I5 (3). 11:30 (I3 ends, I6 starts): I4, I5, I6 (3). 12:00 (I4 ends, I7 starts): I5, I6, I7 (3).
+3. The maximum is 3, so 3 rooms are needed at least.
+4. 3 are enough: Room A: I1, I4, I7 (ends 10:30, 12:00); Room B: I2, I5 (ends 11:00); Room C: I3, I6 (ends 11:30).
+```
+Room A: I1 09:00-10:30 | I4 10:30-12:00 | I7 12:00-13:00
+Room B: I2 09:30-11:00 | I5 11:00-12:30
+Room C: I3 10:00-11:30 | I6 11:30-13:00
+```
+**Fast method (30 seconds):** Sweep line: list all starts (+1) and ends (-1) in time order, ends first on ties, and track the running total; its maximum is the answer.
+**Check:** Verified by script (sweep line gives maximum 3); the schedule above has no clash in any room.
+**Explain simply:**
+- Two interviews can share a room only if one ends before or when the other starts.
+- At the busiest moment every interview running then needs its own room, so that count is a floor; here it can also be met.
+**Likely follow-ups:** If a room were not free until after the end minute (an interview could not start the moment another ends)? Then 4 rooms are needed (at 10:30, I1, I2, I3 and I4 would all count); verified by script.
+**Common mistakes / traps:** Counting a back-to-back end and start as an overlap (answering 4); counting all 7 interviews.
+
+### Q31 ⭐⭐ 🟡 A knockout tournament has 22 players. In round 1 some players get a bye (advance without playing) so that exactly 16 players remain for round 2, and no byes are given after round 1. How many players get a bye in round 1, how many matches are played in round 1, and how many matches are played in the whole tournament?
+**Asked at:** commonly asked (no company-specific report found); knockout and bye counting is a standard games-and-tournaments item (prep-site claim, unverified).
+**What the interviewer is checking:** Bye arithmetic and the "one loser per match" rule.
+**Say this in the interview:** "To reach 16 we must remove 6 players, one per match, so 6 matches in round 1 with 12 players, and 10 byes. Total matches are 22 - 1 = 21."
+**Answer:** **10 byes, 6 matches in round 1, 21 matches in total.**
+**Step-by-step reasoning:**
+1. Round 1 must cut 22 down to 16, a loss of 6 players. Each match eliminates exactly one player, so 6 matches.
+2. 6 matches use 12 players. The other 22 - 12 = 10 players get a bye.
+3. Check survivors: 6 winners + 10 byes = 16.
+4. After that, 16 to 8 to 4 to 2 to 1: 8 + 4 + 2 + 1 = 15 matches.
+5. Total = 6 + 15 = 21 = 22 - 1.
+**Fast method (30 seconds):** Total matches = players - 1, because each match removes one player and only the champion is left. Byes = 2 x 16 - 22 = 10 (the 16 slots in round 2 each need one winner or one bye).
+**Check:** Verified by script (round-by-round simulation: 6 + 8 + 4 + 2 + 1 = 21).
+**Explain simply:**
+- A bye means a free pass into the next round; it is not a match, so it removes nobody.
+- With 21 eliminations needed to leave one champion, there are 21 matches, however the byes are given.
+**Likely follow-ups:** 37 players to reach 32: 5 matches, 27 byes, 36 matches in total; by hand.
+**Common mistakes / traps:** Counting a bye as a match; saying 11 matches in round 1 (22 / 2) and ignoring byes.
+
+### Q32 ⭐⭐ 🟡 Three clerks A, B and C are each a knight (always truthful) or a knave (always lying). A says: "C is a knave." B says: "A and I are of the same type." C says: "Exactly two of the three of us are knaves." Who are the knaves?
+**Asked at:** commonly asked (no company-specific report found); knights-and-knaves items are reported in an interview-question bank (unverified).
+**What the interviewer is checking:** Handling counting statements ("exactly two") together with type statements.
+**Say this in the interview:** "If A is a knight, C is a knave and B, same as A, is a knight. Then there is just one knave, so C's claim is false, which fits. Only C is a knave."
+**Answer:** **Only C is a knave; A and B are knights.**
+**Step-by-step reasoning:**
+1. Assume A is a knight. A's statement is true, so C is a knave. B says "A and I are the same type"; since A is a knight, B's statement is true only if B is a knight, so B is a knight (a knave B would be telling the truth, impossible).
+2. Knaves are then just C: one knave. C says "exactly two are knaves", false, as a knave must say. Consistent.
+3. Assume A is a knave. Then C is a knight, and "exactly two knaves" must be true. B must then be a knave, but then B's statement ("A and I same type") is true, which a knave cannot say; and a knight B would leave only one knave, making C's claim false. Contradiction.
+**Fast method (30 seconds):** Try the assumption that gives a quick contradiction first; here A knave breaks on B.
+**Check:** Verified by script over all 8 assignments: exactly one consistent.
+**Explain simply:**
+- A knave who says something true would break the rule, so every knave statement must come out false.
+- Counting claims need the whole assignment checked, not one person at a time.
+**Likely follow-ups:** 1) *If C said "Exactly one of us is a knave"?* Verified by script: A is a knight, B and C are knaves. 2) *How many knaves in the original?* One (C).
+**Common mistakes / traps:** Accepting "C is a knave" without checking that C's own statement is false.
+
+### Q33 ⭐⭐ 🟡 Three managers A, B and C are each a knight (always truthful) or a knave (always lying). A says: "C and I are of different types." B says: "At least one of A and C is a knave." C says: "Exactly one of the three of us is a knave." What is each person?
+**Asked at:** commonly asked (no company-specific report found); knights-and-knaves items are reported in an interview-question bank (unverified).
+**What the interviewer is checking:** Systematic case testing of a three-person statement set.
+**Say this in the interview:** "If A were a knight, C would be a knave, and C's claim 'exactly one knave' would be true, contradiction. So A is a knave, which makes C a knave too; B is the knight."
+**Answer:** **A is a knave, B is a knight, C is a knave.**
+**Step-by-step reasoning:**
+1. Assume A is a knight. Then C is a knave (different type). C says "exactly one knave"; with C the only possible knave if B is a knight, the claim would be true, which a knave cannot say. If B is a knave, B says "at least one of A and C is a knave", which is true (C is a knave), impossible for a knave. Contradiction.
+2. So A is a knave. A's statement is false, so C is the same type as A: a knave.
+3. B says "at least one of A and C is a knave": true, so B is a knight.
+4. Check C (a knave): "exactly one knave" is false because there are two (A and C). Correct.
+```
+A  B  C
+knave  knight  knave
+```
+**Fast method (30 seconds):** A self-referential-style claim (C says "exactly one of us") is quickest to test: count knaves in each scenario.
+**Check:** Verified by script over all 8 assignments: exactly one is consistent.
+**Explain simply:**
+- Test each possible assignment against all statements; the one with no clash is the answer.
+**Likely follow-ups:** 1) *If C said "exactly two of us are knaves"?* The script gives A knight, B knight, C knave. 2) *Why is the answer unique?* Seven assignments each break at least one statement.
+**Common mistakes / traps:** Reading B's "at least one" as "exactly one".
+
+### Q34 ⭐⭐ 🟡 A support team of five (Anu, Bala, Chitra, Dev, Esha) belongs to five different departments (HR, Finance, IT, Ops, Sales). Each person has a different weekday off, Monday to Friday, one person per day. Clues: (1) Bala has the day off the day immediately before Chitra. (2) The Sales employee has the day off earlier in the week than the IT employee. (3) The Finance employee has the day off the day immediately before the HR employee. (4) The Ops employee has the day off earlier in the week than the HR employee. (5) The Finance employee has the day off earlier in the week than Chitra. (6) Dev has the day off the day immediately before Anu. (7) Bala has the day off the day immediately before the Sales employee. Who is off on Thursday, and from which department?
 **Asked at:** commonly asked (no company-specific report found); multi-person matching grids are listed on prep sites (unverified).
 **What the interviewer is checking:** Placing blocks of adjacent days and then using the "earlier than" clues to fit them.
 **Say this in the interview:** "Bala, Chitra is a block; Bala is also just before Sales, so Chitra is Sales. Then the blocks fall into place: Thursday is Chitra, Sales."
@@ -480,62 +682,7 @@ Dept: Ops   Finance  HR    Sales   IT
 **Likely follow-ups:** 1) *Who is off on Monday?* Dev (Ops). 2) *Which department is Esha?* IT.
 **Common mistakes / traps:** Not noticing that clues 1 and 7 give Chitra as Sales; placing Anu on Tuesday as Ops.
 
-### Q25 ⭐⭐ 🟡 Three colleagues A, B and C are each a knight (always truthful) or a knave (always lying). A says: "B and C are of the same type." B says: "A is a knight." C says: "Both A and B are knaves." Who is the knight?
-**Asked at:** commonly asked (no company-specific report found); a knights-and-knaves item is reported in an interview-question bank (unverified).
-**What the interviewer is checking:** Assume a type, follow the consequences, spot contradictions.
-**Say this in the interview:** "If A were a knight, B would be a knight, so C would be one too, but C's statement would then be false. So A is a knave. Then B lies, so B is a knave, and C is the knight."
-**Answer:** **C is the knight; A and B are knaves.**
-**Step-by-step reasoning:**
-1. Assume A is a knight. Then B and C are the same type. B says "A is a knight", which is true, so B is a knight, so C is a knight. But C says "A and B are knaves", which is false for a knight. Contradiction.
-2. So A is a knave. B says "A is a knight", which is false, so B is a knave.
-3. A's statement is a lie, so B and C differ; B is a knave, so C is a knight.
-4. Check C: "A and B are both knaves" is true, as a knight must say.
-**Fast method (30 seconds):** Start with B's statement, because it points straight at A; B and A match or differ in a way that forces the rest.
-**Check:** Verified by script over all 8 type assignments: exactly one consistent.
-**Explain simply:**
-- A knight's statement must be true; a knave's must be false. Test each full assignment against all three.
-**Likely follow-ups:** 1) *If C said "Both A and B are knights"?* Verified by script: then all three are knights (A's claim true, B's true, C's true). 2) *What if only B and C spoke?* Fewer clues may leave more than one answer.
-**Common mistakes / traps:** Stopping when the first assumption looks fine, without checking every statement.
-
-### Q26 ⭐⭐ 🟡 Three clerks A, B and C are each a knight (always truthful) or a knave (always lying). A says: "C is a knave." B says: "A and I are of the same type." C says: "Exactly two of the three of us are knaves." Who are the knaves?
-**Asked at:** commonly asked (no company-specific report found); knights-and-knaves items are reported in an interview-question bank (unverified).
-**What the interviewer is checking:** Handling counting statements ("exactly two") together with type statements.
-**Say this in the interview:** "If A is a knight, C is a knave and B, same as A, is a knight. Then there is just one knave, so C's claim is false, which fits. Only C is a knave."
-**Answer:** **Only C is a knave; A and B are knights.**
-**Step-by-step reasoning:**
-1. Assume A is a knight. A's statement is true, so C is a knave. B says "A and I are the same type"; since A is a knight, B's statement is true only if B is a knight, so B is a knight (a knave B would be telling the truth, impossible).
-2. Knaves are then just C: one knave. C says "exactly two are knaves", false, as a knave must say. Consistent.
-3. Assume A is a knave. Then C is a knight, and "exactly two knaves" must be true. B must then be a knave, but then B's statement ("A and I same type") is true, which a knave cannot say; and a knight B would leave only one knave, making C's claim false. Contradiction.
-**Fast method (30 seconds):** Try the assumption that gives a quick contradiction first; here A knave breaks on B.
-**Check:** Verified by script over all 8 assignments: exactly one consistent.
-**Explain simply:**
-- A knave who says something true would break the rule, so every knave statement must come out false.
-- Counting claims need the whole assignment checked, not one person at a time.
-**Likely follow-ups:** 1) *If C said "Exactly one of us is a knave"?* Verified by script: A is a knight, B and C are knaves. 2) *How many knaves in the original?* One (C).
-**Common mistakes / traps:** Accepting "C is a knave" without checking that C's own statement is false.
-
-### Q27 ⭐⭐ 🟡 Three managers A, B and C are each a knight (always truthful) or a knave (always lying). A says: "C and I are of different types." B says: "At least one of A and C is a knave." C says: "Exactly one of the three of us is a knave." What is each person?
-**Asked at:** commonly asked (no company-specific report found); knights-and-knaves items are reported in an interview-question bank (unverified).
-**What the interviewer is checking:** Systematic case testing of a three-person statement set.
-**Say this in the interview:** "If A were a knight, C would be a knave, and C's claim 'exactly one knave' would be true, contradiction. So A is a knave, which makes C a knave too; B is the knight."
-**Answer:** **A is a knave, B is a knight, C is a knave.**
-**Step-by-step reasoning:**
-1. Assume A is a knight. Then C is a knave (different type). C says "exactly one knave"; with C the only possible knave if B is a knight, the claim would be true, which a knave cannot say. If B is a knave, B says "at least one of A and C is a knave", which is true (C is a knave), impossible for a knave. Contradiction.
-2. So A is a knave. A's statement is false, so C is the same type as A: a knave.
-3. B says "at least one of A and C is a knave": true, so B is a knight.
-4. Check C (a knave): "exactly one knave" is false because there are two (A and C). Correct.
-```
-A  B  C
-knave  knight  knave
-```
-**Fast method (30 seconds):** A self-referential-style claim (C says "exactly one of us") is quickest to test: count knaves in each scenario.
-**Check:** Verified by script over all 8 assignments: exactly one is consistent.
-**Explain simply:**
-- Test each possible assignment against all statements; the one with no clash is the answer.
-**Likely follow-ups:** 1) *If C said "exactly two of us are knaves"?* The script gives A knight, B knight, C knave. 2) *Why is the answer unique?* Seven assignments each break at least one statement.
-**Common mistakes / traps:** Reading B's "at least one" as "exactly one".
-
-### Q28 ⭐⭐ 🟡 A sheet has five numbered statements. Statement 1: "Exactly one statement on this sheet is false." Statement 2: "Exactly two statements on this sheet are false." Statement 3: "Exactly three statements on this sheet are false." Statement 4: "Exactly four statements on this sheet are false." Statement 5: "Exactly five statements on this sheet are false." Which statement(s) are true?
+### Q35 ⭐⭐ 🟡 A sheet has five numbered statements. Statement 1: "Exactly one statement on this sheet is false." Statement 2: "Exactly two statements on this sheet are false." Statement 3: "Exactly three statements on this sheet are false." Statement 4: "Exactly four statements on this sheet are false." Statement 5: "Exactly five statements on this sheet are false." Which statement(s) are true?
 **Asked at:** commonly asked (no company-specific report found); self-referential counting puzzles are a classic.
 **What the interviewer is checking:** Spotting mutually exclusive statements and testing the only consistent count.
 **Say this in the interview:** "The statements contradict each other, so at most one is true. Zero true would make statement 5 true, a contradiction. So exactly one is true, which means four are false, and that is statement 4."
@@ -553,47 +700,47 @@ knave  knight  knave
 **Likely follow-ups:** 1) *With only three statements (1, 2, 3 false-counts)?* The brute-force result is: statement 2 is true (exactly one true, two false). 2) *Could the answer be none true?* No: that makes statement 5 true.
 **Common mistakes / traps:** Answering "statement 5" or "none".
 
-### Q29 ⭐⭐ 🟡 A laptop was stolen from the office by exactly one of five employees: Anil, Bina, Chetan, Divya or Esha. Their statements: Anil: "It was not Esha." Bina: "It was Divya." Chetan: "It was Bina." Divya: "It was not Chetan." Esha: "It was Divya." Exactly two of the five statements are true. Who stole the laptop?
-**Asked at:** commonly asked (no company-specific report found); "who is the culprit" statement puzzles are a standard analytics-interview type (prep-site claim, unverified).
-**What the interviewer is checking:** Whether you can test each suspect against a counting condition ("exactly two true") instead of guessing.
-**Say this in the interview:** "I assume each person is the thief in turn and count how many statements come out true. Only Anil gives exactly two. Answer: Anil."
-**Answer:** **Anil stole the laptop.**
+### Q36 ⭐⭐ 🟡 A migration project has seven tasks with durations (days) and prerequisites: A (3 days, none), B (2 days, needs A), C (4 days, needs A), D (3 days, needs B), E (2 days, needs C and D), F (1 day, needs E), G (5 days, needs B). Tasks with no dependency between them can run in parallel, and there are enough people for that. What is the minimum number of days to finish the whole project?
+**Asked at:** commonly asked (no company-specific report found); critical-path scheduling is a common project-analyst topic (prep-site claim, unverified).
+**What the interviewer is checking:** Finding the longest chain of dependent tasks (the critical path).
+**Say this in the interview:** "Earliest finish of each task is its duration plus the latest finish of its prerequisites. F ends at day 11, G at day 10, so the project takes 11 days."
+**Answer:** **11 days**
 **Step-by-step reasoning:**
-1. Assume the thief is X and count true statements for each X.
-2. Anil is the thief: Anil's "not Esha" is true; Bina "Divya" false; Chetan "Bina" false; Divya "not Chetan" true; Esha "Divya" false. Total 2. Fits.
-3. Bina is the thief: Anil true, Bina false, Chetan true, Divya true, Esha false. Total 3. No.
-4. Chetan is the thief: only Anil's statement is true. Total 1. No.
-5. Divya is the thief: Anil, Bina, Divya, Esha true; Chetan false. Total 4. No.
-6. Esha is the thief: only Divya's statement is true. Total 1. No.
-7. Only one suspect gives exactly two, so the answer is unique.
-**Fast method (30 seconds):** Note that Bina and Esha say the same thing ("Divya"), so they are both true or both false. Two true statements with a matching pair means either that pair is the two true ones (thief Divya, but then Anil and Divya are also true, giving 4) or the pair is false (thief is not Divya). Then the two true ones come from Anil, Chetan, Divya, and only "Anil is the thief" leaves exactly Anil and Divya true.
-**Check:** Verified by script over all 5 possible thieves; only Anil gives a count of 2.
+1. A: no prerequisite, finishes at day 3.
+2. B (needs A): 3 + 2 = 5. C (needs A): 3 + 4 = 7.
+3. D (needs B): 5 + 3 = 8. G (needs B): 5 + 5 = 10.
+4. E (needs C and D): starts when the later of 7 and 8 is done, so day 8; ends 8 + 2 = 10.
+5. F (needs E): 10 + 1 = 11.
+6. The project ends when all tasks end: max(F = 11, G = 10) = 11.
+7. Critical path: A, B, D, E, F = 3 + 2 + 3 + 2 + 1 = 11.
+**Fast method (30 seconds):** Write the earliest finish beside each task from left to right, using the maximum over prerequisites. The largest finish is the project length.
+**Check:** Verified by script (earliest-finish calculation); the chain A-B-D-E-F also adds to 11 by hand.
 **Explain simply:**
-- Statement puzzles with a count are solved by "assume, then count"; there are only as many cases as suspects.
-- A statement like "It was not Esha" is true for every suspect except Esha, so negative statements are true most of the time.
-**Likely follow-ups:** What if exactly three statements were true? Then only Bina fits (3 true), checked by script.
-**Common mistakes / traps:** Treating "exactly two true" as "at least two true" (Bina would then also fit with 3, and Divya with 4); or assuming the thief must be lying.
+- The critical path is the longest chain of tasks that each wait for the previous one; speeding anything off it does not shorten the project.
+- A task with two prerequisites waits for the slower one.
+**Likely follow-ups:** If D took 1 day instead of 3? D ends 6, E starts at 7 (after C), E ends 9, F 10; project 10 days, and there are now two critical paths of 10 days (C-E-F after A, and B-G after A). Computed by hand and re-checked by script.
+**Common mistakes / traps:** Adding all durations (20 days); forgetting G can run alongside D and still must finish; taking only one prerequisite of E.
 
-### Q30 ⭐⭐ 🟡 Two guards stand before two doors, one leading to the exit and one to a trap. One guard always tells the truth and the other always lies, but you do not know which is which. You may ask exactly one question (any wording) to one guard of your choice. What single question lets you identify the exit door for certain?
-**Asked at:** commonly asked (no company-specific report found); a classic that Analytics India Magazine lists among standard analytics-interview puzzles (media claim, not verified in detail).
-**What the interviewer is checking:** Whether you can build a question whose answer is wrong in the same way for both guards.
-**Say this in the interview:** "I ask either guard: 'If I asked the other guard which door leads to the exit, what would he say?' Then I take the opposite door, because that answer is always a lie."
-**Answer:** **Ask one guard: "If I asked the other guard which door is the exit, which door would he point to?" Then go through the other door.**
+### Q37 ⭐⭐ 🟡 A payroll run has seven tasks: P (pull attendance), V (validate attendance), L (apply leave adjustments), T (update tax slabs), C (compute pay), A (approve) and D (disburse). Order rules: P comes before V and before L; V, L and T all come before C; C comes before A; A comes before D. Tasks are done one at a time. In how many different orders can the seven tasks be completed?
+**Asked at:** commonly asked (no company-specific report found); counting valid orders is a topic in prep-site puzzle collections (unverified).
+**What the interviewer is checking:** Splitting a precedence problem into a fixed part and a free part, then counting.
+**Say this in the interview:** "C, A, D are always last, in that order. The first four are P, V, L, T with P before V and L. That gives 8 orders."
+**Answer:** **8 orders**
 **Step-by-step reasoning:**
-1. Suppose the exit is the left door.
-2. You ask the truth-teller. The liar would point to the trap (right door). The truth-teller reports this honestly: "right".
-3. You ask the liar. The truth-teller would point to the exit (left door). The liar lies about it: "right".
-4. Either way the answer is "right", the trap. So you choose the opposite, the left door.
-5. If the exit were the right door, both guards would say "left", and you again take the opposite.
-**Fast method (30 seconds):** One lie plus one truth always gives a lie. Whoever you ask, the reply is the wrong door, so flip it.
-**Check:** Hand-checked over the four cases (2 guard identities x 2 exit positions); all give the trap door as the reply.
+1. C needs V, L and T done; A and D follow C in a fixed order. So the last three positions are C, A, D.
+2. The first four slots hold P, V, L, T, with P before V and before L. T has no rule among them.
+3. Order P, V, L only: P first, then V and L in either order, so 2 ways (PVL or PLV).
+4. Insert T into any of the 4 gaps (before, between, after): 2 x 4 = 8.
+5. Total orders: 8.
+**Fast method (30 seconds):** Of the 3! = 6 orders of P, V, L, P is first in exactly 1 of 3 (the fraction 1/3), giving 2. Inserting one free task into 3 items multiplies by 4. Result 2 x 4 = 8.
+**Check:** Verified by script over all 5,040 orderings; 8 satisfy every rule.
 **Explain simply:**
-- A question about what the other guard would say combines two statements: one truthful and one false. Truth then lie, or lie then truth, always ends as a lie.
-- "Any wording" lets you ask about another person, which cancels the uncertainty about who is who.
-**Likely follow-ups:** Can you ask "Are you the liar?" No: both guards answer "no", so it tells you nothing. Can you ask "Which door would you say is the exit?" No: both say the exit, since the liar lies about what he would say.
-**Common mistakes / traps:** Asking a direct question ("Which door is the exit?"), whose answer depends on which guard you picked; or forgetting to flip the answer at the end.
+- A "linear extension" is just a full order that respects every "must come before" rule. We count those.
+- Free tasks (T) can slide anywhere before their successor, multiplying the count.
+**Likely follow-ups:** If T had to come after P as well? T after P: P first, then V, L, T in any order = 6 orders. Hand-checked.
+**Common mistakes / traps:** Counting 7! / something loosely; forgetting T is free (answering 2); treating V before L as a rule.
 
-### Q31 ⭐⭐ 🟡 A 4-digit employee code has four different digits. The digits add up to 20. The first digit is twice the last digit. The second digit is the average of the first and third digits. What is the code?
+### Q38 ⭐⭐ 🟡 A 4-digit employee code has four different digits. The digits add up to 20. The first digit is twice the last digit. The second digit is the average of the first and third digits. What is the code?
 **Asked at:** commonly asked (no company-specific report found); digit and code puzzles are listed in prep-site topic lists (unverified).
 **What the interviewer is checking:** Turning word clues into small equations and searching a short list.
 **Say this in the interview:** "Call the digits a, b, c, d. a = 2d and b = (a + c)/2. With sum 20 only d = 2 works, giving 4682."
@@ -612,7 +759,98 @@ knave  knight  knave
 **Likely follow-ups:** What if the sum were 17? Then 3b = 17 - d must be a multiple of 3, so d = 2, b = 5, a = 4, c = 6: code 4562. Checked by script (the only code).
 **Common mistakes / traps:** Allowing a first digit of 0 (then a = 2d forces d = 0 too, breaking "different digits"); forgetting that all four digits must differ.
 
-### Q32 ⭐⭐ 🟡 The numbers 1 to 9 are each used exactly once to fill a 3 x 3 grid. The three row sums, from top to bottom, are 21, 10 and 14. The three column sums, from left to right, are 20, 13 and 12. The number in row 2, column 1 is 5, the number in row 1, column 2 is 7 and the number in row 3, column 3 is 3. What number is in the centre cell (row 2, column 2)?
+### Q39 ⭐⭐ 🟡 Six players play a chess round robin (each pair plays once; a win scores 1 point, a draw 0.5 and a loss 0). Five players finish with 4, 3.5, 3, 2.5 and 1.5 points. How many points did the sixth player score?
+**Asked at:** commonly asked (no company-specific report found); score-total shortcut questions are common in games-and-tournaments sets (prep-site claim, unverified).
+**What the interviewer is checking:** Seeing that every game hands out exactly 1 point in total.
+**Say this in the interview:** "Six players play 15 games, each worth 1 point, so the total is 15. The five known scores add to 14.5, so the sixth scored 0.5."
+**Answer:** **0.5 points**
+**Step-by-step reasoning:**
+1. Number of games = 6 x 5 / 2 = 15.
+2. Each game gives out exactly 1 point (1 + 0, or 0.5 + 0.5). Total points = 15.
+3. Known scores: 4 + 3.5 + 3 + 2.5 + 1.5 = 14.5.
+4. Sixth player = 15 - 14.5 = 0.5.
+**Fast method (30 seconds):** Total = number of games. Subtract the known scores.
+**Check:** Computed by script (15 - 14.5 = 0.5); a full search over all 3^15 sets of results found a table with scores 4, 3.5, 3, 2.5, 1.5 and 0.5, so the answer is achievable.
+**Explain simply:**
+- A round robin with n players has n(n - 1)/2 games.
+- In chess, every game hands out exactly 1 point in total, so the total of all scores equals the number of games.
+**Likely follow-ups:** What if football scoring (3-1-0) were used? The total then depends on how many draws there were, so the shortcut does not work.
+**Common mistakes / traps:** Using 6 x 5 = 30 games (double counting); thinking you need the individual results.
+
+### Q40 ⭐⭐ 🟡 How do you check that a round-robin points table is internally consistent (total points, total wins and losses, number of draws) before trying to find the individual results?
+**Asked at:** commonly asked (no company-specific report found); round-robin and points-table items are listed under "games and tournaments" in prep-site reasoning topics (unverified).
+**What the interviewer is checking:** Whether you test the data for sense with totals before hunting for results.
+**Say this in the interview:** "A round robin of n teams has n(n-1)/2 matches. A decisive match hands out 3 points, a draw hands out 2, so total points = 3 x (matches) - d, where d is the number of draws. I check that the totals fit before I solve anything."
+**Answer:** **Count the matches, then compare the points total with 3 x matches. The gap is exactly the number of draws, and it must be a whole number between 0 and the number of matches.**
+**Step-by-step reasoning:**
+1. Matches = n(n-1)/2 (each pair plays once).
+2. Add all the points in the table. Call this S.
+3. If every match were decisive, S would be 3 x matches. Each draw loses one point (2 given out instead of 3). So draws d = 3 x matches - S.
+4. Sanity: d must be a whole number and 0 <= d <= matches. Decisive matches = matches - d, and total wins = total losses = decisive matches.
+5. Each team's wins, draws and losses must add up to the games it played, and each team's points = 3W + D.
+**Worked example (numbers verified by script):** 4 teams, points 6, 4, 1, 5. Matches = 6. S = 16. d = 18 - 16 = 2 draws, so 4 decisive matches: 4 wins and 4 losses in total. Another table: 5 teams, 10 matches, points total 20. Then draws = 30 - 20 = 10, so every match was drawn and every team has exactly 4 points; any other table with total 20 is inconsistent. In a chess table (1 point per match shared as 1 or 0.5 + 0.5), total points must equal the number of matches exactly: 5 known scores 4, 3.5, 3, 2.5, 1.5 sum to 14.5, so the sixth player has 15 - 14.5 = 0.5.
+**Explain simply:**
+- Round robin: every team plays every other team once.
+- The total is a check, not an answer: it only says the table could be real.
+- With 3-1-0 scoring, a draw "costs" one point of the pool.
+**Likely follow-ups:** 1) *Could a 4-team table total 19 points?* No: 3 x 6 = 18 is the maximum. 2) *Table total 17?* Then d = 1, which is fine.
+**Common mistakes / traps:** Using n(n-1) instead of n(n-1)/2; forgetting that a draw gives 2 points in total; assuming draws count as decisive matches.
+
+### Q41 ⭐⭐ 🟡 A selection puzzle says "If Chitra is chosen, Dev must be chosen." What does this rule tell you when Chitra is not chosen, what does it tell you when Dev is not chosen, and how do you use it to list all valid teams?
+**Asked at:** commonly asked (no company-specific report found); conditional selection rules are a standard constraint-puzzle form (prep-site material, unverified).
+**What the interviewer is checking:** Correct use of an "if-then" rule: the forward direction and the contrapositive, and not the converse.
+**Say this in the interview:** "If Chitra is out, the rule says nothing about Dev. If Dev is out, then Chitra must be out too, because Chitra would force Dev in. So Chitra never appears without Dev."
+**Answer:** **Chitra not chosen: the rule tells you nothing (Dev may be in or out). Dev not chosen: Chitra cannot be chosen (the contrapositive). Valid teams are only those with Chitra absent, or with Chitra AND Dev both present.**
+**Step-by-step reasoning:**
+1. Write the rule as C -> D (C = Chitra chosen, D = Dev chosen).
+2. Contrapositive: not D -> not C. This is always logically equivalent to the original rule.
+3. Converse (D -> C) and inverse (not C -> not D) are NOT implied. Dev can be chosen alone.
+4. To list teams, split into two cases: Chitra in (then Dev is in too, fill the rest) and Chitra out (ignore the rule, apply the other rules).
+5. Apply the other rules inside each case.
+**Worked example (verified by script):** Panel of 3 from the six, with Q9's rules. Chitra in: Dev in; the third must be Esha (Farah is blocked by Dev): {Chitra, Dev, Esha}, 1 panel. Chitra out: 4 panels from the other five people ({Asha, Dev, Esha}, {Asha, Esha, Farah}, {Bimal, Dev, Esha}, {Bimal, Esha, Farah}). Total 5.
+**Explain simply:**
+- "If A then B" only promises something when A happens.
+- The contrapositive ("if not B then not A") is the same rule seen from the other side.
+- Converse and inverse are different statements and may be false.
+**Likely follow-ups:** 1) *Name the fallacy of reading C -> D as D -> C.* Affirming the consequent. 2) *Reading it as not C -> not D?* Denying the antecedent.
+**Common mistakes / traps:** Thinking that "Chitra is out" forces Dev out, or that "Dev is in" forces Chitra in.
+
+### Q42 ⭐⭐ 🟡 A set of questions shares one puzzle, and one question begins "If Esha is on the panel, which of the following must be true?" Does that extra condition carry over to the other questions in the set, and how should you work such a question?
+**Asked at:** commonly asked (no company-specific report found); "if ... then which must be true" sub-questions are a common set format (prep-site material, unverified).
+**What the interviewer is checking:** Whether you keep the base rules fixed and treat each "if" as a temporary, local assumption.
+**Say this in the interview:** "No, the extra 'if' applies only to that question. The original rules stay for every question. I add the new condition, redo the possible cases, and then see what holds in all of them."
+**Answer:** **No. The new condition applies only to that one question; the base rules apply to all questions in the set.**
+**Step-by-step reasoning:**
+1. Copy the base rules to a fresh scratch area for this question.
+2. Add the new condition ("Esha is on the panel") as an extra fact.
+3. List the cases that satisfy the base rules and the new fact (the list is usually shorter).
+4. Pick the option that is true in all of these cases (must), or in at least one (could).
+5. For the next question, throw the extra fact away and go back to the base rules.
+**Worked example (verified by script):** Base rules are those in Q9. With the added fact "Farah is on the panel", the valid panels shrink to {Asha, Esha, Farah} and {Bimal, Esha, Farah}, so "Esha must be on the panel" is true for that question. Without the extra fact, a different question may allow {Chitra, Dev, Esha}, where Farah is absent. Esha is in all five base panels, so here the "if Esha" condition removes nothing; this is allowed, and it just means the condition was not restrictive.
+**Explain simply:**
+- A "what if" question explores a smaller world; it does not rewrite the puzzle.
+- Reusing an earlier "if" by mistake is the most common way to lose marks in a set.
+**Likely follow-ups:** 1) *If Dev is on the panel, can Farah be?* No (rule 4). 2) *What if the extra condition contradicts the base rules?* Then the question has no valid case; recheck for an error.
+**Common mistakes / traps:** Carrying a previous question's condition into the next; ignoring a base rule in the "if" world.
+
+### Q43 ⭐⭐ 🟡 What is the difference between the minimum time to finish a project with prerequisite tasks (critical path) and the number of valid orders in which the tasks can be done one at a time, and how do you compute each?
+**Asked at:** commonly asked (no company-specific report found); scheduling and precedence items appear in puzzle collections (prep-site material, unverified).
+**What the interviewer is checking:** Whether you separate "how long" (parallel work) from "in what sequence" (one at a time).
+**Say this in the interview:** "Minimum time assumes people work in parallel, so it is the longest chain of dependent tasks, the critical path. The number of orders assumes one task at a time and counts every sequence that respects the prerequisites."
+**Answer:** **Critical path = the longest total duration along a chain of dependent tasks (this is the minimum project time with enough workers). Number of orders = the count of one-at-a-time sequences that put every prerequisite before its task. They answer different questions.**
+**Step-by-step reasoning:**
+1. Critical path: for each task, finish time = its duration + the latest finish time among its prerequisites. The largest finish time is the project length.
+2. Orders: count the sequences (topological orders) where each task comes after its prerequisites. For small cases, build the order by choosing at each step any task whose prerequisites are done.
+3. Duration does not matter for the order count; the arrows do not matter for ordinary "choose any" counting except through the rules.
+**Worked example (verified by script):** Migration project (Q36): finish times A 3, B 5, C 7, D 8, E 10, F 11, G 10. The longest chain A-B-D-E-F is 3+2+3+2+1 = 11 days. For the payroll tasks of Q37 (P, V, L, T, C, A, D), brute force over all 5040 permutations gives 8 valid orders.
+**Explain simply:**
+- Parallel work: several people work at once, so you only wait for the longest chain.
+- One at a time: a valid order is any list in which no task appears before its prerequisites.
+- A task that is on the critical path is one where delay delays the whole project.
+**Likely follow-ups:** 1) *Does adding a short side task change the project time?* Not if it fits inside slack and is not on the critical path. 2) *Can two projects have the same orders but different times?* Yes, change the durations only.
+**Common mistakes / traps:** Adding all durations (20 days in Q36 instead of 11); counting orders as if all tasks were free (7! = 5040).
+
+### Q44 ⭐⭐ 🟡 The numbers 1 to 9 are each used exactly once to fill a 3 x 3 grid. The three row sums, from top to bottom, are 21, 10 and 14. The three column sums, from left to right, are 20, 13 and 12. The number in row 2, column 1 is 5, the number in row 1, column 2 is 7 and the number in row 3, column 3 is 3. What number is in the centre cell (row 2, column 2)?
 **Asked at:** commonly asked (no company-specific report found); number-grid puzzles are a standard analytics-puzzle type (unverified).
 **What the interviewer is checking:** Using row and column sums together, filling the grid cell by cell.
 **Say this in the interview:** "Given cells first, then use the row sums to find the two unknowns in each row. The centre comes out as 4."
@@ -637,7 +875,7 @@ Digits used: 6,7,8,5,4,1,9,2,3, each once.
 **Likely follow-ups:** Is the given 7 needed? No: the grid is still the only solution without it (by script); it just makes step 2 quicker by removing the pair (7, 8).
 **Common mistakes / traps:** Forgetting that digits cannot repeat (accepting 5 in R1C3), or using a pair like (7, 8) that includes a digit already placed.
 
-### Q33 ⭐⭐ 🟡 A 4 x 4 grid must be filled with the digits 1 to 4 so that every row, every column and each of the four 2 x 2 corner boxes (rows 1-2 x columns 1-2, rows 1-2 x columns 3-4, rows 3-4 x columns 1-2, rows 3-4 x columns 3-4) contains each digit exactly once. A dot means empty.
+### Q45 ⭐⭐ 🟡 A 4 x 4 grid must be filled with the digits 1 to 4 so that every row, every column and each of the four 2 x 2 corner boxes (rows 1-2 x columns 1-2, rows 1-2 x columns 3-4, rows 3-4 x columns 1-2, rows 3-4 x columns 3-4) contains each digit exactly once. A dot means empty.
 
 | | C1 | C2 | C3 | C4 |
 |---|---|---|---|---|
@@ -671,70 +909,7 @@ What is the sum of the four digits on the main diagonal (R1C1, R2C2, R3C3, R4C4)
 **Likely follow-ups:** What is the sum of the other diagonal (R1C4, R2C3, R3C2, R4C1)? 2 + 3 + 4 + 2 = 11, read from the grid above.
 **Common mistakes / traps:** Placing a digit that fits the row but repeats in the column; forgetting the 2 x 2 box rule.
 
-### Q34 ⭐⭐ 🟡 A payroll run has seven tasks: P (pull attendance), V (validate attendance), L (apply leave adjustments), T (update tax slabs), C (compute pay), A (approve) and D (disburse). Order rules: P comes before V and before L; V, L and T all come before C; C comes before A; A comes before D. Tasks are done one at a time. In how many different orders can the seven tasks be completed?
-**Asked at:** commonly asked (no company-specific report found); counting valid orders is a topic in prep-site puzzle collections (unverified).
-**What the interviewer is checking:** Splitting a precedence problem into a fixed part and a free part, then counting.
-**Say this in the interview:** "C, A, D are always last, in that order. The first four are P, V, L, T with P before V and L. That gives 8 orders."
-**Answer:** **8 orders**
-**Step-by-step reasoning:**
-1. C needs V, L and T done; A and D follow C in a fixed order. So the last three positions are C, A, D.
-2. The first four slots hold P, V, L, T, with P before V and before L. T has no rule among them.
-3. Order P, V, L only: P first, then V and L in either order, so 2 ways (PVL or PLV).
-4. Insert T into any of the 4 gaps (before, between, after): 2 x 4 = 8.
-5. Total orders: 8.
-**Fast method (30 seconds):** Of the 3! = 6 orders of P, V, L, P is first in exactly 1 of 3 (the fraction 1/3), giving 2. Inserting one free task into 3 items multiplies by 4. Result 2 x 4 = 8.
-**Check:** Verified by script over all 5,040 orderings; 8 satisfy every rule.
-**Explain simply:**
-- A "linear extension" is just a full order that respects every "must come before" rule. We count those.
-- Free tasks (T) can slide anywhere before their successor, multiplying the count.
-**Likely follow-ups:** If T had to come after P as well? T after P: P first, then V, L, T in any order = 6 orders. Hand-checked.
-**Common mistakes / traps:** Counting 7! / something loosely; forgetting T is free (answering 2); treating V before L as a rule.
-
-### Q35 ⭐⭐ 🟡 Seven interviews need meeting rooms: I1 09:00-10:30, I2 09:30-11:00, I3 10:00-11:30, I4 10:30-12:00, I5 11:00-12:30, I6 11:30-13:00, I7 12:00-13:00. A room becomes free the moment an interview in it ends, so an interview may start in a room at the exact time another ends. What is the minimum number of rooms needed?
-**Asked at:** commonly asked (no company-specific report found); meeting-room scheduling is a classic (the "meeting rooms II" family) in analytics and coding interviews (prep-site claim, unverified).
-**What the interviewer is checking:** Recognising that rooms needed equals the largest number of overlapping interviews at one moment.
-**Say this in the interview:** "I find the busiest moment. At 11:00 to 11:30 interviews I3, I4 and I5 overlap, and no moment has four. So 3 rooms."
-**Answer:** **3 rooms**
-**Step-by-step reasoning:**
-1. Count interviews running at each interesting time (a start counts after an end at the same minute).
-2. 09:30: I1, I2 (2). 10:00: I1, I2, I3 (3). 10:30 (I1 ends, I4 starts): I2, I3, I4 (3). 11:00 (I2 ends, I5 starts): I3, I4, I5 (3). 11:30 (I3 ends, I6 starts): I4, I5, I6 (3). 12:00 (I4 ends, I7 starts): I5, I6, I7 (3).
-3. The maximum is 3, so 3 rooms are needed at least.
-4. 3 are enough: Room A: I1, I4, I7 (ends 10:30, 12:00); Room B: I2, I5 (ends 11:00); Room C: I3, I6 (ends 11:30).
-```
-Room A: I1 09:00-10:30 | I4 10:30-12:00 | I7 12:00-13:00
-Room B: I2 09:30-11:00 | I5 11:00-12:30
-Room C: I3 10:00-11:30 | I6 11:30-13:00
-```
-**Fast method (30 seconds):** Sweep line: list all starts (+1) and ends (-1) in time order, ends first on ties, and track the running total; its maximum is the answer.
-**Check:** Verified by script (sweep line gives maximum 3); the schedule above has no clash in any room.
-**Explain simply:**
-- Two interviews can share a room only if one ends before or when the other starts.
-- At the busiest moment every interview running then needs its own room, so that count is a floor; here it can also be met.
-**Likely follow-ups:** If a room were not free until after the end minute (an interview could not start the moment another ends)? Then 4 rooms are needed (at 10:30, I1, I2, I3 and I4 would all count); verified by script.
-**Common mistakes / traps:** Counting a back-to-back end and start as an overlap (answering 4); counting all 7 interviews.
-
-### Q36 ⭐⭐ 🟡 A migration project has seven tasks with durations (days) and prerequisites: A (3 days, none), B (2 days, needs A), C (4 days, needs A), D (3 days, needs B), E (2 days, needs C and D), F (1 day, needs E), G (5 days, needs B). Tasks with no dependency between them can run in parallel, and there are enough people for that. What is the minimum number of days to finish the whole project?
-**Asked at:** commonly asked (no company-specific report found); critical-path scheduling is a common project-analyst topic (prep-site claim, unverified).
-**What the interviewer is checking:** Finding the longest chain of dependent tasks (the critical path).
-**Say this in the interview:** "Earliest finish of each task is its duration plus the latest finish of its prerequisites. F ends at day 11, G at day 10, so the project takes 11 days."
-**Answer:** **11 days**
-**Step-by-step reasoning:**
-1. A: no prerequisite, finishes at day 3.
-2. B (needs A): 3 + 2 = 5. C (needs A): 3 + 4 = 7.
-3. D (needs B): 5 + 3 = 8. G (needs B): 5 + 5 = 10.
-4. E (needs C and D): starts when the later of 7 and 8 is done, so day 8; ends 8 + 2 = 10.
-5. F (needs E): 10 + 1 = 11.
-6. The project ends when all tasks end: max(F = 11, G = 10) = 11.
-7. Critical path: A, B, D, E, F = 3 + 2 + 3 + 2 + 1 = 11.
-**Fast method (30 seconds):** Write the earliest finish beside each task from left to right, using the maximum over prerequisites. The largest finish is the project length.
-**Check:** Verified by script (earliest-finish calculation); the chain A-B-D-E-F also adds to 11 by hand.
-**Explain simply:**
-- The critical path is the longest chain of tasks that each wait for the previous one; speeding anything off it does not shorten the project.
-- A task with two prerequisites waits for the slower one.
-**Likely follow-ups:** If D took 1 day instead of 3? D ends 6, E starts at 7 (after C), E ends 9, F 10; project 10 days, and there are now two critical paths of 10 days (C-E-F after A, and B-G after A). Computed by hand and re-checked by script.
-**Common mistakes / traps:** Adding all durations (20 days); forgetting G can run alongside D and still must finish; taking only one prerequisite of E.
-
-### Q37 ⭐⭐ 🟡 Four auditors must each take exactly one of four audits. The table gives the hours each auditor needs for each audit.
+### Q46 ⭐⭐ 🟡 Four auditors must each take exactly one of four audits. The table gives the hours each auditor needs for each audit.
 
 | Auditor | Audit 1 | Audit 2 | Audit 3 | Audit 4 |
 |---|---|---|---|---|
@@ -762,67 +937,7 @@ What is the minimum possible total number of hours?
 **Likely follow-ups:** What is the maximum total? 33 hours (computed by script over all 24 assignments).
 **Common mistakes / traps:** Adding row minimums 2 + 3 + 1 + 4 = 10 (invalid, Audit 3 used twice); picking cheapest per column.
 
-### Q38 ⭐⭐ 🟡 Four teams A, B, C and D play a single round robin (each pair plays once). A win earns 3 points, a draw 1 point and a loss 0. Final points: A 6, B 4, C 1, D 5. Which matches were drawn, and who won the match between A and D?
-**Asked at:** commonly asked (no company-specific report found); points-table reconstruction is a standard games-and-tournaments item (prep-site claim, unverified).
-**What the interviewer is checking:** Using total points and win counts to rebuild match results.
-**Say this in the interview:** "Total points are 16 across 6 matches, so 4 matches had a winner and 2 were draws. The draws are B v D and C v D, and D beat A."
-**Answer:** **Drawn matches: B v D and C v D. D won the match against A.**
-**Step-by-step reasoning:**
-1. There are 4 x 3 / 2 = 6 matches. Total points = 6 + 4 + 1 + 5 = 16. A win match gives 3 points, a draw gives 2. With w wins and d draws, w + d = 6 and 3w + 2d = 16, so w = 4, d = 2.
-2. A has 6 points: with 3 matches, options are two wins and a loss (6) or one win and three draws (impossible with only 3 matches). So A: 2 wins, 1 loss, 0 draws.
-3. C has 1 point: exactly one draw and two losses.
-4. B has 4 = one win and one draw and a loss. D has 5 = one win and two draws.
-5. The 2 draws touch 4 team slots: C has one draw, B has one, D has two. So the draws are B v D and C v D.
-6. Then the wins: A beat B and C (A's wins), A lost to D (D's win). B beat C. Check D: win vs A, draws with B and C = 5. B: beat C, draw D, lost A = 4. C: lost to A, lost to B, drew D = 1.
-```
-A beat B, A beat C, D beat A, B beat C, B draw D, C draw D
-```
-**Fast method (30 seconds):** Use the points total (16) to count draws, then each team's points decompose into wins and draws in few ways (a team on 1 point has exactly 1 draw).
-**Check:** Verified by script over all 3^6 = 729 result combinations; exactly one gives A 6, B 4, C 1, D 5.
-**Explain simply:**
-- A decisive match gives out 3 points, a draw gives out 2, so the total points reveal the number of draws.
-- A team's points often split into wins and draws in only one way.
-**Likely follow-ups:** How many points are handed out in total? Each decisive match gives 3 and each draw gives 2, so 4 x 3 + 2 x 2 = 16, matching 6 + 4 + 1 + 5.
-**Common mistakes / traps:** Assuming A beat D because A has the most points; forgetting each team plays exactly 3 matches.
-
-### Q39 ⭐⭐ 🟡 A knockout tournament has 22 players. In round 1 some players get a bye (advance without playing) so that exactly 16 players remain for round 2, and no byes are given after round 1. How many players get a bye in round 1, how many matches are played in round 1, and how many matches are played in the whole tournament?
-**Asked at:** commonly asked (no company-specific report found); knockout and bye counting is a standard games-and-tournaments item (prep-site claim, unverified).
-**What the interviewer is checking:** Bye arithmetic and the "one loser per match" rule.
-**Say this in the interview:** "To reach 16 we must remove 6 players, one per match, so 6 matches in round 1 with 12 players, and 10 byes. Total matches are 22 - 1 = 21."
-**Answer:** **10 byes, 6 matches in round 1, 21 matches in total.**
-**Step-by-step reasoning:**
-1. Round 1 must cut 22 down to 16, a loss of 6 players. Each match eliminates exactly one player, so 6 matches.
-2. 6 matches use 12 players. The other 22 - 12 = 10 players get a bye.
-3. Check survivors: 6 winners + 10 byes = 16.
-4. After that, 16 to 8 to 4 to 2 to 1: 8 + 4 + 2 + 1 = 15 matches.
-5. Total = 6 + 15 = 21 = 22 - 1.
-**Fast method (30 seconds):** Total matches = players - 1, because each match removes one player and only the champion is left. Byes = 2 x 16 - 22 = 10 (the 16 slots in round 2 each need one winner or one bye).
-**Check:** Verified by script (round-by-round simulation: 6 + 8 + 4 + 2 + 1 = 21).
-**Explain simply:**
-- A bye means a free pass into the next round; it is not a match, so it removes nobody.
-- With 21 eliminations needed to leave one champion, there are 21 matches, however the byes are given.
-**Likely follow-ups:** 37 players to reach 32: 5 matches, 27 byes, 36 matches in total; by hand.
-**Common mistakes / traps:** Counting a bye as a match; saying 11 matches in round 1 (22 / 2) and ignoring byes.
-
-### Q40 ⭐⭐ 🟡 Six players play a chess round robin (each pair plays once; a win scores 1 point, a draw 0.5 and a loss 0). Five players finish with 4, 3.5, 3, 2.5 and 1.5 points. How many points did the sixth player score?
-**Asked at:** commonly asked (no company-specific report found); score-total shortcut questions are common in games-and-tournaments sets (prep-site claim, unverified).
-**What the interviewer is checking:** Seeing that every game hands out exactly 1 point in total.
-**Say this in the interview:** "Six players play 15 games, each worth 1 point, so the total is 15. The five known scores add to 14.5, so the sixth scored 0.5."
-**Answer:** **0.5 points**
-**Step-by-step reasoning:**
-1. Number of games = 6 x 5 / 2 = 15.
-2. Each game gives out exactly 1 point (1 + 0, or 0.5 + 0.5). Total points = 15.
-3. Known scores: 4 + 3.5 + 3 + 2.5 + 1.5 = 14.5.
-4. Sixth player = 15 - 14.5 = 0.5.
-**Fast method (30 seconds):** Total = number of games. Subtract the known scores.
-**Check:** Computed by script (15 - 14.5 = 0.5); a full search over all 3^15 sets of results found a table with scores 4, 3.5, 3, 2.5, 1.5 and 0.5, so the answer is achievable.
-**Explain simply:**
-- A round robin with n players has n(n - 1)/2 games.
-- In chess, every game hands out exactly 1 point in total, so the total of all scores equals the number of games.
-**Likely follow-ups:** What if football scoring (3-1-0) were used? The total then depends on how many draws there were, so the shortcut does not work.
-**Common mistakes / traps:** Using 6 x 5 = 30 games (double counting); thinking you need the individual results.
-
-### Q41 ⭐⭐ 🟡 A 3-digit locker number has three different digits and is divisible by 9. Its middle digit equals the sum of its first and last digits. It is greater than 500, its first digit is odd and its last digit is greater than 3. What is the number?
+### Q47 ⭐⭐ 🟡 A 3-digit locker number has three different digits and is divisible by 9. Its middle digit equals the sum of its first and last digits. It is greater than 500, its first digit is odd and its last digit is greater than 3. What is the number?
 **Asked at:** commonly asked (no company-specific report found); digit puzzles are listed in prep-site topic lists (unverified).
 **What the interviewer is checking:** Combining the divisibility-by-9 rule with digit conditions to shrink the search.
 **Say this in the interview:** "If the middle digit is the sum of the outer two, the digit sum is twice the middle digit, so for divisibility by 9 the middle digit must be 9. Then 5 + 9 + ... gives 594."
@@ -840,121 +955,6 @@ A beat B, A beat C, D beat A, B beat C, B draw D, C draw D
 - When a clue links digits, use it before trying numbers.
 **Likely follow-ups:** If the number had to be above 700? Then no number qualifies: first digit 7 gives last digit 2, first digit 9 gives last digit 0, both fail "last digit above 3" (hand-checked).
 **Common mistakes / traps:** Ignoring "greater than 500" and offering 693 or 396; forgetting the last digit must exceed 3.
-
-### Q42 ⭐⭐ 🟡 Meena, Naveen, Omkar and Pooja are four newly hired employees placed in four different departments (HR, Finance, IT, Sales); each travels to the office by a different mode (bus, metro, bike, car). Clues: (1) Pooja is the Finance employee. (2) The Finance employee is not the metro commuter. (3) Meena is not the HR employee. (4) The IT employee is the bus commuter. (5) Omkar is not the HR employee. (6) The HR employee is the car commuter. (7) Omkar is not the bus commuter. Who is placed in IT, and how does that person travel?
-**Asked at:** commonly asked (no company-specific report found); matching grids are listed for TCS, Infosys, Wipro and Accenture in prep-site topic lists (unverified).
-**What the interviewer is checking:** Filling a who-owns-what grid with positive clues first, then eliminating.
-**Say this in the interview:** "Pooja is Finance. HR is not Meena or Omkar, so HR is Naveen. Omkar is not IT (IT travels by bus and Omkar does not), so Omkar is Sales and Meena is IT, travelling by bus."
-**Answer:** **Meena is in IT and travels by bus.**
-**Step-by-step reasoning:**
-1. Clue 1: Pooja = Finance.
-2. HR candidates: not Pooja (Finance), not Meena (3), not Omkar (5). So Naveen = HR, and clue 6 gives Naveen = car.
-3. Left: Meena and Omkar for IT and Sales. IT travels by bus (4) and Omkar is not a bus commuter (7), so Omkar is not IT. Omkar = Sales, Meena = IT, Meena = bus.
-4. Modes left: metro and bike for Pooja (Finance) and Omkar (Sales). Finance is not metro (2), so Pooja = bike, Omkar = metro.
-```
-Meena  IT      bus
-Naveen HR      car
-Omkar  Sales   metro
-Pooja  Finance bike
-```
-**Fast method (30 seconds):** Start with the elimination "HR is none of Pooja, Meena, Omkar"; a person is forced. Then link department to mode through the clues (IT = bus, HR = car).
-**Check:** Re-read all 7 clues against the table: all hold. Verified by script over all 576 department-and-mode combinations; this is the only solution.
-**Explain simply:**
-- Clues like "the IT employee is the bus commuter" glue two columns of the grid together, so solving one fills the other.
-- When three of four people are ruled out of a slot, the fourth must fill it.
-**Likely follow-ups:** If clue 7 were removed, would the answer stay unique? No: a second solution appears with Omkar in IT (bus) and Meena in Sales (metro); verified by script, 2 solutions.
-**Common mistakes / traps:** Forgetting clue 6 gives Naveen's mode; assigning Pooja metro because it remains, though clue 2 forbids it.
-
-### Q43 ⭐⭐ 🟡 How do you check that a round-robin points table is internally consistent (total points, total wins and losses, number of draws) before trying to find the individual results?
-**Asked at:** commonly asked (no company-specific report found); round-robin and points-table items are listed under "games and tournaments" in prep-site reasoning topics (unverified).
-**What the interviewer is checking:** Whether you test the data for sense with totals before hunting for results.
-**Say this in the interview:** "A round robin of n teams has n(n-1)/2 matches. A decisive match hands out 3 points, a draw hands out 2, so total points = 3 x (matches) - d, where d is the number of draws. I check that the totals fit before I solve anything."
-**Answer:** **Count the matches, then compare the points total with 3 x matches. The gap is exactly the number of draws, and it must be a whole number between 0 and the number of matches.**
-**Step-by-step reasoning:**
-1. Matches = n(n-1)/2 (each pair plays once).
-2. Add all the points in the table. Call this S.
-3. If every match were decisive, S would be 3 x matches. Each draw loses one point (2 given out instead of 3). So draws d = 3 x matches - S.
-4. Sanity: d must be a whole number and 0 <= d <= matches. Decisive matches = matches - d, and total wins = total losses = decisive matches.
-5. Each team's wins, draws and losses must add up to the games it played, and each team's points = 3W + D.
-**Worked example (numbers verified by script):** 4 teams, points 6, 4, 1, 5. Matches = 6. S = 16. d = 18 - 16 = 2 draws, so 4 decisive matches: 4 wins and 4 losses in total. Another table: 5 teams, 10 matches, points total 20. Then draws = 30 - 20 = 10, so every match was drawn and every team has exactly 4 points; any other table with total 20 is inconsistent. In a chess table (1 point per match shared as 1 or 0.5 + 0.5), total points must equal the number of matches exactly: 5 known scores 4, 3.5, 3, 2.5, 1.5 sum to 14.5, so the sixth player has 15 - 14.5 = 0.5.
-**Explain simply:**
-- Round robin: every team plays every other team once.
-- The total is a check, not an answer: it only says the table could be real.
-- With 3-1-0 scoring, a draw "costs" one point of the pool.
-**Likely follow-ups:** 1) *Could a 4-team table total 19 points?* No: 3 x 6 = 18 is the maximum. 2) *Table total 17?* Then d = 1, which is fine.
-**Common mistakes / traps:** Using n(n-1) instead of n(n-1)/2; forgetting that a draw gives 2 points in total; assuming draws count as decisive matches.
-
-### Q44 ⭐⭐ 🟡 What is the difference between "must be true", "could be true" and "cannot be true" questions in a constraint puzzle, and how do you answer each one efficiently?
-**Asked at:** commonly asked (no company-specific report found); this question style is the standard format of constraint-puzzle sets (prep-site material, unverified).
-**What the interviewer is checking:** Whether you treat the answer as a property of ALL valid solutions, not of the one you happened to find.
-**Say this in the interview:** "Must be true means true in every valid arrangement. Could be true means true in at least one. Cannot be true means false in every one. So I first list all valid arrangements, then check each option against the whole list."
-**Answer:** **Must = true in all valid solutions; could = true in at least one; cannot = true in none. Build the full list of valid solutions once, then test each option against it.**
-**Step-by-step reasoning:**
-1. List every arrangement that obeys all the rules (or the compact set of cases).
-2. "Must be true": look for the option that appears in every case. One counterexample kills an option.
-3. "Could be true": find one valid case where the option holds. One example is enough to prove it.
-4. "Cannot be true": show that adding the option breaks a rule in every case.
-5. Note: "must" implies "could" (if the list is non-empty), and "cannot" is the opposite of "could".
-**Worked example (verified by script):** Panel of 3 from Asha, Bimal, Chitra, Dev, Esha, Farah with the rules from {{Q12}}. Valid panels: {Asha, Dev, Esha}, {Asha, Esha, Farah}, {Bimal, Dev, Esha}, {Bimal, Esha, Farah}, {Chitra, Dev, Esha}. Esha is in all five, so "Esha must be on the panel". Chitra is in one, so "Chitra could be on it". Asha with Bimal appears in none, so "Asha and Bimal both on the panel cannot be true".
-**Explain simply:**
-- Think of the valid arrangements as a list of "possible worlds"; the question word tells you how many worlds must agree.
-- Disproving "must" needs just one counterexample; proving "could" needs just one example.
-**Likely follow-ups:** 1) *Which people cannot be on a panel with Chitra?* Asha, Bimal and Farah (Chitra needs Dev, Dev and Farah cannot be together, and Chitra, Dev plus Asha or Bimal would leave no Esha or Farah, breaking rule 3). Only {Chitra, Dev, Esha} exists. 2) *Is "not Farah" a must when Chitra is chosen?* Yes.
-**Common mistakes / traps:** Picking an option because it is true in the one solution you found; confusing "could be true" with "must be true".
-
-### Q45 ⭐⭐ 🟡 A selection puzzle says "If Chitra is chosen, Dev must be chosen." What does this rule tell you when Chitra is not chosen, what does it tell you when Dev is not chosen, and how do you use it to list all valid teams?
-**Asked at:** commonly asked (no company-specific report found); conditional selection rules are a standard constraint-puzzle form (prep-site material, unverified).
-**What the interviewer is checking:** Correct use of an "if-then" rule: the forward direction and the contrapositive, and not the converse.
-**Say this in the interview:** "If Chitra is out, the rule says nothing about Dev. If Dev is out, then Chitra must be out too, because Chitra would force Dev in. So Chitra never appears without Dev."
-**Answer:** **Chitra not chosen: the rule tells you nothing (Dev may be in or out). Dev not chosen: Chitra cannot be chosen (the contrapositive). Valid teams are only those with Chitra absent, or with Chitra AND Dev both present.**
-**Step-by-step reasoning:**
-1. Write the rule as C -> D (C = Chitra chosen, D = Dev chosen).
-2. Contrapositive: not D -> not C. This is always logically equivalent to the original rule.
-3. Converse (D -> C) and inverse (not C -> not D) are NOT implied. Dev can be chosen alone.
-4. To list teams, split into two cases: Chitra in (then Dev is in too, fill the rest) and Chitra out (ignore the rule, apply the other rules).
-5. Apply the other rules inside each case.
-**Worked example (verified by script):** Panel of 3 from the six, with {{Q12}}'s rules. Chitra in: Dev in; the third must be Esha (Farah is blocked by Dev): {Chitra, Dev, Esha}, 1 panel. Chitra out: 4 panels from the other five people ({Asha, Dev, Esha}, {Asha, Esha, Farah}, {Bimal, Dev, Esha}, {Bimal, Esha, Farah}). Total 5.
-**Explain simply:**
-- "If A then B" only promises something when A happens.
-- The contrapositive ("if not B then not A") is the same rule seen from the other side.
-- Converse and inverse are different statements and may be false.
-**Likely follow-ups:** 1) *Name the fallacy of reading C -> D as D -> C.* Affirming the consequent. 2) *Reading it as not C -> not D?* Denying the antecedent.
-**Common mistakes / traps:** Thinking that "Chitra is out" forces Dev out, or that "Dev is in" forces Chitra in.
-
-### Q46 ⭐⭐ 🟡 A set of questions shares one puzzle, and one question begins "If Esha is on the panel, which of the following must be true?" Does that extra condition carry over to the other questions in the set, and how should you work such a question?
-**Asked at:** commonly asked (no company-specific report found); "if ... then which must be true" sub-questions are a common set format (prep-site material, unverified).
-**What the interviewer is checking:** Whether you keep the base rules fixed and treat each "if" as a temporary, local assumption.
-**Say this in the interview:** "No, the extra 'if' applies only to that question. The original rules stay for every question. I add the new condition, redo the possible cases, and then see what holds in all of them."
-**Answer:** **No. The new condition applies only to that one question; the base rules apply to all questions in the set.**
-**Step-by-step reasoning:**
-1. Copy the base rules to a fresh scratch area for this question.
-2. Add the new condition ("Esha is on the panel") as an extra fact.
-3. List the cases that satisfy the base rules and the new fact (the list is usually shorter).
-4. Pick the option that is true in all of these cases (must), or in at least one (could).
-5. For the next question, throw the extra fact away and go back to the base rules.
-**Worked example (verified by script):** Base rules are those in {{Q12}}. With the added fact "Farah is on the panel", the valid panels shrink to {Asha, Esha, Farah} and {Bimal, Esha, Farah}, so "Esha must be on the panel" is true for that question. Without the extra fact, a different question may allow {Chitra, Dev, Esha}, where Farah is absent. Esha is in all five base panels, so here the "if Esha" condition removes nothing; this is allowed, and it just means the condition was not restrictive.
-**Explain simply:**
-- A "what if" question explores a smaller world; it does not rewrite the puzzle.
-- Reusing an earlier "if" by mistake is the most common way to lose marks in a set.
-**Likely follow-ups:** 1) *If Dev is on the panel, can Farah be?* No (rule 4). 2) *What if the extra condition contradicts the base rules?* Then the question has no valid case; recheck for an error.
-**Common mistakes / traps:** Carrying a previous question's condition into the next; ignoring a base rule in the "if" world.
-
-### Q47 ⭐⭐ 🟡 What is the difference between the minimum time to finish a project with prerequisite tasks (critical path) and the number of valid orders in which the tasks can be done one at a time, and how do you compute each?
-**Asked at:** commonly asked (no company-specific report found); scheduling and precedence items appear in puzzle collections (prep-site material, unverified).
-**What the interviewer is checking:** Whether you separate "how long" (parallel work) from "in what sequence" (one at a time).
-**Say this in the interview:** "Minimum time assumes people work in parallel, so it is the longest chain of dependent tasks, the critical path. The number of orders assumes one task at a time and counts every sequence that respects the prerequisites."
-**Answer:** **Critical path = the longest total duration along a chain of dependent tasks (this is the minimum project time with enough workers). Number of orders = the count of one-at-a-time sequences that put every prerequisite before its task. They answer different questions.**
-**Step-by-step reasoning:**
-1. Critical path: for each task, finish time = its duration + the latest finish time among its prerequisites. The largest finish time is the project length.
-2. Orders: count the sequences (topological orders) where each task comes after its prerequisites. For small cases, build the order by choosing at each step any task whose prerequisites are done.
-3. Duration does not matter for the order count; the arrows do not matter for ordinary "choose any" counting except through the rules.
-**Worked example (verified by script):** Migration project ({{Q36}}): finish times A 3, B 5, C 7, D 8, E 10, F 11, G 10. The longest chain A-B-D-E-F is 3+2+3+2+1 = 11 days. For the payroll tasks of {{Q34}} (P, V, L, T, C, A, D), brute force over all 5040 permutations gives 8 valid orders.
-**Explain simply:**
-- Parallel work: several people work at once, so you only wait for the longest chain.
-- One at a time: a valid order is any list in which no task appears before its prerequisites.
-- A task that is on the critical path is one where delay delays the whole project.
-**Likely follow-ups:** 1) *Does adding a short side task change the project time?* Not if it fits inside slack and is not on the critical path. 2) *Can two projects have the same orders but different times?* Yes, change the durations only.
-**Common mistakes / traps:** Adding all durations (20 days in {{Q36}} instead of 11); counting orders as if all tasks were free (7! = 5040).
 
 ### Q48 ⭐⭐ 🔴 Five colleagues Anu, Bala, Chitra, Dev and Esha work in five different departments (HR, Finance, IT, Ops, Sales) and each uses a different way to get to office (bus, metro, bike, car, walk). Clues: (1) The Sales employee is the metro commuter. (2) The Finance employee is the bike commuter. (3) Anu is the HR employee. (4) The IT employee is the bus commuter. (5) The Ops employee is the car commuter. (6) Dev is not the Finance employee. (7) Bala is not the bike commuter. (8) Bala is not the Ops employee. (9) Dev is not the car commuter. (10) Dev is not the IT employee. (11) Chitra is not the bike commuter. Who works in Ops, and how does that person commute?
 **Asked at:** commonly asked (no company-specific report found); matching grids are listed for TCS, Infosys, Wipro, Accenture and Cognizant in prep-site pages (unverified).
@@ -1010,7 +1010,51 @@ Unique: brute force over all 24 x 24 x 24 assignments gave exactly one that meet
 **Likely follow-ups:** 1) *Who is in Pune?* Lee. 2) *If clue 8 were removed?* The puzzle stops being unique: script finds 3 consistent solutions, so clue 8 is needed.
 **Common mistakes / traps:** Treating "the person in Pune is Finance" as a name; forgetting that Kim's city rules out Pune.
 
-### Q50 ⭐⭐ 🔴 Four analysts Rhea, Sameer, Tara and Uday differ in tool (Excel, SQL, Python, Tableau), city (Pune, Delhi, Chennai, Kolkata) and department (HR, Finance, IT, Sales); every value is used exactly once. Clues: (1) The person in Delhi is the Finance employee. (2) Tara is the HR employee. (3) The person in Chennai is the IT employee. (4) The Tableau user is the person in Pune. (5) The Python user is the Sales employee. (6) The Excel user is the IT employee. (7) Uday is not the Finance employee. (8) Uday is not the Excel user. (9) Sameer is not the IT employee. Who uses Python, in which city, and in which department?
+### Q50 ⭐⭐ 🔴 A project team of exactly 4 is chosen from seven people: Arun, Bhavna, Chandra, Deepak, Esha, Farid and Geeta. Rules: (1) If Arun is chosen, Chandra must be chosen. (2) Bhavna and Deepak cannot both be chosen. (3) At least one of Esha and Farid must be chosen. (4) Esha and Geeta cannot both be chosen. (5) Geeta can be chosen only if Arun or Bhavna is chosen. (6) At least one of Chandra and Deepak must be chosen. (7) Chandra and Farid cannot both be chosen. (8) If Esha is chosen, Bhavna must be chosen. Who is on the team?
+**Asked at:** commonly asked (no company-specific report found); selection puzzles are a standard constraint-puzzle form (prep-site material, unverified).
+**What the interviewer is checking:** Case splitting on the person who appears in the most rules.
+**Say this in the interview:** "I split on Farid. If Farid is in, Chandra is out, so Deepak is in, so Bhavna is out, and then I cannot find a fourth member. So Farid is out, Esha is in, and the rest follows: Esha, Bhavna, Chandra and Arun."
+**Answer:** **The team is Arun, Bhavna, Chandra and Esha.**
+**Step-by-step reasoning:**
+1. Case Farid in: rule 7 puts Chandra out; rule 6 puts Deepak in; rule 2 puts Bhavna out; rule 1 puts Arun out (he would need Chandra); rule 5 puts Geeta out (no Arun or Bhavna); rule 8 puts Esha out (she would need Bhavna). Only Farid and Deepak remain, so a team of 4 is impossible.
+2. So Farid is out. Rule 3 puts Esha in. Rule 8 puts Bhavna in. Rule 4 puts Geeta out. Rule 2 puts Deepak out. Rule 6 puts Chandra in.
+3. That gives Esha, Bhavna, Chandra, and one more place. The remaining people are Arun only (Deepak, Farid, Geeta are out). Arun needs Chandra (rule 1), who is in. So the fourth is Arun.
+```
+In: Arun, Bhavna, Chandra, Esha     Out: Deepak, Farid, Geeta
+```
+Unique: all 35 teams of 4 from 7 were enumerated; exactly one passes all 8 rules.
+**Fast method (30 seconds):** Split on the person tied to the most "cannot both" rules, and let the chain of forced decisions run.
+**Check:** Verified by script (35 teams).
+**Explain simply:**
+- A case split tries both answers for one person; if one branch fails, the other must hold.
+- "If X then Y" rules (1, 8) are chains: chosen people pull others in.
+**Likely follow-ups:** 1) *If rule 7 were dropped?* The answer stops being unique: six teams fit (checked by script), including some with Farid. 2) *Is any rule redundant?* Yes: dropping rule 5 alone, or rule 6 alone, still leaves only this team (by script).
+**Common mistakes / traps:** Stopping after Esha, Bhavna, Chandra without counting to 4; forgetting rule 1 when adding Arun.
+
+### Q51 ⭐⭐ 🔴 Four team leads A, B, C and D are each a knight (always truthful) or a knave (always lying). A says: "C is a knave." B says: "A and D are of different types." C says: "Exactly three of the four of us are knaves." D says: "C is a knight." How many of the four are knaves, and who are they?
+**Asked at:** commonly asked (no company-specific report found); a knights-and-knaves item appears in an interview-question bank (page not read, unverified).
+**What the interviewer is checking:** Assume-and-check on a four-person puzzle with a count statement.
+**Say this in the interview:** "I assume C is a knight and see if it breaks. If C were a knight, D is a knight, A is a knave, B is a knight, so 1 knave, but C says 3: contradiction. So C is a knave, D is a knave, A is a knight and B is a knight. Two knaves: C and D."
+**Answer:** **2 knaves: C and D (A and B are knights).**
+**Step-by-step reasoning:**
+1. Assume C is a knight. Then D (who says C is a knight) is truthful, so D is a knight. A says "C is a knave", which is false, so A is a knave. B says A and D differ: knave vs knight is true, so B is a knight. Knaves = {A} only, but C (a knight) said there are exactly three. Contradiction.
+2. So C is a knave. D says "C is a knight", which is false, so D is a knave.
+3. A says "C is a knave", which is true, so A is a knight.
+4. B says A (knight) and D (knave) differ: true, so B is a knight.
+5. Check C's lie: knaves = {C, D} = 2, not 3, so "exactly three" is false, as a knave must say.
+```
+A knight   B knight   C knave   D knave
+```
+Unique: all 16 type combinations were enumerated and only this one is consistent.
+**Fast method (30 seconds):** Start with the person whose statement is about a count or about one other person (C), since a wrong guess collapses quickly.
+**Check:** Verified by script (16 combinations).
+**Explain simply:**
+- A knight's statement must be true; a knave's statement must be false.
+- Knowing C settles D, then A, then B in a chain.
+**Likely follow-ups:** 1) *If C had said "exactly two of us are knaves"?* No consistent assignment exists (checked by script), so the puzzle would be flawed. 2) *If D had said "C is a knave" instead?* Two solutions exist (A, D knights and B, C knaves; or only C a knight), so it is no longer unique.
+**Common mistakes / traps:** Treating a knave's statement as "partly false"; the whole statement must be false.
+
+### Q52 ⭐⭐ 🔴 Four analysts Rhea, Sameer, Tara and Uday differ in tool (Excel, SQL, Python, Tableau), city (Pune, Delhi, Chennai, Kolkata) and department (HR, Finance, IT, Sales); every value is used exactly once. Clues: (1) The person in Delhi is the Finance employee. (2) Tara is the HR employee. (3) The person in Chennai is the IT employee. (4) The Tableau user is the person in Pune. (5) The Python user is the Sales employee. (6) The Excel user is the IT employee. (7) Uday is not the Finance employee. (8) Uday is not the Excel user. (9) Sameer is not the IT employee. Who uses Python, in which city, and in which department?
 **Asked at:** commonly asked (no company-specific report found); three-attribute grid, a format shown in analyst-role puzzles (no company report found).
 **What the interviewer is checking:** Linking attributes before names, then using "not" clues to place people.
 **Say this in the interview:** "Chennai is IT, and IT uses Excel. Python is Sales. Pune uses Tableau, so Pune is not Sales, so Pune is HR and Kolkata is Sales. Tara is HR, and Uday cannot be Finance or IT, so Uday is Sales. Uday uses Python in Kolkata."
@@ -1037,30 +1081,7 @@ Unique: brute force over all 24^3 assignments found exactly one.
 **Likely follow-ups:** 1) *Who uses SQL?* Sameer. 2) *Which city has the HR person?* Pune.
 **Common mistakes / traps:** Giving Python to the HR person in Pune because Tara is named; mixing up the "not" clues.
 
-### Q51 ⭐⭐ 🔴 Four team leads A, B, C and D are each a knight (always truthful) or a knave (always lying). A says: "C is a knave." B says: "A and D are of different types." C says: "Exactly three of the four of us are knaves." D says: "C is a knight." How many of the four are knaves, and who are they?
-**Asked at:** commonly asked (no company-specific report found); a knights-and-knaves item appears in an interview-question bank (page not read, unverified).
-**What the interviewer is checking:** Assume-and-check on a four-person puzzle with a count statement.
-**Say this in the interview:** "I assume C is a knight and see if it breaks. If C were a knight, D is a knight, A is a knave, B is a knight, so 1 knave, but C says 3: contradiction. So C is a knave, D is a knave, A is a knight and B is a knight. Two knaves: C and D."
-**Answer:** **2 knaves: C and D (A and B are knights).**
-**Step-by-step reasoning:**
-1. Assume C is a knight. Then D (who says C is a knight) is truthful, so D is a knight. A says "C is a knave", which is false, so A is a knave. B says A and D differ: knave vs knight is true, so B is a knight. Knaves = {A} only, but C (a knight) said there are exactly three. Contradiction.
-2. So C is a knave. D says "C is a knight", which is false, so D is a knave.
-3. A says "C is a knave", which is true, so A is a knight.
-4. B says A (knight) and D (knave) differ: true, so B is a knight.
-5. Check C's lie: knaves = {C, D} = 2, not 3, so "exactly three" is false, as a knave must say.
-```
-A knight   B knight   C knave   D knave
-```
-Unique: all 16 type combinations were enumerated and only this one is consistent.
-**Fast method (30 seconds):** Start with the person whose statement is about a count or about one other person (C), since a wrong guess collapses quickly.
-**Check:** Verified by script (16 combinations).
-**Explain simply:**
-- A knight's statement must be true; a knave's statement must be false.
-- Knowing C settles D, then A, then B in a chain.
-**Likely follow-ups:** 1) *If C had said "exactly two of us are knaves"?* No consistent assignment exists (checked by script), so the puzzle would be flawed. 2) *If D had said "C is a knave" instead?* Two solutions exist (A, D knights and B, C knaves; or only C a knight), so it is no longer unique.
-**Common mistakes / traps:** Treating a knave's statement as "partly false"; the whole statement must be false.
-
-### Q52 ⭐⭐ 🔴 Four analysts A, B, C and D are each a knight (always truthful) or a knave (always lying). A says: "D and I are of the same type." B says: "Exactly two of the four of us are knaves." C says: "B and I are of the same type." D says: "At least one of the other three is a knight." Who are the knights?
+### Q53 ⭐⭐ 🔴 Four analysts A, B, C and D are each a knight (always truthful) or a knave (always lying). A says: "D and I are of the same type." B says: "Exactly two of the four of us are knaves." C says: "B and I are of the same type." D says: "At least one of the other three is a knight." Who are the knights?
 **Asked at:** commonly asked (no company-specific report found); knights-and-knaves items appear in an interview-question bank (page not read, unverified).
 **What the interviewer is checking:** Systematic case analysis where "same type" statements are used.
 **Say this in the interview:** "D must be a knight, because if D were a knave, all three others would be knaves and A's 'same type' statement would be true, which a knave cannot say. Then I test A. The only consistent case is B and D knights, A and C knaves."
@@ -1082,27 +1103,6 @@ Unique: all 16 combinations were enumerated by script.
 - A statement about a count must match the final count if the speaker is a knight.
 **Likely follow-ups:** 1) *How many knaves are there?* Two. 2) *If B said "exactly three of us are knaves"?* No consistent assignment exists (checked by script).
 **Common mistakes / traps:** Forgetting that a knave must say a completely false statement; stopping after finding one consistent branch without testing the others.
-
-### Q53 ⭐⭐ 🔴 A project team of exactly 4 is chosen from seven people: Arun, Bhavna, Chandra, Deepak, Esha, Farid and Geeta. Rules: (1) If Arun is chosen, Chandra must be chosen. (2) Bhavna and Deepak cannot both be chosen. (3) At least one of Esha and Farid must be chosen. (4) Esha and Geeta cannot both be chosen. (5) Geeta can be chosen only if Arun or Bhavna is chosen. (6) At least one of Chandra and Deepak must be chosen. (7) Chandra and Farid cannot both be chosen. (8) If Esha is chosen, Bhavna must be chosen. Who is on the team?
-**Asked at:** commonly asked (no company-specific report found); selection puzzles are a standard constraint-puzzle form (prep-site material, unverified).
-**What the interviewer is checking:** Case splitting on the person who appears in the most rules.
-**Say this in the interview:** "I split on Farid. If Farid is in, Chandra is out, so Deepak is in, so Bhavna is out, and then I cannot find a fourth member. So Farid is out, Esha is in, and the rest follows: Esha, Bhavna, Chandra and Arun."
-**Answer:** **The team is Arun, Bhavna, Chandra and Esha.**
-**Step-by-step reasoning:**
-1. Case Farid in: rule 7 puts Chandra out; rule 6 puts Deepak in; rule 2 puts Bhavna out; rule 1 puts Arun out (he would need Chandra); rule 5 puts Geeta out (no Arun or Bhavna); rule 8 puts Esha out (she would need Bhavna). Only Farid and Deepak remain, so a team of 4 is impossible.
-2. So Farid is out. Rule 3 puts Esha in. Rule 8 puts Bhavna in. Rule 4 puts Geeta out. Rule 2 puts Deepak out. Rule 6 puts Chandra in.
-3. That gives Esha, Bhavna, Chandra, and one more place. The remaining people are Arun only (Deepak, Farid, Geeta are out). Arun needs Chandra (rule 1), who is in. So the fourth is Arun.
-```
-In: Arun, Bhavna, Chandra, Esha     Out: Deepak, Farid, Geeta
-```
-Unique: all 35 teams of 4 from 7 were enumerated; exactly one passes all 8 rules.
-**Fast method (30 seconds):** Split on the person tied to the most "cannot both" rules, and let the chain of forced decisions run.
-**Check:** Verified by script (35 teams).
-**Explain simply:**
-- A case split tries both answers for one person; if one branch fails, the other must hold.
-- "If X then Y" rules (1, 8) are chains: chosen people pull others in.
-**Likely follow-ups:** 1) *If rule 7 were dropped?* The answer stops being unique: six teams fit (checked by script), including some with Farid. 2) *Is any rule redundant?* Yes: dropping rule 5 alone, or rule 6 alone, still leaves only this team (by script).
-**Common mistakes / traps:** Stopping after Esha, Bhavna, Chandra without counting to 4; forgetting rule 1 when adding Arun.
 
 ### Q54 ⭐⭐ 🔴 A 3-digit lock code uses three different digits (0 to 9; a code may start with 0). Hints from five trial codes: Guess 1 (5 7 1) - 1 digit is correct but in the wrong position. Guess 2 (4 8 3) - 2 digits are correct but in the wrong position. Guess 3 (3 7 8) - 1 digit is correct and in the right position. Guess 4 (0 1 2) - no digit is in the code. Guess 5 (9 0 4) - 1 digit is correct but in the wrong position. What is the code?
 **Asked at:** commonly asked (no company-specific report found); code-breaking (Mastermind-style) puzzles fit analytics-firm interviews (prep-site material, unverified).
@@ -1165,44 +1165,33 @@ Unique: all 1024 result sets were enumerated; only one fits.
 **Likely follow-ups:** 1) *37 teams?* 36 matches. 2) *Does the count change if byes are given in later rounds?* No: it is still n - 1.
 **Common mistakes / traps:** Counting byes as matches; using n/2 + n/4 + ... and forgetting to round.
 
-### Q57 ⭐ 🟡 Six people sit around a circular table, each a knight or a knave. Each person says: "The person on my left is a knave." How many knights are at the table?
-**Asked at:** commonly asked (no company-specific report found); knight and knave puzzles appear in puzzle banks (unverified).
-**What the interviewer is checking:** Whether you turn each statement into a rule linking neighbours and then follow the chain round the circle.
-**Say this in the interview:** "Each statement links a person to their left neighbour: if I am a knight, my left neighbour is a knave; if I am a knave, my left neighbour is a knight. So types must alternate. Six is even, so it closes up, and exactly 3 are knights."
-**Answer:** **3 knights (and 3 knaves), seated alternately.**
-**Step-by-step reasoning:**
-1. A knight tells the truth, so a knight's left neighbour is a knave.
-2. A knave lies, so the claim "my left neighbour is a knave" is false, which means the knave's left neighbour is a knight.
-3. So in both cases the neighbour on the left is the opposite type. Types alternate: K, V, K, V, K, V (V = knave).
-4. Going round 6 seats, alternation returns to the start correctly because 6 is even.
-5. There are two such arrangements (start with a knight, or start with a knave). Both have 3 knights.
-**Fast method (30 seconds):** "Statement = my neighbour is the opposite of me", so the pattern alternates; around a circle alternation needs an even count, then half are knights.
-**Check:** Verified by script over all 64 type assignments: exactly 2 are consistent (the two alternating ones), both with 3 knights.
+### Q57 ⭐ 🟡 How would a data analyst check a logic puzzle by brute force in Python or SQL (for example with all permutations or a cross join with filters), and why is that a useful way to test whether a puzzle has exactly one solution?
+**Asked at:** commonly asked (no company-specific report found); brute-force checking is our suggestion for analysts, not a reported test format.
+**What the interviewer is checking:** Whether you can turn clues into filters and use counting to prove uniqueness, which links puzzles to analyst skills.
+**Say this in the interview:** "I list every possible arrangement, apply each clue as a filter, and count what survives. If exactly one row survives, the solution exists and is unique; zero means the clues contradict; more than one means the puzzle is ambiguous."
+**Answer:** **Generate all candidates, filter by every clue, count survivors: 1 = unique, 0 = contradictory, 2 or more = ambiguous.**
 **Explain simply:**
-- A knight always tells the truth; a knave always lies (so a knave's sentence is false).
-- When a sentence about someone is true for a knight and false for a knave, it gives the same link either way: "opposite type".
-**Likely follow-ups:** 1) *Can we tell WHO is a knight?* No, the puzzle gives two arrangements; only the count (3) is fixed. 2) *What if the table has 8 people?* 4 knights, same reasoning.
-**Common mistakes / traps:** Assuming the first person must be a knight, or forgetting that a knave's false statement still forces information (the neighbour is a knight).
+- Candidates: a "permutation" is one ordering of items. For 4 people and 4 roles there are 4 x 3 x 2 x 1 = 24 permutations; for a 3-digit code with different digits there are 10 x 9 x 8 = 720.
+- Filters: each clue becomes a True/False test on a candidate. In Python, `itertools.permutations` makes the candidates and `all(...)` applies the clues. In SQL, a CROSS JOIN of small tables makes the candidates and the clues go in a WHERE clause.
+- Why it proves uniqueness: you checked every possibility, so nothing was missed, unlike a hand deduction that may have skipped a branch.
+**Worked mini-example:** Q63 (the safe code): 720 candidate codes; after filtering by the five hints, exactly 1 remains (738). Q69 (DATA + DATA = SMART): 10 x 9 x 8 x 7 x 6 x 5 = 151,200 letter-to-digit assignments for six letters; exactly one satisfies the sum (6989 + 6989 = 13978). Both were run by script.
+**Likely follow-ups:** 1) *What if there are too many candidates?* Prune early: reject partial arrangements the moment a clue fails (called backtracking). 2) *Can the check be wrong?* Yes, if a clue is coded wrongly; so test the code on a known valid answer and read each filter against the sentence.
+**Common mistakes / traps:** Coding a clue loosely (for example "not next to" versus "not the same"), and treating "found one solution" as "the only solution".
 
-### Q58 ⭐ 🟡 Five people sit around a circular table, each a knight or a knave. Each says: "The person on my left is a knave." Is this situation possible? If yes, how many knights are there; if no, give the reason.
+### Q58 ⭐ 🟡 After solving a puzzle you get one answer. How do you quickly test that your answer satisfies every clue, and how can you be sure there is no second solution?
 **Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you notice that a rule can be impossible to satisfy around a circle (parity).
-**Say this in the interview:** "The statements force the types to alternate. Around a circle of 5, alternating cannot close up, because the fifth person would have to be the same type as the first and also the opposite. So it is impossible."
-**Answer:** **Not possible; no assignment of knights and knaves fits.**
-**Step-by-step reasoning:**
-1. As in the six-person case, each statement forces the left neighbour to be the opposite type.
-2. Starting from person 1 and moving left: types go T, opposite, T, opposite, T for persons 1 to 5.
-3. Person 5's left neighbour is person 1. Person 5 has the same type as person 1 (odd position), but the rule demands person 1 be the OPPOSITE of person 5.
-4. That is a contradiction whichever type person 1 has, so the situation cannot exist.
-**Fast method (30 seconds):** "Opposite neighbour" around a circle needs an even number of seats. Five is odd, so no.
-**Check:** Verified by script over all 32 type assignments: none is consistent.
+**What the interviewer is checking:** Verification discipline: separate "my answer fits" from "my answer is the only one".
+**Say this in the interview:** "First I re-read every clue against the finished arrangement, one tick per clue. Then for uniqueness I look at where I made a forced move versus a guess, and for each guess I check the other choice leads to a contradiction."
+**Answer:** **Two separate checks: (1) test the answer against every clue; (2) show every alternative branch fails (or enumerate all possibilities).**
 **Explain simply:**
-- This is a parity argument: "parity" means odd or even. Switching between two states each step only returns to the start after an even number of steps.
-- When a puzzle has no valid arrangement, that is the answer; it does not mean you made an error (see {{Q70}}).
-**Likely follow-ups:** 1) *Which odd sizes work?* None; any odd circle fails. 2) *What if one person said "The person on my left is a knight"?* Then that one link is "same type" and the other four are "opposite", and the circle of 5 can close; the script finds exactly 2 consistent type assignments.
-**Common mistakes / traps:** Answering "2 knights" or "3 knights" by guessing an alternating pattern and ignoring the seam where the circle closes.
+- Check 1, fit: write the final table, then go clue by clue and mark each one satisfied. Use the original wording, not your paraphrase, because misreading a clue is the commonest error.
+- Check 2, uniqueness: in your working, every time you chose between two options, go back and follow the other option until it breaks a clue. If all alternatives break, the answer is unique. If one survives, there are two solutions.
+- Counting method: if the puzzle is small, list all candidates (for example 24 orderings of 4 items) and cross out those that break a clue; one left means unique.
+**Worked mini-example:** Q63: the answer 738 fits the five hints (guess 1 has none of 4, 2, 9; guess 2 has 3 in the wrong place; guess 3 has 8 in the wrong place; guess 4 has 8 in the wrong place; guess 5 has 3 in the right place). For uniqueness, the script tried all 720 codes and only 738 survives.
+**Likely follow-ups:** 1) *What if you find two solutions?* The puzzle is ambiguous (or you misread a clue); say so and give both. 2) *What if exam time is short?* Check the answer against the clues you used least, since errors hide there (our suggestion).
+**Common mistakes / traps:** Checking only the clues you used to build the answer; and claiming uniqueness because "the other option looked unlikely".
 
-### Q59 ⭐ 🟡 Using the seven interviews of {{Q35}} (I1 09:00-10:30, I2 09:30-11:00, I3 10:00-11:30, I4 10:30-12:00, I5 11:00-12:30, I6 11:30-13:00, I7 12:00-13:00) and only ONE room, what is the maximum number of interviews that can be held, given that an interview may start the moment the previous one ends?
+### Q59 ⭐ 🟡 Using the seven interviews of Q30 (I1 09:00-10:30, I2 09:30-11:00, I3 10:00-11:30, I4 10:30-12:00, I5 11:00-12:30, I6 11:30-13:00, I7 12:00-13:00) and only ONE room, what is the maximum number of interviews that can be held, given that an interview may start the moment the previous one ends?
 **Asked at:** commonly asked (no company-specific report found); this is the classic activity-selection (interval scheduling) idea.
 **What the interviewer is checking:** The greedy rule "always pick the one that finishes earliest", and being able to justify it.
 **Say this in the interview:** "I sort by finishing time and keep taking the earliest finisher that starts after the last one ends: I1, then I4, then I7. That gives 3, and 4 is impossible because the time window is too short."
@@ -1221,103 +1210,44 @@ Unique: all 1024 result sets were enumerated; only one fits.
 **Likely follow-ups:** 1) *What if an interview must have a 15-minute gap after it?* Then I1 (ends 10:30) allows next start 10:45, so I5 (11:00-12:30) is next; I1 and I5 only gives 2 (script-checked on this data: maximum 2). 2) *How many rooms are needed to hold all seven?* The most overlapping at once is 3 (from 10:30 to 11:00, I2, I3 and I4 run together; script-checked maximum overlap is 3), so 3 rooms.
 **Common mistakes / traps:** Choosing the earliest START first (I1, I3, I5, I7 would clash: I3 starts at 10:00 before I1 ends); or picking by shortest length.
 
-### Q60 ⭐ 🟡 A courier van carries at most 10 kg. Eight parcels weigh 7, 6, 5, 4, 4, 3, 3 and 2 kg and cannot be split. What is the minimum number of van trips needed to carry all of them, and why can it not be done in one fewer?
-**Asked at:** commonly asked (no company-specific report found); this is a bin-packing item (unverified as asked by any named company).
-**What the interviewer is checking:** The two-part habit: find a lower bound, then build a packing that reaches it.
-**Say this in the interview:** "Total weight is 34 kg, and 3 trips carry at most 30, so at least 4 trips. Then I show 4 works: 7+3, 6+4, 5+3+2 and 4."
-**Answer:** **4 trips.**
+### Q60 ⭐ 🟡 Six people sit around a circular table, each a knight or a knave. Each person says: "The person on my left is a knave." How many knights are at the table?
+**Asked at:** commonly asked (no company-specific report found); knight and knave puzzles appear in puzzle banks (unverified).
+**What the interviewer is checking:** Whether you turn each statement into a rule linking neighbours and then follow the chain round the circle.
+**Say this in the interview:** "Each statement links a person to their left neighbour: if I am a knight, my left neighbour is a knave; if I am a knave, my left neighbour is a knight. So types must alternate. Six is even, so it closes up, and exactly 3 are knights."
+**Answer:** **3 knights (and 3 knaves), seated alternately.**
 **Step-by-step reasoning:**
-1. Total = 7 + 6 + 5 + 4 + 4 + 3 + 3 + 2 = 34 kg.
-2. Three trips carry at most 3 x 10 = 30 kg, which is less than 34, so 3 trips are impossible. Hence at least 4.
-3. A packing with 4 trips: Trip 1: 7 + 3 = 10. Trip 2: 6 + 4 = 10. Trip 3: 5 + 3 + 2 = 10. Trip 4: 4.
-4. So 4 is achievable and 3 is impossible: the minimum is 4.
-**Fast method (30 seconds):** Lower bound = total weight / capacity, rounded UP (34 / 10 = 3.4, so 4). Then try pairing big with small to hit the bound.
-**Check:** Brute force over every way to assign the 8 parcels to 2, 3 or 4 trips: 0 valid ways with 2 or 3 trips, 1920 valid assignments with 4 trips.
+1. A knight tells the truth, so a knight's left neighbour is a knave.
+2. A knave lies, so the claim "my left neighbour is a knave" is false, which means the knave's left neighbour is a knight.
+3. So in both cases the neighbour on the left is the opposite type. Types alternate: K, V, K, V, K, V (V = knave).
+4. Going round 6 seats, alternation returns to the start correctly because 6 is even.
+5. There are two such arrangements (start with a knight, or start with a knave). Both have 3 knights.
+**Fast method (30 seconds):** "Statement = my neighbour is the opposite of me", so the pattern alternates; around a circle alternation needs an even count, then half are knights.
+**Check:** Verified by script over all 64 type assignments: exactly 2 are consistent (the two alternating ones), both with 3 knights.
 **Explain simply:**
-- "Bin packing" means fitting items into as few containers as possible; here each trip is a container.
-- A "lower bound" is a number you can prove the answer cannot go below; if you find an arrangement that meets it, you are done.
-**Likely follow-ups:** 1) *What if capacity were 12 kg?* 34 / 12 = 2.83, so at least 3; for example 7+5, 6+4+2, 4+3+3 works (12, 12, 10), so 3; the script confirms 2 trips are impossible and 3 trips are possible. 2) *Does the bound always give the answer?* No: sometimes the packing needs one more than the bound, so you must show a packing as well.
-**Common mistakes / traps:** Stopping at the bound without building a packing; or loading greedily (7, then 6 alone...) and wrongly claiming 5 trips is needed.
+- A knight always tells the truth; a knave always lies (so a knave's sentence is false).
+- When a sentence about someone is true for a knight and false for a knave, it gives the same link either way: "opposite type".
+**Likely follow-ups:** 1) *Can we tell WHO is a knight?* No, the puzzle gives two arrangements; only the count (3) is fixed. 2) *What if the table has 8 people?* 4 knights, same reasoning.
+**Common mistakes / traps:** Assuming the first person must be a knight, or forgetting that a knave's false statement still forces information (the neighbour is a knight).
 
-### Q61 ⭐ 🟡 Nine teams must play a single round robin, and each team can play at most one match per round. What is the minimum number of rounds needed, and why can it not be fewer?
-**Asked at:** commonly asked (no company-specific report found); scheduling is a games-and-tournaments topic on prep sites (unverified).
-**What the interviewer is checking:** Counting total matches, bounding matches per round, then showing a schedule exists.
-**Say this in the interview:** "There are 36 matches. With 9 teams, at most 4 matches fit in one round because one team must sit out. 36 divided by 4 is 9, so at least 9 rounds, and a standard rotation schedule achieves 9."
-**Answer:** **9 rounds.**
-**Step-by-step reasoning:**
-1. Total matches = 9 x 8 / 2 = 36.
-2. Each match uses 2 teams and each team plays at most once per round, so a round holds at most floor(9 / 2) = 4 matches (8 teams play, 1 rests).
-3. Rounds needed is at least 36 / 4 = 9.
-4. Achievability: the rotation (circle) method adds a dummy 10th team, fixes one team and rotates the other nine. This gives 9 rounds; the team paired with the dummy sits out that round. Each team sits out exactly once.
-**Fast method (30 seconds):** For an odd number n of teams the answer is n rounds (each team rests once); for an even n it is n - 1.
-**Check:** Verified by script: the rotation gives 9 rounds of 4 matches, all 36 pairs appear exactly once, and no team plays twice in any round.
-**Explain simply:**
-- A "round robin" is a format where every pair meets exactly once.
-- With an odd number of teams someone always has no opponent in a round (a "bye"), which is why odd n needs n rounds, not n - 1.
-**Likely follow-ups:** 1) *And for 8 teams?* 28 matches, 4 per round, so 7 rounds. 2) *And 10 teams?* 45 matches, 5 per round, so 9 rounds.
-**Common mistakes / traps:** Saying 8 rounds because "everyone plays 8 opponents"; that ignores that one team must rest in every round when n is odd.
-
-### Q62 ⭐ 🟡 How would a data analyst check a logic puzzle by brute force in Python or SQL (for example with all permutations or a cross join with filters), and why is that a useful way to test whether a puzzle has exactly one solution?
-**Asked at:** commonly asked (no company-specific report found); brute-force checking is our suggestion for analysts, not a reported test format.
-**What the interviewer is checking:** Whether you can turn clues into filters and use counting to prove uniqueness, which links puzzles to analyst skills.
-**Say this in the interview:** "I list every possible arrangement, apply each clue as a filter, and count what survives. If exactly one row survives, the solution exists and is unique; zero means the clues contradict; more than one means the puzzle is ambiguous."
-**Answer:** **Generate all candidates, filter by every clue, count survivors: 1 = unique, 0 = contradictory, 2 or more = ambiguous.**
-**Explain simply:**
-- Candidates: a "permutation" is one ordering of items. For 4 people and 4 roles there are 4 x 3 x 2 x 1 = 24 permutations; for a 3-digit code with different digits there are 10 x 9 x 8 = 720.
-- Filters: each clue becomes a True/False test on a candidate. In Python, `itertools.permutations` makes the candidates and `all(...)` applies the clues. In SQL, a CROSS JOIN of small tables makes the candidates and the clues go in a WHERE clause.
-- Why it proves uniqueness: you checked every possibility, so nothing was missed, unlike a hand deduction that may have skipped a branch.
-**Worked mini-example:** {{Q67}} (the safe code): 720 candidate codes; after filtering by the five hints, exactly 1 remains (738). {{Q68}} (DATA + DATA = SMART): 10 x 9 x 8 x 7 x 6 x 5 = 151,200 letter-to-digit assignments for six letters; exactly one satisfies the sum (6989 + 6989 = 13978). Both were run by script.
-**Likely follow-ups:** 1) *What if there are too many candidates?* Prune early: reject partial arrangements the moment a clue fails (called backtracking). 2) *Can the check be wrong?* Yes, if a clue is coded wrongly; so test the code on a known valid answer and read each filter against the sentence.
-**Common mistakes / traps:** Coding a clue loosely (for example "not next to" versus "not the same"), and treating "found one solution" as "the only solution".
-
-### Q63 ⭐ 🟡 After solving a puzzle you get one answer. How do you quickly test that your answer satisfies every clue, and how can you be sure there is no second solution?
+### Q61 ⭐ 🟡 Five people sit around a circular table, each a knight or a knave. Each says: "The person on my left is a knave." Is this situation possible? If yes, how many knights are there; if no, give the reason.
 **Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Verification discipline: separate "my answer fits" from "my answer is the only one".
-**Say this in the interview:** "First I re-read every clue against the finished arrangement, one tick per clue. Then for uniqueness I look at where I made a forced move versus a guess, and for each guess I check the other choice leads to a contradiction."
-**Answer:** **Two separate checks: (1) test the answer against every clue; (2) show every alternative branch fails (or enumerate all possibilities).**
-**Explain simply:**
-- Check 1, fit: write the final table, then go clue by clue and mark each one satisfied. Use the original wording, not your paraphrase, because misreading a clue is the commonest error.
-- Check 2, uniqueness: in your working, every time you chose between two options, go back and follow the other option until it breaks a clue. If all alternatives break, the answer is unique. If one survives, there are two solutions.
-- Counting method: if the puzzle is small, list all candidates (for example 24 orderings of 4 items) and cross out those that break a clue; one left means unique.
-**Worked mini-example:** {{Q67}}: the answer 738 fits the five hints (guess 1 has none of 4, 2, 9; guess 2 has 3 in the wrong place; guess 3 has 8 in the wrong place; guess 4 has 8 in the wrong place; guess 5 has 3 in the right place). For uniqueness, the script tried all 720 codes and only 738 survives.
-**Likely follow-ups:** 1) *What if you find two solutions?* The puzzle is ambiguous (or you misread a clue); say so and give both. 2) *What if exam time is short?* Check the answer against the clues you used least, since errors hide there (our suggestion).
-**Common mistakes / traps:** Checking only the clues you used to build the answer; and claiming uniqueness because "the other option looked unlikely".
-
-### Q64 ⭐ 🟡 How do knights-and-knaves puzzles change if some people are "normal" (may say true or false statements), and which of the previous deductions stop being valid?
-**Asked at:** commonly asked (no company-specific report found); the knight, knave and normal-type extension is from Smullyan-style puzzles.
-**What the interviewer is checking:** Whether you understand that a statement only forces a deduction when the speaker's truthfulness is known.
-**Say this in the interview:** "A normal person can say anything, so their statement tells me nothing about their type. Any deduction of the form 'he said X, so X is true or false' no longer works for them, and many puzzles that had one answer now have several."
-**Answer:** **Statements by a "normal" person carry no forced truth value, so deductions that relied on every speaker being a knight or knave break; unique answers often become several possible answers.**
-**Explain simply:**
-- Knight = always true; knave = always false; normal = sometimes true, sometimes false, unpredictable.
-- Still valid: if a statement is made by a known knight, it is true; by a known knave, it is false. Contradiction hunting (assume a type, test it) still rules out types that cannot say that sentence.
-- No longer valid: "A is not a knight, so A is a knave" (A might be normal); "this person lied, so the other is a knight"; and counting arguments such as alternation in {{Q57}} (a normal can break the chain).
-**Worked mini-example:** {{Q2}} (A: "B is a knave"; B: "A and I are of the same type"). With only knights and knaves the one solution is A knight, B knave. Allowing normals, the script finds 4 consistent cases: (A knight, B knave), (A knave, B normal), (A normal, B knave), (A normal, B normal). The puzzle now needs extra information to pin it down.
-**Likely follow-ups:** 1) *How do puzzle-setters restore uniqueness?* They add clues like "exactly one of each type" or a statement that only one type can truthfully make. 2) *Does "normal" ever speak a sentence only a normal could?* Yes: a sentence that a knight cannot say (it would be false) and a knave cannot say (it would be true) such as "I am a knave" reveals a normal.
-**Common mistakes / traps:** Carrying over "not a knight means knave"; and forgetting that the puzzle's first line decides which types exist.
-
-### Q65 ⭐ 🔴 Four auditors A, B, C and D are each a knight (always truthful) or a knave (always lying). A says: "B and D are of different types." B says: "Both C and D are knaves." C says: "B and D are of the same type." D says: "At least one of B and C is a knave." Who are the knights?
-**Asked at:** commonly asked (no company-specific report found); a knights-and-knaves item is listed in one interview-question bank (unverified, page not read).
-**What the interviewer is checking:** Systematic case work: assume a type for one person and propagate, abandoning branches that contradict.
-**Say this in the interview:** "I test D first. If D is a knave, 'at least one of B and C is a knave' is false, so B and C are both knights, but a knight B says C is a knave, a clash. So D is a knight. Then B cannot be a knight, because B's claim would make D a knave. With B a knave, A's statement is true and C's is false. Knights: A and D."
-**Answer:** **A and D are knights; B and C are knaves.**
+**What the interviewer is checking:** Whether you notice that a rule can be impossible to satisfy around a circle (parity).
+**Say this in the interview:** "The statements force the types to alternate. Around a circle of 5, alternating cannot close up, because the fifth person would have to be the same type as the first and also the opposite. So it is impossible."
+**Answer:** **Not possible; no assignment of knights and knaves fits.**
 **Step-by-step reasoning:**
-1. Suppose D is a knave. Then D's statement is false, so B and C are both knights. But B (a knight) says C is a knave, while we just said C is a knight. Contradiction. So D is a knight.
-2. D is a knight, so "at least one of B and C is a knave" is true.
-3. Suppose B is a knight. Then B's claim "C and D are both knaves" is true, so D is a knave, contradicting step 1. So B is a knave.
-4. B is a knave, so B's claim is false: it is not true that both C and D are knaves. D is a knight, so that is already false, which gives no more information about C.
-5. A says "B and D are of different types". B is a knave and D is a knight, so this is true; hence A is a knight.
-6. C says "B and D are of the same type". They differ, so C's claim is false, so C is a knave.
-Final table: A knight, B knave, C knave, D knight.
-**Fast method (30 seconds):** Start with D (his false statement would settle two people at once), then use each knave's statement as a negation.
-**Check:** Brute force over all 16 type assignments: exactly one is consistent (A and D knights, B and C knaves). Re-reading all four statements against the table also fits.
+1. As in the six-person case, each statement forces the left neighbour to be the opposite type.
+2. Starting from person 1 and moving left: types go T, opposite, T, opposite, T for persons 1 to 5.
+3. Person 5's left neighbour is person 1. Person 5 has the same type as person 1 (odd position), but the rule demands person 1 be the OPPOSITE of person 5.
+4. That is a contradiction whichever type person 1 has, so the situation cannot exist.
+**Fast method (30 seconds):** "Opposite neighbour" around a circle needs an even number of seats. Five is odd, so no.
+**Check:** Verified by script over all 32 type assignments: none is consistent.
 **Explain simply:**
-- Rule: knight's statement is true; knave's statement is false. A knave saying "both are knaves" means "NOT both are knaves", which only needs one of them to be a knight.
-- Negating "at least one is a knave" gives "both are knights"; this step trips people up.
-**Likely follow-ups:** 1) *What if B had said only "C is a knave"?* Script check: then no assignment is consistent, so the answer is very sensitive to the exact wording. 2) *Why is C's statement false?* Because B and D differ in type.
-**Common mistakes / traps:** Negating "both are knaves" as "both are knights" (the true negation is "not both are knaves", meaning at least one is a knight).
+- This is a parity argument: "parity" means odd or even. Switching between two states each step only returns to the start after an even number of steps.
+- When a puzzle has no valid arrangement, that is the answer; it does not mean you made an error (see Q67).
+**Likely follow-ups:** 1) *Which odd sizes work?* None; any odd circle fails. 2) *What if one person said "The person on my left is a knight"?* Then that one link is "same type" and the other four are "opposite", and the circle of 5 can close; the script finds exactly 2 consistent type assignments.
+**Common mistakes / traps:** Answering "2 knights" or "3 knights" by guessing an alternating pattern and ignoring the seam where the circle closes.
 
-### Q66 ⭐ 🔴 Five hats are in a box: three red and two blue. Three people A, B and C each pick one hat without looking and wear it, so that each can see the other two hats but not their own. The two unused hats are hidden. They are asked in order, and every person reasons perfectly and is honest: A says "I do not know my hat colour." Then B says "I do not know my hat colour." Then C says "I know my hat colour." What colour is C's hat?
+### Q62 ⭐ 🔴 Five hats are in a box: three red and two blue. Three people A, B and C each pick one hat without looking and wear it, so that each can see the other two hats but not their own. The two unused hats are hidden. They are asked in order, and every person reasons perfectly and is honest: A says "I do not know my hat colour." Then B says "I do not know my hat colour." Then C says "I know my hat colour." What colour is C's hat?
 **Asked at:** commonly asked (no company-specific report found); hat-logic puzzles are a common interview type (unverified for any named company).
 **What the interviewer is checking:** Reasoning from what others' answers reveal, not only from what you see.
 **Say this in the interview:** "A not knowing means B and C are not both blue, because with two blue hats worn only red is left for A. B then reasons: if C were blue, then B would be sure of red, because B being blue would have let A know. B did not know, so C is not blue. C's hat is red."
@@ -1336,7 +1266,7 @@ Final table: A knight, B knave, C knave, D knight.
 **Likely follow-ups:** 1) *What would A's "I know" tell us?* That B and C are both blue (A sees two blue hats, so A's own must be red). 2) *Why is the answer independent of A's and B's colours?* The two "don't know" statements already make C red in every surviving case.
 **Common mistakes / traps:** Reasoning only from what you can see, or assuming equal chances (this is not a probability question).
 
-### Q67 ⭐ 🔴 A safe uses a 3-digit code with three different digits (0 to 9; a code may start with 0). Hints from five trial codes: Guess 1 (4 2 9) - no digit is in the code. Guess 2 (1 0 3) - 1 digit is correct but in the wrong position. Guess 3 (8 5 6) - 1 digit is correct but in the wrong position. Guess 4 (2 8 0) - 1 digit is correct but in the wrong position. Guess 5 (2 3 9) - 1 digit is correct and in the right position. What is the code?
+### Q63 ⭐ 🔴 A safe uses a 3-digit code with three different digits (0 to 9; a code may start with 0). Hints from five trial codes: Guess 1 (4 2 9) - no digit is in the code. Guess 2 (1 0 3) - 1 digit is correct but in the wrong position. Guess 3 (8 5 6) - 1 digit is correct but in the wrong position. Guess 4 (2 8 0) - 1 digit is correct but in the wrong position. Guess 5 (2 3 9) - 1 digit is correct and in the right position. What is the code?
 **Asked at:** commonly asked (no company-specific report found); Mastermind-style code puzzles are a common puzzle type (unverified for any named company).
 **What the interviewer is checking:** Eliminating digits first, then using the "right position" clue to fix a slot.
 **Say this in the interview:** "Guess 1 removes 4, 2 and 9. Guess 5 then has only 3 left, so 3 is in the code, in the middle. That makes 3 the correct digit in Guess 2, so 1 and 0 are out. Guess 4 leaves 8, and Guess 3 shows 8 is not first, so it is last. The remaining digit is 7. The code is 738."
@@ -1357,7 +1287,96 @@ Final: 7 3 8.
 **Likely follow-ups:** 1) *What if Guess 5 said "wrong position" instead?* Then 3 must not sit in position 2, and the only code is 378 (by script). 2) *How many codes are possible before any hint?* 10 x 9 x 8 = 720.
 **Common mistakes / traps:** Treating "wrong position" as "digit not in the code", or not carrying an eliminated digit forward into the later hints.
 
-### Q68 ⭐ 🔴 In the addition DATA + DATA = SMART each letter stands for a different digit (0 to 9), the same letter always stands for the same digit, and no number starts with 0. What is the value of SMART?
+### Q64 ⭐ 🔴 Four teams play a single round robin (each pair once; win 3 points, draw 1, loss 0). The top two teams qualify. If teams level on points are separated by a tie-break that could go against you, what is the minimum number of points that guarantees a team a top-two finish?
+**Asked at:** commonly asked (no company-specific report found); a points-table question of this kind is a games-and-tournaments topic on prep sites (unverified).
+**What the interviewer is checking:** Worst-case thinking: find the largest total points that cannot guarantee a place, and add one.
+**Say this in the interview:** "Six matches, at most 18 points in total. If three teams all had 7 or more, that would be 21 points, more than exist, so at most one other team can reach 7 and you are top two. With 6 points it can fail: three teams can all finish on 6. So the answer is 7."
+**Answer:** **7 points.**
+**Step-by-step reasoning:**
+1. There are 4 x 3 / 2 = 6 matches, each giving at most 3 points, so at most 18 points are shared.
+2. A team misses the top two only if at least two other teams have as many or more points (ties are assumed to go against it).
+3. With 7 points: two other teams with 7 or more would mean 21 points in total, more than the 18 available. So at most one other team can match or beat 7, and the team finishes in the top two. 7 is enough.
+4. With 6 points it can fail: A beats B, B beats C, C beats A, and each of A, B, C beats D. Then A, B and C all have 6 points and D has 0. Ties are against you, so one of the three is third.
+5. 6 or fewer can fail, so 7 is the minimum guarantee.
+**Fast method (30 seconds):** Use the total-points cap: you and two other teams all on the same total P would need 3P points, and at most 18 exist, so find the smallest P with 3P > 18, that is P = 7.
+**Check:** Verified by script over all 3^6 = 729 possible sets of results: a team on 7, 8 or 9 points is never outside the top two when ties go against it, but a team on 6 points (and every lower total, 1 to 5) can be.
+**Explain simply:**
+- "Guarantee" means it works in every possible set of results, so we look at the worst case.
+- The total points in the group is capped by the number of matches times 3 (a draw gives only 2 in total, so fewer points).
+**Likely follow-ups:** 1) *What if ties were broken in your favour (you miss only if two teams are strictly above you)?* The script gives 5 points. 2) *What is the most points a team can have and still not qualify?* 6 points (as in step 4).
+**Common mistakes / traps:** Saying 6 because "two wins out of three should be enough"; and forgetting that three-way ties on 6 are possible.
+
+### Q65 ⭐ 🟡 Nine teams must play a single round robin, and each team can play at most one match per round. What is the minimum number of rounds needed, and why can it not be fewer?
+**Asked at:** commonly asked (no company-specific report found); scheduling is a games-and-tournaments topic on prep sites (unverified).
+**What the interviewer is checking:** Counting total matches, bounding matches per round, then showing a schedule exists.
+**Say this in the interview:** "There are 36 matches. With 9 teams, at most 4 matches fit in one round because one team must sit out. 36 divided by 4 is 9, so at least 9 rounds, and a standard rotation schedule achieves 9."
+**Answer:** **9 rounds.**
+**Step-by-step reasoning:**
+1. Total matches = 9 x 8 / 2 = 36.
+2. Each match uses 2 teams and each team plays at most once per round, so a round holds at most floor(9 / 2) = 4 matches (8 teams play, 1 rests).
+3. Rounds needed is at least 36 / 4 = 9.
+4. Achievability: the rotation (circle) method adds a dummy 10th team, fixes one team and rotates the other nine. This gives 9 rounds; the team paired with the dummy sits out that round. Each team sits out exactly once.
+**Fast method (30 seconds):** For an odd number n of teams the answer is n rounds (each team rests once); for an even n it is n - 1.
+**Check:** Verified by script: the rotation gives 9 rounds of 4 matches, all 36 pairs appear exactly once, and no team plays twice in any round.
+**Explain simply:**
+- A "round robin" is a format where every pair meets exactly once.
+- With an odd number of teams someone always has no opponent in a round (a "bye"), which is why odd n needs n rounds, not n - 1.
+**Likely follow-ups:** 1) *And for 8 teams?* 28 matches, 4 per round, so 7 rounds. 2) *And 10 teams?* 45 matches, 5 per round, so 9 rounds.
+**Common mistakes / traps:** Saying 8 rounds because "everyone plays 8 opponents"; that ignores that one team must rest in every round when n is odd.
+
+### Q66 ⭐ 🟡 A courier van carries at most 10 kg. Eight parcels weigh 7, 6, 5, 4, 4, 3, 3 and 2 kg and cannot be split. What is the minimum number of van trips needed to carry all of them, and why can it not be done in one fewer?
+**Asked at:** commonly asked (no company-specific report found); this is a bin-packing item (unverified as asked by any named company).
+**What the interviewer is checking:** The two-part habit: find a lower bound, then build a packing that reaches it.
+**Say this in the interview:** "Total weight is 34 kg, and 3 trips carry at most 30, so at least 4 trips. Then I show 4 works: 7+3, 6+4, 5+3+2 and 4."
+**Answer:** **4 trips.**
+**Step-by-step reasoning:**
+1. Total = 7 + 6 + 5 + 4 + 4 + 3 + 3 + 2 = 34 kg.
+2. Three trips carry at most 3 x 10 = 30 kg, which is less than 34, so 3 trips are impossible. Hence at least 4.
+3. A packing with 4 trips: Trip 1: 7 + 3 = 10. Trip 2: 6 + 4 = 10. Trip 3: 5 + 3 + 2 = 10. Trip 4: 4.
+4. So 4 is achievable and 3 is impossible: the minimum is 4.
+**Fast method (30 seconds):** Lower bound = total weight / capacity, rounded UP (34 / 10 = 3.4, so 4). Then try pairing big with small to hit the bound.
+**Check:** Brute force over every way to assign the 8 parcels to 2, 3 or 4 trips: 0 valid ways with 2 or 3 trips, 1920 valid assignments with 4 trips.
+**Explain simply:**
+- "Bin packing" means fitting items into as few containers as possible; here each trip is a container.
+- A "lower bound" is a number you can prove the answer cannot go below; if you find an arrangement that meets it, you are done.
+**Likely follow-ups:** 1) *What if capacity were 12 kg?* 34 / 12 = 2.83, so at least 3; for example 7+5, 6+4+2, 4+3+3 works (12, 12, 10), so 3; the script confirms 2 trips are impossible and 3 trips are possible. 2) *Does the bound always give the answer?* No: sometimes the packing needs one more than the bound, so you must show a packing as well.
+**Common mistakes / traps:** Stopping at the bound without building a packing; or loading greedily (7, then 6 alone...) and wrongly claiming 5 trips is needed.
+
+### Q67 ⭐ 🔴 How can you recognise quickly that a set of puzzle clues is contradictory (no solution), and what does that tell you about your own working versus the puzzle?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you can tell "I made a mistake" from "the puzzle has no solution", and test which it is.
+**Say this in the interview:** "If a cell ends up with no possible value, or two clues demand opposite things, I stop and re-read my deductions. If a fresh restart from the original clues reaches the same contradiction, or a brute-force search returns zero rows, the puzzle itself is inconsistent."
+**Answer:** **Signs: an empty cell, two clues needing opposite things, or a forced chain that returns to break itself. A contradiction in your working is usually your own error first; only if it survives a clean restart and a full check do you conclude the puzzle has no solution.**
+**Explain simply:**
+- Typical red flags: a person left with no possible role; two people forced into the same unique slot; a total that cannot add up (for example needing 21 points when only 18 exist, as in Q64); or an odd-sized circle needing alternation (Q61).
+- Branch contradictions are normal: in "assume X, then derive an impossibility" working, a contradiction in a trial branch just means that branch is wrong (this is how Q68 is solved). A contradiction in ALL branches is what signals a puzzle with no solution.
+- A contradiction can come from a misread clue, a wrong negation, or a wrong earlier deduction; the puzzle is flawed only after those are ruled out.
+**Worked mini-example:** Q61 (5 people, "left neighbour is a knave"). Chain: alternation is forced, the circle of 5 cannot close, and a script check of all 32 type assignments finds none. The puzzle is impossible, and the answer "not possible, because of odd parity" is correct, not a failure of working.
+**Likely follow-ups:** 1) *What do you say in an interview if you find no solution?* Show the contradiction explicitly, state the assumption you tested, and say which clue to change to make it solvable. 2) *How would you test it by script?* Enumerate all candidates; zero survivors confirms the contradiction.
+**Common mistakes / traps:** Forcing an answer to satisfy "most" clues, or deciding the puzzle is broken before re-reading the clues; also, calling a puzzle contradictory when it merely has several solutions.
+
+### Q68 ⭐ 🔴 Four auditors A, B, C and D are each a knight (always truthful) or a knave (always lying). A says: "B and D are of different types." B says: "Both C and D are knaves." C says: "B and D are of the same type." D says: "At least one of B and C is a knave." Who are the knights?
+**Asked at:** commonly asked (no company-specific report found); a knights-and-knaves item is listed in one interview-question bank (unverified, page not read).
+**What the interviewer is checking:** Systematic case work: assume a type for one person and propagate, abandoning branches that contradict.
+**Say this in the interview:** "I test D first. If D is a knave, 'at least one of B and C is a knave' is false, so B and C are both knights, but a knight B says C is a knave, a clash. So D is a knight. Then B cannot be a knight, because B's claim would make D a knave. With B a knave, A's statement is true and C's is false. Knights: A and D."
+**Answer:** **A and D are knights; B and C are knaves.**
+**Step-by-step reasoning:**
+1. Suppose D is a knave. Then D's statement is false, so B and C are both knights. But B (a knight) says C is a knave, while we just said C is a knight. Contradiction. So D is a knight.
+2. D is a knight, so "at least one of B and C is a knave" is true.
+3. Suppose B is a knight. Then B's claim "C and D are both knaves" is true, so D is a knave, contradicting step 1. So B is a knave.
+4. B is a knave, so B's claim is false: it is not true that both C and D are knaves. D is a knight, so that is already false, which gives no more information about C.
+5. A says "B and D are of different types". B is a knave and D is a knight, so this is true; hence A is a knight.
+6. C says "B and D are of the same type". They differ, so C's claim is false, so C is a knave.
+Final table: A knight, B knave, C knave, D knight.
+**Fast method (30 seconds):** Start with D (his false statement would settle two people at once), then use each knave's statement as a negation.
+**Check:** Brute force over all 16 type assignments: exactly one is consistent (A and D knights, B and C knaves). Re-reading all four statements against the table also fits.
+**Explain simply:**
+- Rule: knight's statement is true; knave's statement is false. A knave saying "both are knaves" means "NOT both are knaves", which only needs one of them to be a knight.
+- Negating "at least one is a knave" gives "both are knights"; this step trips people up.
+**Likely follow-ups:** 1) *What if B had said only "C is a knave"?* Script check: then no assignment is consistent, so the answer is very sensitive to the exact wording. 2) *Why is C's statement false?* Because B and D differ in type.
+**Common mistakes / traps:** Negating "both are knaves" as "both are knights" (the true negation is "not both are knaves", meaning at least one is a knight).
+
+### Q69 ⭐ 🔴 In the addition DATA + DATA = SMART each letter stands for a different digit (0 to 9), the same letter always stands for the same digit, and no number starts with 0. What is the value of SMART?
 **Asked at:** commonly asked (no company-specific report found); cryptarithms (letter-digit puzzles) are a classic puzzle type (unverified for any named company).
 **What the interviewer is checking:** Column-by-column reasoning with carries, and a clean uniqueness argument.
 **Say this in the interview:** "DATA doubled has 5 digits, so S is 1. I work column by column from the right with carries, and the only assignment that fits is DATA = 6989, so SMART = 13978."
@@ -1377,34 +1396,15 @@ Final: 7 3 8.
 **Likely follow-ups:** 1) *Can any letter be 0?* Not in this solution; the digit 0 is simply unused. 2) *What about SEND + MORE = MONEY?* A famous cousin with the unique answer 9567 + 1085 = 10652 (checked by script: it is the only solution).
 **Common mistakes / traps:** Forgetting carries between columns, or allowing two letters to share a digit (D = 7 and R = 7 is rejected for that reason).
 
-### Q69 ⭐ 🔴 Four teams play a single round robin (each pair once; win 3 points, draw 1, loss 0). The top two teams qualify. If teams level on points are separated by a tie-break that could go against you, what is the minimum number of points that guarantees a team a top-two finish?
-**Asked at:** commonly asked (no company-specific report found); a points-table question of this kind is a games-and-tournaments topic on prep sites (unverified).
-**What the interviewer is checking:** Worst-case thinking: find the largest total points that cannot guarantee a place, and add one.
-**Say this in the interview:** "Six matches, at most 18 points in total. If three teams all had 7 or more, that would be 21 points, more than exist, so at most one other team can reach 7 and you are top two. With 6 points it can fail: three teams can all finish on 6. So the answer is 7."
-**Answer:** **7 points.**
-**Step-by-step reasoning:**
-1. There are 4 x 3 / 2 = 6 matches, each giving at most 3 points, so at most 18 points are shared.
-2. A team misses the top two only if at least two other teams have as many or more points (ties are assumed to go against it).
-3. With 7 points: two other teams with 7 or more would mean 21 points in total, more than the 18 available. So at most one other team can match or beat 7, and the team finishes in the top two. 7 is enough.
-4. With 6 points it can fail: A beats B, B beats C, C beats A, and each of A, B, C beats D. Then A, B and C all have 6 points and D has 0. Ties are against you, so one of the three is third.
-5. 6 or fewer can fail, so 7 is the minimum guarantee.
-**Fast method (30 seconds):** Use the total-points cap: you and two other teams all on the same total P would need 3P points, and at most 18 exist, so find the smallest P with 3P > 18, that is P = 7.
-**Check:** Verified by script over all 3^6 = 729 possible sets of results: a team on 7, 8 or 9 points is never outside the top two when ties go against it, but a team on 6 points (and every lower total, 1 to 5) can be.
+### Q70 ⭐ 🟡 How do knights-and-knaves puzzles change if some people are "normal" (may say true or false statements), and which of the previous deductions stop being valid?
+**Asked at:** commonly asked (no company-specific report found); the knight, knave and normal-type extension is from Smullyan-style puzzles.
+**What the interviewer is checking:** Whether you understand that a statement only forces a deduction when the speaker's truthfulness is known.
+**Say this in the interview:** "A normal person can say anything, so their statement tells me nothing about their type. Any deduction of the form 'he said X, so X is true or false' no longer works for them, and many puzzles that had one answer now have several."
+**Answer:** **Statements by a "normal" person carry no forced truth value, so deductions that relied on every speaker being a knight or knave break; unique answers often become several possible answers.**
 **Explain simply:**
-- "Guarantee" means it works in every possible set of results, so we look at the worst case.
-- The total points in the group is capped by the number of matches times 3 (a draw gives only 2 in total, so fewer points).
-**Likely follow-ups:** 1) *What if ties were broken in your favour (you miss only if two teams are strictly above you)?* The script gives 5 points. 2) *What is the most points a team can have and still not qualify?* 6 points (as in step 4).
-**Common mistakes / traps:** Saying 6 because "two wins out of three should be enough"; and forgetting that three-way ties on 6 are possible.
-
-### Q70 ⭐ 🔴 How can you recognise quickly that a set of puzzle clues is contradictory (no solution), and what does that tell you about your own working versus the puzzle?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you can tell "I made a mistake" from "the puzzle has no solution", and test which it is.
-**Say this in the interview:** "If a cell ends up with no possible value, or two clues demand opposite things, I stop and re-read my deductions. If a fresh restart from the original clues reaches the same contradiction, or a brute-force search returns zero rows, the puzzle itself is inconsistent."
-**Answer:** **Signs: an empty cell, two clues needing opposite things, or a forced chain that returns to break itself. A contradiction in your working is usually your own error first; only if it survives a clean restart and a full check do you conclude the puzzle has no solution.**
-**Explain simply:**
-- Typical red flags: a person left with no possible role; two people forced into the same unique slot; a total that cannot add up (for example needing 21 points when only 18 exist, as in {{Q69}}); or an odd-sized circle needing alternation ({{Q58}}).
-- Branch contradictions are normal: in "assume X, then derive an impossibility" working, a contradiction in a trial branch just means that branch is wrong (this is how {{Q65}} is solved). A contradiction in ALL branches is what signals a puzzle with no solution.
-- A contradiction can come from a misread clue, a wrong negation, or a wrong earlier deduction; the puzzle is flawed only after those are ruled out.
-**Worked mini-example:** {{Q58}} (5 people, "left neighbour is a knave"). Chain: alternation is forced, the circle of 5 cannot close, and a script check of all 32 type assignments finds none. The puzzle is impossible, and the answer "not possible, because of odd parity" is correct, not a failure of working.
-**Likely follow-ups:** 1) *What do you say in an interview if you find no solution?* Show the contradiction explicitly, state the assumption you tested, and say which clue to change to make it solvable. 2) *How would you test it by script?* Enumerate all candidates; zero survivors confirms the contradiction.
-**Common mistakes / traps:** Forcing an answer to satisfy "most" clues, or deciding the puzzle is broken before re-reading the clues; also, calling a puzzle contradictory when it merely has several solutions.
+- Knight = always true; knave = always false; normal = sometimes true, sometimes false, unpredictable.
+- Still valid: if a statement is made by a known knight, it is true; by a known knave, it is false. Contradiction hunting (assume a type, test it) still rules out types that cannot say that sentence.
+- No longer valid: "A is not a knight, so A is a knave" (A might be normal); "this person lied, so the other is a knight"; and counting arguments such as alternation in Q60 (a normal can break the chain).
+**Worked mini-example:** Q2 (A: "B is a knave"; B: "A and I are of the same type"). With only knights and knaves the one solution is A knight, B knave. Allowing normals, the script finds 4 consistent cases: (A knight, B knave), (A knave, B normal), (A normal, B knave), (A normal, B normal). The puzzle now needs extra information to pin it down.
+**Likely follow-ups:** 1) *How do puzzle-setters restore uniqueness?* They add clues like "exactly one of each type" or a statement that only one type can truthfully make. 2) *Does "normal" ever speak a sentence only a normal could?* Yes: a sentence that a knight cannot say (it would be false) and a knave cannot say (it would be true) such as "I am a knave" reveals a normal.
+**Common mistakes / traps:** Carrying over "not a knight means knave"; and forgetting that the puzzle's first line decides which types exist.

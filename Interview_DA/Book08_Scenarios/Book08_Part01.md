@@ -3,23 +3,7 @@
 **Target:** 70 questions | **Actual:** 72 questions
 **Scope:** On-the-job data quality scenarios for an analyst: missing, wrong, inconsistent and duplicate data, reconciliation between sources, and how to check, fix and communicate, with inline exercise data where a figure can be derived.
 
-### Q1 ⭐⭐⭐ 🟢 What are the main dimensions of data quality (completeness, accuracy, consistency, uniqueness, validity, timeliness), and what is one HR-data example of a failure in each?
-**Asked at:** commonly asked (no company-specific report found); data-quality dimensions appear in prep-site question banks (unverified).
-**What the interviewer is checking:** Whether you have a vocabulary for "bad data" instead of just saying "the data is messy".
-**Say this in the interview:** "Data quality has six common dimensions. I check each one before trusting a dataset, and I can give you an HR example of each."
-**Explain simply:**
-- **Completeness:** are required values present? Failure: 150 new joiners have a blank date of joining.
-- **Accuracy:** does the value match reality? Failure: a monthly salary field typed as 5,20,000 when payroll paid 52,000 (an extra zero).
-- **Consistency:** do two places (or two rows) agree? Failure: HRIS says "Active" while payroll says "Exited" for the same person.
-- **Uniqueness:** is each real thing recorded once? Failure: a rehired employee gets a new ID and is counted twice.
-- **Validity:** does the value follow the allowed format or range? Failure: a date of birth in 2031, or gender coded "X1" when only M/F/O are allowed.
-- **Timeliness:** is the data recent enough for the decision? Failure: attrition is reported on an exit list that was last refreshed two months ago.
-**Mini-example:** If 20 of 400 records have a blank manager ID, completeness for that field is 380/400 = 95%.
-**Practice step:** Take any HR sheet you know and write one check per dimension.
-**Likely follow-ups:** 1) *Which matters most?* It depends on the decision; for payroll, accuracy; for a weekly dashboard, timeliness. 2) *Are accuracy and validity the same?* No: "31 Feb" is invalid; a valid-looking but wrong date of joining is inaccurate.
-**Common mistakes / traps:** Treating accuracy and validity as one thing; listing the words with no example; forgetting that a field can be complete yet wrong.
-
-### Q2 ⭐⭐⭐ 🟢 You are handed a new dataset and asked for analysis by tomorrow. What checks do you run before doing any analysis?
+### Q1 ⭐⭐⭐ 🟢 You are handed a new dataset and asked for analysis by tomorrow. What checks do you run before doing any analysis?
 **Asked at:** commonly asked (no company-specific report found); "what do you check first" is a staple of question banks (unverified).
 **What the interviewer is checking:** That you inspect data before trusting it, and in a sensible order under time pressure.
 **Say this in the interview:** "I spend the first part of the time on a quick health check: size, keys, missing values, duplicates, ranges and totals against a known number. Then I analyse."
@@ -38,88 +22,7 @@
 **Likely follow-ups:** 1) *What if there is no time?* Do keys, totals and nulls on needed columns, and state the limits. 2) *Do you fix the source?* I flag it to the owner; I fix my copy and log it.
 **Common mistakes / traps:** Jumping to charts; overwriting the raw file; no reconciliation to a known total.
 
-### Q3 ⭐⭐⭐ 🟢 An HRIS export has 1,250 rows. 30 employee IDs appear twice and 10 employee IDs appear three times; every other ID appears once. How many unique employees are there, and by what percentage would a row count overstate headcount?
-Inline data: rows 1,250; IDs appearing twice 30; IDs appearing three times 10.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you separate rows from unique entities and can do the arithmetic cleanly.
-**Say this in the interview:** "There are 1,200 unique employees. Counting rows gives 1,250, which overstates headcount by about 4.2%."
-**What the data shows:** Some IDs repeat, so rows are more than people.
-**Working:**
-1. Rows used by repeated IDs: 30 x 2 + 10 x 3 = 60 + 30 = 90 rows.
-2. Rows with a once-only ID: 1,250 - 90 = 1,160 IDs.
-3. Unique IDs: 1,160 + 30 + 10 = 1,200.
-4. Extra rows: 1,250 - 1,200 = 50 (30 x 1 + 10 x 2).
-5. Overstatement: 50 / 1,200 = 4.17%.
-**Result:** 1,200 unique employees; the row count overstates by 50 people, 4.2% (rounded to one decimal).
-**Caveats / what else I would check:** Whether repeats are true duplicates or legitimate history rows (transfers, promotions, rehires) with different effective dates; if a rehire has a new ID the count could be wrong the other way.
-**Next step / recommendation:** Count distinct employee ID (`COUNT(DISTINCT employee_id)`), keep the latest effective row per ID, and tell the owner the export is not one row per person.
-**Likely follow-ups:** 1) *Overstatement against rows instead?* 50 / 1,250 = 4.0%; say which base you use. 2) *How do you find them?* Group by ID and keep those with count above 1.
-**Common mistakes / traps:** Subtracting only 30 + 10 = 40 (forgetting the third copies); dividing by 1,250 without saying so; deleting repeats before checking they are really duplicates.
-
-### Q4 ⭐⭐⭐ 🟢 In a 2,000-row orders table, 140 rows have a blank discount_amount. What share is missing, and would you treat the blanks as zero discount?
-Inline data: rows 2,000; blank discount_amount 140.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** That you do not assume a blank means zero without evidence.
-**Say this in the interview:** "7% are blank. I would not assume zero until I confirm with the system owner whether blank means 'no discount' or 'not recorded'."
-**What the data shows:** A small minority of rows have no discount value.
-**Working:**
-1. Missing share: 140 / 2,000 = 0.07 = 7%.
-2. Check what blank means: are blanks concentrated in one channel, date range or payment type? Does the order total equal list price x quantity (which would suggest no discount)?
-3. Compare the blank rows' total against list price: if price paid equals list price, zero is reasonable; if the price is lower, a discount existed but was not recorded.
-**Result:** 7% missing. Zero only if evidence supports it; otherwise leave as missing and report it.
-**Caveats / what else I would check:** The system may write blank for "no discount" and 0 for "discount of zero" differently; a data-entry form may have changed; treating blanks as zero can understate total discount and overstate net revenue.
-**Next step / recommendation:** Confirm the rule with the owner, then either fill 0 with a note or report totals "with 140 orders unverified". Show both numbers if the difference is material.
-**Likely follow-ups:** 1) *If 7% were randomly missing?* Impact is small; if concentrated in one region, bias is likely. 2) *What would you do in SQL?* `COALESCE(discount_amount, 0)` only after confirming.
-**Common mistakes / traps:** Filling zero by habit; averaging discounts over only non-blank rows without saying so; not asking what blank means.
-
-### Q5 ⭐⭐⭐ 🟢 How do you find duplicate records in a dataset, and how do you decide which copy to keep?
-**Asked at:** commonly asked (no company-specific report found); duplicate handling and "keep the latest record" appear in question banks (unverified).
-**What the interviewer is checking:** A method for finding duplicates and a rule (not a guess) for choosing the survivor.
-**Say this in the interview:** "I first decide what makes two rows 'the same thing', then group by that key and count. I keep one record using a written rule, usually the most recent or most complete."
-**Clarify first:** What is the business key (employee ID, order ID, email plus date)? Are repeats errors or valid history?
-**Plan:**
-1. Define the key; count rows per key (`GROUP BY key HAVING COUNT(*) > 1`; in Excel, a pivot or a COUNTIF helper column).
-2. Separate exact copies (all columns equal) from conflicting ones (same key, different values).
-3. Choose the survivor by a rule: latest update date, most filled fields, trusted source system.
-4. Keep the removed rows in a separate "duplicates removed" table for audit.
-5. Recount and reconcile the total.
-**Method choice and why:** A simple group-and-count first; ranking with `ROW_NUMBER()` when I must keep exactly one row per key.
-**Pitfalls:** Removing history rows that are valid; keeping the first row by file order (arbitrary); not logging the removal.
-**Deliverable:** A clean table, a list of removed records and the rule used, in one line each.
-**Likely follow-ups:** 1) *What if copies disagree?* Ask the data owner or use the source-priority rule. 2) *Could you lose data?* Yes, so I archive the removed rows.
-**Common mistakes / traps:** Using "Remove Duplicates" on all columns when only the key is repeated; no rule for the survivor; not checking counts afterwards.
-
-### Q6 ⭐⭐⭐ 🟢 What is the difference between an exact duplicate and a near-duplicate, and how would you handle each in an employee master file?
-**Asked at:** commonly asked (no company-specific report found); HR-data duplicate sources (rehires, name changes) are described in vendor blogs (unverified).
-**What the interviewer is checking:** That you know simple de-duplication is not enough when spelling or format varies.
-**Say this in the interview:** "An exact duplicate is identical in every field and is safe to drop. A near-duplicate is the same person with small differences, so I flag it for review rather than delete automatically."
-**Explain simply:**
-- **Exact duplicate:** same ID, name, date of joining, everything. Often caused by exporting twice or a bad join. Remove, keeping one, and log it.
-- **Near-duplicate:** "Rahul Sharma" and "Rahul K Sharma", a surname change after marriage, a rehire with a new ID, or the same person with two email spellings.
-- **How to handle near-duplicates:** standardise text (trim, lower case), then match on stronger fields (date of birth, PAN-style ID or phone, treated carefully as personal data); list candidate pairs; a person reviews; merge using a "golden record" rule.
-**Mini-example:** Two rows for E1021, identical: drop one. Two rows "Priya Nair, DOB 1994-05-02" and "Priya R Nair, DOB 1994-05-02" with different IDs: flag, check with HR, then link.
-**Practice step:** Build a pivot of name plus date of birth with count above 1 and look at what turns up.
-**Likely follow-ups:** 1) *Why not auto-merge?* Two different people can share a name; a wrong merge is worse than a duplicate. 2) *Privacy?* Limit access to personal fields; follow company policy (confirm with the data protection owner).
-**Common mistakes / traps:** Trusting name alone; deleting without review; ignoring leading or trailing spaces that hide duplicates.
-
-### Q7 ⭐⭐⭐ 🟢 How do you decide whether to drop rows with missing values, impute them, or leave them as missing?
-**Asked at:** commonly asked (no company-specific report found); drop-versus-impute is a repeated theme in prep guides (unverified).
-**What the interviewer is checking:** A reasoned decision based on how much is missing, why, and what the analysis needs.
-**Say this in the interview:** "I first ask why it is missing and how much. Small, random gaps I may drop; important or structured gaps I impute carefully or keep as 'unknown' and say so."
-**Clarify first:** Which column, what share is missing, and is the gap random or tied to a group (for example, one office not filling the field)?
-**Plan:**
-1. Measure missing share per column and per group.
-2. Decide if the field is needed for this question at all.
-3. Choose: drop rows if the share is small and the gap looks random; impute (median, mode, or a value from a related field) if the field matters and the pattern is understood; leave as "Unknown" if missing itself carries meaning (for example, no exit date means still employed).
-4. Run the result with and without the choice to see if the conclusion changes.
-5. Document the choice.
-**Method choice and why:** Simplest defensible option first; no imputation at all is often the honest choice for reports.
-**Pitfalls:** Dropping rows that are all from one department (bias); filling the mean, which hides spread; treating a legitimate blank as an error.
-**Deliverable:** The result plus a line such as "12% of engagement scores were blank; conclusions hold with and without them."
-**Likely follow-ups:** 1) *What threshold do you use?* No fixed rule; judgement per column (I would say so). 2) *Mean or median?* Median if there are outliers.
-**Common mistakes / traps:** One rule for every column; imputing without telling the reader; dropping rows before checking the pattern.
-
-### Q8 ⭐⭐⭐ 🟡 Your dashboard shows 5,000 active customers but the CRM team says 4,600. How do you find out why the numbers differ before replying to your manager?
+### Q2 ⭐⭐⭐ 🟡 Your dashboard shows 5,000 active customers but the CRM team says 4,600. How do you find out why the numbers differ before replying to your manager?
 Inline data: dashboard 5,000; CRM 4,600.
 **Asked at:** commonly asked (no company-specific report found); source-mismatch and reconciliation prompts appear in question banks (unverified).
 **What the interviewer is checking:** That you investigate step by step, starting with definitions, instead of defending your number or accepting theirs.
@@ -138,56 +41,7 @@ Inline data: dashboard 5,000; CRM 4,600.
 **Likely follow-ups:** 1) *Which number is right?* Whichever matches the agreed definition; neither is "right" until defined. 2) *What if the manager needs a number now?* Give the range 4,600 to 5,000 with the reason.
 **Common mistakes / traps:** Defending your dashboard; blaming the other team; changing the dashboard before finding the cause.
 
-### Q9 ⭐⭐⭐ 🟡 You find that a pipeline bug has put wrong values in a key column for the last three weeks, and reports using it have already gone to leadership. What do you do, and what do you say?
-**Asked at:** commonly asked (no company-specific report found); pipeline-error-after-reporting is a common scenario prompt (unverified).
-**What the interviewer is checking:** Ownership, speed, honest communication, and a lasting fix, in that order.
-**Say this in the interview:** "I would tell the right people early, before they find it, stop the wrong data from spreading, size the impact, and come back with a corrected number and a fix."
-**First, clarify / contain:** Tell my manager and the pipeline owner now. Pause the affected refresh or mark the dashboard "under review". Do not quietly patch and hope nobody notices.
-**What I would check, in order:**
-1. Exact start and end date of the bug, and the column affected.
-2. Which reports, dashboards and downstream tables used it, and who received them.
-3. How wrong the values are: compare against a trusted source for a sample of rows.
-4. Which decisions or figures leadership took from them.
-5. Whether the correct values can be rebuilt from the source (backfill).
-**If I find...:** Small impact on figures means send a short correction note; material impact means a prompt call with the leaders before the note; source data missing means state what cannot be restored.
-**What I would tell the stakeholder:** "For the last three weeks a pipeline error affected the [column], so [report] figures sent on [dates] are wrong. The effect is about [x]. Corrected figures will be ready by [time]. Please hold decisions based on the earlier numbers until then."
-**Prevent it next time:** Automated checks on key columns (ranges, null share, reconciliation to source) with alerts, and a short written post-incident note.
-**Likely follow-ups:** 1) *Who do you tell first?* My manager and the pipeline owner, same hour. 2) *Do you resend all reports?* Resend the affected ones with the changes highlighted.
-**Common mistakes / traps:** Waiting to be fully sure; fixing quietly; blaming a colleague; sending a correction with no corrected number.
-
-### Q10 ⭐⭐⭐ 🟡 How do you explain a data quality problem to a non-technical stakeholder who still needs a number today?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you can be honest and still useful: a number, a confidence level, and a next step.
-**Say this in the interview:** "I give the best available number first, say how confident I am, name the problem in one plain sentence, and say when a better one will arrive."
-**First, clarify / contain:** Ask what decision the number feeds and how precise it must be; that tells me whether a rough figure is enough.
-**What I would check, in order:**
-1. How big the problem is (share of records affected).
-2. Which direction it pushes the number (over or under).
-3. The best estimate I can defend (for example, with the bad rows excluded) and a range.
-4. Whether the decision would change anywhere in that range.
-**If I find...:** Decision unaffected by the range means give the figure and note it; decision sensitive means say "do not finalise on this yet" and give the time for the fix.
-**What I would tell the stakeholder:** "Attrition for the quarter is about 14%, and I would put it between 13% and 15% (illustrative figures). Around 5% of exit dates are missing, which is why I cannot be exact. I will confirm by tomorrow noon. For today's discussion, 14% is safe to use as a rough figure."
-**Prevent it next time:** Show a data-quality note (coverage, last refresh) on the report itself.
-**Likely follow-ups:** 1) *Avoid jargon?* Yes: "blank", "duplicate", "late", not "null" or "referential integrity". 2) *What if they insist on one exact number?* Give the best number, mark it provisional.
-**Common mistakes / traps:** Refusing to give a number; hiding the problem; giving a long technical explanation; false precision.
-
-### Q11 ⭐⭐⭐ 🟡 A payroll file has one salary of 9,50,00,000 per annum while every other value is between 3 and 40 lakh. How do you decide what to do with it?
-**Asked at:** commonly asked (no company-specific report found); outlier handling is a standard theme (unverified).
-**What the interviewer is checking:** That you investigate an outlier before deleting or keeping it.
-**Say this in the interview:** "9,50,00,000 is 9.5 crore, about 24 times the highest normal salary. I would first check whether it is a typing error, a unit error or a real executive package, and not delete it blindly."
-**First, clarify / contain:** Keep the raw file. Do not delete or edit the row yet. Check the figure: 9,50,00,000 / 40,00,000 is 23.75 times the highest normal value.
-**What I would check, in order:**
-1. Employee, grade and role: is the person plausible for such a package (leadership, a joining or retention bonus counted as salary)?
-2. Digits: could 9,50,000 (9.5 lakh) have received extra zeros, or monthly vs annual confusion?
-3. Compare with the same employee's previous months or years, and with the payroll register.
-4. Whether the column holds annual CTC or also bonuses and stock value.
-**If I find...:** Typing or unit error means correct with the owner's confirmed value; real figure means keep it and report with and without it, or use the median; cannot be verified means exclude from averages, flag it, and say so.
-**What I would tell the stakeholder:** "One record shows 9.5 crore against a normal range of 3 to 40 lakh. I have asked Payroll to confirm; until then I show the average both with and without it."
-**Prevent it next time:** A validation rule that flags salary outside an expected band for the grade.
-**Likely follow-ups:** 1) *Mean or median?* Median for pay summaries because one value can distort the mean. 2) *Is it sensitive?* Yes; share only with those allowed.
-**Common mistakes / traps:** Deleting it as "obviously wrong"; keeping it so the average is distorted; editing the source file.
-
-### Q12 ⭐⭐⭐ 🟡 After joining an orders table to a customers table, the row count rises from 10,000 to 10,900. What has probably happened and how do you confirm it?
+### Q3 ⭐⭐⭐ 🟡 After joining an orders table to a customers table, the row count rises from 10,000 to 10,900. What has probably happened and how do you confirm it?
 Inline data: orders before join 10,000; rows after join 10,900.
 **Asked at:** commonly asked (no company-specific report found); nulls and duplicates in joins appear in question banks (unverified).
 **What the interviewer is checking:** Whether you know that a join on a non-unique key multiplies rows.
@@ -205,7 +59,58 @@ Inline data: orders before join 10,000; rows after join 10,900.
 **Likely follow-ups:** 1) *Could it be a LEFT JOIN issue?* A left join keeps at least all orders; rows only rise with repeated keys. 2) *What if the count fell?* An inner join dropped unmatched orders. *Typical chain (live SQL round):* *Read your query aloud.* "For each customer ID I count the rows and show only IDs with more than one." *What does one row of each table mean?* One order in orders; it should be one customer in customers. *Did the join multiply rows?* Yes, 10,000 became 10,900. *How do you check the total?* Sum revenue before and after the join; after the fix the two must match.
 **Common mistakes / traps:** Not checking row counts after a join; using DISTINCT to hide the problem; not checking the totals.
 
-### Q13 ⭐⭐⭐ 🟡 The dashboard shows total revenue of 12,40,000 while Finance's ledger shows 11,98,000 for the same month. What is the gap in rupees and as a percentage of the Finance figure, and what are the first causes you check?
+### Q4 ⭐⭐⭐ 🟢 How do you find duplicate records in a dataset, and how do you decide which copy to keep?
+**Asked at:** commonly asked (no company-specific report found); duplicate handling and "keep the latest record" appear in question banks (unverified).
+**What the interviewer is checking:** A method for finding duplicates and a rule (not a guess) for choosing the survivor.
+**Say this in the interview:** "I first decide what makes two rows 'the same thing', then group by that key and count. I keep one record using a written rule, usually the most recent or most complete."
+**Clarify first:** What is the business key (employee ID, order ID, email plus date)? Are repeats errors or valid history?
+**Plan:**
+1. Define the key; count rows per key (`GROUP BY key HAVING COUNT(*) > 1`; in Excel, a pivot or a COUNTIF helper column).
+2. Separate exact copies (all columns equal) from conflicting ones (same key, different values).
+3. Choose the survivor by a rule: latest update date, most filled fields, trusted source system.
+4. Keep the removed rows in a separate "duplicates removed" table for audit.
+5. Recount and reconcile the total.
+**Method choice and why:** A simple group-and-count first; ranking with `ROW_NUMBER()` when I must keep exactly one row per key.
+**Pitfalls:** Removing history rows that are valid; keeping the first row by file order (arbitrary); not logging the removal.
+**Deliverable:** A clean table, a list of removed records and the rule used, in one line each.
+**Likely follow-ups:** 1) *What if copies disagree?* Ask the data owner or use the source-priority rule. 2) *Could you lose data?* Yes, so I archive the removed rows.
+**Common mistakes / traps:** Using "Remove Duplicates" on all columns when only the key is repeated; no rule for the survivor; not checking counts afterwards.
+
+### Q5 ⭐⭐⭐ 🟢 How do you decide whether to drop rows with missing values, impute them, or leave them as missing?
+**Asked at:** commonly asked (no company-specific report found); drop-versus-impute is a repeated theme in prep guides (unverified).
+**What the interviewer is checking:** A reasoned decision based on how much is missing, why, and what the analysis needs.
+**Say this in the interview:** "I first ask why it is missing and how much. Small, random gaps I may drop; important or structured gaps I impute carefully or keep as 'unknown' and say so."
+**Clarify first:** Which column, what share is missing, and is the gap random or tied to a group (for example, one office not filling the field)?
+**Plan:**
+1. Measure missing share per column and per group.
+2. Decide if the field is needed for this question at all.
+3. Choose: drop rows if the share is small and the gap looks random; impute (median, mode, or a value from a related field) if the field matters and the pattern is understood; leave as "Unknown" if missing itself carries meaning (for example, no exit date means still employed).
+4. Run the result with and without the choice to see if the conclusion changes.
+5. Document the choice.
+**Method choice and why:** Simplest defensible option first; no imputation at all is often the honest choice for reports.
+**Pitfalls:** Dropping rows that are all from one department (bias); filling the mean, which hides spread; treating a legitimate blank as an error.
+**Deliverable:** The result plus a line such as "12% of engagement scores were blank; conclusions hold with and without them."
+**Likely follow-ups:** 1) *What threshold do you use?* No fixed rule; judgement per column (I would say so). 2) *Mean or median?* Median if there are outliers.
+**Common mistakes / traps:** One rule for every column; imputing without telling the reader; dropping rows before checking the pattern.
+
+### Q6 ⭐⭐⭐ 🟡 HRIS says 5,240 active employees, payroll says 5,198, and Finance says 5,215. How would you reconcile headcount, and what is the largest gap between any two sources?
+Inline data: HRIS 5,240; payroll 5,198; Finance 5,215.
+**Asked at:** commonly asked (no company-specific report found); reconciling HRIS, payroll and Finance headcount is a typical HR-analytics task (unverified as a reported question).
+**What the interviewer is checking:** Correct gaps and a record-level reconciliation approach, with definitions first.
+**Say this in the interview:** "The largest gap is 42 between HRIS (5,240) and payroll (5,198), about 0.8%. I would fix the definition and cut-off date first, then match the lists by employee ID."
+**What the data shows:** Three sources, none equal.
+**Working:**
+1. HRIS vs payroll: 5,240 - 5,198 = 42.
+2. HRIS vs Finance: 5,240 - 5,215 = 25.
+3. Finance vs payroll: 5,215 - 5,198 = 17.
+4. Largest gap 42 = 0.81% of payroll (0.80% of HRIS).
+**Result:** Largest gap is 42 employees (HRIS vs payroll), about 0.8% (rounded).
+**Caveats / what else I would check:** Different definitions (contractors, interns, notice period, long leave, new joiners not yet on payroll, exits not yet removed from HRIS), different cut-off dates, and whether Finance counts positions or paid people.
+**Next step / recommendation:** Agree the definition and date; extract the three ID lists; find IDs in HRIS but not in payroll and the reverse; categorise each difference (timing, definition, error); prepare a bridge from 5,240 to 5,198 and send the genuine errors to the owners.
+**Likely follow-ups:** 1) *Which source is correct?* Depends on purpose: HRIS for people records, payroll for paid people, Finance for cost; agree one primary source. 2) *Is 0.8% a problem?* Depends on the tolerance agreed.
+**Common mistakes / traps:** Comparing counts without a common date; picking a source without a rule; reporting the gap with no breakdown.
+
+### Q7 ⭐⭐⭐ 🟡 The dashboard shows total revenue of 12,40,000 while Finance's ledger shows 11,98,000 for the same month. What is the gap in rupees and as a percentage of the Finance figure, and what are the first causes you check?
 Inline data: dashboard 12,40,000; Finance 11,98,000.
 **Asked at:** commonly asked (no company-specific report found); revenue reconciliation between sources is a common prompt (unverified).
 **What the interviewer is checking:** Correct arithmetic and a sensible order of checks.
@@ -226,7 +131,74 @@ Inline data: dashboard 12,40,000; Finance 11,98,000.
 **Likely follow-ups:** 1) *Percentage of dashboard?* 42,000 / 12,40,000 = 3.4%; state the base. 2) *Is 3.5% acceptable?* Depends on the tolerance agreed with Finance.
 **Common mistakes / traps:** Using the wrong base; assuming Finance is always right; reporting a gap with no explanation.
 
-### Q14 ⭐⭐⭐ 🟡 A column you need is 45% null. How do you decide whether you can still use it?
+### Q8 ⭐⭐⭐ 🟡 You find that a pipeline bug has put wrong values in a key column for the last three weeks, and reports using it have already gone to leadership. What do you do, and what do you say?
+**Asked at:** commonly asked (no company-specific report found); pipeline-error-after-reporting is a common scenario prompt (unverified).
+**What the interviewer is checking:** Ownership, speed, honest communication, and a lasting fix, in that order.
+**Say this in the interview:** "I would tell the right people early, before they find it, stop the wrong data from spreading, size the impact, and come back with a corrected number and a fix."
+**First, clarify / contain:** Tell my manager and the pipeline owner now. Pause the affected refresh or mark the dashboard "under review". Do not quietly patch and hope nobody notices.
+**What I would check, in order:**
+1. Exact start and end date of the bug, and the column affected.
+2. Which reports, dashboards and downstream tables used it, and who received them.
+3. How wrong the values are: compare against a trusted source for a sample of rows.
+4. Which decisions or figures leadership took from them.
+5. Whether the correct values can be rebuilt from the source (backfill).
+**If I find...:** Small impact on figures means send a short correction note; material impact means a prompt call with the leaders before the note; source data missing means state what cannot be restored.
+**What I would tell the stakeholder:** "For the last three weeks a pipeline error affected the [column], so [report] figures sent on [dates] are wrong. The effect is about [x]. Corrected figures will be ready by [time]. Please hold decisions based on the earlier numbers until then."
+**Prevent it next time:** Automated checks on key columns (ranges, null share, reconciliation to source) with alerts, and a short written post-incident note.
+**Likely follow-ups:** 1) *Who do you tell first?* My manager and the pipeline owner, same hour. 2) *Do you resend all reports?* Resend the affected ones with the changes highlighted.
+**Common mistakes / traps:** Waiting to be fully sure; fixing quietly; blaming a colleague; sending a correction with no corrected number.
+
+### Q9 ⭐⭐⭐ 🟢 An HRIS export has 1,250 rows. 30 employee IDs appear twice and 10 employee IDs appear three times; every other ID appears once. How many unique employees are there, and by what percentage would a row count overstate headcount?
+Inline data: rows 1,250; IDs appearing twice 30; IDs appearing three times 10.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you separate rows from unique entities and can do the arithmetic cleanly.
+**Say this in the interview:** "There are 1,200 unique employees. Counting rows gives 1,250, which overstates headcount by about 4.2%."
+**What the data shows:** Some IDs repeat, so rows are more than people.
+**Working:**
+1. Rows used by repeated IDs: 30 x 2 + 10 x 3 = 60 + 30 = 90 rows.
+2. Rows with a once-only ID: 1,250 - 90 = 1,160 IDs.
+3. Unique IDs: 1,160 + 30 + 10 = 1,200.
+4. Extra rows: 1,250 - 1,200 = 50 (30 x 1 + 10 x 2).
+5. Overstatement: 50 / 1,200 = 4.17%.
+**Result:** 1,200 unique employees; the row count overstates by 50 people, 4.2% (rounded to one decimal).
+**Caveats / what else I would check:** Whether repeats are true duplicates or legitimate history rows (transfers, promotions, rehires) with different effective dates; if a rehire has a new ID the count could be wrong the other way.
+**Next step / recommendation:** Count distinct employee ID (`COUNT(DISTINCT employee_id)`), keep the latest effective row per ID, and tell the owner the export is not one row per person.
+**Likely follow-ups:** 1) *Overstatement against rows instead?* 50 / 1,250 = 4.0%; say which base you use. 2) *How do you find them?* Group by ID and keep those with count above 1.
+**Common mistakes / traps:** Subtracting only 30 + 10 = 40 (forgetting the third copies); dividing by 1,250 without saying so; deleting repeats before checking they are really duplicates.
+
+### Q10 ⭐⭐⭐ 🟡 How do you explain a data quality problem to a non-technical stakeholder who still needs a number today?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you can be honest and still useful: a number, a confidence level, and a next step.
+**Say this in the interview:** "I give the best available number first, say how confident I am, name the problem in one plain sentence, and say when a better one will arrive."
+**First, clarify / contain:** Ask what decision the number feeds and how precise it must be; that tells me whether a rough figure is enough.
+**What I would check, in order:**
+1. How big the problem is (share of records affected).
+2. Which direction it pushes the number (over or under).
+3. The best estimate I can defend (for example, with the bad rows excluded) and a range.
+4. Whether the decision would change anywhere in that range.
+**If I find...:** Decision unaffected by the range means give the figure and note it; decision sensitive means say "do not finalise on this yet" and give the time for the fix.
+**What I would tell the stakeholder:** "Attrition for the quarter is about 14%, and I would put it between 13% and 15% (illustrative figures). Around 5% of exit dates are missing, which is why I cannot be exact. I will confirm by tomorrow noon. For today's discussion, 14% is safe to use as a rough figure."
+**Prevent it next time:** Show a data-quality note (coverage, last refresh) on the report itself.
+**Likely follow-ups:** 1) *Avoid jargon?* Yes: "blank", "duplicate", "late", not "null" or "referential integrity". 2) *What if they insist on one exact number?* Give the best number, mark it provisional.
+**Common mistakes / traps:** Refusing to give a number; hiding the problem; giving a long technical explanation; false precision.
+
+### Q11 ⭐⭐⭐ 🟢 In a 2,000-row orders table, 140 rows have a blank discount_amount. What share is missing, and would you treat the blanks as zero discount?
+Inline data: rows 2,000; blank discount_amount 140.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** That you do not assume a blank means zero without evidence.
+**Say this in the interview:** "7% are blank. I would not assume zero until I confirm with the system owner whether blank means 'no discount' or 'not recorded'."
+**What the data shows:** A small minority of rows have no discount value.
+**Working:**
+1. Missing share: 140 / 2,000 = 0.07 = 7%.
+2. Check what blank means: are blanks concentrated in one channel, date range or payment type? Does the order total equal list price x quantity (which would suggest no discount)?
+3. Compare the blank rows' total against list price: if price paid equals list price, zero is reasonable; if the price is lower, a discount existed but was not recorded.
+**Result:** 7% missing. Zero only if evidence supports it; otherwise leave as missing and report it.
+**Caveats / what else I would check:** The system may write blank for "no discount" and 0 for "discount of zero" differently; a data-entry form may have changed; treating blanks as zero can understate total discount and overstate net revenue.
+**Next step / recommendation:** Confirm the rule with the owner, then either fill 0 with a note or report totals "with 140 orders unverified". Show both numbers if the difference is material.
+**Likely follow-ups:** 1) *If 7% were randomly missing?* Impact is small; if concentrated in one region, bias is likely. 2) *What would you do in SQL?* `COALESCE(discount_amount, 0)` only after confirming.
+**Common mistakes / traps:** Filling zero by habit; averaging discounts over only non-blank rows without saying so; not asking what blank means.
+
+### Q12 ⭐⭐⭐ 🟡 A column you need is 45% null. How do you decide whether you can still use it?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** That you test whether the non-missing data is representative and decide in terms of the analysis, not a fixed cut-off.
 **Say this in the interview:** "45% null does not automatically make it unusable. I check why it is blank, whether the filled 55% represents everyone, and whether I can answer the question on that subset."
@@ -243,41 +215,52 @@ Inline data: dashboard 12,40,000; Finance 11,98,000.
 **Likely follow-ups:** 1) *Is there a cut-off like 30%?* Rules of thumb exist, but I treat them as unverified; the reason and pattern matter more. 2) *Would you impute?* Only with a stated method.
 **Common mistakes / traps:** Applying a fixed cut-off blindly; ignoring who is missing; hiding the coverage.
 
-### Q15 ⭐⭐⭐ 🟡 How do you make your data cleaning steps documented and reproducible so that someone else can audit them?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether your work can be repeated and checked by someone else, not just done once.
-**Say this in the interview:** "I never edit the raw file. Every fix is a scripted or written step, in order, with counts before and after, so another person can rerun it and get the same result."
-**Clarify first:** Who will audit it, how often will it be repeated, and which tool is the team standard?
-**Plan:**
-1. Keep the raw data untouched and read-only; work on a copy.
-2. Do cleaning in a script, SQL view, Power Query or a recorded sequence of steps, not manual cell edits.
-3. Keep a change log: step, reason, rows affected before and after, who and when.
-4. Save removed or changed rows in a separate table.
-5. Run checks at the end: row count, totals and uniqueness agree with the log.
-6. Version the files and write a short data dictionary and assumptions note.
-**Method choice and why:** Power Query or a script gives an automatic record; if Excel manual edits are unavoidable, log each one.
-**Pitfalls:** Silent manual edits; "final_v3_new" files; fixes that cannot be repeated next month.
-**Deliverable:** Clean data, a cleaning log and a one-page assumptions note, stored where the team can reach them.
-**Likely follow-ups:** 1) *Why keep raw data?* To redo or challenge any step. 2) *How would an auditor verify?* Rerun the script on the raw file and compare counts.
-**Common mistakes / traps:** Overwriting the source; no counts in the log; undocumented assumptions.
-
-### Q16 ⭐⭐⭐ 🟡 You raise a data error that originates in another team's system, and they say it is low priority. How do you get it addressed while still delivering your analysis?
-**Asked at:** commonly asked (no company-specific report found); stakeholder-influence scenarios are standard behavioural prompts (unverified).
-**What the interviewer is checking:** Influence without authority: evidence, business impact, and not stalling your own work.
-**Say this in the interview:** "I would not wait, and I would not argue. I would deliver with a workaround and a clear caveat, and show the other team the business impact so the priority is judged on facts."
-**First, clarify / contain:** Ask what their priority rule is and what they need to act (examples, a ticket, impact figures). Do not escalate in anger.
+### Q13 ⭐⭐⭐ 🟡 A payroll file has one salary of 9,50,00,000 per annum while every other value is between 3 and 40 lakh. How do you decide what to do with it?
+**Asked at:** commonly asked (no company-specific report found); outlier handling is a standard theme (unverified).
+**What the interviewer is checking:** That you investigate an outlier before deleting or keeping it.
+**Say this in the interview:** "9,50,00,000 is 9.5 crore, about 24 times the highest normal salary. I would first check whether it is a typing error, a unit error or a real executive package, and not delete it blindly."
+**First, clarify / contain:** Keep the raw file. Do not delete or edit the row yet. Check the figure: 9,50,00,000 / 40,00,000 is 23.75 times the highest normal value.
 **What I would check, in order:**
-1. A clear example set: 5 to 10 records, what is wrong, what the correct value should be.
-2. Impact: how many records, which report or decision, what cost (for example, headcount off by 2%).
-3. A workaround I can apply on my side and still be transparent.
-4. Who owns the data and who has authority to prioritise (my manager, a data governance lead).
-**If I find...:** Impact is small means keep the workaround and a ticket with a review date; impact is material means ask my manager to raise it with their lead with my evidence.
-**What I would tell the stakeholder:** "The analysis is delivered with a workaround for [issue]. It affects about [x]% of rows and moves the result by about [y]. A ticket is open with the source team; I will update the numbers when it is fixed."
-**Prevent it next time:** A shared data-issue log with owners, severity and dates; agreed data-quality checks at the source.
-**Likely follow-ups:** 1) *Do you escalate?* Yes, with evidence, after trying direct conversation, through my manager. 2) *Do you fix their system?* No; I do not change another team's data.
-**Common mistakes / traps:** Waiting silently; escalating without evidence; patching quietly with no caveat; blaming.
+1. Employee, grade and role: is the person plausible for such a package (leadership, a joining or retention bonus counted as salary)?
+2. Digits: could 9,50,000 (9.5 lakh) have received extra zeros, or monthly vs annual confusion?
+3. Compare with the same employee's previous months or years, and with the payroll register.
+4. Whether the column holds annual CTC or also bonuses and stock value.
+**If I find...:** Typing or unit error means correct with the owner's confirmed value; real figure means keep it and report with and without it, or use the median; cannot be verified means exclude from averages, flag it, and say so.
+**What I would tell the stakeholder:** "One record shows 9.5 crore against a normal range of 3 to 40 lakh. I have asked Payroll to confirm; until then I show the average both with and without it."
+**Prevent it next time:** A validation rule that flags salary outside an expected band for the grade.
+**Likely follow-ups:** 1) *Mean or median?* Median for pay summaries because one value can distort the mean. 2) *Is it sensitive?* Yes; share only with those allowed.
+**Common mistakes / traps:** Deleting it as "obviously wrong"; keeping it so the average is distorted; editing the source file.
 
-### Q17 ⭐⭐⭐ 🟡 An attendance export shows an employee with 26 days present in a month that has 22 working days. List the possible causes and say how you would fix the file.
+### Q14 ⭐⭐⭐ 🔴 HRIS and payroll disagree on the employment status of about 3% of employees. How do you decide on a source of truth and put a lasting fix in place?
+**Asked at:** commonly asked (no company-specific report found); source-of-truth decisions appear in reconciliation prompts and HRIS data-integrity articles (unverified).
+**What the interviewer is checking:** Whether you move from firefighting to ownership, rules and automation, with people involved.
+**Say this in the interview:** "I would not choose a system by feeling. I would find out which team owns each fact, why they differ, then define one owner per field and automate a regular check."
+**First, clarify / contain:** Do not overwrite either system. Confirm the definition of "status" in both, and the cut-off date. Pause any report that depends on status if the risk is high (for example, a payroll run).
+**What I would check, in order:**
+1. Pull both lists and match by employee ID; size the 3% (for example, 3% of 5,240 is about 157 people, an exercise figure).
+2. Categorise each mismatch: timing lag, status-code mapping differences, manual updates in one system, ID mismatch, genuine error.
+3. Sample 20 cases and trace with the HR operations and payroll teams.
+4. Find the process break: who updates what, when (exits, leave, rehires).
+**If I find...:** Mostly timing means set a sync schedule; code mapping means build a mapping table; manual edits in one system mean restrict edits and make HRIS the entry point; genuine errors mean correct at source with the owner's approval.
+**What I would tell the stakeholder:** "About 3% of statuses differ. Most are timing and coding differences; [n] need correction. I propose HRIS owns employment status and dates, payroll owns pay fields, with a weekly mismatch report to both teams."
+**Prevent it next time:** A written data owner per field, a status mapping table, a weekly automated mismatch report with an agreed tolerance, and a rule that status changes enter HRIS first.
+**Likely follow-ups:** 1) *Why not just trust payroll?* Payroll is precise for paid people but may lag on non-pay status changes. 2) *Who decides?* A data owner or governance group (HR head, payroll head, IT).
+**Common mistakes / traps:** Fixing rows without finding the cause; picking a system on seniority; no owner or schedule for the fix.
+
+### Q15 ⭐⭐⭐ 🟢 What is the difference between an exact duplicate and a near-duplicate, and how would you handle each in an employee master file?
+**Asked at:** commonly asked (no company-specific report found); HR-data duplicate sources (rehires, name changes) are described in vendor blogs (unverified).
+**What the interviewer is checking:** That you know simple de-duplication is not enough when spelling or format varies.
+**Say this in the interview:** "An exact duplicate is identical in every field and is safe to drop. A near-duplicate is the same person with small differences, so I flag it for review rather than delete automatically."
+**Explain simply:**
+- **Exact duplicate:** same ID, name, date of joining, everything. Often caused by exporting twice or a bad join. Remove, keeping one, and log it.
+- **Near-duplicate:** "Rahul Sharma" and "Rahul K Sharma", a surname change after marriage, a rehire with a new ID, or the same person with two email spellings.
+- **How to handle near-duplicates:** standardise text (trim, lower case), then match on stronger fields (date of birth, PAN-style ID or phone, treated carefully as personal data); list candidate pairs; a person reviews; merge using a "golden record" rule.
+**Mini-example:** Two rows for E1021, identical: drop one. Two rows "Priya Nair, DOB 1994-05-02" and "Priya R Nair, DOB 1994-05-02" with different IDs: flag, check with HR, then link.
+**Practice step:** Build a pivot of name plus date of birth with count above 1 and look at what turns up.
+**Likely follow-ups:** 1) *Why not auto-merge?* Two different people can share a name; a wrong merge is worse than a duplicate. 2) *Privacy?* Limit access to personal fields; follow company policy (confirm with the data protection owner).
+**Common mistakes / traps:** Trusting name alone; deleting without review; ignoring leading or trailing spaces that hide duplicates.
+
+### Q16 ⭐⭐⭐ 🟡 An attendance export shows an employee with 26 days present in a month that has 22 working days. List the possible causes and say how you would fix the file.
 Inline data: working days 22; days present 26.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you can list plausible HR-process causes, not only technical ones.
@@ -296,38 +279,55 @@ Inline data: working days 22; days present 26.
 **Likely follow-ups:** 1) *Could 26 be right?* Yes, if weekly off or holiday days were worked. 2) *Fix by capping at 22?* No; that would hide valid overtime.
 **Common mistakes / traps:** Capping at 22 without checking; deleting the row; not asking how the system defines a working day.
 
-### Q18 ⭐⭐⭐ 🟡 HRIS says 5,240 active employees, payroll says 5,198, and Finance says 5,215. How would you reconcile headcount, and what is the largest gap between any two sources?
-Inline data: HRIS 5,240; payroll 5,198; Finance 5,215.
-**Asked at:** commonly asked (no company-specific report found); reconciling HRIS, payroll and Finance headcount is a typical HR-analytics task (unverified as a reported question).
-**What the interviewer is checking:** Correct gaps and a record-level reconciliation approach, with definitions first.
-**Say this in the interview:** "The largest gap is 42 between HRIS (5,240) and payroll (5,198), about 0.8%. I would fix the definition and cut-off date first, then match the lists by employee ID."
-**What the data shows:** Three sources, none equal.
-**Working:**
-1. HRIS vs payroll: 5,240 - 5,198 = 42.
-2. HRIS vs Finance: 5,240 - 5,215 = 25.
-3. Finance vs payroll: 5,215 - 5,198 = 17.
-4. Largest gap 42 = 0.81% of payroll (0.80% of HRIS).
-**Result:** Largest gap is 42 employees (HRIS vs payroll), about 0.8% (rounded).
-**Caveats / what else I would check:** Different definitions (contractors, interns, notice period, long leave, new joiners not yet on payroll, exits not yet removed from HRIS), different cut-off dates, and whether Finance counts positions or paid people.
-**Next step / recommendation:** Agree the definition and date; extract the three ID lists; find IDs in HRIS but not in payroll and the reverse; categorise each difference (timing, definition, error); prepare a bridge from 5,240 to 5,198 and send the genuine errors to the owners.
-**Likely follow-ups:** 1) *Which source is correct?* Depends on purpose: HRIS for people records, payroll for paid people, Finance for cost; agree one primary source. 2) *Is 0.8% a problem?* Depends on the tolerance agreed.
-**Common mistakes / traps:** Comparing counts without a common date; picking a source without a rule; reporting the gap with no breakdown.
+### Q17 ⭐⭐⭐ 🟢 What are the main dimensions of data quality (completeness, accuracy, consistency, uniqueness, validity, timeliness), and what is one HR-data example of a failure in each?
+**Asked at:** commonly asked (no company-specific report found); data-quality dimensions appear in prep-site question banks (unverified).
+**What the interviewer is checking:** Whether you have a vocabulary for "bad data" instead of just saying "the data is messy".
+**Say this in the interview:** "Data quality has six common dimensions. I check each one before trusting a dataset, and I can give you an HR example of each."
+**Explain simply:**
+- **Completeness:** are required values present? Failure: 150 new joiners have a blank date of joining.
+- **Accuracy:** does the value match reality? Failure: a monthly salary field typed as 5,20,000 when payroll paid 52,000 (an extra zero).
+- **Consistency:** do two places (or two rows) agree? Failure: HRIS says "Active" while payroll says "Exited" for the same person.
+- **Uniqueness:** is each real thing recorded once? Failure: a rehired employee gets a new ID and is counted twice.
+- **Validity:** does the value follow the allowed format or range? Failure: a date of birth in 2031, or gender coded "X1" when only M/F/O are allowed.
+- **Timeliness:** is the data recent enough for the decision? Failure: attrition is reported on an exit list that was last refreshed two months ago.
+**Mini-example:** If 20 of 400 records have a blank manager ID, completeness for that field is 380/400 = 95%.
+**Practice step:** Take any HR sheet you know and write one check per dimension.
+**Likely follow-ups:** 1) *Which matters most?* It depends on the decision; for payroll, accuracy; for a weekly dashboard, timeliness. 2) *Are accuracy and validity the same?* No: "31 Feb" is invalid; a valid-looking but wrong date of joining is inaccurate.
+**Common mistakes / traps:** Treating accuracy and validity as one thing; listing the words with no example; forgetting that a field can be complete yet wrong.
 
-### Q19 ⭐⭐⭐ 🔴 HRIS and payroll disagree on the employment status of about 3% of employees. How do you decide on a source of truth and put a lasting fix in place?
-**Asked at:** commonly asked (no company-specific report found); source-of-truth decisions appear in reconciliation prompts and HRIS data-integrity articles (unverified).
-**What the interviewer is checking:** Whether you move from firefighting to ownership, rules and automation, with people involved.
-**Say this in the interview:** "I would not choose a system by feeling. I would find out which team owns each fact, why they differ, then define one owner per field and automate a regular check."
-**First, clarify / contain:** Do not overwrite either system. Confirm the definition of "status" in both, and the cut-off date. Pause any report that depends on status if the risk is high (for example, a payroll run).
+### Q18 ⭐⭐⭐ 🟡 How do you make your data cleaning steps documented and reproducible so that someone else can audit them?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether your work can be repeated and checked by someone else, not just done once.
+**Say this in the interview:** "I never edit the raw file. Every fix is a scripted or written step, in order, with counts before and after, so another person can rerun it and get the same result."
+**Clarify first:** Who will audit it, how often will it be repeated, and which tool is the team standard?
+**Plan:**
+1. Keep the raw data untouched and read-only; work on a copy.
+2. Do cleaning in a script, SQL view, Power Query or a recorded sequence of steps, not manual cell edits.
+3. Keep a change log: step, reason, rows affected before and after, who and when.
+4. Save removed or changed rows in a separate table.
+5. Run checks at the end: row count, totals and uniqueness agree with the log.
+6. Version the files and write a short data dictionary and assumptions note.
+**Method choice and why:** Power Query or a script gives an automatic record; if Excel manual edits are unavoidable, log each one.
+**Pitfalls:** Silent manual edits; "final_v3_new" files; fixes that cannot be repeated next month.
+**Deliverable:** Clean data, a cleaning log and a one-page assumptions note, stored where the team can reach them.
+**Likely follow-ups:** 1) *Why keep raw data?* To redo or challenge any step. 2) *How would an auditor verify?* Rerun the script on the raw file and compare counts.
+**Common mistakes / traps:** Overwriting the source; no counts in the log; undocumented assumptions.
+
+### Q19 ⭐⭐⭐ 🟡 You raise a data error that originates in another team's system, and they say it is low priority. How do you get it addressed while still delivering your analysis?
+**Asked at:** commonly asked (no company-specific report found); stakeholder-influence scenarios are standard behavioural prompts (unverified).
+**What the interviewer is checking:** Influence without authority: evidence, business impact, and not stalling your own work.
+**Say this in the interview:** "I would not wait, and I would not argue. I would deliver with a workaround and a clear caveat, and show the other team the business impact so the priority is judged on facts."
+**First, clarify / contain:** Ask what their priority rule is and what they need to act (examples, a ticket, impact figures). Do not escalate in anger.
 **What I would check, in order:**
-1. Pull both lists and match by employee ID; size the 3% (for example, 3% of 5,240 is about 157 people, an exercise figure).
-2. Categorise each mismatch: timing lag, status-code mapping differences, manual updates in one system, ID mismatch, genuine error.
-3. Sample 20 cases and trace with the HR operations and payroll teams.
-4. Find the process break: who updates what, when (exits, leave, rehires).
-**If I find...:** Mostly timing means set a sync schedule; code mapping means build a mapping table; manual edits in one system mean restrict edits and make HRIS the entry point; genuine errors mean correct at source with the owner's approval.
-**What I would tell the stakeholder:** "About 3% of statuses differ. Most are timing and coding differences; [n] need correction. I propose HRIS owns employment status and dates, payroll owns pay fields, with a weekly mismatch report to both teams."
-**Prevent it next time:** A written data owner per field, a status mapping table, a weekly automated mismatch report with an agreed tolerance, and a rule that status changes enter HRIS first.
-**Likely follow-ups:** 1) *Why not just trust payroll?* Payroll is precise for paid people but may lag on non-pay status changes. 2) *Who decides?* A data owner or governance group (HR head, payroll head, IT).
-**Common mistakes / traps:** Fixing rows without finding the cause; picking a system on seniority; no owner or schedule for the fix.
+1. A clear example set: 5 to 10 records, what is wrong, what the correct value should be.
+2. Impact: how many records, which report or decision, what cost (for example, headcount off by 2%).
+3. A workaround I can apply on my side and still be transparent.
+4. Who owns the data and who has authority to prioritise (my manager, a data governance lead).
+**If I find...:** Impact is small means keep the workaround and a ticket with a review date; impact is material means ask my manager to raise it with their lead with my evidence.
+**What I would tell the stakeholder:** "The analysis is delivered with a workaround for [issue]. It affects about [x]% of rows and moves the result by about [y]. A ticket is open with the source team; I will update the numbers when it is fixed."
+**Prevent it next time:** A shared data-issue log with owners, severity and dates; agreed data-quality checks at the source.
+**Likely follow-ups:** 1) *Do you escalate?* Yes, with evidence, after trying direct conversation, through my manager. 2) *Do you fix their system?* No; I do not change another team's data.
+**Common mistakes / traps:** Waiting silently; escalating without evidence; patching quietly with no caveat; blaming.
 
 ### Q20 ⭐⭐ 🟢 What is the difference between data cleaning, data validation and data verification?
 **Asked at:** commonly asked (no company-specific report found).
@@ -1061,7 +1061,7 @@ Inline data: records 10,000; flagged 12%; sample 400; confirmed 200.
 **What I would tell the stakeholder:** "The last 2 days are provisional: yesterday's sales typically rise by about 3% (illustrative) as late data lands. Figures older than 3 days are stable."
 **Prevent it next time:** Keep snapshots of what each report showed on each day, add a visible "data as of" timestamp, and agree a cut-off time for publishing.
 
-**Likely follow-ups:** 1) *Event date or load date?* Event date for trends; load date for tracking arrival. 2) *Do you re-state old numbers?* Within the settle window yes; beyond it, only by a controlled correction (see {{Q62}}).
+**Likely follow-ups:** 1) *Event date or load date?* Event date for trends; load date for tracking arrival. 2) *Do you re-state old numbers?* Within the settle window yes; beyond it, only by a controlled correction (see Q62).
 **Common mistakes / traps:** Comparing a partial day with a full one and reporting a drop; no "as of" label; treating revisions as errors.
 
 ### Q62 ⭐⭐ 🔴 A correction to old data changes numbers that leadership has already seen. How do you handle versioning and communication?
@@ -1250,4 +1250,3 @@ Inline data: records 10,000; flagged 12%; sample 400; confirmed 200.
 
 **Likely follow-ups:** 1) *Do rehires count as attrition?* Yes, the first exit was a real leaver; label rehires separately in hiring metrics. 2) *Privacy?* Restrict who sees identifying fields; use the person ID in analysis.
 **Common mistakes / traps:** Matching on name only (two people with the same name); counting rehires as brand-new hires; counting one person twice in headcount.
-

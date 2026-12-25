@@ -41,42 +41,7 @@
 **Likely follow-ups:** 1) *If it then fell from 3% to 2%?* Down 1 pp, but down 33.3% relative (1/3), not 50%. The relative change is not symmetric. 2) *Which do you report?* Both, with the count.
 **Common mistakes / traps:** Saying "1% increase"; quoting the relative change with no base; forgetting the count of cancellations.
 
-### Q3 ⭐⭐⭐ 🟢 A chart of monthly revenue and a chart of monthly profit are shown to you. Revenue rose from 500 to 550 (exercise figures, in lakh) while gross margin fell from 30% to 24%. What happened to gross profit, and what do you say to the sales head?
-**Asked at:** commonly asked (no company-specific report found); "sales up, margin down" is a listed prompt type in data-interpretation guides (unverified).
-**What the interviewer is checking:** That you convert margin percentages into rupees and do not celebrate revenue alone.
-**Say this in the interview:** "Gross profit actually fell from 150 to 132 lakh, down 18 lakh or 12%, even though revenue grew 10%."
-
-**What the data shows:** Revenue up, margin down, and the margin fall is bigger than the revenue gain.
-**Working:**
-1. Gross profit before: 500 x 30% = 150 lakh.
-2. Gross profit after: 550 x 24% = 132 lakh.
-3. Change: 132 - 150 = -18 lakh, which is -12.0% (revenue itself +10.0%).
-4. Split: extra revenue at the old margin adds 50 x 30% = +15; the margin fall of 6 percentage points on 550 costs 550 x 6% = -33. Net: +15 - 33 = -18.
-**Result:** Gross profit fell 18 lakh (12%); margin fell 6 percentage points (not 6%).
-**Caveats / what else I would check:** Why margin fell: discounts, a shift towards low-margin products, higher input or delivery cost, or returns. Whether the period has one-offs.
-**Next step / recommendation:** To the sales head: "The extra 50 lakh of sales did not pay for itself; we lost about 33 lakh of profit to lower margin. Let us look at discounts and product mix, and track gross profit, not only revenue, in the sales review."
-**Likely follow-ups:** 1) *What revenue would restore 150?* 150 / 24% = 625 lakh, a 25% rise. 2) *Is a margin drop always bad?* No, if it buys valuable customers; check retention.
-**Common mistakes / traps:** Calling profit "up because revenue is up"; saying margin fell "6%"; blaming sales without checking costs.
-
-### Q4 ⭐⭐⭐ 🟢 What is the difference between an observation and an insight when you present a table, and can you give one example of each from a sales table?
-**Asked at:** commonly asked (no company-specific report found); consulting prep sites stress "so what" over description (unverified).
-**What the interviewer is checking:** That you move from describing numbers to explaining why they matter and what to do.
-**Say this in the interview:** "An observation says what the numbers show. An insight says why it matters and what we should do about it."
-
-**Explain simply:**
-- Observation: a fact you can read off the table.
-- Insight: a fact plus a reason or comparison, the business meaning, and an action.
-
-**Example (a regional sales table, Q1 to Q2, in lakh: North 120 to 132, South 80 to 84, East 60 to 72, West 40 to 34; figures computed in {{Q6}}):**
-- Observation: "North sales rose from 120 to 132 lakh."
-- Insight: "Total sales grew 7.3%, and North and East each added 12 lakh. But East grew 20% on a smaller base, while West fell 15%. Growth is coming from East, and West needs a review, so I would check East's capacity to keep growing and what happened in West."
-
-**Test:** if the listener can ask "so what?", you only gave an observation.
-**Practice step:** Take any table and write one observation, then add a comparison, a reason to test, and an action.
-**Likely follow-ups:** 1) *Can an insight be wrong?* Yes, which is why you state the evidence and what you would check. 2) *How many insights per slide?* One main message.
-**Common mistakes / traps:** Reading out the table; giving an insight with no number behind it; claiming a cause the data cannot show.
-
-### Q5 ⭐⭐⭐ 🟢 Two teams' average ticket-handling times are shown below. A manager says the overall average is 6.5 minutes. Is that right, and what is the correct figure?
+### Q3 ⭐⭐⭐ 🟢 Two teams' average ticket-handling times are shown below. A manager says the overall average is 6.5 minutes. Is that right, and what is the correct figure?
 | Team | Avg handle time (min) | Tickets closed |
 |---|---|---|
 | A | 5 | 100 |
@@ -98,7 +63,77 @@
 **Likely follow-ups:** 1) *When would the simple average be right?* Only if both teams closed the same number of tickets. 2) *Which team is better?* Not answerable from averages alone; compare like-for-like ticket types.
 **Common mistakes / traps:** Averaging averages; ignoring volumes; drawing conclusions about team quality from raw averages.
 
-### Q6 ⭐⭐⭐ 🟢 The table below shows revenue by region for two quarters (exercise data, in lakh). Which region contributed most to the total growth, and what is the overall growth percentage?
+### Q4 ⭐⭐⭐ 🟢 The attrition table below is from an HRIS export (exercise data). Which department has the highest attrition rate, which has the highest number of leavers, and what would you tell the HR head?
+| Department | Average headcount | Leavers (year) |
+|---|---|---|
+| Engineering | 400 | 36 |
+| Sales | 150 | 24 |
+| Support | 250 | 30 |
+| HR | 40 | 2 |
+
+**Asked at:** commonly asked (no company-specific report found); HR metrics such as attrition appear as gap-fill HR exhibits in this part (judgement).
+**What the interviewer is checking:** That you use a rate with a denominator, not raw counts.
+**Say this in the interview:** "Sales has the highest rate at 16%, while Engineering has the most leavers (36) but a rate of only 9%."
+
+**What the data shows:** Counts and rates point to different departments.
+**Working:**
+1. Attrition rate = leavers / average headcount: Engineering 36 / 400 = 9.0%; Sales 24 / 150 = 16.0%; Support 30 / 250 = 12.0%; HR 2 / 40 = 5.0%.
+2. Company: headcount 840, leavers 92, rate 92 / 840 = 10.95%, about 11.0%.
+3. Highest count: Engineering (36). Highest rate: Sales (16.0%).
+**Result:** Highest rate Sales 16.0%; highest leavers Engineering 36; company rate about 11.0% (annual, on average headcount).
+**Caveats / what else I would check:** Voluntary versus involuntary exits (the table does not say); regretted losses (high performers); tenure of leavers (early exits point to hiring or onboarding); small numbers in HR (2 leavers); whether Sales has a normal seasonal churn; benchmarks (confirm with HR).
+**Next step / recommendation:** Tell the HR head: "Sales and Support are above the company rate, so those are the priority. I would split leavers by tenure, manager and reason, and check regretted exits, before proposing an action. Engineering's count is large because the team is large."
+**Likely follow-ups:** 1) *Why use average headcount?* Headcount changes through the year; the average reflects the exposure. 2) *Is 16% bad?* Depends on the industry and past years; compare with the department's own trend.
+**Common mistakes / traps:** Ranking by leaver counts; ignoring voluntary versus involuntary; drawing conclusions from HR's 2 leavers.
+
+### Q5 ⭐⭐⭐ 🟢 A checkout funnel for one week is shown below (exercise data). Compute the step-to-step conversion rates and the overall conversion, and say which step you would investigate first.
+| Step | Sessions |
+|---|---|
+| Product page view | 50,000 |
+| Add to cart | 6,000 |
+| Checkout started | 2,400 |
+| Payment success | 1,800 |
+
+**Asked at:** commonly asked (no company-specific report found); funnel reading is a recurring prep-site theme (unverified).
+**What the interviewer is checking:** That you compute step rates, find the leak and prioritise it sensibly.
+**Say this in the interview:** "Overall conversion is 3.6%. The step with the biggest loss of buyers who already showed intent is cart to checkout at 40%, so I would look there first."
+
+**What the data shows:** Each step loses people, and the biggest drop is at the top, which is normal for browsing.
+**Working:**
+1. Page view to cart: 6,000 / 50,000 = 12.0%.
+2. Cart to checkout: 2,400 / 6,000 = 40.0% (3,600 lost).
+3. Checkout to payment: 1,800 / 2,400 = 75.0% (600 lost).
+4. Overall: 1,800 / 50,000 = 3.6%.
+**Result:** 12.0%, 40.0%, 75.0%; overall 3.6%.
+**Caveats / what else I would check:** One week gives no benchmark: compare with prior weeks and by device, source and new versus returning visitors. Check whether steps count sessions or users, and tracking gaps.
+**Next step / recommendation:** Start with cart to checkout (3,600 high-intent sessions lost: shipping fee shown late, forced login, price surprises). Then payment failures (600 lost): gateway errors, UPI or card failures, which are often easy to fix. Measure the change in step rate after each fix.
+**Likely follow-ups:** 1) *Why not page to cart, the biggest loss?* Many visitors only browse; the gain per fix is smaller. I would still check by source. 2) *What is a good rate?* Benchmarks vary; I would not quote one without data.
+**Common mistakes / traps:** Quoting only the overall rate; assuming the biggest absolute drop is the problem; treating one week as a trend.
+
+### Q6 ⭐⭐⭐ 🟡 Variant B has a higher conversion rate than A in every device segment below, but a lower rate overall. Verify the overall rates, explain how this can happen, and say which variant you would recommend.
+| Variant | Mobile | Desktop |
+|---|---|---|
+| A | 10 / 100 | 180 / 400 |
+| B | 120 / 800 | 50 / 100 |
+
+(each cell is conversions / visitors)
+**Asked at:** commonly asked (no company-specific report found); Simpson's-type reversals are a recurring theme on practice sites (unverified).
+**What the interviewer is checking:** That you can explain a reversal through mix, and pick the sensible comparison.
+**Say this in the interview:** "B wins in both segments, 15% against 10% on mobile and 50% against 45% on desktop, but loses overall (18.9% against 38.0%) because B got mostly mobile traffic, which converts less. This is Simpson's paradox."
+
+**What the data shows:** The segment view and the overall view disagree, and the difference is in the traffic mix.
+**Working:**
+1. Mobile: A = 10 / 100 = 10%; B = 120 / 800 = 15%. Desktop: A = 180 / 400 = 45%; B = 50 / 100 = 50%.
+2. Overall: A = 190 / 500 = 38.0%; B = 170 / 900 = 18.9%.
+3. Mix: A traffic is 20% mobile (100 of 500); B is 88.9% mobile (800 of 900).
+4. Same-mix comparison, using the pooled traffic (900 mobile, 500 desktop): A = (10% x 900 + 45% x 500) / 1,400 = 22.5%; B = (15% x 900 + 50% x 500) / 1,400 = 27.5%.
+**Result:** Overall A 38.0% vs B 18.9%; at equal mix B leads, 27.5% vs 22.5%.
+**Caveats / what else I would check:** The mix itself is a red flag: random assignment would give similar device shares in both arms, so I would check for a split bug or a targeting rule. Small cells (A mobile has 100 visitors, B desktop 100) mean wide uncertainty; the differences (5 points on desktop) may be noise. Also check the effect is real after the mix issue is fixed.
+**Next step / recommendation:** Prefer B on this evidence only if the device split is understood. Use the segment view, because device is fixed before the visitor sees the variant, but re-run with a properly randomised split before shipping.
+**Likely follow-ups:** 1) *Which number goes to leadership?* The within-segment (or mix-adjusted) comparison, with the caveat. 2) *Could the reverse happen?* Yes, if a segment variable is influenced by the variant, the overall view is the right one.
+**Common mistakes / traps:** Trusting the overall rate; not computing the mix; recommending without questioning why the mix differs.
+
+### Q7 ⭐⭐⭐ 🟢 The table below shows revenue by region for two quarters (exercise data, in lakh). Which region contributed most to the total growth, and what is the overall growth percentage?
 | Region | Q1 | Q2 |
 |---|---|---|
 | North | 120 | 132 |
@@ -123,54 +158,47 @@
 **Likely follow-ups:** 1) *Why do shares exceed 100%?* Because West's -27% offsets; the positive shares add up to more than 100%. 2) *Which region would you invest in?* Needs margin and potential, not only growth.
 **Common mistakes / traps:** Confusing biggest growth rate with biggest contribution; ignoring the negative region; averaging the four growth rates (which gives 5%, not 7.3%).
 
-### Q7 ⭐⭐⭐ 🟢 The attrition table below is from an HRIS export (exercise data). Which department has the highest attrition rate, which has the highest number of leavers, and what would you tell the HR head?
-| Department | Average headcount | Leavers (year) |
+### Q8 ⭐⭐⭐ 🟢 A chart of monthly revenue and a chart of monthly profit are shown to you. Revenue rose from 500 to 550 (exercise figures, in lakh) while gross margin fell from 30% to 24%. What happened to gross profit, and what do you say to the sales head?
+**Asked at:** commonly asked (no company-specific report found); "sales up, margin down" is a listed prompt type in data-interpretation guides (unverified).
+**What the interviewer is checking:** That you convert margin percentages into rupees and do not celebrate revenue alone.
+**Say this in the interview:** "Gross profit actually fell from 150 to 132 lakh, down 18 lakh or 12%, even though revenue grew 10%."
+
+**What the data shows:** Revenue up, margin down, and the margin fall is bigger than the revenue gain.
+**Working:**
+1. Gross profit before: 500 x 30% = 150 lakh.
+2. Gross profit after: 550 x 24% = 132 lakh.
+3. Change: 132 - 150 = -18 lakh, which is -12.0% (revenue itself +10.0%).
+4. Split: extra revenue at the old margin adds 50 x 30% = +15; the margin fall of 6 percentage points on 550 costs 550 x 6% = -33. Net: +15 - 33 = -18.
+**Result:** Gross profit fell 18 lakh (12%); margin fell 6 percentage points (not 6%).
+**Caveats / what else I would check:** Why margin fell: discounts, a shift towards low-margin products, higher input or delivery cost, or returns. Whether the period has one-offs.
+**Next step / recommendation:** To the sales head: "The extra 50 lakh of sales did not pay for itself; we lost about 33 lakh of profit to lower margin. Let us look at discounts and product mix, and track gross profit, not only revenue, in the sales review."
+**Likely follow-ups:** 1) *What revenue would restore 150?* 150 / 24% = 625 lakh, a 25% rise. 2) *Is a margin drop always bad?* No, if it buys valuable customers; check retention.
+**Common mistakes / traps:** Calling profit "up because revenue is up"; saying margin fell "6%"; blaming sales without checking costs.
+
+### Q9 ⭐⭐⭐ 🟡 The A/B result below is for a new checkout button (exercise data). Compute the relative lift, and say whether you would recommend shipping on this evidence alone.
+| Variant | Visitors | Conversions |
 |---|---|---|
-| Engineering | 400 | 36 |
-| Sales | 150 | 24 |
-| Support | 250 | 30 |
-| HR | 40 | 2 |
+| Control | 10,000 | 500 |
+| Test | 10,000 | 540 |
 
-**Asked at:** commonly asked (no company-specific report found); HR metrics such as attrition appear as gap-fill HR exhibits in this part (judgement).
-**What the interviewer is checking:** That you use a rate with a denominator, not raw counts.
-**Say this in the interview:** "Sales has the highest rate at 16%, while Engineering has the most leavers (36) but a rate of only 9%."
+**Asked at:** commonly asked (no company-specific report found); A/B result reading is a recurring theme (unverified).
+**What the interviewer is checking:** That you quote the lift correctly and test whether it could be chance.
+**Say this in the interview:** "The test converts at 5.4% against 5.0%, a relative lift of 8%, but it is only 0.4 percentage points and is not statistically significant, so I would not ship on this alone."
 
-**What the data shows:** Counts and rates point to different departments.
+**What the data shows:** The test is ahead, but by a small margin on these sample sizes.
 **Working:**
-1. Attrition rate = leavers / average headcount: Engineering 36 / 400 = 9.0%; Sales 24 / 150 = 16.0%; Support 30 / 250 = 12.0%; HR 2 / 40 = 5.0%.
-2. Company: headcount 840, leavers 92, rate 92 / 840 = 10.95%, about 11.0%.
-3. Highest count: Engineering (36). Highest rate: Sales (16.0%).
-**Result:** Highest rate Sales 16.0%; highest leavers Engineering 36; company rate about 11.0% (annual, on average headcount).
-**Caveats / what else I would check:** Voluntary versus involuntary exits (the table does not say); regretted losses (high performers); tenure of leavers (early exits point to hiring or onboarding); small numbers in HR (2 leavers); whether Sales has a normal seasonal churn; benchmarks (confirm with HR).
-**Next step / recommendation:** Tell the HR head: "Sales and Support are above the company rate, so those are the priority. I would split leavers by tenure, manager and reason, and check regretted exits, before proposing an action. Engineering's count is large because the team is large."
-**Likely follow-ups:** 1) *Why use average headcount?* Headcount changes through the year; the average reflects the exposure. 2) *Is 16% bad?* Depends on the industry and past years; compare with the department's own trend.
-**Common mistakes / traps:** Ranking by leaver counts; ignoring voluntary versus involuntary; drawing conclusions from HR's 2 leavers.
+1. Control rate: 500 / 10,000 = 5.0%. Test rate: 540 / 10,000 = 5.4%.
+2. Absolute difference: 0.4 percentage points. Relative lift: 0.4 / 5.0 = 8.0%.
+3. Two-proportion z-test (pooled rate 5.2%; the z score says how many standard errors apart the two rates are, and the p-value is the chance of a gap this big if the button truly did nothing): z is about 1.27, two-sided p-value about 0.20.
+4. 95% interval for the difference: about -0.2 to +1.0 percentage points (it includes zero).
+**Result:** +0.4 pp (8% relative lift); p about 0.20, not significant at the usual 5% level.
+**Caveats / what else I would check:** Was the sample size planned in advance? Did the test run full weeks? Was assignment random (check both groups look alike)? Were guardrail metrics checked (revenue per visitor, refunds, page speed)? Novelty effects? Did I peek and stop early?
+**Next step / recommendation:** Keep running to a pre-agreed sample size, or accept that a small lift needs more traffic: to detect 0.4 pp reliably (80% power, 5% level) needs about 48,000 visitors per arm, far more than 10,000. If the change is cheap and harmless, a business may still ship it on non-statistical grounds, saying so openly.
+**Likely follow-ups:** 1) *Does p = 0.20 mean no effect?* No, it means the data cannot rule out chance. 2) *Percent or percentage points?* Say both.
+**Typical follow-up chain:** 1) *The manager says "it is up, ship it." Your answer?* State the range (about -0.2 to +1.0 points) and what a wrong call would cost. 2) *Someone checked daily and stopped on a good day?* Then the p-value is too optimistic; fix the sample size in advance. 3) *The split came out 60/40 on a planned 50/50?* That is a broken assignment or tracking; fix it before reading any result.
+**Common mistakes / traps:** Shipping because B is higher; quoting 8% without the 0.4 pp; stopping the test the first time it looks good.
 
-### Q8 ⭐⭐⭐ 🟢 A checkout funnel for one week is shown below (exercise data). Compute the step-to-step conversion rates and the overall conversion, and say which step you would investigate first.
-| Step | Sessions |
-|---|---|
-| Product page view | 50,000 |
-| Add to cart | 6,000 |
-| Checkout started | 2,400 |
-| Payment success | 1,800 |
-
-**Asked at:** commonly asked (no company-specific report found); funnel reading is a recurring prep-site theme (unverified).
-**What the interviewer is checking:** That you compute step rates, find the leak and prioritise it sensibly.
-**Say this in the interview:** "Overall conversion is 3.6%. The step with the biggest loss of buyers who already showed intent is cart to checkout at 40%, so I would look there first."
-
-**What the data shows:** Each step loses people, and the biggest drop is at the top, which is normal for browsing.
-**Working:**
-1. Page view to cart: 6,000 / 50,000 = 12.0%.
-2. Cart to checkout: 2,400 / 6,000 = 40.0% (3,600 lost).
-3. Checkout to payment: 1,800 / 2,400 = 75.0% (600 lost).
-4. Overall: 1,800 / 50,000 = 3.6%.
-**Result:** 12.0%, 40.0%, 75.0%; overall 3.6%.
-**Caveats / what else I would check:** One week gives no benchmark: compare with prior weeks and by device, source and new versus returning visitors. Check whether steps count sessions or users, and tracking gaps.
-**Next step / recommendation:** Start with cart to checkout (3,600 high-intent sessions lost: shipping fee shown late, forced login, price surprises). Then payment failures (600 lost): gateway errors, UPI or card failures, which are often easy to fix. Measure the change in step rate after each fix.
-**Likely follow-ups:** 1) *Why not page to cart, the biggest loss?* Many visitors only browse; the gain per fix is smaller. I would still check by source. 2) *What is a good rate?* Benchmarks vary; I would not quote one without data.
-**Common mistakes / traps:** Quoting only the overall rate; assuming the biggest absolute drop is the problem; treating one week as a trend.
-
-### Q9 ⭐⭐⭐ 🟢 A salary export for a nine-person team is shown below (in lakh per year, exercise data). Compute the mean and the median, and say which one you would report to leadership and why.
+### Q10 ⭐⭐⭐ 🟢 A salary export for a nine-person team is shown below (in lakh per year, exercise data). Compute the mean and the median, and say which one you would report to leadership and why.
 Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Asked at:** commonly asked (no company-specific report found); mean versus median is a standard theme (unverified).
 **What the interviewer is checking:** That you recognise skew and outliers and choose the fitting measure.
@@ -187,7 +215,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *When would you report the mean?* For totals and budgets, or when the data is not skewed. 2) *Should you delete the outlier?* No, explain it; remove only if it is an error.
 **Common mistakes / traps:** Reporting the mean of skewed data; silently dropping the outlier; not noting the sample size.
 
-### Q10 ⭐⭐⭐ 🟢 You see a bar chart whose y-axis starts at 90 and shows two bars at 92 and 95. The title says "Customer satisfaction jumped". What is wrong with how this is presented, and how would you redraw or reword it?
+### Q11 ⭐⭐⭐ 🟢 You see a bar chart whose y-axis starts at 90 and shows two bars at 92 and 95. The title says "Customer satisfaction jumped". What is wrong with how this is presented, and how would you redraw or reword it?
 **Asked at:** commonly asked (no company-specific report found); misleading axes are a recurring theme in chart questions (unverified).
 **What the interviewer is checking:** That you spot visual exaggeration and propose an honest alternative.
 **Say this in the interview:** "A bar chart should start at zero. With the axis at 90, a 3-point gain looks like the second bar is 2.5 times taller. In truth it is a 3.3% rise."
@@ -205,7 +233,46 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Is a truncated axis ever fine?* For lines or dot plots where the change matters, yes, if labelled clearly. 2) *Is 3 points big?* Depends on the scale's usual movement and the sample size.
 **Common mistakes / traps:** Accepting "jumped" without a base; only fixing the axis and leaving the claim; ignoring sampling noise.
 
-### Q11 ⭐⭐⭐ 🟢 A dashboard card shows "Sales: 1.2 crore, green arrow up". What context do you need before you can say whether this is good news?
+### Q12 ⭐⭐⭐ 🟡 The month-to-date figures on a dashboard show a 30% drop in orders versus last month on the 12th. What do you check before raising an alarm?
+**Asked at:** commonly asked (no company-specific report found); "traffic or sales dropped" investigation prompts recur in guides (unverified).
+**What the interviewer is checking:** That you rule out comparison and data-lag artefacts before looking for business causes.
+**Say this in the interview:** "First I check whether the comparison is fair: the same 12 days, the same weekdays, and complete data. Only then do I treat a 30% drop as real."
+
+**First, clarify / contain:** Note the time, source and what is being compared; tell the owner I am verifying and will update by a set time. I do not announce a cause.
+**What I would check, in order:**
+1. What is the comparison? If it is 12 days against the full last month, 12 / 30 = 40% of the month, so a normal month would show a 60% "drop". A 30% drop shown this way would actually mean a daily run-rate 75% above last month (0.70 / 0.40 = 1.75), which is implausible, so either the comparison is already like-for-like or something else is off.
+2. Same period? Day 1 to 12 against day 1 to 12 of last month, with the same weekday mix (weekends, month-end spikes).
+3. Data completeness: did today's and the last few days' loads finish (row counts, refresh time, late-arriving orders)?
+4. Definitions: did the order definition, filters or time zone change?
+5. Calendar: holiday, salary-day timing, a sale that last month had and this month lacks.
+6. Segment: is the fall everywhere or in one channel, city or product (this separates demand from a technical issue)?
+7. Traffic and conversion: are visits normal, and is the fall in the funnel?
+**If I find...:** an unfair comparison or incomplete data, it is not a real drop, fix the report; a real drop in one segment, localise it and alert the owner; a real broad drop, escalate with sizes and next steps.
+**What I would tell the stakeholder:** "The dashboard shows orders down 30% against last month. I am checking that the comparison is like for like and the data is complete. Update by [time]."
+**Prevent it next time:** Show same-day-of-month and same-weekday comparisons, a data-freshness stamp and a "partial period" label on month-to-date tiles.
+**Likely follow-ups:** 1) *If real?* Quantify the lost orders and revenue, and find the segment. 2) *Who do you tell first?* The metric owner, then the business lead.
+**Common mistakes / traps:** Raising an alarm on a part-month comparison; ignoring data lag; guessing a business cause first.
+
+### Q13 ⭐⭐⭐ 🔴 Two dashboards show different totals for the same month: Finance shows revenue of 10.4 crore and Sales shows 10.9 crore. You know Sales counts on booking date and Finance on invoice date, and you are not sure both exclude tax. How do you reconcile them and what do you present?
+**Asked at:** commonly asked (no company-specific report found); reconciling two dashboards is a standard data-trust scenario (unverified). The bridge amounts below are invented to total the 0.5 crore gap.
+**What the interviewer is checking:** Whether you reconcile with a bridge from one number to the other instead of picking a winner.
+**Say this in the interview:** "Both can be right under different definitions. I would build a bridge from Sales 10.9 to Finance 10.4, explain each step, and present one agreed metric."
+**First, clarify / contain:** The gap is 10.9 - 10.4 = 0.5 crore (about 4.8% of Finance's figure). I do not say either dashboard is wrong, and I do not send the numbers upward until reconciled.
+**What I would check, in order:**
+1. Definition: Sales counts on booking date (order placed); Finance counts on invoice date (billed).
+2. Tax basis: are both ex-tax or are taxes in only one? A tax difference would show up as one steady percentage of every invoice, so I test whether the 0.5 crore is a flat share of revenue (here 0.5 / 10.4 = 4.8%).
+3. Period cut-offs: the month-end date and the time zone.
+4. Credits: returns, credit notes and cancellations posted in one system only.
+5. Scope: same entities, currencies, intercompany sales excluded.
+**If I find...:** Booked but not invoiced explains the gap: this is timing, not an error. Tax included in one side: restate to the same basis. Unexplained residual: raise it to both data owners and treat it as a data issue.
+**Illustrative bridge (crore; all amounts are invented, and it assumes both sides already use the same tax basis, otherwise I would add a tax line):** Sales 10.9; less booked this month but invoiced later 0.70; plus invoiced this month from earlier bookings 0.35; less credit notes posted only in Finance 0.15; equals Finance 10.4 (10.9 - 0.70 + 0.35 - 0.15 = 10.4, checked).
+**What I would tell the stakeholder:** "The two numbers differ by 0.5 crore because of timing and credit notes. Bookings are a leading indicator; invoiced revenue is what we report externally. I suggest we show both, clearly labelled, with this bridge, by Friday."
+**Prevent it next time:** One metric dictionary with one owner per definition, both labelled "Bookings" and "Invoiced revenue", and an automatic monthly reconciliation.
+**Likely follow-ups:** 1) *Which do you show the CEO?* Both, labelled, with the bridge; use the Finance number for reported revenue. 2) *What if a residual remains?* List it, set a tolerance (for example under 0.5%), and investigate above it.
+**Typical follow-up:** *Why not just average the two, 10.65?* An average matches neither definition and cannot be traced back to any invoice or order.
+**Common mistakes / traps:** Choosing a winner; renaming both "Revenue"; forgetting taxes and credit notes.
+
+### Q14 ⭐⭐⭐ 🟢 A dashboard card shows "Sales: 1.2 crore, green arrow up". What context do you need before you can say whether this is good news?
 **Asked at:** commonly asked (no company-specific report found); KPI card context is a standard dashboard-review prompt (unverified).
 **What the interviewer is checking:** That you ask what the arrow compares with and whether the number is relevant to the decision.
 **Say this in the interview:** "I would ask: up compared with what, over what period, against what target, and what is inside the 1.2 crore?"
@@ -225,7 +292,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *What if no target exists?* Use the previous period and last year, and flag the gap. 2) *Is a red arrow always bad?* No, same logic applies.
 **Common mistakes / traps:** Treating colour as the verdict; ignoring definitions; looking at revenue without margin.
 
-### Q12 ⭐⭐⭐ 🟢 A scatter chart shows that employees with more training hours have higher performance ratings (correlation about 0.6 in the exercise data). A manager says training causes better performance. How do you respond?
+### Q15 ⭐⭐⭐ 🟢 A scatter chart shows that employees with more training hours have higher performance ratings (correlation about 0.6 in the exercise data). A manager says training causes better performance. How do you respond?
 **Asked at:** commonly asked (no company-specific report found); correlation versus causation is a standard theme (unverified).
 **What the interviewer is checking:** That you respect the manager's view but explain why the data alone does not prove cause.
 **Say this in the interview:** "There is a moderate link, but training and performance may both be driven by something else, or good performers may simply get more training. I would test it before claiming cause."
@@ -243,26 +310,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Does 0.6 mean strong?* Moderate; the meaning depends on the context. 2) *Can we ever prove cause?* Randomised trials come closest; otherwise careful comparisons.
 **Common mistakes / traps:** Saying "correlation is not causation" and stopping; ignoring reverse cause; treating 0.6 as 60%.
 
-### Q13 ⭐⭐⭐ 🟢 You are given a monthly attendance table with one column of absentee percentages for each weekday, and Monday and Friday are visibly higher. What caveats do you state before recommending a policy change?
-**Asked at:** commonly asked (no company-specific report found); HR attendance exhibits are a gap-fill in this part (judgement).
-**What the interviewer is checking:** That you slow down on an HR pattern that affects people, and state limits clearly.
-**Say this in the interview:** "A Monday and Friday pattern is a lead, not a verdict. Before any policy, I would check definitions, how many weeks the data covers, planned leave and who is behind the pattern."
-
-**First, clarify / contain:** Ask what counts as absent (unplanned, all leave, half-days?), the denominator (scheduled staff), and what decision the policy is for. No recommendation yet.
-**What I would check, in order:**
-1. One month gives only four or five of each weekday, so I would get 6 to 12 months to see if the pattern is stable.
-2. Separate planned leave and holidays from unplanned absence; Monday and Friday sit next to weekends, so planned leave and long weekends naturally cluster there.
-3. Check the calendar effect: public holidays, festivals, month-end and payday.
-4. Is it everyone, or a few people, teams, shifts or locations? A few frequent absentees can create the whole pattern.
-5. Look at the size: how many extra absences per Monday, in headcount, not just percent?
-6. Check data quality: late leave entry, regularisation, system outages.
-**If I find...:** a spread-out pattern, a general policy discussion (flexibility, workload) fits; a pattern in a few people or teams, then a targeted conversation or a manager review; mostly planned leave, no policy change.
-**What I would tell the stakeholder:** "Mondays and Fridays are higher in this month's data. I cannot yet say it is misuse. I need more months and the leave-type split. I will confirm by [date]."
-**Prevent it next time:** Standardise absence definitions and keep a monthly dashboard by leave type, with a weekday and holiday calendar.
-**Likely follow-ups:** 1) *Would you tighten leave rules?* Not before knowing the cause. 2) *What privacy care?* Report in aggregate; avoid naming individuals, and confirm rules with HR or legal.
-**Common mistakes / traps:** Reading a pattern as misuse; ignoring planned leave and holidays; recommending a policy from one month.
-
-### Q14 ⭐⭐⭐ 🟢 The retention table below is by signup month (exercise data). Are newer cohorts retaining better, and which cells would you not read yet?
+### Q16 ⭐⭐⭐ 🟢 The retention table below is by signup month (exercise data). Are newer cohorts retaining better, and which cells would you not read yet?
 | Cohort | Size | M1 | M2 | M3 |
 |---|---|---|---|---|
 | Jan | 1,000 | 40% | 30% | 28% |
@@ -285,30 +333,94 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Can you predict Mar M3?* Roughly, using the earlier cohorts' decay, but flag it as an estimate. 2) *Why do sizes matter?* Smaller cohorts have noisier rates.
 **Common mistakes / traps:** Reading blanks as zero; comparing M1 of one cohort with M3 of another; ignoring that the cohort mix changed.
 
-### Q15 ⭐⭐⭐ 🟢 Training completion by department is shown below (exercise data). Compute the company-wide completion rate and say why it differs from the simple average of the three percentages.
-| Department | Employees | Completed |
+### Q17 ⭐⭐⭐ 🟡 A funnel for two weeks is shown below (exercise data). Overall conversion fell. Which step moved, and what are the two or three explanations you would test first?
+| Step | Week 1 | Week 2 |
 |---|---|---|
-| Sales | 300 | 150 |
-| Tech | 100 | 90 |
-| Ops | 100 | 70 |
+| Sessions | 100,000 | 120,000 |
+| Add to cart | 12,000 | 13,200 |
+| Payment success | 3,000 | 2,900 |
 
-**Asked at:** commonly asked (no company-specific report found); weighted rates are a standard theme (unverified).
-**What the interviewer is checking:** That you compute a pooled rate from totals, not by averaging rates.
-**Say this in the interview:** "The company-wide rate is 62%, not 70%. Sales is 60% of the people and has the lowest completion, so it pulls the overall down."
+**Asked at:** commonly asked (no company-specific report found); funnel-drop diagnosis is a recurring theme (unverified).
+**What the interviewer is checking:** That you compute step rates in both weeks and localise the fall.
+**Say this in the interview:** "Overall conversion fell from 3.0% to 2.4%. The biggest move is cart to payment, from 25.0% to 22.0%; the cart rate also slipped a little, from 12.0% to 11.0%."
 
-**What the data shows:** Tech does well, Sales does poorly, and Sales is the biggest group.
+**What the data shows:** Traffic is up 20% but payments are down 3.3%.
 **Working:**
-1. Department rates: Sales 150 / 300 = 50%; Tech 90 / 100 = 90%; Ops 70 / 100 = 70%.
-2. Company: completed 150 + 90 + 70 = 310; employees 500; rate = 310 / 500 = 62.0%.
-3. Simple average of the three rates: (50 + 90 + 70) / 3 = 70.0%.
-4. The gap: the simple average gives each department equal weight; Sales has 300 of 500 employees (60%) and a 50% rate.
-**Result:** Company-wide completion 62.0%, 8 percentage points below the simple average of 70.0%.
-**Caveats / what else I would check:** Whether the training is mandatory, and the deadline; why Sales is low (field travel, targets, access); whether "completed" is defined consistently; whether new joiners are in the denominator.
-**Next step / recommendation:** Report 62% as the company figure, with the three department rates. Target Sales: 90 more completions would bring Sales to 80%; reaching 90% would need 120 more (270 completions).
-**Likely follow-ups:** 1) *When would both numbers match?* When every department is the same size. 2) *Which figure goes to the board?* The pooled one.
-**Common mistakes / traps:** Averaging percentages; forgetting the denominator; not showing the group sizes.
+1. Session to cart: Week 1 12,000 / 100,000 = 12.0%; Week 2 13,200 / 120,000 = 11.0% (-1.0 pp).
+2. Cart to payment: Week 1 3,000 / 12,000 = 25.0%; Week 2 2,900 / 13,200 = 22.0% (-3.0 pp).
+3. Overall: Week 1 3,000 / 100,000 = 3.0%; Week 2 2,900 / 120,000 = 2.42%, about 2.4% (-0.6 pp, or -19.4% relative).
+4. If Week 2 cart-to-payment had stayed at 25%, payments would be 3,300, which is 400 more than the actual 2,900.
+**Result:** Both steps weakened, with most of the damage at cart to payment (the funnel has no "checkout started" step, so it hides where in checkout).
+**Caveats / what else I would check:** Week definitions and tracking; whether Week 2 had a sale; new or returning, source and device mix.
+**Next step / recommendation:** Test first: (1) payment or checkout failures after a release (error rates, gateway success by method and bank); (2) traffic mix: a campaign bringing low-intent visitors (check by source), which would explain the lower cart rate and some of the payment rate; (3) pricing, shipping fees or a stock-out discovered at checkout. Then compare by device and source and agree a fix and a metric.
+**Likely follow-ups:** 1) *Which fix is first?* Whatever the data localises; payment failures are usually quickest to check. 2) *Is week-on-week enough?* Also compare with the same weekday pattern and a longer trend.
+**Common mistakes / traps:** Pointing to the traffic increase only; computing rates only on the overall level; ignoring that payment success (not attempts) is measured.
 
-### Q16 ⭐⭐⭐ 🟡 The hiring-funnel table below is split by source (exercise data). Which source is best, and does your answer change if you look at offer acceptance or cost per join instead of volume?
+### Q18 ⭐⭐⭐ 🟢 What is the difference between an observation and an insight when you present a table, and can you give one example of each from a sales table?
+**Asked at:** commonly asked (no company-specific report found); consulting prep sites stress "so what" over description (unverified).
+**What the interviewer is checking:** That you move from describing numbers to explaining why they matter and what to do.
+**Say this in the interview:** "An observation says what the numbers show. An insight says why it matters and what we should do about it."
+
+**Explain simply:**
+- Observation: a fact you can read off the table.
+- Insight: a fact plus a reason or comparison, the business meaning, and an action.
+
+**Example (a regional sales table, Q1 to Q2, in lakh: North 120 to 132, South 80 to 84, East 60 to 72, West 40 to 34; figures computed in Q7):**
+- Observation: "North sales rose from 120 to 132 lakh."
+- Insight: "Total sales grew 7.3%, and North and East each added 12 lakh. But East grew 20% on a smaller base, while West fell 15%. Growth is coming from East, and West needs a review, so I would check East's capacity to keep growing and what happened in West."
+
+**Test:** if the listener can ask "so what?", you only gave an observation.
+**Practice step:** Take any table and write one observation, then add a comparison, a reason to test, and an action.
+**Likely follow-ups:** 1) *Can an insight be wrong?* Yes, which is why you state the evidence and what you would check. 2) *How many insights per slide?* One main message.
+**Common mistakes / traps:** Reading out the table; giving an insight with no number behind it; claiming a cause the data cannot show.
+
+### Q19 ⭐⭐⭐ 🟡 A delivery-time chart shows an average of 30 minutes, but customers complain about lateness. The percentile table below is given (exercise data). What does it tell you, and which metric would you put on the dashboard?
+| Metric | Minutes |
+|---|---|
+| Mean | 30 |
+| Median | 26 |
+| 90th percentile | 48 |
+| 99th percentile | 85 |
+
+**Asked at:** commonly asked (no company-specific report found); mean-versus-tail delivery metrics appear in operations and e-commerce case prompts (unverified).
+**What the interviewer is checking:** Whether you know that an average can hide the bad experiences that customers actually complain about.
+**Say this in the interview:** "The average of 30 minutes hides a long tail. One in ten orders takes 48 minutes or more and one in a hundred takes 85 or more. I would put the 90th percentile on the dashboard."
+**What the data shows:** Mean 30 is above the median 26, so a few very slow orders pull the mean up (right-skewed). Half of orders arrive within 26 minutes, yet the slow end is long.
+**Working:**
+1. Mean minus median: 30 - 26 = 4 minutes (tail pulls the average up).
+2. 90th percentile (P90) is 48, which is 48/26 = 1.85 times the median (+22 minutes).
+3. 99th percentile (P99) is 85, which is 85/30 = 2.83 times the mean.
+4. So about 10% of orders take at least 48 minutes, which can explain the complaints.
+**Result:** The mean is not the experience of the unhappy customers. Put P90 (and the share of orders later than the promised time) on the dashboard, with the median as the "typical" figure.
+**Caveats / what else I would check:** Is the promise 30 minutes, 45 minutes? What share of orders is late against it? Which zones, hours or restaurants make up the tail? Are cancelled orders excluded (which would hide the worst cases)? Is P99 stable or noisy on a small base?
+**Next step / recommendation:** Dashboard: median, P90, and "percent delivered within promise". Investigate the slow tail by zone and hour. Track the tail weekly.
+**Likely follow-ups:** 1) *Why not P99?* It is noisy and sensitive to outliers; good for a quality alert, not the main KPI. 2) *Why keep the median?* It is robust and tells the typical case.
+**Common mistakes / traps:** Reporting only the average; showing the mean and median with no tail; using a percentile without saying what share of orders it covers.
+
+### Q20 ⭐⭐⭐ 🔴 Revenue by product is shown below (exercise data). Compute the overall growth, and say what the real story is when the existing products are flat or declining.
+| Product | Q1 revenue | Q2 revenue |
+|---|---|---|
+| Legacy | 300 | 280 |
+| Core | 400 | 395 |
+| New launch | 0 | 120 |
+
+**Asked at:** commonly asked (no company-specific report found); mix-versus-total growth stories appear in business-case prompts (unverified).
+**What the interviewer is checking:** Whether you look under the total to see which products are growing.
+**Say this in the interview:** "Total revenue is up 13.6%, but all of it comes from the new launch. Without it, revenue fell 3.6%, so the base business is slipping."
+**What the data shows:** Legacy and Core both fell slightly; the new launch adds 120.
+**Working:**
+1. Q1 total: 300 + 400 + 0 = 700. Q2 total: 280 + 395 + 120 = 795.
+2. Overall growth: (795 - 700) / 700 = 13.6%.
+3. Legacy: -20, -6.7%. Core: -5, -1.3%.
+4. Existing products together: 700 to 675, a fall of 25, -3.6%.
+5. New launch is 120/795 = 15.1% of Q2 revenue; it contributes 120 of the +95 total (more than 100% of net growth).
+**Result:** Total +13.6%; existing products -3.6%; the growth is entirely new-launch revenue. Rounded to 1 decimal.
+**Caveats / what else I would check:** Is the new launch cannibalising Legacy (customers switching)? Is the launch revenue a one-time pipeline fill (distributor stocking) or recurring? Price versus volume in Legacy; one quarter is too short for a trend; margin of the new product versus the old.
+**Next step / recommendation:** Report total and base growth side by side; analyse Legacy churn and cannibalisation, new-launch repeat purchases and margin; set a target for the base business, not just for the total.
+**Likely follow-ups:** 1) *Is this bad news?* Mixed: a healthy launch, but a flat or shrinking core is a risk. 2) *How would you test cannibalisation?* Look at customers who bought Legacy and now buy the new product.
+**Common mistakes / traps:** Celebrating 13.6% alone; calling Core's 1.3% fall noise without checking; ignoring the launch's quality.
+
+### Q21 ⭐⭐⭐ 🟡 The hiring-funnel table below is split by source (exercise data). Which source is best, and does your answer change if you look at offer acceptance or cost per join instead of volume?
 | Source | Applicants | Interviewed | Offers | Joined | Cost (Rs thousand) |
 |---|---|---|---|---|---|
 | Job portal | 2,000 | 200 | 40 | 24 | 480 |
@@ -332,138 +444,52 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Why is offer acceptance lower for portal and agency hires (60% each, against 87.5%)?* Possibly weaker fit, slower process or competing offers; ask candidates. 2) *Would you stop the agency?* Not without checking which roles it fills.
 **Common mistakes / traps:** Picking by volume only; comparing sources with different role mixes; ignoring post-joining quality.
 
-### Q17 ⭐⭐⭐ 🟡 The A/B result below is for a new checkout button (exercise data). Compute the relative lift, and say whether you would recommend shipping on this evidence alone.
-| Variant | Visitors | Conversions |
+### Q22 ⭐⭐⭐ 🟡 Customer survey scores are shown for two quarters, based on different numbers of responses (exercise data). Is the NPS drop real, and what do you tell the product manager?
+| Quarter | Responses | NPS |
 |---|---|---|
-| Control | 10,000 | 500 |
-| Test | 10,000 | 540 |
+| Q1 | 1,200 | 45 |
+| Q2 | 40 | 38 |
 
-**Asked at:** commonly asked (no company-specific report found); A/B result reading is a recurring theme (unverified).
-**What the interviewer is checking:** That you quote the lift correctly and test whether it could be chance.
-**Say this in the interview:** "The test converts at 5.4% against 5.0%, a relative lift of 8%, but it is only 0.4 percentage points and is not statistically significant, so I would not ship on this alone."
-
-**What the data shows:** The test is ahead, but by a small margin on these sample sizes.
+**Asked at:** commonly asked (no company-specific report found); small-sample survey scores are a staple of data-interpretation guides (unverified).
+**What the interviewer is checking:** Whether you ask "how many responses?" before calling a change real.
+**Say this in the interview:** "I would not call it a drop yet. The Q2 score rests on only 40 responses, so it could easily be noise. I would say 'not enough evidence either way' and fix the sample."
+**What the data shows:** NPS (Net Promoter Score: percent promoters minus percent detractors, range -100 to +100) is 45 on 1,200 responses in Q1 and 38 on 40 responses in Q2. The headline gap is 7 points, but the two scores are not equally trustworthy.
 **Working:**
-1. Control rate: 500 / 10,000 = 5.0%. Test rate: 540 / 10,000 = 5.4%.
-2. Absolute difference: 0.4 percentage points. Relative lift: 0.4 / 5.0 = 8.0%.
-3. Two-proportion z-test (pooled rate 5.2%; the z score says how many standard errors apart the two rates are, and the p-value is the chance of a gap this big if the button truly did nothing): z is about 1.27, two-sided p-value about 0.20.
-4. 95% interval for the difference: about -0.2 to +1.0 percentage points (it includes zero).
-**Result:** +0.4 pp (8% relative lift); p about 0.20, not significant at the usual 5% level.
-**Caveats / what else I would check:** Was the sample size planned in advance? Did the test run full weeks? Was assignment random (check both groups look alike)? Were guardrail metrics checked (revenue per visitor, refunds, page speed)? Novelty effects? Did I peek and stop early?
-**Next step / recommendation:** Keep running to a pre-agreed sample size, or accept that a small lift needs more traffic: to detect 0.4 pp reliably (80% power, 5% level) needs about 48,000 visitors per arm, far more than 10,000. If the change is cheap and harmless, a business may still ship it on non-statistical grounds, saying so openly.
-**Likely follow-ups:** 1) *Does p = 0.20 mean no effect?* No, it means the data cannot rule out chance. 2) *Percent or percentage points?* Say both.
-**Typical follow-up chain:** 1) *The manager says "it is up, ship it." Your answer?* State the range (about -0.2 to +1.0 points) and what a wrong call would cost. 2) *Someone checked daily and stopped on a good day?* Then the p-value is too optimistic; fix the sample size in advance. 3) *The split came out 60/40 on a planned 50/50?* That is a broken assignment or tracking; fix it before reading any result.
-**Common mistakes / traps:** Shipping because B is higher; quoting 8% without the 0.4 pp; stopping the test the first time it looks good.
+1. Change: 38 - 45 = -7 points (a difference of points, not percent).
+2. Uncertainty of an NPS (the standard error, a measure of how much a score from a sample can wobble by chance) is roughly sqrt((P + D - (P - D)^2) / n), where P and D are the promoter and detractor shares and n is the number of responses. The table does not give P and D, so I use the worst case (P + D = 1), which gives a safe upper bound.
+3. Q1 (n = 1,200): standard error about 2.6 points, so a 95% range of roughly 40 to 50.
+4. Q2 (n = 40): standard error about 14.6 points, so a 95% range of roughly 9 to 67.
+5. Standard error of the difference is about 14.9 points; -7 is only about 0.5 standard errors, far below the usual 2.
+**Result:** The 7-point fall is well inside the noise. With an assumed realistic mix (60% promoters, 15% detractors in Q1; 55% and 17% in Q2) the answer is the same: roughly 0.6 standard errors. For scale: about 1,230 responses would shrink one quarter's 95% range to plus or minus 5 points, and reliably detecting a 7-point fall between two quarters would need roughly 2,500 responses in each (worst case, 80% power). Figures rounded to 1 decimal.
+**Caveats / what else I would check:** Why did responses fall from 1,200 to 40 (a survey trigger broke, a different channel, only a quarter-to-date partial)? Who responded (non-response bias)? Same question wording and scale? Is Q2 an incomplete quarter?
+**Next step / recommendation:** Tell the product manager: "No evidence of a real drop yet; the Q2 sample is too small. Let us first find out why volume collapsed, collect as many responses as we can (a few hundred gives a plus or minus 9 point range; over a thousand gives about plus or minus 5), and re-read the score with a range, not a single number."
+**Likely follow-ups:** 1) *What if 40 was all you could get?* Report the score with its wide range and call it directional. 2) *Could the drop still be real?* Yes; small data cannot rule it in or out.
+**Common mistakes / traps:** Reporting 45 to 38 as a trend; comparing scores without comparing sample sizes; quoting the 7 as "7%".
 
-### Q18 ⭐⭐⭐ 🟡 Variant B has a higher conversion rate than A in every device segment below, but a lower rate overall. Verify the overall rates, explain how this can happen, and say which variant you would recommend.
-| Variant | Mobile | Desktop |
+### Q23 ⭐⭐⭐ 🟢 Training completion by department is shown below (exercise data). Compute the company-wide completion rate and say why it differs from the simple average of the three percentages.
+| Department | Employees | Completed |
 |---|---|---|
-| A | 10 / 100 | 180 / 400 |
-| B | 120 / 800 | 50 / 100 |
+| Sales | 300 | 150 |
+| Tech | 100 | 90 |
+| Ops | 100 | 70 |
 
-(each cell is conversions / visitors)
-**Asked at:** commonly asked (no company-specific report found); Simpson's-type reversals are a recurring theme on practice sites (unverified).
-**What the interviewer is checking:** That you can explain a reversal through mix, and pick the sensible comparison.
-**Say this in the interview:** "B wins in both segments, 15% against 10% on mobile and 50% against 45% on desktop, but loses overall (18.9% against 38.0%) because B got mostly mobile traffic, which converts less. This is Simpson's paradox."
+**Asked at:** commonly asked (no company-specific report found); weighted rates are a standard theme (unverified).
+**What the interviewer is checking:** That you compute a pooled rate from totals, not by averaging rates.
+**Say this in the interview:** "The company-wide rate is 62%, not 70%. Sales is 60% of the people and has the lowest completion, so it pulls the overall down."
 
-**What the data shows:** The segment view and the overall view disagree, and the difference is in the traffic mix.
+**What the data shows:** Tech does well, Sales does poorly, and Sales is the biggest group.
 **Working:**
-1. Mobile: A = 10 / 100 = 10%; B = 120 / 800 = 15%. Desktop: A = 180 / 400 = 45%; B = 50 / 100 = 50%.
-2. Overall: A = 190 / 500 = 38.0%; B = 170 / 900 = 18.9%.
-3. Mix: A traffic is 20% mobile (100 of 500); B is 88.9% mobile (800 of 900).
-4. Same-mix comparison, using the pooled traffic (900 mobile, 500 desktop): A = (10% x 900 + 45% x 500) / 1,400 = 22.5%; B = (15% x 900 + 50% x 500) / 1,400 = 27.5%.
-**Result:** Overall A 38.0% vs B 18.9%; at equal mix B leads, 27.5% vs 22.5%.
-**Caveats / what else I would check:** The mix itself is a red flag: random assignment would give similar device shares in both arms, so I would check for a split bug or a targeting rule. Small cells (A mobile has 100 visitors, B desktop 100) mean wide uncertainty; the differences (5 points on desktop) may be noise. Also check the effect is real after the mix issue is fixed.
-**Next step / recommendation:** Prefer B on this evidence only if the device split is understood. Use the segment view, because device is fixed before the visitor sees the variant, but re-run with a properly randomised split before shipping.
-**Likely follow-ups:** 1) *Which number goes to leadership?* The within-segment (or mix-adjusted) comparison, with the caveat. 2) *Could the reverse happen?* Yes, if a segment variable is influenced by the variant, the overall view is the right one.
-**Common mistakes / traps:** Trusting the overall rate; not computing the mix; recommending without questioning why the mix differs.
+1. Department rates: Sales 150 / 300 = 50%; Tech 90 / 100 = 90%; Ops 70 / 100 = 70%.
+2. Company: completed 150 + 90 + 70 = 310; employees 500; rate = 310 / 500 = 62.0%.
+3. Simple average of the three rates: (50 + 90 + 70) / 3 = 70.0%.
+4. The gap: the simple average gives each department equal weight; Sales has 300 of 500 employees (60%) and a 50% rate.
+**Result:** Company-wide completion 62.0%, 8 percentage points below the simple average of 70.0%.
+**Caveats / what else I would check:** Whether the training is mandatory, and the deadline; why Sales is low (field travel, targets, access); whether "completed" is defined consistently; whether new joiners are in the denominator.
+**Next step / recommendation:** Report 62% as the company figure, with the three department rates. Target Sales: 90 more completions would bring Sales to 80%; reaching 90% would need 120 more (270 completions).
+**Likely follow-ups:** 1) *When would both numbers match?* When every department is the same size. 2) *Which figure goes to the board?* The pooled one.
+**Common mistakes / traps:** Averaging percentages; forgetting the denominator; not showing the group sizes.
 
-### Q19 ⭐⭐⭐ 🟡 Orders, returns and return rate by city are shown below (exercise data). A colleague says the top three cities "cause most returns". Do you agree, and what would you check next?
-| City | Orders | Returns | Return rate |
-|---|---|---|---|
-| City A | 20,000 | 1,600 | 8.0% |
-| City B | 15,000 | 900 | 6.0% |
-| City C | 12,000 | 840 | 7.0% |
-| City D | 3,000 | 330 | 11.0% |
-| City E | 800 | 120 | 15.0% |
-
-**Asked at:** commonly asked (no company-specific report found); concentration versus rate questions are a recurring theme (unverified).
-**What the interviewer is checking:** That you separate volume from rate and do not confuse "most returns" with "worst problem".
-**Say this in the interview:** "They have most returns only because they have most orders. Their share of returns, 88.1%, is lower than their share of orders, 92.5%. The problem cities by rate are D and E."
-
-**What the data shows:** Big cities have many returns, but small cities return a higher share of orders.
-**Working:**
-1. Totals: orders 50,800; returns 3,790; overall return rate 3,790 / 50,800 = 7.46%.
-2. Top three (A, B, C): returns 1,600 + 900 + 840 = 3,340, which is 88.1% of returns; orders 47,000, which is 92.5% of orders.
-3. Excess returns versus the 7.46% average: City A +108, City B -219, City C -55, City D +106, City E +60 (rounded).
-4. Rates: D 11.0% and E 15.0% are well above average.
-**Result:** I agree on counts, not on cause. City A is the one big city above average (+108 excess); D and E have the highest rates, but E has only 800 orders.
-**Caveats / what else I would check:** Return reason and product category by city (size and fit in fashion, damage in transit); courier or warehouse by city; cash-on-delivery share; promotions; time lag (returns arrive after orders, so recent orders are under-counted); small base in E (120 returns, so one bad batch matters).
-**Next step / recommendation:** Break returns by reason, category and courier for City A, D and E. Fix the biggest leaks first by excess returns, which are A and D. Track return rate monthly with a cut-off so lags do not distort it.
-**Likely follow-ups:** 1) *Why not act on City E first (15%)?* Smaller excess (60 returns) than A or D; check if it is one product or courier. 2) *Is 7.5% bad?* Depends on category; benchmark internally.
-**Common mistakes / traps:** Ranking by counts; ignoring return lag; assuming the city causes the returns.
-
-### Q20 ⭐⭐⭐ 🟡 Average order value rose from Rs 800 to Rs 900 while orders fell from 10,000 to 8,500 (exercise data). Compute the change in total revenue and say what you would investigate.
-**Asked at:** commonly asked (no company-specific report found); price-volume decomposition is a recurring theme (unverified).
-**What the interviewer is checking:** That you compute total revenue and split it into value and volume effects.
-**Say this in the interview:** "Revenue fell from Rs 80 lakh to Rs 76.5 lakh, down Rs 3.5 lakh or 4.4%: the 12.5% higher order value did not make up for 15% fewer orders."
-
-**What the data shows:** Fewer orders, each bigger, with a net loss of revenue.
-**Working:**
-1. Before: 10,000 x Rs 800 = Rs 80,00,000 (80 lakh). After: 8,500 x Rs 900 = Rs 76,50,000 (76.5 lakh).
-2. Change: -Rs 3,50,000 (-3.5 lakh), which is -4.375%, about -4.4%.
-3. Orders: -15.0%. Average order value: +12.5%.
-4. Split: value effect = (900 - 800) x 8,500 = +Rs 8.5 lakh; volume effect = (8,500 - 10,000) x 800 = -Rs 12 lakh; net = -3.5 lakh.
-**Result:** Revenue down Rs 3.5 lakh (4.4%); lost volume cost Rs 12 lakh, higher order value recovered Rs 8.5 lakh.
-**Caveats / what else I would check:** Why order value rose: a price increase (which could have cost orders), small orders disappearing (mix, such as dropped low-value customers or removed free-shipping threshold), more items per order, or a big bulk order. Customer counts and repeat rate; profit per order; returns; seasonality.
-**Next step / recommendation:** Split orders by order-value band and by new versus repeat customers, and check whether a price or threshold change on a known date lines up with the fall. Judge success on profit and customers retained, not revenue alone.
-**Likely follow-ups:** 1) *Is it bad that orders fell?* If the lost orders were unprofitable, profit might still rise; check margin. 2) *What is the break-even order drop?* At Rs 900, orders need to be at least 80,00,000 / 900, about 8,889, to hold revenue.
-**Common mistakes / traps:** Looking at one metric; calling higher order value a win; not splitting the effects.
-
-### Q21 ⭐⭐⭐ 🟡 A funnel for two weeks is shown below (exercise data). Overall conversion fell. Which step moved, and what are the two or three explanations you would test first?
-| Step | Week 1 | Week 2 |
-|---|---|---|
-| Sessions | 100,000 | 120,000 |
-| Add to cart | 12,000 | 13,200 |
-| Payment success | 3,000 | 2,900 |
-
-**Asked at:** commonly asked (no company-specific report found); funnel-drop diagnosis is a recurring theme (unverified).
-**What the interviewer is checking:** That you compute step rates in both weeks and localise the fall.
-**Say this in the interview:** "Overall conversion fell from 3.0% to 2.4%. The biggest move is cart to payment, from 25.0% to 22.0%; the cart rate also slipped a little, from 12.0% to 11.0%."
-
-**What the data shows:** Traffic is up 20% but payments are down 3.3%.
-**Working:**
-1. Session to cart: Week 1 12,000 / 100,000 = 12.0%; Week 2 13,200 / 120,000 = 11.0% (-1.0 pp).
-2. Cart to payment: Week 1 3,000 / 12,000 = 25.0%; Week 2 2,900 / 13,200 = 22.0% (-3.0 pp).
-3. Overall: Week 1 3,000 / 100,000 = 3.0%; Week 2 2,900 / 120,000 = 2.42%, about 2.4% (-0.6 pp, or -19.4% relative).
-4. If Week 2 cart-to-payment had stayed at 25%, payments would be 3,300, which is 400 more than the actual 2,900.
-**Result:** Both steps weakened, with most of the damage at cart to payment (the funnel has no "checkout started" step, so it hides where in checkout).
-**Caveats / what else I would check:** Week definitions and tracking; whether Week 2 had a sale; new or returning, source and device mix.
-**Next step / recommendation:** Test first: (1) payment or checkout failures after a release (error rates, gateway success by method and bank); (2) traffic mix: a campaign bringing low-intent visitors (check by source), which would explain the lower cart rate and some of the payment rate; (3) pricing, shipping fees or a stock-out discovered at checkout. Then compare by device and source and agree a fix and a metric.
-**Likely follow-ups:** 1) *Which fix is first?* Whatever the data localises; payment failures are usually quickest to check. 2) *Is week-on-week enough?* Also compare with the same weekday pattern and a longer trend.
-**Common mistakes / traps:** Pointing to the traffic increase only; computing rates only on the overall level; ignoring that payment success (not attempts) is measured.
-
-### Q22 ⭐⭐⭐ 🟡 The month-to-date figures on a dashboard show a 30% drop in orders versus last month on the 12th. What do you check before raising an alarm?
-**Asked at:** commonly asked (no company-specific report found); "traffic or sales dropped" investigation prompts recur in guides (unverified).
-**What the interviewer is checking:** That you rule out comparison and data-lag artefacts before looking for business causes.
-**Say this in the interview:** "First I check whether the comparison is fair: the same 12 days, the same weekdays, and complete data. Only then do I treat a 30% drop as real."
-
-**First, clarify / contain:** Note the time, source and what is being compared; tell the owner I am verifying and will update by a set time. I do not announce a cause.
-**What I would check, in order:**
-1. What is the comparison? If it is 12 days against the full last month, 12 / 30 = 40% of the month, so a normal month would show a 60% "drop". A 30% drop shown this way would actually mean a daily run-rate 75% above last month (0.70 / 0.40 = 1.75), which is implausible, so either the comparison is already like-for-like or something else is off.
-2. Same period? Day 1 to 12 against day 1 to 12 of last month, with the same weekday mix (weekends, month-end spikes).
-3. Data completeness: did today's and the last few days' loads finish (row counts, refresh time, late-arriving orders)?
-4. Definitions: did the order definition, filters or time zone change?
-5. Calendar: holiday, salary-day timing, a sale that last month had and this month lacks.
-6. Segment: is the fall everywhere or in one channel, city or product (this separates demand from a technical issue)?
-7. Traffic and conversion: are visits normal, and is the fall in the funnel?
-**If I find...:** an unfair comparison or incomplete data, it is not a real drop, fix the report; a real drop in one segment, localise it and alert the owner; a real broad drop, escalate with sizes and next steps.
-**What I would tell the stakeholder:** "The dashboard shows orders down 30% against last month. I am checking that the comparison is like for like and the data is complete. Update by [time]."
-**Prevent it next time:** Show same-day-of-month and same-weekday comparisons, a data-freshness stamp and a "partial period" label on month-to-date tiles.
-**Likely follow-ups:** 1) *If real?* Quantify the lost orders and revenue, and find the segment. 2) *Who do you tell first?* The metric owner, then the business lead.
-**Common mistakes / traps:** Raising an alarm on a part-month comparison; ignoring data lag; guessing a business cause first.
-
-### Q23 ⭐⭐⭐ 🟡 The company-level average salary by gender looks very different from the within-grade averages below (exercise data, in lakh). Compute the overall male and female averages, and explain what the grade split says and what is still unexplained.
+### Q24 ⭐⭐⭐ 🟡 The company-level average salary by gender looks very different from the within-grade averages below (exercise data, in lakh). Compute the overall male and female averages, and explain what the grade split says and what is still unexplained.
 | Grade | Male avg | Female avg | Male count | Female count |
 |---|---|---|---|---|
 | L1 | 6.0 | 5.9 | 20 | 60 |
@@ -488,29 +514,68 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Is this Simpson's paradox?* It is a mix effect: the group gap comes from composition, not within-group pay. 2) *Would you correct the within-grade gaps?* Review individual cases, with HR and legal.
 **Common mistakes / traps:** Saying "no gap" because within-grade is close; ignoring the grade mix as a finding; using small groups to claim precision.
 
-### Q24 ⭐⭐⭐ 🟡 Customer survey scores are shown for two quarters, based on different numbers of responses (exercise data). Is the NPS drop real, and what do you tell the product manager?
-| Quarter | Responses | NPS |
-|---|---|---|
-| Q1 | 1,200 | 45 |
-| Q2 | 40 | 38 |
+### Q25 ⭐⭐⭐ 🟡 Orders, returns and return rate by city are shown below (exercise data). A colleague says the top three cities "cause most returns". Do you agree, and what would you check next?
+| City | Orders | Returns | Return rate |
+|---|---|---|---|
+| City A | 20,000 | 1,600 | 8.0% |
+| City B | 15,000 | 900 | 6.0% |
+| City C | 12,000 | 840 | 7.0% |
+| City D | 3,000 | 330 | 11.0% |
+| City E | 800 | 120 | 15.0% |
 
-**Asked at:** commonly asked (no company-specific report found); small-sample survey scores are a staple of data-interpretation guides (unverified).
-**What the interviewer is checking:** Whether you ask "how many responses?" before calling a change real.
-**Say this in the interview:** "I would not call it a drop yet. The Q2 score rests on only 40 responses, so it could easily be noise. I would say 'not enough evidence either way' and fix the sample."
-**What the data shows:** NPS (Net Promoter Score: percent promoters minus percent detractors, range -100 to +100) is 45 on 1,200 responses in Q1 and 38 on 40 responses in Q2. The headline gap is 7 points, but the two scores are not equally trustworthy.
+**Asked at:** commonly asked (no company-specific report found); concentration versus rate questions are a recurring theme (unverified).
+**What the interviewer is checking:** That you separate volume from rate and do not confuse "most returns" with "worst problem".
+**Say this in the interview:** "They have most returns only because they have most orders. Their share of returns, 88.1%, is lower than their share of orders, 92.5%. The problem cities by rate are D and E."
+
+**What the data shows:** Big cities have many returns, but small cities return a higher share of orders.
 **Working:**
-1. Change: 38 - 45 = -7 points (a difference of points, not percent).
-2. Uncertainty of an NPS (the standard error, a measure of how much a score from a sample can wobble by chance) is roughly sqrt((P + D - (P - D)^2) / n), where P and D are the promoter and detractor shares and n is the number of responses. The table does not give P and D, so I use the worst case (P + D = 1), which gives a safe upper bound.
-3. Q1 (n = 1,200): standard error about 2.6 points, so a 95% range of roughly 40 to 50.
-4. Q2 (n = 40): standard error about 14.6 points, so a 95% range of roughly 9 to 67.
-5. Standard error of the difference is about 14.9 points; -7 is only about 0.5 standard errors, far below the usual 2.
-**Result:** The 7-point fall is well inside the noise. With an assumed realistic mix (60% promoters, 15% detractors in Q1; 55% and 17% in Q2) the answer is the same: roughly 0.6 standard errors. For scale: about 1,230 responses would shrink one quarter's 95% range to plus or minus 5 points, and reliably detecting a 7-point fall between two quarters would need roughly 2,500 responses in each (worst case, 80% power). Figures rounded to 1 decimal.
-**Caveats / what else I would check:** Why did responses fall from 1,200 to 40 (a survey trigger broke, a different channel, only a quarter-to-date partial)? Who responded (non-response bias)? Same question wording and scale? Is Q2 an incomplete quarter?
-**Next step / recommendation:** Tell the product manager: "No evidence of a real drop yet; the Q2 sample is too small. Let us first find out why volume collapsed, collect as many responses as we can (a few hundred gives a plus or minus 9 point range; over a thousand gives about plus or minus 5), and re-read the score with a range, not a single number."
-**Likely follow-ups:** 1) *What if 40 was all you could get?* Report the score with its wide range and call it directional. 2) *Could the drop still be real?* Yes; small data cannot rule it in or out.
-**Common mistakes / traps:** Reporting 45 to 38 as a trend; comparing scores without comparing sample sizes; quoting the 7 as "7%".
+1. Totals: orders 50,800; returns 3,790; overall return rate 3,790 / 50,800 = 7.46%.
+2. Top three (A, B, C): returns 1,600 + 900 + 840 = 3,340, which is 88.1% of returns; orders 47,000, which is 92.5% of orders.
+3. Excess returns versus the 7.46% average: City A +108, City B -219, City C -55, City D +106, City E +60 (rounded).
+4. Rates: D 11.0% and E 15.0% are well above average.
+**Result:** I agree on counts, not on cause. City A is the one big city above average (+108 excess); D and E have the highest rates, but E has only 800 orders.
+**Caveats / what else I would check:** Return reason and product category by city (size and fit in fashion, damage in transit); courier or warehouse by city; cash-on-delivery share; promotions; time lag (returns arrive after orders, so recent orders are under-counted); small base in E (120 returns, so one bad batch matters).
+**Next step / recommendation:** Break returns by reason, category and courier for City A, D and E. Fix the biggest leaks first by excess returns, which are A and D. Track return rate monthly with a cut-off so lags do not distort it.
+**Likely follow-ups:** 1) *Why not act on City E first (15%)?* Smaller excess (60 returns) than A or D; check if it is one product or courier. 2) *Is 7.5% bad?* Depends on category; benchmark internally.
+**Common mistakes / traps:** Ranking by counts; ignoring return lag; assuming the city causes the returns.
 
-### Q25 ⭐⭐⭐ 🟡 The table below shows planned versus actual cost by department (exercise data, in lakh). Which department is the real concern, and why might the biggest percentage variance not be it?
+### Q26 ⭐⭐⭐ 🟡 Average order value rose from Rs 800 to Rs 900 while orders fell from 10,000 to 8,500 (exercise data). Compute the change in total revenue and say what you would investigate.
+**Asked at:** commonly asked (no company-specific report found); price-volume decomposition is a recurring theme (unverified).
+**What the interviewer is checking:** That you compute total revenue and split it into value and volume effects.
+**Say this in the interview:** "Revenue fell from Rs 80 lakh to Rs 76.5 lakh, down Rs 3.5 lakh or 4.4%: the 12.5% higher order value did not make up for 15% fewer orders."
+
+**What the data shows:** Fewer orders, each bigger, with a net loss of revenue.
+**Working:**
+1. Before: 10,000 x Rs 800 = Rs 80,00,000 (80 lakh). After: 8,500 x Rs 900 = Rs 76,50,000 (76.5 lakh).
+2. Change: -Rs 3,50,000 (-3.5 lakh), which is -4.375%, about -4.4%.
+3. Orders: -15.0%. Average order value: +12.5%.
+4. Split: value effect = (900 - 800) x 8,500 = +Rs 8.5 lakh; volume effect = (8,500 - 10,000) x 800 = -Rs 12 lakh; net = -3.5 lakh.
+**Result:** Revenue down Rs 3.5 lakh (4.4%); lost volume cost Rs 12 lakh, higher order value recovered Rs 8.5 lakh.
+**Caveats / what else I would check:** Why order value rose: a price increase (which could have cost orders), small orders disappearing (mix, such as dropped low-value customers or removed free-shipping threshold), more items per order, or a big bulk order. Customer counts and repeat rate; profit per order; returns; seasonality.
+**Next step / recommendation:** Split orders by order-value band and by new versus repeat customers, and check whether a price or threshold change on a known date lines up with the fall. Judge success on profit and customers retained, not revenue alone.
+**Likely follow-ups:** 1) *Is it bad that orders fell?* If the lost orders were unprofitable, profit might still rise; check margin. 2) *What is the break-even order drop?* At Rs 900, orders need to be at least 80,00,000 / 900, about 8,889, to hold revenue.
+**Common mistakes / traps:** Looking at one metric; calling higher order value a win; not splitting the effects.
+
+### Q27 ⭐⭐⭐ 🟢 You are given a monthly attendance table with one column of absentee percentages for each weekday, and Monday and Friday are visibly higher. What caveats do you state before recommending a policy change?
+**Asked at:** commonly asked (no company-specific report found); HR attendance exhibits are a gap-fill in this part (judgement).
+**What the interviewer is checking:** That you slow down on an HR pattern that affects people, and state limits clearly.
+**Say this in the interview:** "A Monday and Friday pattern is a lead, not a verdict. Before any policy, I would check definitions, how many weeks the data covers, planned leave and who is behind the pattern."
+
+**First, clarify / contain:** Ask what counts as absent (unplanned, all leave, half-days?), the denominator (scheduled staff), and what decision the policy is for. No recommendation yet.
+**What I would check, in order:**
+1. One month gives only four or five of each weekday, so I would get 6 to 12 months to see if the pattern is stable.
+2. Separate planned leave and holidays from unplanned absence; Monday and Friday sit next to weekends, so planned leave and long weekends naturally cluster there.
+3. Check the calendar effect: public holidays, festivals, month-end and payday.
+4. Is it everyone, or a few people, teams, shifts or locations? A few frequent absentees can create the whole pattern.
+5. Look at the size: how many extra absences per Monday, in headcount, not just percent?
+6. Check data quality: late leave entry, regularisation, system outages.
+**If I find...:** a spread-out pattern, a general policy discussion (flexibility, workload) fits; a pattern in a few people or teams, then a targeted conversation or a manager review; mostly planned leave, no policy change.
+**What I would tell the stakeholder:** "Mondays and Fridays are higher in this month's data. I cannot yet say it is misuse. I need more months and the leave-type split. I will confirm by [date]."
+**Prevent it next time:** Standardise absence definitions and keep a monthly dashboard by leave type, with a weekday and holiday calendar.
+**Likely follow-ups:** 1) *Would you tighten leave rules?* Not before knowing the cause. 2) *What privacy care?* Report in aggregate; avoid naming individuals, and confirm rules with HR or legal.
+**Common mistakes / traps:** Reading a pattern as misuse; ignoring planned leave and holidays; recommending a policy from one month.
+
+### Q28 ⭐⭐⭐ 🟡 The table below shows planned versus actual cost by department (exercise data, in lakh). Which department is the real concern, and why might the biggest percentage variance not be it?
 | Department | Budget | Actual |
 |---|---|---|
 | Marketing | 20 | 26 |
@@ -535,7 +600,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *When does percentage matter?* When a small line is growing fast or sits on a risky budget. 2) *What would you chart?* A bar of variance in lakh, labelled with percent.
 **Common mistakes / traps:** Ranking by percent only; ignoring the base; treating every overrun as bad without checking volume.
 
-### Q26 ⭐⭐⭐ 🟡 What is a checklist of caveats you would mention for any chart or table before an insight is acted on?
+### Q29 ⭐⭐⭐ 🟡 What is a checklist of caveats you would mention for any chart or table before an insight is acted on?
 **Asked at:** commonly asked (no company-specific report found); caveats and "what else would you check" are recurring themes in interpretation guides (unverified).
 **What the interviewer is checking:** That you have a habit, not a one-off list of worries.
 **Say this in the interview:** "Before anyone acts on a chart I run a short checklist: what is counted, over what period, against what, and how sure are we."
@@ -554,7 +619,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Which is most important?* Denominator and definition, because they change the number itself. 2) *What if you cannot check them?* State them as assumptions and label the insight provisional.
 **Common mistakes / traps:** A long generic list with no example; skipping the denominator; saying "more data needed" without saying which data.
 
-### Q27 ⭐⭐⭐ 🟡 How would you present the main finding from a table to a non-technical executive in two minutes, and what would you deliberately leave out?
+### Q30 ⭐⭐⭐ 🟡 How would you present the main finding from a table to a non-technical executive in two minutes, and what would you deliberately leave out?
 **Asked at:** commonly asked (no company-specific report found); executive summarising is described in consulting and hiring guides as "insight, link to the decision, next step" (unverified).
 **What the interviewer is checking:** Whether you lead with the answer and keep to what the executive needs for a decision.
 **Say this in the interview:** "I lead with one sentence: what happened, why it matters, and what I recommend. The working goes in a backup slide."
@@ -572,7 +637,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *What if they ask for the detail?* Go to the backup. 2) *What if the finding is uncertain?* Say it in one line: "I am fairly sure about X, less sure about Y; here is how we will find out."
 **Common mistakes / traps:** Describing the table instead of interpreting it; burying the recommendation; hiding the uncertainty that matters.
 
-### Q28 ⭐⭐⭐ 🟡 Weekly sales spike in the week of a marketing campaign, as the chart shows. What else could explain the spike, and what would you need to claim the campaign caused it?
+### Q31 ⭐⭐⭐ 🟡 Weekly sales spike in the week of a marketing campaign, as the chart shows. What else could explain the spike, and what would you need to claim the campaign caused it?
 **Asked at:** commonly asked (no company-specific report found); causation-versus-correlation on a campaign chart is a common case prompt (unverified).
 **What the interviewer is checking:** Whether you can list alternative explanations and name the evidence that would show causation.
 **Say this in the interview:** "The spike fits the campaign, but it also fits other things. To claim the campaign caused it I would want a comparison group or a baseline, not just the timing."
@@ -589,30 +654,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *No holdout exists?* Use a same-week-last-year or similar-region comparison and label it indicative. 2) *Next campaign?* Design a holdout.
 **Common mistakes / traps:** "Sales spiked after the campaign, so it worked"; claiming ROI without a baseline.
 
-### Q29 ⭐⭐⭐ 🟡 A delivery-time chart shows an average of 30 minutes, but customers complain about lateness. The percentile table below is given (exercise data). What does it tell you, and which metric would you put on the dashboard?
-| Metric | Minutes |
-|---|---|
-| Mean | 30 |
-| Median | 26 |
-| 90th percentile | 48 |
-| 99th percentile | 85 |
-
-**Asked at:** commonly asked (no company-specific report found); mean-versus-tail delivery metrics appear in operations and e-commerce case prompts (unverified).
-**What the interviewer is checking:** Whether you know that an average can hide the bad experiences that customers actually complain about.
-**Say this in the interview:** "The average of 30 minutes hides a long tail. One in ten orders takes 48 minutes or more and one in a hundred takes 85 or more. I would put the 90th percentile on the dashboard."
-**What the data shows:** Mean 30 is above the median 26, so a few very slow orders pull the mean up (right-skewed). Half of orders arrive within 26 minutes, yet the slow end is long.
-**Working:**
-1. Mean minus median: 30 - 26 = 4 minutes (tail pulls the average up).
-2. 90th percentile (P90) is 48, which is 48/26 = 1.85 times the median (+22 minutes).
-3. 99th percentile (P99) is 85, which is 85/30 = 2.83 times the mean.
-4. So about 10% of orders take at least 48 minutes, which can explain the complaints.
-**Result:** The mean is not the experience of the unhappy customers. Put P90 (and the share of orders later than the promised time) on the dashboard, with the median as the "typical" figure.
-**Caveats / what else I would check:** Is the promise 30 minutes, 45 minutes? What share of orders is late against it? Which zones, hours or restaurants make up the tail? Are cancelled orders excluded (which would hide the worst cases)? Is P99 stable or noisy on a small base?
-**Next step / recommendation:** Dashboard: median, P90, and "percent delivered within promise". Investigate the slow tail by zone and hour. Track the tail weekly.
-**Likely follow-ups:** 1) *Why not P99?* It is noisy and sensitive to outliers; good for a quality alert, not the main KPI. 2) *Why keep the median?* It is robust and tells the typical case.
-**Common mistakes / traps:** Reporting only the average; showing the mean and median with no tail; using a percentile without saying what share of orders it covers.
-
-### Q30 ⭐⭐⭐ 🟡 A recruiter reports that offers made to women and men in one hiring round gave the numbers below (exercise data). Compute the selection rates and the ratio, and say what you would do with the result.
+### Q32 ⭐⭐⭐ 🟡 A recruiter reports that offers made to women and men in one hiring round gave the numbers below (exercise data). Compute the selection rates and the ratio, and say what you would do with the result.
 | Group | Applicants | Selected |
 |---|---|---|
 | Men | 200 | 40 |
@@ -634,7 +676,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Is it bias?* The numbers cannot say; they show where to look. 2) *Would a bigger sample change it?* If the same rates held on three times the applicants it would be significant.
 **Common mistakes / traps:** Comparing counts (40 vs 16) instead of rates; declaring discrimination or "no problem" from one round; sharing individual-level data widely.
 
-### Q31 ⭐⭐⭐ 🟡 The table below shows offer acceptance by salary band (exercise data). Compute acceptance by band and overall, and say what you would investigate.
+### Q33 ⭐⭐⭐ 🟡 The table below shows offer acceptance by salary band (exercise data). Compute acceptance by band and overall, and say what you would investigate.
 | Band | Offers | Accepted |
 |---|---|---|
 | B1 | 100 | 85 |
@@ -657,7 +699,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Why not average 85, 70, 55?* The bands have different numbers of offers; use the totals. 2) *Is B3 low because of pay?* Test it against decline reasons.
 **Common mistakes / traps:** Averaging the percentages; ignoring the small B3 base; not defining whether withdrawn offers count.
 
-### Q32 ⭐⭐⭐ 🟡 New joiner exits are shown below by joining month (exercise data). Compute the 90-day exit rate for each cohort and say what you would ask the business.
+### Q34 ⭐⭐⭐ 🟡 New joiner exits are shown below by joining month (exercise data). Compute the 90-day exit rate for each cohort and say what you would ask the business.
 | Joining month | Joiners | Left within 90 days |
 |---|---|---|
 | Jan | 50 | 5 |
@@ -679,75 +721,63 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *How do you treat the March cohort if joiners are too recent?* Mark it "not mature" and use a shorter window for all cohorts. 2) *Is it statistically significant?* Probably not on its own at these counts; I would call it a signal to monitor.
 **Common mistakes / traps:** Reading the March cohort before 90 days have passed; mixing resignations and terminations; no cohort split.
 
-### Q33 ⭐⭐⭐ 🔴 Two dashboards show different totals for the same month: Finance shows revenue of 10.4 crore and Sales shows 10.9 crore. You know Sales counts on booking date and Finance on invoice date, and you are not sure both exclude tax. How do you reconcile them and what do you present?
-**Asked at:** commonly asked (no company-specific report found); reconciling two dashboards is a standard data-trust scenario (unverified). The bridge amounts below are invented to total the 0.5 crore gap.
-**What the interviewer is checking:** Whether you reconcile with a bridge from one number to the other instead of picking a winner.
-**Say this in the interview:** "Both can be right under different definitions. I would build a bridge from Sales 10.9 to Finance 10.4, explain each step, and present one agreed metric."
-**First, clarify / contain:** The gap is 10.9 - 10.4 = 0.5 crore (about 4.8% of Finance's figure). I do not say either dashboard is wrong, and I do not send the numbers upward until reconciled.
-**What I would check, in order:**
-1. Definition: Sales counts on booking date (order placed); Finance counts on invoice date (billed).
-2. Tax basis: are both ex-tax or are taxes in only one? A tax difference would show up as one steady percentage of every invoice, so I test whether the 0.5 crore is a flat share of revenue (here 0.5 / 10.4 = 4.8%).
-3. Period cut-offs: the month-end date and the time zone.
-4. Credits: returns, credit notes and cancellations posted in one system only.
-5. Scope: same entities, currencies, intercompany sales excluded.
-**If I find...:** Booked but not invoiced explains the gap: this is timing, not an error. Tax included in one side: restate to the same basis. Unexplained residual: raise it to both data owners and treat it as a data issue.
-**Illustrative bridge (crore; all amounts are invented, and it assumes both sides already use the same tax basis, otherwise I would add a tax line):** Sales 10.9; less booked this month but invoiced later 0.70; plus invoiced this month from earlier bookings 0.35; less credit notes posted only in Finance 0.15; equals Finance 10.4 (10.9 - 0.70 + 0.35 - 0.15 = 10.4, checked).
-**What I would tell the stakeholder:** "The two numbers differ by 0.5 crore because of timing and credit notes. Bookings are a leading indicator; invoiced revenue is what we report externally. I suggest we show both, clearly labelled, with this bridge, by Friday."
-**Prevent it next time:** One metric dictionary with one owner per definition, both labelled "Bookings" and "Invoiced revenue", and an automatic monthly reconciliation.
-**Likely follow-ups:** 1) *Which do you show the CEO?* Both, labelled, with the bridge; use the Finance number for reported revenue. 2) *What if a residual remains?* List it, set a tolerance (for example under 0.5%), and investigate above it.
-**Typical follow-up:** *Why not just average the two, 10.65?* An average matches neither definition and cannot be traced back to any invoice or order.
-**Common mistakes / traps:** Choosing a winner; renaming both "Revenue"; forgetting taxes and credit notes.
-
-### Q34 ⭐⭐⭐ 🔴 Revenue by product is shown below (exercise data). Compute the overall growth, and say what the real story is when the existing products are flat or declining.
-| Product | Q1 revenue | Q2 revenue |
-|---|---|---|
-| Legacy | 300 | 280 |
-| Core | 400 | 395 |
-| New launch | 0 | 120 |
-
-**Asked at:** commonly asked (no company-specific report found); mix-versus-total growth stories appear in business-case prompts (unverified).
-**What the interviewer is checking:** Whether you look under the total to see which products are growing.
-**Say this in the interview:** "Total revenue is up 13.6%, but all of it comes from the new launch. Without it, revenue fell 3.6%, so the base business is slipping."
-**What the data shows:** Legacy and Core both fell slightly; the new launch adds 120.
+### Q35 ⭐⭐ 🔴 Confidence intervals for conversion by variant overlap slightly in the chart. Does that mean there is no difference, and how do you communicate it?
+**Asked at:** commonly asked (no company-specific report found); A/B interpretation questions appear on practice sites (unverified).
+**What the interviewer is checking:** That you know overlapping intervals are not the same as "no significant difference".
+**Say this in the interview:** "Slight overlap does not prove no difference. The right check is the confidence interval of the difference itself."
+**What the data shows:** Illustrative case, 10,000 users per variant: A converts 5.00%, B 5.75% (my assumed numbers).
 **Working:**
-1. Q1 total: 300 + 400 + 0 = 700. Q2 total: 280 + 395 + 120 = 795.
-2. Overall growth: (795 - 700) / 700 = 13.6%.
-3. Legacy: -20, -6.7%. Core: -5, -1.3%.
-4. Existing products together: 700 to 675, a fall of 25, -3.6%.
-5. New launch is 120/795 = 15.1% of Q2 revenue; it contributes 120 of the +95 total (more than 100% of net growth).
-**Result:** Total +13.6%; existing products -3.6%; the growth is entirely new-launch revenue. Rounded to 1 decimal.
-**Caveats / what else I would check:** Is the new launch cannibalising Legacy (customers switching)? Is the launch revenue a one-time pipeline fill (distributor stocking) or recurring? Price versus volume in Legacy; one quarter is too short for a trend; margin of the new product versus the old.
-**Next step / recommendation:** Report total and base growth side by side; analyse Legacy churn and cannibalisation, new-launch repeat purchases and margin; set a target for the base business, not just for the total.
-**Likely follow-ups:** 1) *Is this bad news?* Mixed: a healthy launch, but a flat or shrinking core is a risk. 2) *How would you test cannibalisation?* Look at customers who bought Legacy and now buy the new product.
-**Common mistakes / traps:** Celebrating 13.6% alone; calling Core's 1.3% fall noise without checking; ignoring the launch's quality.
+1. 95% interval for A: 4.57% to 5.43%.
+2. 95% interval for B: 5.29% to 6.21%. The two overlap between 5.29% and 5.43%.
+3. Difference: 5.75% - 5.00% = 0.75 percentage points.
+4. Interval of the difference: 0.12 to 1.38 percentage points; z = 2.35 (the gap is about 2.35 standard errors, and anything above about 1.96 is significant at the usual 5% level). It excludes zero, so the difference is statistically significant.
+**Result:** Overlap yet a significant difference of 0.75 percentage points (a 15% relative lift).
+**Caveats / what else I would check:** The reverse also holds: non-overlap is a safe sign, but borderline overlap needs the difference test; check sample ratio, run time, multiple looks, and practical size of the lift.
+**Next step / recommendation:** Say "B is likely better, by roughly 0.1 to 1.4 points; the plausible range is wide, so I would confirm if the cost of being wrong is high."
+**Likely follow-ups:** 1) *Why does overlap mislead?* The difference has a smaller standard error than either alone suggests. 2) *Statistical vs practical significance?* A real but tiny lift may not justify the change.
+**Common mistakes / traps:** Declaring "no difference"; reporting a p-value without the size; peeking and stopping early.
 
-### Q35 ⭐⭐ 🟢 A pie chart has twelve slices of similar size. What is wrong with it, and what chart would you use instead?
-**Asked at:** commonly asked (no company-specific report found); chart-choice questions are common in dashboard rounds (unverified).
-**What the interviewer is checking:** Whether you know that people cannot compare many similar slices by angle.
-**Say this in the interview:** "Twelve similar slices cannot be compared by eye. I would use a sorted horizontal bar chart, which shows rank and size at once."
-**Explain simply:**
-- Humans compare lengths far better than angles or areas, so close slices look the same.
-- Twelve labels and colours need a legend, which makes the reader look back and forth.
-- Pies suit two to five parts that add to a whole, with clear differences.
-**Mini-example:** Twelve departments at 7% to 10% each: a sorted bar chart shows the top three and the bottom three immediately; the pie shows twelve similar wedges.
-**Practice step:** Re-draw any pie you have with a sorted bar and see what you notice that the pie hid. If a part-to-whole message matters, add the percent labels, or group the small slices into "Other" (watch that "Other" does not become the largest slice).
-**Likely follow-ups:** 1) *When is a pie fine?* A few slices where one is clearly dominant. 2) *Stacked bar instead?* Good for a single total split into a few parts, poor for twelve.
-**Common mistakes / traps:** 3D pies; unsorted slices; random colours with no legend order; an "Other" slice bigger than any single category.
+### Q36 ⭐⭐ 🔴 Customer churn and revenue churn are shown below (exercise data). Compute both and say which you report, and why they differ.
+| Segment | Customers (start) | Churned | Avg revenue per customer |
+|---|---|---|---|
+| Small | 900 | 90 | 1 |
+| Large | 100 | 30 | 25 |
 
-### Q36 ⭐⭐ 🟢 A chart uses two y-axes, with revenue on the left and orders on the right, and the lines appear to cross. Why is this risky, and how do you present it more honestly?
-**Asked at:** commonly asked (no company-specific report found); dual-axis charts are a standard misleading-chart discussion (unverified).
-**What the interviewer is checking:** Whether you know that the crossing point on a dual-axis chart is created by the axis scale, not by the data.
-**Say this in the interview:** "The two lines crossing means nothing, because I can move the crossing anywhere by changing either axis. I would show them separately or index both to 100."
-**Explain simply:**
-- Each axis can be stretched or shifted independently, so a "cross" is an artifact.
-- Readers assume the lines are comparable and infer a story (orders overtaking revenue) that the data does not show.
-- Different units (rupees, counts) are not comparable on one scale.
-**Mini-example:** Revenue 100 to 120 and orders 1,000 to 1,100. Indexed to the start at 100, revenue is 120 and orders 110: revenue rose faster, which a dual axis could show either way.
-**Practice step:** Two small charts stacked on the same time axis, or one chart with both series indexed to 100 at the start, with a note on the base. If you must use two axes, start both at zero, label units clearly and avoid commenting on crossings.
-**Likely follow-ups:** 1) *Are dual axes ever fine?* Occasionally for a bar and a rate, with clear labels, but I avoid them for executives. 2) *What would you add?* The ratio itself (revenue per order) as its own line.
-**Common mistakes / traps:** Reading the crossing as an event; truncated axes; unlabeled units.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** That you weight by value, not just by head count.
+**Say this in the interview:** "Customer churn is 12%, but revenue churn is about 24.7%, because the customers we lost were disproportionately the big ones."
+**What the data shows:** Small customers churned at 10%, large at 30%, and the large ones carry most of the money.
+**Working:**
+1. Customer churn: (90 + 30) / (900 + 100) = 120 / 1,000 = 12.0%.
+2. Starting revenue: 900 x 1 + 100 x 25 = 900 + 2,500 = 3,400 (units as given).
+3. Lost revenue: 90 x 1 + 30 x 25 = 90 + 750 = 840.
+4. Revenue churn: 840 / 3,400 = 24.7%.
+5. Segment churn: Small 90/900 = 10%; Large 30/100 = 30%. Large customers are 25% of the lost customers but 750/840 = 89.3% of lost revenue.
+**Result:** Customer churn 12.0%; revenue churn 24.7% (about 2 times higher; difference of 12.7 percentage points).
+**Caveats / what else I would check:** Downgrades (revenue loss without churning), expansion from retained customers (net revenue churn), the time window, and whether the 30 large exits are a few named accounts.
+**Next step / recommendation:** Report both, lead with revenue churn for financial decisions and customer churn for product health; investigate why large accounts leave (interview them).
+**Likely follow-ups:** 1) *Net revenue churn?* Subtract expansion from remaining customers. 2) *Which for a board?* Revenue churn, with the split.
+**Common mistakes / traps:** Reporting only 12%; mixing percent and percentage points; using end-of-period customers as the denominator.
 
-### Q37 ⭐⭐ 🟢 You are shown a 100% stacked bar chart of channel mix by month. A stakeholder says the share of the web channel fell, so web sales fell. How do you respond?
+### Q37 ⭐⭐ 🟡 A pivot can show payment mode by city as row percent or as column percent. Using the order counts below (exercise data), which statement is correct: "most UPI orders come from City A" or "most City A orders are UPI"?
+Orders: City A UPI 600, card 200; City B UPI 300, card 700.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you know which denominator each percentage uses.
+**Say this in the interview:** "Both statements are true with these numbers. They answer different questions: the first uses UPI orders as the base, the second uses City A orders. I would pick the one that matches the decision."
+
+**What the data shows:** City A has 800 orders, City B 1,000; UPI orders total 900 and card orders 900.
+**Working:**
+1. "Most UPI orders come from City A": City A UPI / all UPI = 600 / 900 = 66.7% (column percent). True.
+2. "Most City A orders are UPI": City A UPI / all City A = 600 / 800 = 75% (row percent). True.
+3. City B: UPI share = 300 / 1,000 = 30%; card = 70%. City B has 33.3% of UPI orders.
+4. Context: overall UPI share is 900 / 1,800 = 50%; City A is 44.4% of all orders, but 66.7% of UPI orders.
+**Result:** 66.7% of UPI orders come from City A; 75% of City A orders are UPI. The question as phrased expects one answer, but both statements are correct.
+**Caveats / what else I would check:** Counts versus value (UPI orders may be smaller); the time period; whether the order counts are complete; small differences in cities of different size.
+**Next step / recommendation:** To show where UPI volume sits, use column percent. To show how customers in a city prefer to pay, use row percent (City A 75% against City B 30%, so City A is far more UPI-inclined). Label the denominator on every table.
+**Likely follow-ups:** 1) Which statement shows preference? The row percent. 2) Which shows market size? The column percent.
+**Common mistakes / traps:** Swapping the two readings; presenting a percentage without saying "of what".
+
+### Q38 ⭐⭐ 🟢 You are shown a 100% stacked bar chart of channel mix by month. A stakeholder says the share of the web channel fell, so web sales fell. How do you respond?
 **Asked at:** commonly asked (no company-specific report found); share-versus-level confusion in stacked charts is a common interpretation trap (unverified).
 **What the interviewer is checking:** Whether you separate a share (percent of total) from an absolute value.
 **Say this in the interview:** "A falling share does not mean falling sales. If the total grew faster, web sales can rise while its share falls. I need the absolute numbers."
@@ -761,21 +791,6 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Next step / recommendation:** Show the absolute values (a regular stacked bar or lines) beside the share chart, and state the totals on the slide.
 **Likely follow-ups:** 1) *When does a fall in share mean a fall in sales?* When the total is flat or growing slowly. 2) *Percentage points or percent?* Share moves are in percentage points.
 **Common mistakes / traps:** Reading share as volume; omitting the total; calling a 5-point fall "5%".
-
-### Q38 ⭐⭐ 🟢 The median delivery time fell from 30 to 25 minutes while the mean stayed flat at 32. What can you say about the distribution, and what would you check?
-**Asked at:** commonly asked (no company-specific report found); median versus mean is a staple interpretation topic (unverified). Note: I treat the two numbers as exercise inputs and draw only what they support.
-**What the interviewer is checking:** Whether you reason about skew and tails from two summary numbers.
-**Say this in the interview:** "The middle order got faster, but the average did not improve, so the slow orders have probably got slower. The tail likely grew, and I would confirm with percentiles."
-**What the data shows:** Median 30 to 25 (-5 minutes) with the mean flat at 32 in both periods (as the question states). The mean is above the median in both periods, so the distribution has a long right tail.
-**Working:**
-1. Gap between mean and median before: 32 - 30 = 2 minutes; after: 32 - 25 = 7 minutes.
-2. A bigger gap means a heavier right tail: the median fell, yet the mean did not.
-3. The mean is the total time divided by the number of orders. The middle order got 5 minutes faster, yet total time per order did not fall, so the orders above the median must on average have got slower by enough to offset the faster ones.
-**Result:** The distribution became more skewed: the middle order is faster, but the slow end got worse. Two summary numbers cannot show exactly how many orders improved, so this is a lead to check with percentiles, not a proof. A single "improvement" headline would mislead.
-**Caveats / what else I would check:** Percentiles (P75, P90, P99); the share of orders over the promise; outliers or data errors (stuck timestamps); changes in mix (zones, order types); whether cancelled orders are excluded.
-**Next step / recommendation:** Show a histogram or percentiles for both periods and find where the slow orders sit (zones, hours, restaurants).
-**Likely follow-ups:** 1) *Is the median better than the mean?* Neither; use both plus percentiles. 2) *Which would customers feel?* The tail drives complaints.
-**Common mistakes / traps:** Reporting only the median fall as success; assuming the mean tells the same story; ignoring the tail.
 
 ### Q39 ⭐⭐ 🟢 A table reports complaints by branch: Branch X has 120 and Branch Y has 45. What do you need before saying that Branch X is worse?
 **Asked at:** commonly asked (no company-specific report found); denominator-first reading is emphasised in data-interpretation guides (unverified).
@@ -795,43 +810,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *What if volumes are equal?* Then X has more complaints, so look at the types. 2) *Small branch?* The rate swings; use a wider period.
 **Common mistakes / traps:** Ranking on counts; ignoring severity; comparing different definitions.
 
-### Q40 ⭐⭐ 🟢 A rate in a dashboard tile is shown without a denominator. Give three examples of metrics where that is dangerous and what you would add.
-**Asked at:** commonly asked (no company-specific report found); denominators come up in the dashboard-definition discussions of the guides (unverified).
-**What the interviewer is checking:** That you know a rate needs both parts, and can name concrete cases.
-**Say this in the interview:** "A rate tile with no denominator is a number with no meaning. I would add the base, the period and the definition in the tile's subtitle or hover."
-**Explain simply:**
-- **Attrition 12%:** of what headcount, over what period (monthly or annual), and which exits count? Add average headcount and the window.
-- **Conversion 4%:** of visitors, sessions or leads? Add the funnel step it starts from, and the number of users.
-- **Return rate 8%:** of orders, units or revenue, and returned within how many days? Add the unit and window.
-- Others: defect rate, complaint rate, absentee rate, offer acceptance.
-**Mini-example:** "2 resignations" out of a team of 10 is 20% attrition in a month; out of 1,000 it is 0.2%. The tile hides which.
-**Practice step:** Put a tooltip on each rate tile showing numerator, denominator, period and an "as of" date, and show the count beside the percent.
-**Likely follow-ups:** 1) *Why is a small denominator dangerous?* One event moves the rate by a large amount. 2) *How do you display it?* Show the counts with the rate, and grey out rates with tiny bases.
-**Common mistakes / traps:** Percent without the base; mixing time windows in a tile; "rate" meaning different things on different dashboards.
-
-### Q41 ⭐⭐ 🟢 A forecast is compared with actuals below (exercise data). Compute the MAPE and say what you would also look at beyond that single number.
-| Month | Actual | Forecast |
-|---|---|---|
-| 1 | 100 | 110 |
-| 2 | 120 | 100 |
-| 3 | 80 | 90 |
-
-**Asked at:** commonly asked (no company-specific report found); forecast accuracy (MAPE) appears in forecasting discussions (unverified).
-**What the interviewer is checking:** Whether you can compute MAPE (Mean Absolute Percentage Error) and know what it misses.
-**Say this in the interview:** "MAPE is 13.1%, so the forecast is off by about 13% on average. But it does not show whether we are biased high or low, and it treats a 10-unit miss on a small month as a big error."
-**What the data shows:** The forecast is wrong in each month, by different amounts.
-**Working:**
-1. Month 1: |100 - 110| / 100 = 10.0%.
-2. Month 2: |120 - 100| / 120 = 16.7%.
-3. Month 3: |80 - 90| / 80 = 12.5%.
-4. MAPE = (10.0 + 16.7 + 12.5) / 3 = 13.1%.
-**Result:** MAPE about 13.1%. Rounded to 1 decimal.
-**Caveats / what else I would check:** Bias: forecast minus actual is +10, -20, +10 = 0 in total, so the forecast is not consistently high or low, but errors cancel out, which hides the swing. Weighted error: total absolute error 40 on total actual 300 is 13.3% (WAPE). Also check MAPE breaks when actuals are near zero; three months is a small sample; the cost of over versus under forecasting; a naive benchmark (last month's actual or seasonal).
-**Next step / recommendation:** Report MAPE with bias and WAPE, compare with a simple baseline, and track by month.
-**Likely follow-ups:** 1) *Is 13% good?* Depends on the business, the horizon and the baseline. 2) *When use WAPE?* When volumes differ widely or contain zeros.
-**Common mistakes / traps:** Netting errors (so +10 and -10 cancel); dividing by the forecast instead of the actual; ignoring bias.
-
-### Q42 ⭐⭐ 🟢 The headcount bridge below is from a monthly HR report (exercise data). Compute the closing headcount and check it against the stated figure of 515.
+### Q40 ⭐⭐ 🟢 The headcount bridge below is from a monthly HR report (exercise data). Compute the closing headcount and check it against the stated figure of 515.
 | Item | Employees |
 |---|---|
 | Opening | 500 |
@@ -856,7 +835,227 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Which number do you trust?* The HRIS count on the date, after the transfers are explained. 2) *Does a gap of 5 matter?* At 1% it is small, but it signals a process error.
 **Common mistakes / traps:** Accepting 515; forgetting the sign of the transfers; not asking why transfers do not match.
 
-### Q43 ⭐⭐ 🟢 Quarterly sales are shown below (exercise data, in lakh). Compute the seasonal index of Q4 (Q4 divided by the quarterly average), and say how you would use it when comparing Q4 with Q1.
+### Q41 ⭐⭐ 🟢 Daily orders for five days are shown below (exercise data). Compute the 3-day moving average for days 3 to 5, say what it hides, and why dashboards often use 7 days.
+| Day | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Orders | 90 | 120 | 60 | 150 | 90 |
+
+**Asked at:** commonly asked (no company-specific report found); moving averages are a common smoothing topic (unverified).
+**What the interviewer is checking:** Whether you can compute a moving average and know that smoothing hides things.
+**Say this in the interview:** "The 3-day averages are 90, 110 and 100. It smooths the jumpy daily numbers, but it also hides the real peaks and dips."
+**What the data shows:** The daily orders jump between 60 and 150; the raw series is noisy.
+**Working:**
+1. Day 3: (90 + 120 + 60) / 3 = 90.
+2. Day 4: (120 + 60 + 150) / 3 = 110.
+3. Day 5: (60 + 150 + 90) / 3 = 100.
+**Result:** 90, 110, 100 (trailing averages: each uses that day and the two before it, so days 1 and 2 have no value. A centred average would put the same three figures on days 2, 3 and 4). The raw range is 60 to 150; the smoothed range is 90 to 110.
+**Caveats / what else I would check:** The average hides the single-day peaks (the 150 on day 4) and the dip on day 3, which may matter for staffing and stock. A moving average lags a real change. A seven-day window suits daily data because it covers one full weekly cycle; 3 days would blend weekday and weekend patterns. Check missing days.
+**Next step / recommendation:** Show daily bars with the 7-day line over them; use the average for trend and the daily values for operations.
+**Likely follow-ups:** 1) *Why 7 days?* It covers each weekday once. 2) *Trailing or centred?* Trailing for live dashboards; centred for looking back.
+**Common mistakes / traps:** Reading the smoothed line as actual daily demand; picking a window that clashes with weekly patterns.
+
+### Q42 ⭐⭐ 🟡 Total revenue before and after a price change is shown below (exercise data, in lakh). Prices rose 10% on average. How much of the revenue change is price and how much is volume?
+| Period | Revenue | Units |
+|---|---|---|
+| Before | 200 | 10,000 |
+| After | 209 | 9,500 |
+
+**Asked at:** commonly asked (no company-specific report found); price-volume decomposition appears in finance and e-commerce case discussions (unverified).
+**What the interviewer is checking:** Whether you split a revenue change into price and volume effects and know the split depends on the method.
+**Say this in the interview:** "Revenue rose 9 lakh. Price added about 19 lakh and lower volume took away about 10, so the price rise did the work while volume fell 5%."
+**What the data shows:** Revenue up 4.5%, units down 5%, so the average price went up about 10%.
+**Working:**
+1. Revenue change: 209 - 200 = +9 lakh (+4.5%).
+2. Price per unit before: 200 lakh / 10,000 = Rs 2,000. After: 209 lakh / 9,500 = Rs 2,200 (+10.0%).
+3. Volume effect (at the old price): (9,500 - 10,000) x Rs 2,000 = -10 lakh.
+4. Price effect (at the new volume): (2,200 - 2,000) x 9,500 = +19 lakh.
+5. Check: -10 + 19 = +9 lakh.
+**Result:** Price +19 lakh, volume -10 lakh, net +9 lakh. Another ordering (price at old volume +20, volume at new price -11) gives a slightly different split; the difference is the interaction (about 1 lakh).
+**Caveats / what else I would check:** The change in average price may include mix (customers shifting between cheaper and pricier items), so it is not all list price; elasticity (volume loss of 5% for a 10% price rise); whether the loss of volume is permanent; the profit effect after cost.
+**Next step / recommendation:** Say whether the price rise is worth it in margin terms; monitor volume for several weeks; do the split by product or region to see where customers left.
+**Likely follow-ups:** 1) *Why does the split differ by method?* The interaction term goes to one side or the other. 2) *Is the price rise a success?* Revenue is up, but check margin, churn and customer loss.
+**Common mistakes / traps:** Saying "price effect is 10% so 20 lakh" with no volume; ignoring mix; forgetting the method.
+
+### Q43 ⭐⭐ 🟡 A table compares sales in November this year against October (exercise data show a 25% increase). What is wrong with this comparison, and what comparison would you make?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you recognise seasonality and unequal period lengths.
+**Say this in the interview:** "October to November mixes real growth with season, festival timing and different day counts. I would compare November with last November, adjusted for events."
+
+**What the data shows:** Sales are 25% higher in November than in October (exercise figure).
+**Working:**
+1. Month length: October has 31 days and November 30. Sales per day grow by 1.25 x 31 / 30 = 1.2917, which is 29.2%, a little more than the headline.
+2. Festival timing: if a major festival or sale falls in November this year but fell in October last year, a month-on-month comparison credits the season.
+3. Day mix: different numbers of weekends and paydays.
+4. Better comparison: November this year versus November last year (year on year), adjusted for events such as the shifted festival date, plus the average daily sales for like-for-like periods.
+**Result:** 25% is not a clean growth figure; per day it is about 29%, but season probably explains much of it.
+**Caveats / what else I would check:** Last year's October-to-November change (the normal seasonal lift); stock-outs or campaigns in either month; whether the full month is closed; business growth overall.
+**Next step / recommendation:** Present: (1) year-on-year growth for November, (2) the seasonal index (typical November divided by typical October) and growth over that, (3) daily averages.
+**Likely follow-ups:** 1) Is month-on-month ever useful? Yes, for short-term momentum if seasonality is removed. 2) Which season index? The average ratio over several years.
+**Common mistakes / traps:** Announcing 25% growth to leadership; ignoring the number of days and festival dates.
+
+### Q44 ⭐⭐ 🔴 A survey of current employees shows 82% satisfaction. How can that number mislead, and what extra data would you request?
+**Asked at:** commonly asked (no company-specific report found); survey-headline-number prompts appear in vendor interview guides (unverified).
+**What the interviewer is checking:** Whether you question who is in a survey before trusting its headline.
+**Say this in the interview:** "82% of whom? A survey of current employees leaves out everyone who already quit, so I would ask for response rates, exit data and a breakdown before I believe it."
+**What the data shows:** A single percentage with no denominator, no trend and no comparison.
+**Working:**
+1. Survivorship: unhappy people who left are not in the sample, so satisfaction among current staff is naturally higher.
+2. Response bias: if only 40% replied, the silent 60% may differ; happy or very angry people reply most.
+3. Fear of honesty: if the survey is not seen as anonymous, scores are inflated.
+4. Averaging hides groups: 82% overall can hide 55% in one department or in new joiners.
+5. Wording and scale: "satisfied" may include neutral answers; the cut-off (4 and 5 out of 5?) must be stated.
+**Result:** No conclusion yet; 82% is a starting point, not a finding.
+**Caveats / what else I would check:** Number of invited versus responded, by department and tenure; small groups (under about 10 responses) should be suppressed to protect anonymity.
+**Next step / recommendation:** Request response rate by group, last three surveys for trend, attrition and exit-interview reasons for the same period, and an external benchmark (from memory, unverified: many firms compare with industry averages; confirm the source). Report "82% of the 70% who responded".
+**Likely follow-ups:** 1) *Would you drop the survey?* No, I would pair it with exit data. 2) *Is 82% good?* Only against last year and peers.
+**Common mistakes / traps:** Quoting 82% as "employees are happy"; ignoring leavers; comparing groups of 5 people.
+
+### Q45 ⭐⭐ 🔴 A time series of daily orders shows a sudden drop to zero for two days, then a spike. How do you decide whether this is a real event or a data problem, and how do you treat it in the chart?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** That you test the pipeline before explaining the business.
+**Say this in the interview:** "Zero then a spike is the classic signature of a data load failure and catch-up. I would confirm with the data team before I tell a business story."
+**First, clarify / contain:** Do not publish a story or delete the points yet. Ask the data owner whether any job failed or any outage occurred on those two days.
+**What I would check, in order:**
+1. Pipeline logs and last-refresh timestamps for those dates.
+2. Whether the spike roughly equals the two missing days plus a normal day (catch-up pattern).
+3. Other sources: payment gateway, warehouse dispatches, finance totals for the same days.
+4. Whether other metrics (visits, signups) also dropped to zero.
+5. Whether the same pattern happens in other tables or regions.
+**If I find...:** Pipeline failure with backfilled data: reload the correct dates and the chart becomes normal. A real outage (site down): keep the zero, annotate it, and treat the spike as recovered demand. No explanation yet: show the points but mark them "under review".
+**What I would tell the stakeholder:** "Orders show zero on 14 and 15 and a spike on 16. This may be a data load issue rather than lost sales, but I have not confirmed it yet; I am checking with the data team and will update by 5 pm."
+**Prevent it next time:** Add a freshness and row-count alert on the orders table, and annotate known incidents on the dashboard.
+**Likely follow-ups:** 1) *Chart treatment?* Annotate, or show a gap rather than a fake zero. 2) *Interpolate?* Only for a clearly marked data fault.
+**Common mistakes / traps:** Explaining a "buying frenzy"; smoothing it away silently; deleting the data.
+
+### Q46 ⭐⭐ 🟡 Performance ratings by manager are shown below (exercise data). What does the table suggest about the rating process, and what should HR do?
+| Manager | Team size | Rated 5 | Rated 4 | Rated 3 | Rated 2 |
+|---|---|---|---|---|---|
+| M1 | 10 | 6 | 3 | 1 | 0 |
+| M2 | 12 | 1 | 4 | 6 | 1 |
+| M3 | 8 | 2 | 3 | 3 | 0 |
+
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you spot rating leniency and strictness between managers and propose a fair process step without accusing anyone.
+**Say this in the interview:** "M1 gave 90% of the team a 4 or 5, M2 only 42%. Teams may differ, but this gap suggests managers rate on different scales, so I would run a calibration before ratings drive pay or promotion."
+
+**What the data shows:** The rows add up to the team sizes (10, 12, 8; 30 employees). Nobody was rated 1.
+**Working:**
+1. Top-two share (rated 4 or 5): M1 = 9 / 10 = 90%; M2 = 5 / 12 = 41.7%; M3 = 5 / 8 = 62.5%. Company: 19 / 30 = 63.3%.
+2. Average rating: M1 = 4.50; M2 = 3.42; M3 = 3.88.
+3. Rated 5 only: M1 = 60%; M2 = 8.3%; M3 = 25%.
+4. A quick significance check on M1 versus M2 (top-two share, Fisher exact test, which asks how often a gap this big would appear by chance between two equal teams) gives p of about 0.03, but with 10 and 12 people, and chosen after looking, treat it as a flag, not proof.
+**Result:** M1's team averages 4.50 and M2's 3.42, a gap of 1.08 rating points.
+**Caveats / what else I would check:**
+1. Real team differences: seniority, role, and the work they do.
+2. Objective measures (targets achieved, quality) to see if M1's team genuinely delivered more.
+3. The same managers' ratings in earlier years (consistent leniency?).
+4. Small teams: one person changes a percentage a lot.
+5. Whether a forced distribution or guideline exists.
+**Next step / recommendation:** Hold a calibration session where managers justify ratings with evidence, compare ratings to objective results, share the distribution guideline, and re-check after the cycle. Do not blindly force a curve.
+**Likely follow-ups:** 1) Does M1 rate too high? Possibly; we need evidence, not assumption. 2) Fix? Calibration and clear rating criteria.
+**Common mistakes / traps:** Calling a manager biased from one cycle; ignoring team differences; forgetting the pay impact on employees.
+
+### Q47 ⭐⭐ 🟡 A regression output on salary versus tenure is shown below (exercise data). Interpret the coefficient and R-squared in plain words, and say what you would not conclude.
+| Term | Estimate | Std error |
+|---|---|---|
+| Intercept | 4.5 | 0.4 |
+| Tenure (years) | 0.6 | 0.1 |
+
+R-squared = 0.30, n = 220
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you can read a regression in plain words and avoid causal or over-precise claims.
+**Say this in the interview:** "On average, each extra year of tenure goes with about 0.6 lakh higher salary, and tenure explains about 30% of the differences in pay. It is a pattern, not a rule, and I would not say tenure causes the pay."
+
+**What the data shows:** A fitted line: salary = 4.5 + 0.6 x tenure (units not stated; I assume salary is in lakh per year).
+**Working:**
+1. Intercept 4.5: predicted salary at zero years of tenure.
+2. Slope 0.6: each extra year goes with about 0.6 higher; predictions: 5 years = 4.5 + 3.0 = 7.5; 10 years = 4.5 + 6.0 = 10.5.
+3. Reliability: the t value (estimate divided by its standard error, which says how many "wobbles" the slope is away from zero) is 0.6 / 0.1 = 6; the approximate 95% range for the slope is 0.60 +/- 0.20, so 0.40 to 0.80. Tenure is clearly related to salary.
+4. R-squared 0.30: tenure accounts for 30% of the variation in salary; 70% is due to other things (grade, role, performance, location, market). The correlation is the square root, about 0.55.
+**Result:** About 0.6 lakh extra per year of tenure on average; R-squared 0.30.
+**Caveats / what else I would check:** Residual plot (are errors larger at high salaries?); outliers such as executives; non-straight relationship (pay may flatten after some years); grade and job family as extra variables; n = 220 only; the model describes this group, not every company.
+**Next step / recommendation:** Add grade, role and performance and see how the tenure effect shrinks; use the model to flag employees far below predicted pay, then review them individually.
+**Likely follow-ups:** 1) Is 0.30 low? It leaves 70% unexplained; I would expect grade to explain a lot more of pay, but I would test that rather than assume. 2) Does tenure cause pay? Possibly through raises, but this does not prove it.
+**Common mistakes / traps:** "Tenure explains 30% of salary" (it is of the variation, not of the amount); causal language; extrapolating to 30 years.
+
+### Q48 ⭐⭐ 🟢 A pie chart has twelve slices of similar size. What is wrong with it, and what chart would you use instead?
+**Asked at:** commonly asked (no company-specific report found); chart-choice questions are common in dashboard rounds (unverified).
+**What the interviewer is checking:** Whether you know that people cannot compare many similar slices by angle.
+**Say this in the interview:** "Twelve similar slices cannot be compared by eye. I would use a sorted horizontal bar chart, which shows rank and size at once."
+**Explain simply:**
+- Humans compare lengths far better than angles or areas, so close slices look the same.
+- Twelve labels and colours need a legend, which makes the reader look back and forth.
+- Pies suit two to five parts that add to a whole, with clear differences.
+**Mini-example:** Twelve departments at 7% to 10% each: a sorted bar chart shows the top three and the bottom three immediately; the pie shows twelve similar wedges.
+**Practice step:** Re-draw any pie you have with a sorted bar and see what you notice that the pie hid. If a part-to-whole message matters, add the percent labels, or group the small slices into "Other" (watch that "Other" does not become the largest slice).
+**Likely follow-ups:** 1) *When is a pie fine?* A few slices where one is clearly dominant. 2) *Stacked bar instead?* Good for a single total split into a few parts, poor for twelve.
+**Common mistakes / traps:** 3D pies; unsorted slices; random colours with no legend order; an "Other" slice bigger than any single category.
+
+### Q49 ⭐⭐ 🟢 A chart uses two y-axes, with revenue on the left and orders on the right, and the lines appear to cross. Why is this risky, and how do you present it more honestly?
+**Asked at:** commonly asked (no company-specific report found); dual-axis charts are a standard misleading-chart discussion (unverified).
+**What the interviewer is checking:** Whether you know that the crossing point on a dual-axis chart is created by the axis scale, not by the data.
+**Say this in the interview:** "The two lines crossing means nothing, because I can move the crossing anywhere by changing either axis. I would show them separately or index both to 100."
+**Explain simply:**
+- Each axis can be stretched or shifted independently, so a "cross" is an artifact.
+- Readers assume the lines are comparable and infer a story (orders overtaking revenue) that the data does not show.
+- Different units (rupees, counts) are not comparable on one scale.
+**Mini-example:** Revenue 100 to 120 and orders 1,000 to 1,100. Indexed to the start at 100, revenue is 120 and orders 110: revenue rose faster, which a dual axis could show either way.
+**Practice step:** Two small charts stacked on the same time axis, or one chart with both series indexed to 100 at the start, with a note on the base. If you must use two axes, start both at zero, label units clearly and avoid commenting on crossings.
+**Likely follow-ups:** 1) *Are dual axes ever fine?* Occasionally for a bar and a rate, with clear labels, but I avoid them for executives. 2) *What would you add?* The ratio itself (revenue per order) as its own line.
+**Common mistakes / traps:** Reading the crossing as an event; truncated axes; unlabeled units.
+
+### Q50 ⭐⭐ 🟢 The median delivery time fell from 30 to 25 minutes while the mean stayed flat at 32. What can you say about the distribution, and what would you check?
+**Asked at:** commonly asked (no company-specific report found); median versus mean is a staple interpretation topic (unverified). Note: I treat the two numbers as exercise inputs and draw only what they support.
+**What the interviewer is checking:** Whether you reason about skew and tails from two summary numbers.
+**Say this in the interview:** "The middle order got faster, but the average did not improve, so the slow orders have probably got slower. The tail likely grew, and I would confirm with percentiles."
+**What the data shows:** Median 30 to 25 (-5 minutes) with the mean flat at 32 in both periods (as the question states). The mean is above the median in both periods, so the distribution has a long right tail.
+**Working:**
+1. Gap between mean and median before: 32 - 30 = 2 minutes; after: 32 - 25 = 7 minutes.
+2. A bigger gap means a heavier right tail: the median fell, yet the mean did not.
+3. The mean is the total time divided by the number of orders. The middle order got 5 minutes faster, yet total time per order did not fall, so the orders above the median must on average have got slower by enough to offset the faster ones.
+**Result:** The distribution became more skewed: the middle order is faster, but the slow end got worse. Two summary numbers cannot show exactly how many orders improved, so this is a lead to check with percentiles, not a proof. A single "improvement" headline would mislead.
+**Caveats / what else I would check:** Percentiles (P75, P90, P99); the share of orders over the promise; outliers or data errors (stuck timestamps); changes in mix (zones, order types); whether cancelled orders are excluded.
+**Next step / recommendation:** Show a histogram or percentiles for both periods and find where the slow orders sit (zones, hours, restaurants).
+**Likely follow-ups:** 1) *Is the median better than the mean?* Neither; use both plus percentiles. 2) *Which would customers feel?* The tail drives complaints.
+**Common mistakes / traps:** Reporting only the median fall as success; assuming the mean tells the same story; ignoring the tail.
+
+### Q51 ⭐⭐ 🟢 A rate in a dashboard tile is shown without a denominator. Give three examples of metrics where that is dangerous and what you would add.
+**Asked at:** commonly asked (no company-specific report found); denominators come up in the dashboard-definition discussions of the guides (unverified).
+**What the interviewer is checking:** That you know a rate needs both parts, and can name concrete cases.
+**Say this in the interview:** "A rate tile with no denominator is a number with no meaning. I would add the base, the period and the definition in the tile's subtitle or hover."
+**Explain simply:**
+- **Attrition 12%:** of what headcount, over what period (monthly or annual), and which exits count? Add average headcount and the window.
+- **Conversion 4%:** of visitors, sessions or leads? Add the funnel step it starts from, and the number of users.
+- **Return rate 8%:** of orders, units or revenue, and returned within how many days? Add the unit and window.
+- Others: defect rate, complaint rate, absentee rate, offer acceptance.
+**Mini-example:** "2 resignations" out of a team of 10 is 20% attrition in a month; out of 1,000 it is 0.2%. The tile hides which.
+**Practice step:** Put a tooltip on each rate tile showing numerator, denominator, period and an "as of" date, and show the count beside the percent.
+**Likely follow-ups:** 1) *Why is a small denominator dangerous?* One event moves the rate by a large amount. 2) *How do you display it?* Show the counts with the rate, and grey out rates with tiny bases.
+**Common mistakes / traps:** Percent without the base; mixing time windows in a tile; "rate" meaning different things on different dashboards.
+
+### Q52 ⭐⭐ 🟢 A forecast is compared with actuals below (exercise data). Compute the MAPE and say what you would also look at beyond that single number.
+| Month | Actual | Forecast |
+|---|---|---|
+| 1 | 100 | 110 |
+| 2 | 120 | 100 |
+| 3 | 80 | 90 |
+
+**Asked at:** commonly asked (no company-specific report found); forecast accuracy (MAPE) appears in forecasting discussions (unverified).
+**What the interviewer is checking:** Whether you can compute MAPE (Mean Absolute Percentage Error) and know what it misses.
+**Say this in the interview:** "MAPE is 13.1%, so the forecast is off by about 13% on average. But it does not show whether we are biased high or low, and it treats a 10-unit miss on a small month as a big error."
+**What the data shows:** The forecast is wrong in each month, by different amounts.
+**Working:**
+1. Month 1: |100 - 110| / 100 = 10.0%.
+2. Month 2: |120 - 100| / 120 = 16.7%.
+3. Month 3: |80 - 90| / 80 = 12.5%.
+4. MAPE = (10.0 + 16.7 + 12.5) / 3 = 13.1%.
+**Result:** MAPE about 13.1%. Rounded to 1 decimal.
+**Caveats / what else I would check:** Bias: forecast minus actual is +10, -20, +10 = 0 in total, so the forecast is not consistently high or low, but errors cancel out, which hides the swing. Weighted error: total absolute error 40 on total actual 300 is 13.3% (WAPE). Also check MAPE breaks when actuals are near zero; three months is a small sample; the cost of over versus under forecasting; a naive benchmark (last month's actual or seasonal).
+**Next step / recommendation:** Report MAPE with bias and WAPE, compare with a simple baseline, and track by month.
+**Likely follow-ups:** 1) *Is 13% good?* Depends on the business, the horizon and the baseline. 2) *When use WAPE?* When volumes differ widely or contain zeros.
+**Common mistakes / traps:** Netting errors (so +10 and -10 cancel); dividing by the forecast instead of the actual; ignoring bias.
+
+### Q53 ⭐⭐ 🟢 Quarterly sales are shown below (exercise data, in lakh). Compute the seasonal index of Q4 (Q4 divided by the quarterly average), and say how you would use it when comparing Q4 with Q1.
 | Quarter | Sales |
 |---|---|
 | Q1 | 80 |
@@ -880,48 +1079,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Simplest fix?* Compare the same quarter last year. 2) *What if there is a real trend?* Use a model to separate trend and season.
 **Common mistakes / traps:** Comparing consecutive quarters raw; building an index from a single year without saying so.
 
-### Q44 ⭐⭐ 🟢 Daily orders for five days are shown below (exercise data). Compute the 3-day moving average for days 3 to 5, say what it hides, and why dashboards often use 7 days.
-| Day | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| Orders | 90 | 120 | 60 | 150 | 90 |
-
-**Asked at:** commonly asked (no company-specific report found); moving averages are a common smoothing topic (unverified).
-**What the interviewer is checking:** Whether you can compute a moving average and know that smoothing hides things.
-**Say this in the interview:** "The 3-day averages are 90, 110 and 100. It smooths the jumpy daily numbers, but it also hides the real peaks and dips."
-**What the data shows:** The daily orders jump between 60 and 150; the raw series is noisy.
-**Working:**
-1. Day 3: (90 + 120 + 60) / 3 = 90.
-2. Day 4: (120 + 60 + 150) / 3 = 110.
-3. Day 5: (60 + 150 + 90) / 3 = 100.
-**Result:** 90, 110, 100 (trailing averages: each uses that day and the two before it, so days 1 and 2 have no value. A centred average would put the same three figures on days 2, 3 and 4). The raw range is 60 to 150; the smoothed range is 90 to 110.
-**Caveats / what else I would check:** The average hides the single-day peaks (the 150 on day 4) and the dip on day 3, which may matter for staffing and stock. A moving average lags a real change. A seven-day window suits daily data because it covers one full weekly cycle; 3 days would blend weekday and weekend patterns. Check missing days.
-**Next step / recommendation:** Show daily bars with the 7-day line over them; use the average for trend and the daily values for operations.
-**Likely follow-ups:** 1) *Why 7 days?* It covers each weekday once. 2) *Trailing or centred?* Trailing for live dashboards; centred for looking back.
-**Common mistakes / traps:** Reading the smoothed line as actual daily demand; picking a window that clashes with weekly patterns.
-
-### Q45 ⭐⭐ 🟡 Total revenue before and after a price change is shown below (exercise data, in lakh). Prices rose 10% on average. How much of the revenue change is price and how much is volume?
-| Period | Revenue | Units |
-|---|---|---|
-| Before | 200 | 10,000 |
-| After | 209 | 9,500 |
-
-**Asked at:** commonly asked (no company-specific report found); price-volume decomposition appears in finance and e-commerce case discussions (unverified).
-**What the interviewer is checking:** Whether you split a revenue change into price and volume effects and know the split depends on the method.
-**Say this in the interview:** "Revenue rose 9 lakh. Price added about 19 lakh and lower volume took away about 10, so the price rise did the work while volume fell 5%."
-**What the data shows:** Revenue up 4.5%, units down 5%, so the average price went up about 10%.
-**Working:**
-1. Revenue change: 209 - 200 = +9 lakh (+4.5%).
-2. Price per unit before: 200 lakh / 10,000 = Rs 2,000. After: 209 lakh / 9,500 = Rs 2,200 (+10.0%).
-3. Volume effect (at the old price): (9,500 - 10,000) x Rs 2,000 = -10 lakh.
-4. Price effect (at the new volume): (2,200 - 2,000) x 9,500 = +19 lakh.
-5. Check: -10 + 19 = +9 lakh.
-**Result:** Price +19 lakh, volume -10 lakh, net +9 lakh. Another ordering (price at old volume +20, volume at new price -11) gives a slightly different split; the difference is the interaction (about 1 lakh).
-**Caveats / what else I would check:** The change in average price may include mix (customers shifting between cheaper and pricier items), so it is not all list price; elasticity (volume loss of 5% for a 10% price rise); whether the loss of volume is permanent; the profit effect after cost.
-**Next step / recommendation:** Say whether the price rise is worth it in margin terms; monitor volume for several weeks; do the split by product or region to see where customers left.
-**Likely follow-ups:** 1) *Why does the split differ by method?* The interaction term goes to one side or the other. 2) *Is the price rise a success?* Revenue is up, but check margin, churn and customer loss.
-**Common mistakes / traps:** Saying "price effect is 10% so 20 lakh" with no volume; ignoring mix; forgetting the method.
-
-### Q46 ⭐⭐ 🟡 A mix-shift table is shown below (exercise data). Overall average order value fell even though each category's AOV is flat. Explain this and compute the overall AOV for each month.
+### Q54 ⭐⭐ 🟡 A mix-shift table is shown below (exercise data). Overall average order value fell even though each category's AOV is flat. Explain this and compute the overall AOV for each month.
 | Category | AOV | Jan orders | Feb orders |
 |---|---|---|---|
 | Electronics | 2,000 | 1,000 | 600 |
@@ -943,7 +1101,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) *Is this Simpson's paradox?* It is the same idea (mix drives the total); a strict reversal needs the trend to flip within segments. 2) *What would you chart?* A stacked bar of orders by category beside AOV.
 **Common mistakes / traps:** Blaming price or customers; reading the blended AOV alone; ignoring volume mix.
 
-### Q47 ⭐⭐ 🟡 A cohort chart shows that day-30 retention improved from 18% to 22% after an app release. What else could explain this, and how would you test it?
+### Q55 ⭐⭐ 🟡 A cohort chart shows that day-30 retention improved from 18% to 22% after an app release. What else could explain this, and how would you test it?
 **Asked at:** commonly asked (no company-specific report found); cohort-retention reading appears on practice-question sites (unverified).
 **What the interviewer is checking:** Whether you treat "after the release" as a correlation and know how to separate the release from other causes.
 **Say this in the interview:** "Retention is up 4 percentage points, about 22% relative, but 'after' is not 'because of'. I would first check who was in each cohort, then use a holdout or staged rollout to test the release itself."
@@ -964,7 +1122,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) Why not just compare before and after? Anything else that changed gets credited to the release. 2) What if the release was already 100% live? Use staggered rollout by platform or region as a natural experiment, or a before/after with controls.
 **Common mistakes / traps:** Calling it "+4%" instead of 4 percentage points; reading the newest cohort before day 30 has passed; ignoring cohort size.
 
-### Q48 ⭐⭐ 🟡 A salary table shows compa-ratios (salary divided by grade midpoint) by tenure band (exercise data). What does it say, and what would you check before recommending corrections?
+### Q56 ⭐⭐ 🟡 A salary table shows compa-ratios (salary divided by grade midpoint) by tenure band (exercise data). What does it say, and what would you check before recommending corrections?
 | Tenure band | Employees | Avg compa-ratio |
 |---|---|---|
 | 0-1 yrs | 80 | 1.05 |
@@ -993,7 +1151,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) Does low compa-ratio mean underpaid? Not by itself; it needs performance and market context. 2) Which people are the flight risk? Compare compa-ratio with attrition by band.
 **Common mistakes / traps:** Treating the average as a rule for every individual; ignoring grade mix; forgetting the budget impact.
 
-### Q49 ⭐⭐ 🟡 Attrition by tenure bucket is shown below (exercise data). Where is the problem concentrated, and what question would you ask the business next?
+### Q57 ⭐⭐ 🟡 Attrition by tenure bucket is shown below (exercise data). Where is the problem concentrated, and what question would you ask the business next?
 | Tenure | Employees at start | Leavers |
 |---|---|---|
 | < 1 year | 200 | 56 |
@@ -1020,7 +1178,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) What is a good attrition rate? It depends on industry and role, so compare with your own history and peers (confirm benchmarks). 2) Would you act on 3+ years at 4%? Not first; look at who the 16 are (key talent).
 **Common mistakes / traps:** Quoting leaver counts without headcount; using average headcount for one bucket and starting headcount for another; jumping to "bad onboarding" before checking exit types.
 
-### Q50 ⭐⭐ 🟡 An accounts-receivable ageing table is shown below (exercise data, in lakh). What is the share overdue by more than 60 days, and what would you flag?
+### Q58 ⭐⭐ 🟡 An accounts-receivable ageing table is shown below (exercise data, in lakh). What is the share overdue by more than 60 days, and what would you flag?
 | Bucket | Amount |
 |---|---|
 | 0-30 days | 120 |
@@ -1049,7 +1207,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) What is DSO? Average days to collect payment. 2) Who acts? Collections and account managers, with Finance.
 **Common mistakes / traps:** Using only the 90+ bucket and missing the rolling 31-60 bucket; treating all customers as equal; forgetting credit terms.
 
-### Q51 ⭐⭐ 🟡 The table below shows customer revenue concentration (exercise data). What is the share of the top five customers, and what is the business implication?
+### Q59 ⭐⭐ 🟡 The table below shows customer revenue concentration (exercise data). What is the share of the top five customers, and what is the business implication?
 | Customer | Revenue (lakh) |
 |---|---|
 | C1 | 40 |
@@ -1081,7 +1239,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) Is concentration always bad? It can mean efficient large accounts, but the downside risk is high. 2) What chart? A Pareto chart (bars plus cumulative line).
 **Common mistakes / traps:** Counting the "Other" line as one customer; calling 65% "too high" without context; ignoring profit.
 
-### Q52 ⭐⭐ 🟡 Agent-level CSAT is shown below (exercise data). Agent D has the highest score. Would you reward them, and what else do you check?
+### Q60 ⭐⭐ 🟡 Agent-level CSAT is shown below (exercise data). Agent D has the highest score. Would you reward them, and what else do you check?
 | Agent | Surveys | CSAT |
 |---|---|---|
 | A | 120 | 4.2 |
@@ -1108,7 +1266,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) What minimum sample? It depends on spread; 30 or more is a common starting point. 2) Why is CSAT biased? Only some customers respond.
 **Common mistakes / traps:** Ranking on the raw average; treating a small team's survey score as performance.
 
-### Q53 ⭐⭐ 🟡 A histogram of order delivery times shows two peaks, one around 20 minutes and one around 55 minutes. What might cause this, and what would you do before reporting the average?
+### Q61 ⭐⭐ 🟡 A histogram of order delivery times shows two peaks, one around 20 minutes and one around 55 minutes. What might cause this, and what would you do before reporting the average?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you recognise two populations hidden in one average.
 **Say this in the interview:** "Two peaks mean two different kinds of orders mixed together. I would find what separates them and report each group, because one average, around the middle, describes almost nobody."
@@ -1126,7 +1284,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) Which metric to report? Median and 90th percentile per segment. 2) Is the mean wrong? It is correct arithmetic but meaningless here.
 **Common mistakes / traps:** Reporting a single average; assuming the second peak is "bad data" without checking; mixing segments of different size.
 
-### Q54 ⭐⭐ 🟡 A heat map shows support tickets by weekday and hour. How would you turn it into a staffing recommendation, and what caveats apply?
+### Q62 ⭐⭐ 🟡 A heat map shows support tickets by weekday and hour. How would you turn it into a staffing recommendation, and what caveats apply?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you move from "busy times" to workload and agents needed, with realistic caveats.
 **Say this in the interview:** "I would convert ticket counts into workload hours, add allowances for breaks and leave, and propose shifts that follow the pattern. A heat map is a starting point, so I would check it over several weeks."
@@ -1144,7 +1302,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) Staff for the peak? Not always; use flexible shifts or part-timers. 2) How do you validate? Compare the new roster's actual wait times.
 **Common mistakes / traps:** Staffing by tickets without handling time; ignoring shrinkage; using one week of data.
 
-### Q55 ⭐⭐ 🟡 Two dashboards show the same metric with different trends: one uses daily data and one uses a seven-day moving average. Which do you show to leadership, and why?
+### Q63 ⭐⭐ 🟡 Two dashboards show the same metric with different trends: one uses daily data and one uses a seven-day moving average. Which do you show to leadership, and why?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you understand smoothing, lag and what each view is for.
 **Say this in the interview:** "Both are correct, they answer different questions. For leadership I show the seven-day average as the trend, with the daily line faintly behind it, and I label which is which."
@@ -1160,35 +1318,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) What window size? Seven for weekly cycles; match the business rhythm. 2) What do you tell people if the lines disagree? Daily shows the event, the average shows the direction.
 **Common mistakes / traps:** Not labelling the smoothing; comparing a smoothed line with a raw one without saying so; using the average to find the date of an event.
 
-### Q56 ⭐⭐ 🟡 Performance ratings by manager are shown below (exercise data). What does the table suggest about the rating process, and what should HR do?
-| Manager | Team size | Rated 5 | Rated 4 | Rated 3 | Rated 2 |
-|---|---|---|---|---|---|
-| M1 | 10 | 6 | 3 | 1 | 0 |
-| M2 | 12 | 1 | 4 | 6 | 1 |
-| M3 | 8 | 2 | 3 | 3 | 0 |
-
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you spot rating leniency and strictness between managers and propose a fair process step without accusing anyone.
-**Say this in the interview:** "M1 gave 90% of the team a 4 or 5, M2 only 42%. Teams may differ, but this gap suggests managers rate on different scales, so I would run a calibration before ratings drive pay or promotion."
-
-**What the data shows:** The rows add up to the team sizes (10, 12, 8; 30 employees). Nobody was rated 1.
-**Working:**
-1. Top-two share (rated 4 or 5): M1 = 9 / 10 = 90%; M2 = 5 / 12 = 41.7%; M3 = 5 / 8 = 62.5%. Company: 19 / 30 = 63.3%.
-2. Average rating: M1 = 4.50; M2 = 3.42; M3 = 3.88.
-3. Rated 5 only: M1 = 60%; M2 = 8.3%; M3 = 25%.
-4. A quick significance check on M1 versus M2 (top-two share, Fisher exact test, which asks how often a gap this big would appear by chance between two equal teams) gives p of about 0.03, but with 10 and 12 people, and chosen after looking, treat it as a flag, not proof.
-**Result:** M1's team averages 4.50 and M2's 3.42, a gap of 1.08 rating points.
-**Caveats / what else I would check:**
-1. Real team differences: seniority, role, and the work they do.
-2. Objective measures (targets achieved, quality) to see if M1's team genuinely delivered more.
-3. The same managers' ratings in earlier years (consistent leniency?).
-4. Small teams: one person changes a percentage a lot.
-5. Whether a forced distribution or guideline exists.
-**Next step / recommendation:** Hold a calibration session where managers justify ratings with evidence, compare ratings to objective results, share the distribution guideline, and re-check after the cycle. Do not blindly force a curve.
-**Likely follow-ups:** 1) Does M1 rate too high? Possibly; we need evidence, not assumption. 2) Fix? Calibration and clear rating criteria.
-**Common mistakes / traps:** Calling a manager biased from one cycle; ignoring team differences; forgetting the pay impact on employees.
-
-### Q57 ⭐⭐ 🟡 Returns and revenue by seller are shown below (exercise data). Which seller would you escalate first, and why is the return rate alone not enough?
+### Q64 ⭐⭐ 🟡 Returns and revenue by seller are shown below (exercise data). Which seller would you escalate first, and why is the return rate alone not enough?
 | Seller | Orders | Returns | Revenue (lakh) |
 |---|---|---|---|
 | S1 | 50 | 10 | 0.5 |
@@ -1216,7 +1346,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) Why not S1? Only 10 returns; the rate could be chance. 2) What other metric? Return cost per order.
 **Common mistakes / traps:** Escalating the highest rate without volume; ignoring category mix.
 
-### Q58 ⭐⭐ 🟡 A line chart shows a steady rise in monthly active users. You find that the definition of active changed in month 7. How do you handle the chart and how do you tell the stakeholder?
+### Q65 ⭐⭐ 🟡 A line chart shows a steady rise in monthly active users. You find that the definition of active changed in month 7. How do you handle the chart and how do you tell the stakeholder?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you protect comparability and communicate a definition break openly.
 **Say this in the interview:** "I would stop showing it as one continuous line. Either I recompute months 1 to 6 under the new definition, or I show a clear break with both definitions side by side, and tell the stakeholder that part of the rise is definitional."
@@ -1233,47 +1363,7 @@ Salaries: 6, 6, 7, 7, 8, 8, 9, 10, 60
 **Likely follow-ups:** 1) Why not keep the old line going? It is not the same metric. 2) Annotation? Add a vertical line and a note.
 **Common mistakes / traps:** Silently splicing two definitions into one line; blaming the data team instead of explaining.
 
-### Q59 ⭐⭐ 🟡 A table compares sales in November this year against October (exercise data show a 25% increase). What is wrong with this comparison, and what comparison would you make?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you recognise seasonality and unequal period lengths.
-**Say this in the interview:** "October to November mixes real growth with season, festival timing and different day counts. I would compare November with last November, adjusted for events."
-
-**What the data shows:** Sales are 25% higher in November than in October (exercise figure).
-**Working:**
-1. Month length: October has 31 days and November 30. Sales per day grow by 1.25 x 31 / 30 = 1.2917, which is 29.2%, a little more than the headline.
-2. Festival timing: if a major festival or sale falls in November this year but fell in October last year, a month-on-month comparison credits the season.
-3. Day mix: different numbers of weekends and paydays.
-4. Better comparison: November this year versus November last year (year on year), adjusted for events such as the shifted festival date, plus the average daily sales for like-for-like periods.
-**Result:** 25% is not a clean growth figure; per day it is about 29%, but season probably explains much of it.
-**Caveats / what else I would check:** Last year's October-to-November change (the normal seasonal lift); stock-outs or campaigns in either month; whether the full month is closed; business growth overall.
-**Next step / recommendation:** Present: (1) year-on-year growth for November, (2) the seasonal index (typical November divided by typical October) and growth over that, (3) daily averages.
-**Likely follow-ups:** 1) Is month-on-month ever useful? Yes, for short-term momentum if seasonality is removed. 2) Which season index? The average ratio over several years.
-**Common mistakes / traps:** Announcing 25% growth to leadership; ignoring the number of days and festival dates.
-
-### Q60 ⭐⭐ 🟡 A regression output on salary versus tenure is shown below (exercise data). Interpret the coefficient and R-squared in plain words, and say what you would not conclude.
-| Term | Estimate | Std error |
-|---|---|---|
-| Intercept | 4.5 | 0.4 |
-| Tenure (years) | 0.6 | 0.1 |
-
-R-squared = 0.30, n = 220
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you can read a regression in plain words and avoid causal or over-precise claims.
-**Say this in the interview:** "On average, each extra year of tenure goes with about 0.6 lakh higher salary, and tenure explains about 30% of the differences in pay. It is a pattern, not a rule, and I would not say tenure causes the pay."
-
-**What the data shows:** A fitted line: salary = 4.5 + 0.6 x tenure (units not stated; I assume salary is in lakh per year).
-**Working:**
-1. Intercept 4.5: predicted salary at zero years of tenure.
-2. Slope 0.6: each extra year goes with about 0.6 higher; predictions: 5 years = 4.5 + 3.0 = 7.5; 10 years = 4.5 + 6.0 = 10.5.
-3. Reliability: the t value (estimate divided by its standard error, which says how many "wobbles" the slope is away from zero) is 0.6 / 0.1 = 6; the approximate 95% range for the slope is 0.60 +/- 0.20, so 0.40 to 0.80. Tenure is clearly related to salary.
-4. R-squared 0.30: tenure accounts for 30% of the variation in salary; 70% is due to other things (grade, role, performance, location, market). The correlation is the square root, about 0.55.
-**Result:** About 0.6 lakh extra per year of tenure on average; R-squared 0.30.
-**Caveats / what else I would check:** Residual plot (are errors larger at high salaries?); outliers such as executives; non-straight relationship (pay may flatten after some years); grade and job family as extra variables; n = 220 only; the model describes this group, not every company.
-**Next step / recommendation:** Add grade, role and performance and see how the tenure effect shrinks; use the model to flag employees far below predicted pay, then review them individually.
-**Likely follow-ups:** 1) Is 0.30 low? It leaves 70% unexplained; I would expect grade to explain a lot more of pay, but I would test that rather than assume. 2) Does tenure cause pay? Possibly through raises, but this does not prove it.
-**Common mistakes / traps:** "Tenure explains 30% of salary" (it is of the variation, not of the amount); causal language; extrapolating to 30 years.
-
-### Q61 ⭐⭐ 🟡 Support tickets per thousand orders are shown by quarter (exercise data). Raw tickets rose 40% but orders rose 60%. What is the change in the rate, and which framing would you present?
+### Q66 ⭐⭐ 🟡 Support tickets per thousand orders are shown by quarter (exercise data). Raw tickets rose 40% but orders rose 60%. What is the change in the rate, and which framing would you present?
 | Quarter | Orders | Tickets |
 |---|---|---|
 | Q1 | 50,000 | 2,500 |
@@ -1295,7 +1385,7 @@ R-squared = 0.30, n = 220
 **Likely follow-ups:** 1) Which is better to report? Both, with different purposes. 2) Why would the rate fall? Better product, fewer issues, or lag.
 **Common mistakes / traps:** Reporting "tickets up 40%" with no context; subtracting percentages (40 - 60); forgetting the time lag.
 
-### Q62 ⭐⭐ 🟡 A year-on-year comparison shows December sales up 40% over last December, but last December had a stock-out for two weeks. How do you describe the growth?
+### Q67 ⭐⭐ 🟡 A year-on-year comparison shows December sales up 40% over last December, but last December had a stock-out for two weeks. How do you describe the growth?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you recognise a distorted base and give a fair, honest growth story.
 **Say this in the interview:** "The 40% is real arithmetic but flattered by a weak base. I would estimate what last December would have been without the stock-out and report both numbers."
@@ -1312,7 +1402,7 @@ R-squared = 0.30, n = 220
 **Likely follow-ups:** 1) Why not just report 40%? It overstates demand growth. 2) How certain is the estimate? Give a range and the method.
 **Common mistakes / traps:** Celebrating 40%; presenting an adjusted number as exact; not telling the stakeholder about the stock-out.
 
-### Q63 ⭐⭐ 🟡 Revenue per head by team is shown below (exercise data). Compute each team's revenue per head, and say why this might be an unfair comparison.
+### Q68 ⭐⭐ 🟡 Revenue per head by team is shown below (exercise data). Compute each team's revenue per head, and say why this might be an unfair comparison.
 | Team | Revenue (lakh) | Headcount | Type |
 |---|---|---|---|
 | Enterprise | 900 | 15 | Long cycle |
@@ -1340,7 +1430,7 @@ R-squared = 0.30, n = 220
 **Likely follow-ups:** 1) Better metric? Quota attainment. 2) Is revenue per head useless? No, it helps for capacity planning within a team type.
 **Common mistakes / traps:** Ranking teams on one ratio; using year-end headcount for a team that hired late.
 
-### Q64 ⭐⭐ 🟡 A table shows the average time-to-fill for open requisitions of 38 days, but the median is 24 days. What do you conclude, and what would you chart?
+### Q69 ⭐⭐ 🟡 A table shows the average time-to-fill for open requisitions of 38 days, but the median is 24 days. What do you conclude, and what would you chart?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you read the gap between mean and median as skew and choose the right summary and chart.
 **Say this in the interview:** "The mean is well above the median, so a few very long requisitions pull it up. The typical requisition fills in about 24 days; I would show the distribution and report the median with a 90th percentile."
@@ -1356,7 +1446,7 @@ R-squared = 0.30, n = 220
 **Likely follow-ups:** 1) Which number goes to leadership? Median, plus the tail. 2) What if the median also rises? Look at the pipeline stage where delays happen.
 **Common mistakes / traps:** Reporting only the mean; mixing open and closed requisitions; deleting the long ones as "outliers" without asking.
 
-### Q65 ⭐⭐ 🟡 A pivot table shows subtotals and grand totals, and a stakeholder copies the totals column into a new chart that counts them twice. How do you spot and prevent this kind of mistake?
+### Q70 ⭐⭐ 🟡 A pivot table shows subtotals and grand totals, and a stakeholder copies the totals column into a new chart that counts them twice. How do you spot and prevent this kind of mistake?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you have habits that catch double counting before a chart goes out.
 **Say this in the interview:** "I reconcile the chart's total to the source before sharing, and I build charts from the detail rows or a PivotChart, never from a copied range that includes subtotals."
@@ -1374,7 +1464,7 @@ R-squared = 0.30, n = 220
 **Likely follow-ups:** 1) How do you stop copy-paste? Link charts to the model; avoid pasted values. 2) Other double counts? Joins that duplicate rows (many-to-many).
 **Common mistakes / traps:** Never reconciling to the source; trusting that the chart "looks right".
 
-### Q66 ⭐⭐ 🟡 Sick-leave days by location are shown below (exercise data). Compute the days per employee for each, and say what the data can and cannot tell you.
+### Q71 ⭐⭐ 🟡 Sick-leave days by location are shown below (exercise data). Compute the days per employee for each, and say what the data can and cannot tell you.
 | Location | Employees | Sick-leave days (year) |
 |---|---|---|
 | Pune | 400 | 2,800 |
@@ -1402,25 +1492,7 @@ R-squared = 0.30, n = 220
 **Likely follow-ups:** 1) Can I say Chennai staff are less healthy? No. 2) What would explain Remote being low? Under-reporting or working while unwell.
 **Common mistakes / traps:** Ranking by total days; reading health conclusions into leave data; using the wrong denominator.
 
-### Q67 ⭐⭐ 🟡 A pivot can show payment mode by city as row percent or as column percent. Using the order counts below (exercise data), which statement is correct: "most UPI orders come from City A" or "most City A orders are UPI"?
-Orders: City A UPI 600, card 200; City B UPI 300, card 700.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you know which denominator each percentage uses.
-**Say this in the interview:** "Both statements are true with these numbers. They answer different questions: the first uses UPI orders as the base, the second uses City A orders. I would pick the one that matches the decision."
-
-**What the data shows:** City A has 800 orders, City B 1,000; UPI orders total 900 and card orders 900.
-**Working:**
-1. "Most UPI orders come from City A": City A UPI / all UPI = 600 / 900 = 66.7% (column percent). True.
-2. "Most City A orders are UPI": City A UPI / all City A = 600 / 800 = 75% (row percent). True.
-3. City B: UPI share = 300 / 1,000 = 30%; card = 70%. City B has 33.3% of UPI orders.
-4. Context: overall UPI share is 900 / 1,800 = 50%; City A is 44.4% of all orders, but 66.7% of UPI orders.
-**Result:** 66.7% of UPI orders come from City A; 75% of City A orders are UPI. The question as phrased expects one answer, but both statements are correct.
-**Caveats / what else I would check:** Counts versus value (UPI orders may be smaller); the time period; whether the order counts are complete; small differences in cities of different size.
-**Next step / recommendation:** To show where UPI volume sits, use column percent. To show how customers in a city prefer to pay, use row percent (City A 75% against City B 30%, so City A is far more UPI-inclined). Label the denominator on every table.
-**Likely follow-ups:** 1) Which statement shows preference? The row percent. 2) Which shows market size? The column percent.
-**Common mistakes / traps:** Swapping the two readings; presenting a percentage without saying "of what".
-
-### Q68 ⭐⭐ 🟡 Overtime hours per employee and attrition by team are shown below (exercise data). What would you conclude, and what additional cut would you request?
+### Q72 ⭐⭐ 🟡 Overtime hours per employee and attrition by team are shown below (exercise data). What would you conclude, and what additional cut would you request?
 | Team | Avg overtime hrs / month | Attrition % |
 |---|---|---|
 | Alpha | 10 | 8 |
@@ -1447,7 +1519,7 @@ Orders: City A UPI 600, card 200; City B UPI 300, card 700.
 **Likely follow-ups:** 1) Does overtime cause attrition? Plausible, not proven. 2) What about Delta? Investigate separately.
 **Common mistakes / traps:** Claiming causation from four teams; ignoring Delta; using team averages as if they described individuals.
 
-### Q69 ⭐⭐ 🟡 Inventory turnover is shown below for two warehouses (exercise data). Compute turnover for each and say which is performing better and what could mislead you.
+### Q73 ⭐⭐ 🟡 Inventory turnover is shown below for two warehouses (exercise data). Compute turnover for each and say which is performing better and what could mislead you.
 | Warehouse | Annual COGS (lakh) | Average inventory (lakh) |
 |---|---|---|
 | W1 | 600 | 100 |
@@ -1474,24 +1546,7 @@ Orders: City A UPI 600, card 200; City B UPI 300, card 700.
 **Likely follow-ups:** 1) Is a higher turnover always better? No, too high may mean stock-outs. 2) Formula alternatives? Sales divided by inventory, but COGS is the preferred basis.
 **Common mistakes / traps:** Choosing W2 only on the ratio; mixing sales and COGS in the numerator; using end-of-year inventory instead of the average.
 
-### Q70 ⭐⭐ 🔴 A survey of current employees shows 82% satisfaction. How can that number mislead, and what extra data would you request?
-**Asked at:** commonly asked (no company-specific report found); survey-headline-number prompts appear in vendor interview guides (unverified).
-**What the interviewer is checking:** Whether you question who is in a survey before trusting its headline.
-**Say this in the interview:** "82% of whom? A survey of current employees leaves out everyone who already quit, so I would ask for response rates, exit data and a breakdown before I believe it."
-**What the data shows:** A single percentage with no denominator, no trend and no comparison.
-**Working:**
-1. Survivorship: unhappy people who left are not in the sample, so satisfaction among current staff is naturally higher.
-2. Response bias: if only 40% replied, the silent 60% may differ; happy or very angry people reply most.
-3. Fear of honesty: if the survey is not seen as anonymous, scores are inflated.
-4. Averaging hides groups: 82% overall can hide 55% in one department or in new joiners.
-5. Wording and scale: "satisfied" may include neutral answers; the cut-off (4 and 5 out of 5?) must be stated.
-**Result:** No conclusion yet; 82% is a starting point, not a finding.
-**Caveats / what else I would check:** Number of invited versus responded, by department and tenure; small groups (under about 10 responses) should be suppressed to protect anonymity.
-**Next step / recommendation:** Request response rate by group, last three surveys for trend, attrition and exit-interview reasons for the same period, and an external benchmark (from memory, unverified: many firms compare with industry averages; confirm the source). Report "82% of the 70% who responded".
-**Likely follow-ups:** 1) *Would you drop the survey?* No, I would pair it with exit data. 2) *Is 82% good?* Only against last year and peers.
-**Common mistakes / traps:** Quoting 82% as "employees are happy"; ignoring leavers; comparing groups of 5 people.
-
-### Q71 ⭐⭐ 🔴 A cumulative chart of signups always rises. How does that hide a slowdown, and what do you plot instead?
+### Q74 ⭐⭐ 🔴 A cumulative chart of signups always rises. How does that hide a slowdown, and what do you plot instead?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** That you know a running total can only go up and so hides trend changes.
 **Say this in the interview:** "A cumulative line rises even when growth is shrinking. I would plot the per-period signups, with a moving average if it is noisy."
@@ -1506,7 +1561,7 @@ Orders: City A UPI 600, card 200; City B UPI 300, card 700.
 **Likely follow-ups:** 1) *When is cumulative useful?* For progress toward a target. 2) *Slope reading?* The slope of the cumulative line is the per-period figure, but people cannot see it by eye.
 **Common mistakes / traps:** Celebrating total growth; truncating the axis to make the slope look steep.
 
-### Q72 ⭐⭐ 🔴 An index chart rebased to 100 shows two products grew from 100 to 140 and 100 to 120 over two years. Why can the one with the lower index still have contributed more absolute revenue, and what would you show?
+### Q75 ⭐⭐ 🔴 An index chart rebased to 100 shows two products grew from 100 to 140 and 100 to 120 over two years. Why can the one with the lower index still have contributed more absolute revenue, and what would you show?
 **Asked at:** commonly asked (no company-specific report found); rebased-index charts are a differentiator topic, not a reported question (judgement).
 **What the interviewer is checking:** That you know an index removes the size of the base.
 **Say this in the interview:** "Rebasing to 100 shows growth rate, not rupees. A small product can grow faster in percent and still add fewer rupees than a big one."
@@ -1521,29 +1576,7 @@ Orders: City A UPI 600, card 200; City B UPI 300, card 700.
 **Likely follow-ups:** 1) *Why rebase at all?* To compare series of different size on one chart. 2) *What if the base year is unusual?* Rebase to a normal year.
 **Common mistakes / traps:** Reading index points as rupees; forgetting to say what the base year is.
 
-### Q73 ⭐⭐ 🔴 Customer churn and revenue churn are shown below (exercise data). Compute both and say which you report, and why they differ.
-| Segment | Customers (start) | Churned | Avg revenue per customer |
-|---|---|---|---|
-| Small | 900 | 90 | 1 |
-| Large | 100 | 30 | 25 |
-
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** That you weight by value, not just by head count.
-**Say this in the interview:** "Customer churn is 12%, but revenue churn is about 24.7%, because the customers we lost were disproportionately the big ones."
-**What the data shows:** Small customers churned at 10%, large at 30%, and the large ones carry most of the money.
-**Working:**
-1. Customer churn: (90 + 30) / (900 + 100) = 120 / 1,000 = 12.0%.
-2. Starting revenue: 900 x 1 + 100 x 25 = 900 + 2,500 = 3,400 (units as given).
-3. Lost revenue: 90 x 1 + 30 x 25 = 90 + 750 = 840.
-4. Revenue churn: 840 / 3,400 = 24.7%.
-5. Segment churn: Small 90/900 = 10%; Large 30/100 = 30%. Large customers are 25% of the lost customers but 750/840 = 89.3% of lost revenue.
-**Result:** Customer churn 12.0%; revenue churn 24.7% (about 2 times higher; difference of 12.7 percentage points).
-**Caveats / what else I would check:** Downgrades (revenue loss without churning), expansion from retained customers (net revenue churn), the time window, and whether the 30 large exits are a few named accounts.
-**Next step / recommendation:** Report both, lead with revenue churn for financial decisions and customer churn for product health; investigate why large accounts leave (interview them).
-**Likely follow-ups:** 1) *Net revenue churn?* Subtract expansion from remaining customers. 2) *Which for a board?* Revenue churn, with the split.
-**Common mistakes / traps:** Reporting only 12%; mixing percent and percentage points; using end-of-period customers as the denominator.
-
-### Q74 ⭐⭐ 🔴 A profit bridge from last year to this year is shown below (exercise data, in lakh). Which factor was the biggest drag, and what question would you ask the business?
+### Q76 ⭐⭐ 🔴 A profit bridge from last year to this year is shown below (exercise data, in lakh). Which factor was the biggest drag, and what question would you ask the business?
 | Item | Change |
 |---|---|
 | Last year profit | 100 |
@@ -1569,39 +1602,6 @@ Orders: City A UPI 600, card 200; City B UPI 300, card 700.
 **Next step / recommendation:** Ask: "Did input costs rise by market prices or by usage, and could we have passed more to customers? Why did mix shift toward lower-margin products?" Then test a pricing action.
 **Likely follow-ups:** 1) *Is volume +30 good?* Only if it came at normal margin. 2) *Would you reorder the bridge?* Totals are the same, but attribution can shift.
 **Common mistakes / traps:** Not adding up the bridge; blaming the largest bar without asking why; reading mix as a cost.
-
-### Q75 ⭐⭐ 🔴 A time series of daily orders shows a sudden drop to zero for two days, then a spike. How do you decide whether this is a real event or a data problem, and how do you treat it in the chart?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** That you test the pipeline before explaining the business.
-**Say this in the interview:** "Zero then a spike is the classic signature of a data load failure and catch-up. I would confirm with the data team before I tell a business story."
-**First, clarify / contain:** Do not publish a story or delete the points yet. Ask the data owner whether any job failed or any outage occurred on those two days.
-**What I would check, in order:**
-1. Pipeline logs and last-refresh timestamps for those dates.
-2. Whether the spike roughly equals the two missing days plus a normal day (catch-up pattern).
-3. Other sources: payment gateway, warehouse dispatches, finance totals for the same days.
-4. Whether other metrics (visits, signups) also dropped to zero.
-5. Whether the same pattern happens in other tables or regions.
-**If I find...:** Pipeline failure with backfilled data: reload the correct dates and the chart becomes normal. A real outage (site down): keep the zero, annotate it, and treat the spike as recovered demand. No explanation yet: show the points but mark them "under review".
-**What I would tell the stakeholder:** "Orders show zero on 14 and 15 and a spike on 16. This may be a data load issue rather than lost sales, but I have not confirmed it yet; I am checking with the data team and will update by 5 pm."
-**Prevent it next time:** Add a freshness and row-count alert on the orders table, and annotate known incidents on the dashboard.
-**Likely follow-ups:** 1) *Chart treatment?* Annotate, or show a gap rather than a fake zero. 2) *Interpolate?* Only for a clearly marked data fault.
-**Common mistakes / traps:** Explaining a "buying frenzy"; smoothing it away silently; deleting the data.
-
-### Q76 ⭐⭐ 🔴 Confidence intervals for conversion by variant overlap slightly in the chart. Does that mean there is no difference, and how do you communicate it?
-**Asked at:** commonly asked (no company-specific report found); A/B interpretation questions appear on practice sites (unverified).
-**What the interviewer is checking:** That you know overlapping intervals are not the same as "no significant difference".
-**Say this in the interview:** "Slight overlap does not prove no difference. The right check is the confidence interval of the difference itself."
-**What the data shows:** Illustrative case, 10,000 users per variant: A converts 5.00%, B 5.75% (my assumed numbers).
-**Working:**
-1. 95% interval for A: 4.57% to 5.43%.
-2. 95% interval for B: 5.29% to 6.21%. The two overlap between 5.29% and 5.43%.
-3. Difference: 5.75% - 5.00% = 0.75 percentage points.
-4. Interval of the difference: 0.12 to 1.38 percentage points; z = 2.35 (the gap is about 2.35 standard errors, and anything above about 1.96 is significant at the usual 5% level). It excludes zero, so the difference is statistically significant.
-**Result:** Overlap yet a significant difference of 0.75 percentage points (a 15% relative lift).
-**Caveats / what else I would check:** The reverse also holds: non-overlap is a safe sign, but borderline overlap needs the difference test; check sample ratio, run time, multiple looks, and practical size of the lift.
-**Next step / recommendation:** Say "B is likely better, by roughly 0.1 to 1.4 points; the plausible range is wide, so I would confirm if the cost of being wrong is high."
-**Likely follow-ups:** 1) *Why does overlap mislead?* The difference has a smaller standard error than either alone suggests. 2) *Statistical vs practical significance?* A real but tiny lift may not justify the change.
-**Common mistakes / traps:** Declaring "no difference"; reporting a p-value without the size; peeking and stopping early.
 
 ### Q77 ⭐⭐ 🔴 Payroll cost per head is shown below for two years (exercise data). Total payroll rose from 50 crore to 56 crore while headcount rose from 1,000 to 1,200. Compute the change in cost per head and explain what could produce it.
 **Asked at:** commonly asked (no company-specific report found); an HR-metrics gap-fill chosen by judgement.
@@ -1833,4 +1833,3 @@ Orders: City A UPI 600, card 200; City B UPI 300, card 700.
 **Prevent it next time:** Build the incomplete-period flag into the dashboard, or default to complete months; show month-to-date as a separate tile.
 **Likely follow-ups:** 1) *Project the month?* Only with a stated method and a range. 2) *Weekly charts?* Same rule for the current week.
 **Common mistakes / traps:** Letting the line fall off a cliff unexplained; comparing 12 days with a full month.
-

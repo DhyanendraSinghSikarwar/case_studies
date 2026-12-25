@@ -3,23 +3,7 @@
 **Target:** 50 questions | **Actual:** 70 questions
 **Scope:** number series (arithmetic, geometric, difference, alternating, wrong-term, missing-term) and number system (divisibility, primes, HCF/LCM, remainders, unit digits, factors) as asked in analyst online aptitude gates.
 
-### Q1 ⭐⭐⭐ 🟢 What are the divisibility rules for 2, 3, 4, 5, 6, 8, 9 and 11?
-**Asked at:** commonly asked (no company-specific report found); divisibility is listed in prep-site syllabi for TCS NQT numerical ability (unverified prep-site claim).
-**What the interviewer is checking:** Whether you can test a number quickly without long division.
-**Say this in the interview:** "Each rule looks at only part of the number: last digit for 2 and 5, last two digits for 4, last three for 8, digit sum for 3 and 9, and the alternating digit sum for 11. 6 needs both 2 and 3."
-**Answer:** **The rules are in the list below.**
-**Explain simply:**
-- 2: last digit is 0, 2, 4, 6 or 8. 5: last digit is 0 or 5.
-- 4: the last two digits form a number divisible by 4. 8: the last three digits form a number divisible by 8. (Because 100 is divisible by 4 and 1000 by 8, the front part never matters.)
-- 3 and 9: add all digits ("digit sum"); if the sum is divisible by 3 (or 9), so is the number. (Because 10, 100, 1000... each leave remainder 1 when divided by 3 or 9.)
-- 6: divisible by both 2 and 3.
-- 11: add the digits in odd places, add the digits in even places, subtract. If the difference is 0 or a multiple of 11, the number is divisible by 11.
-**Worked mini-example:** 5,346: even (so by 2); digit sum 5+3+4+6 = 18 (so by 3, 9 and, being even, by 6); odd-place digits from the right 6+3 = 9, even-place 4+5 = 9, difference 0 (so by 11). Last three digits 346 are not divisible by 8 (346 / 8 = 43.25), so it is not.
-**Check:** 5,346 = 9 x 594 = 11 x 486, and 5,346 / 8 = 668.25 (not whole).
-**Likely follow-ups:** 1) *Rule for 12?* Divisible by both 3 and 4. 2) *Rule for 7?* No short rule; just divide.
-**Common mistakes / traps:** Saying "divisible by 6" after checking only 2 or only 3; testing 4 with the last digit only; forgetting that a difference of 0 counts as divisible by 11.
-
-### Q2 ⭐⭐⭐ 🟢 How do you approach a number series question when the pattern is not obvious (first differences, second differences, ratios, squares/cubes, primes, alternating series)?
+### Q1 ⭐⭐⭐ 🟢 How do you approach a number series question when the pattern is not obvious (first differences, second differences, ratios, squares/cubes, primes, alternating series)?
 **Asked at:** commonly asked (no company-specific report found); FACE Prep (prep site) describes first differences as the first thing to try and claims 5-8 series items in Infosys aptitude (unverified); JobCannon frames series by constant versus growing change.
 **What the interviewer is checking:** A calm, ordered method rather than guessing.
 **Say this in the interview:** "I try a fixed checklist: differences, differences of differences, ratios, squares and cubes, primes, then two interleaved series. I stop at the first rule that fits every term."
@@ -30,12 +14,12 @@
 - Step 3, ratios. Same multiplier each time is geometric: 3, 6, 12, 24.
 - Step 4, compare with squares (1, 4, 9, 16...), cubes (1, 8, 27, 64...) and primes (2, 3, 5, 7...). Often the terms are n squared plus or minus a small number.
 - Step 5, alternating: if odd and even positions behave differently, split into two series (4, 6, 12, 14: +2, x2, +2...).
-- Step 6, mixed rules: multiply then add a growing number (see {{Q21}}).
+- Step 6, mixed rules: multiply then add a growing number (see Q21).
 **Worked mini-example:** 2, 3, 5, 9, 17: differences 1, 2, 4, 8, so the next gap is 16 and the next term is 33.
 **Likely follow-ups:** 1) *Which series has first differences 5, 7, 9?* Second difference 2 (a squares-type series). 2) *What if nothing fits?* Recheck arithmetic, then try product-then-add.
 **Common mistakes / traps:** Fitting a rule to the first three terms only; forgetting to test the alternating split; not re-verifying the rule on the last term.
 
-### Q3 ⭐⭐⭐ 🟢 Find the missing number in the series 2, 5, 8, 11, 14, ?
+### Q2 ⭐⭐⭐ 🟢 Find the missing number in the series 2, 5, 8, 11, 14, ?
 **Asked at:** commonly asked (no company-specific report found); this is the basic arithmetic-series type in every prep source.
 **What the interviewer is checking:** Spotting a constant step.
 **Say this in the interview:** "The gap is a constant 3, so the next term is 14 + 3 = 17."
@@ -49,7 +33,39 @@
 **Likely follow-ups:** *What is the 20th term?* 3 x 20 - 1 = 59.
 **Common mistakes / traps:** Overthinking a very easy question.
 
-### Q4 ⭐⭐⭐ 🟢 Find the next number in the series 1, 4, 9, 16, 25, ?
+### Q3 ⭐⭐⭐ 🟡 Find the next number in the series 2, 6, 12, 20, 30, 42, ?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Second differences or n(n+1).
+**Say this in the interview:** "The terms are 1x2, 2x3, 3x4, ... so the next is 7 x 8 = 56."
+**Answer:** **56**
+**Step-by-step working:**
+1. Differences: 4, 6, 8, 10, 12. They rise by 2.
+2. Next difference is 14.
+3. 42 + 14 = 56.
+**Fast method (30 seconds):** each term is n x (n+1): 2 = 1x2, 6 = 2x3, 12 = 3x4, 42 = 6x7, so the 7th is 7 x 8 = 56.
+**Check:** 7 x 8 = 56 = 42 + 14.
+**Explain simply:**
+- A constant second difference signals an "n squared" type series.
+**Likely follow-ups:** *Next after 56?* 8 x 9 = 72.
+**Common mistakes / traps:** Adding 12 again (54).
+
+### Q4 ⭐⭐⭐ 🟡 Find the next number in the series 2, 3, 5, 9, 17, 33, ?
+**Asked at:** commonly asked (no company-specific report found); growing-difference series appear in practice-vendor material.
+**What the interviewer is checking:** Second-level pattern: doubling differences.
+**Say this in the interview:** "The differences are 1, 2, 4, 8, 16, doubling each time, so the next gap is 32 and the term is 65."
+**Answer:** **65**
+**Step-by-step working:**
+1. Differences: 3-2 = 1, 5-3 = 2, 9-5 = 4, 17-9 = 8, 33-17 = 16.
+2. They double, so the next is 32.
+3. 33 + 32 = 65.
+**Fast method (30 seconds):** the terms are a power of 2 plus 1: (the terms are 1+1, 2+1, 4+1, 8+1, 16+1, 32+1), so the next is 64 + 1 = 65.
+**Check:** 64 + 1 = 65, and 65 - 33 = 32.
+**Explain simply:**
+- When differences themselves follow a pattern (here powers of 2), extend that pattern.
+**Likely follow-ups:** *Next after 65?* 65 + 64 = 129.
+**Common mistakes / traps:** Guessing 49 by treating the gaps as +16 again.
+
+### Q5 ⭐⭐⭐ 🟢 Find the next number in the series 1, 4, 9, 16, 25, ?
 **Asked at:** commonly asked (no company-specific report found); squares appear in the series taxonomy of practice vendors.
 **What the interviewer is checking:** Recognising perfect squares.
 **Say this in the interview:** "These are 1 squared, 2 squared and so on, so the next is 6 squared, 36."
@@ -64,7 +80,21 @@
 **Likely follow-ups:** *Next after 36?* 36 + 13 = 49.
 **Common mistakes / traps:** Adding 9 (copying the last gap) to get 34.
 
-### Q5 ⭐⭐⭐ 🟢 Find the HCF and LCM of 24 and 36, and verify that the product of the two numbers equals HCF x LCM.
+### Q6 ⭐⭐⭐ 🟡 Find the next number in the series 4, 6, 12, 14, 28, 30, ?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Alternating operations.
+**Say this in the interview:** "The rule alternates: add 2, then multiply by 2. After 30 comes the multiply step: 60."
+**Answer:** **60**
+**Step-by-step working:**
+1. 4 + 2 = 6; 6 x 2 = 12; 12 + 2 = 14; 14 x 2 = 28; 28 + 2 = 30.
+2. The next operation is x 2: 30 x 2 = 60.
+**Check:** The pattern fits every term, and 30 x 2 = 60.
+**Explain simply:**
+- Alternating-operation series repeat a pair of steps.
+**Likely follow-ups:** *Next after 60?* 62.
+**Common mistakes / traps:** Seeing only "+2, +6, +2, +14" and failing to find the rule.
+
+### Q7 ⭐⭐⭐ 🟢 Find the HCF and LCM of 24 and 36, and verify that the product of the two numbers equals HCF x LCM.
 **Asked at:** commonly asked (no company-specific report found); PrepInsta lists HCF/LCM quizzes tagged for TCS and Infosys (the tagging is the site's, unverified).
 **What the interviewer is checking:** Prime factorisation and the HCF x LCM identity.
 **Say this in the interview:** "24 = 2^3 x 3 and 36 = 2^2 x 3^2. HCF takes the smaller powers, 12; LCM takes the larger powers, 72. And 12 x 72 = 864 = 24 x 36."
@@ -80,7 +110,96 @@
 **Likely follow-ups:** *Find LCM of 24 and 36 using the identity?* 864 / 12 = 72.
 **Common mistakes / traps:** Using the larger powers for HCF; swapping HCF and LCM; the identity holds for two numbers only, not three.
 
-### Q6 ⭐⭐⭐ 🟢 How do you check whether 241 is a prime number without a calculator?
+### Q8 ⭐⭐⭐ 🟡 Three payroll batches run every 6, 8 and 12 days respectively, and all three ran together today. After how many days will all three next run on the same day?
+**Asked at:** commonly asked (no company-specific report found); HR-flavoured gap-fill of the standard LCM word problem.
+**What the interviewer is checking:** Recognising "together again" means LCM.
+**Say this in the interview:** "They coincide at common multiples; the first is the LCM of 6, 8 and 12, which is 24 days."
+**Answer:** **24 days**
+**Step-by-step working:**
+1. 6 = 2 x 3; 8 = 2^3; 12 = 2^2 x 3.
+2. Highest powers: 2^3 and 3, so LCM = 8 x 3 = 24.
+**Check:** 24 / 6 = 4, 24 / 8 = 3, 24 / 12 = 2 runs, all whole numbers; and no smaller number works (12 / 8 is not whole).
+**Explain simply:**
+- "Meet again" or "together again" problems use LCM; "split into equal groups" or "largest size" use HCF.
+**Likely follow-ups:** *Next time after that?* Day 48.
+**Common mistakes / traps:** Using HCF (gives 2) or multiplying all (576).
+
+### Q9 ⭐⭐⭐ 🟢 What are the divisibility rules for 2, 3, 4, 5, 6, 8, 9 and 11?
+**Asked at:** commonly asked (no company-specific report found); divisibility is listed in prep-site syllabi for TCS NQT numerical ability (unverified prep-site claim).
+**What the interviewer is checking:** Whether you can test a number quickly without long division.
+**Say this in the interview:** "Each rule looks at only part of the number: last digit for 2 and 5, last two digits for 4, last three for 8, digit sum for 3 and 9, and the alternating digit sum for 11. 6 needs both 2 and 3."
+**Answer:** **The rules are in the list below.**
+**Explain simply:**
+- 2: last digit is 0, 2, 4, 6 or 8. 5: last digit is 0 or 5.
+- 4: the last two digits form a number divisible by 4. 8: the last three digits form a number divisible by 8. (Because 100 is divisible by 4 and 1000 by 8, the front part never matters.)
+- 3 and 9: add all digits ("digit sum"); if the sum is divisible by 3 (or 9), so is the number. (Because 10, 100, 1000... each leave remainder 1 when divided by 3 or 9.)
+- 6: divisible by both 2 and 3.
+- 11: add the digits in odd places, add the digits in even places, subtract. If the difference is 0 or a multiple of 11, the number is divisible by 11.
+**Worked mini-example:** 5,346: even (so by 2); digit sum 5+3+4+6 = 18 (so by 3, 9 and, being even, by 6); odd-place digits from the right 6+3 = 9, even-place 4+5 = 9, difference 0 (so by 11). Last three digits 346 are not divisible by 8 (346 / 8 = 43.25), so it is not.
+**Check:** 5,346 = 9 x 594 = 11 x 486, and 5,346 / 8 = 668.25 (not whole).
+**Likely follow-ups:** 1) *Rule for 12?* Divisible by both 3 and 4. 2) *Rule for 7?* No short rule; just divide.
+**Common mistakes / traps:** Saying "divisible by 6" after checking only 2 or only 3; testing 4 with the last digit only; forgetting that a difference of 0 counts as divisible by 11.
+
+### Q10 ⭐⭐⭐ 🟢 Is 5,346 divisible by 9? Is it divisible by 11? Show the rule you used for each.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Applying the digit-sum and alternating-sum rules correctly.
+**Say this in the interview:** "Digit sum is 18, which is a multiple of 9, so yes. Alternating sum is (6+3) - (4+5) = 0, so yes for 11 too."
+**Answer:** **Yes to both: divisible by 9 and by 11.**
+**Step-by-step working:**
+1. By 9: digit sum 5+3+4+6 = 18, and 18 = 9 x 2. Divisible.
+2. By 11: digits from the right in odd places: 6 and 3, sum 9. Even places: 4 and 5, sum 9. Difference 9 - 9 = 0. Zero counts as a multiple of 11. Divisible.
+**Check:** 9 x 594 = 5,346 and 11 x 486 = 5,346.
+**Explain simply:**
+- Since 9 and 11 share no factor, being divisible by both means it is divisible by 99: 99 x 54 = 5,346.
+**Likely follow-ups:** *Is 2,849 divisible by 11?* (9+8) - (4+2) = 11, yes (11 x 259).
+**Common mistakes / traps:** Treating a difference of 0 as "not divisible".
+
+### Q11 ⭐⭐⭐ 🟡 What is the least number which, when divided by 12, 15 and 20, leaves a remainder of 7 in each case?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** LCM plus the common remainder.
+**Say this in the interview:** "LCM of 12, 15 and 20 is 60, so the answer is 60 + 7 = 67."
+**Answer:** **67**
+**Step-by-step working:**
+1. 12 = 2^2 x 3; 15 = 3 x 5; 20 = 2^2 x 5.
+2. LCM = 2^2 x 3 x 5 = 60.
+3. Add the common remainder: 60 + 7 = 67.
+**Check:** 67 = 12 x 5 + 7 = 15 x 4 + 7 = 20 x 3 + 7. Also 7 is smaller than 12, 15 and 20.
+**Explain simply:**
+- A multiple of the LCM divides evenly; adding 7 leaves remainder 7 each time.
+**Likely follow-ups:** *Remainder 7 is replaced by "short by 1" each time?* 60 - 1 = 59.
+**Common mistakes / traps:** Answering 60 or 7.
+
+### Q12 ⭐⭐⭐ 🟡 The HCF of two numbers is 12 and their LCM is 180. If one number is 36, find the other.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Using HCF x LCM = product.
+**Say this in the interview:** "Product of the two numbers is 12 x 180 = 2,160, so the other is 2,160 / 36 = 60."
+**Answer:** **60**
+**Step-by-step working:**
+1. HCF x LCM = 12 x 180 = 2,160.
+2. 2,160 / 36 = 60.
+**Check:** HCF(36, 60) = 12 and LCM(36, 60) = 180.
+**Explain simply:**
+- For two numbers, HCF x LCM = number 1 x number 2.
+**Likely follow-ups:** *Could the LCM be 100 with HCF 12?* No, the LCM must be a multiple of the HCF.
+**Common mistakes / traps:** Dividing 180 by 36 (gives 5).
+
+### Q13 ⭐⭐⭐ 🟡 What is the greatest number that divides 148, 246 and 623 leaving remainders 4, 6 and 11 respectively?
+**Asked at:** PrepInsta (TCS Ninja quiz) shows exactly these numbers (prep site, unverified use at TCS).
+**What the interviewer is checking:** Subtract the remainders, then take the HCF.
+**Say this in the interview:** "Subtract the remainders to get 144, 240 and 612, which the number must divide exactly. Their HCF is 12."
+**Answer:** **12**
+**Step-by-step working:**
+1. 148 - 4 = 144; 246 - 6 = 240; 623 - 11 = 612.
+2. HCF of 144 and 240: 240 - 144 = 96; HCF(144, 96) = 48.
+3. HCF of 48 and 612: 612 = 48 x 12 + 36; HCF(48, 36) = 12.
+4. 12 is bigger than every remainder (4, 6, 11), as required.
+**Check:** 148 = 12 x 12 + 4; 246 = 12 x 20 + 6; 623 = 12 x 51 + 11. All match.
+**Explain simply:**
+- A remainder must be smaller than the divisor, so the divisor must exceed 11.
+**Likely follow-ups:** *Same, but all leave remainder 5 for 59, 95, 131?* HCF(54, 90, 126) = 18.
+**Common mistakes / traps:** Taking the HCF of the original numbers (gives 1); not checking the divisor exceeds the remainders.
+
+### Q14 ⭐⭐⭐ 🟢 How do you check whether 241 is a prime number without a calculator?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Knowing you only test primes up to the square root.
 **Say this in the interview:** "The square root of 241 is just under 16, so I test the primes 2, 3, 5, 7, 11 and 13. None divides it, so it is prime."
@@ -98,36 +217,7 @@
 **Likely follow-ups:** *Is 253 prime?* No: 11 x 23 = 253.
 **Common mistakes / traps:** Testing every number up to 241; forgetting 11 and 13; assuming odd numbers are prime.
 
-### Q7 ⭐⭐⭐ 🟢 What is the unit digit of the product 13 x 27 x 34?
-**Asked at:** commonly asked (no company-specific report found); unit-digit questions appear on prep sites (CCBP).
-**What the interviewer is checking:** That only last digits matter in a product.
-**Say this in the interview:** "Multiply only the unit digits: 3 x 7 = 21, keep 1; 1 x 4 = 4. The unit digit is 4."
-**Answer:** **4**
-**Step-by-step working:**
-1. Unit digits are 3, 7 and 4.
-2. 3 x 7 = 21, unit digit 1.
-3. 1 x 4 = 4.
-**Check:** full product 13 x 27 x 34 = 11,934, which ends in 4.
-**Explain simply:**
-- The last digit of a product depends only on the last digits of the factors.
-**Likely follow-ups:** *Unit digit of 15 x 22 x 9?* 5 x 2 = 10 gives 0; 0 x 9 = 0.
-**Common mistakes / traps:** Carrying the whole 21 forward instead of just the 1.
-
-### Q8 ⭐⭐⭐ 🟢 Is 5,346 divisible by 9? Is it divisible by 11? Show the rule you used for each.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Applying the digit-sum and alternating-sum rules correctly.
-**Say this in the interview:** "Digit sum is 18, which is a multiple of 9, so yes. Alternating sum is (6+3) - (4+5) = 0, so yes for 11 too."
-**Answer:** **Yes to both: divisible by 9 and by 11.**
-**Step-by-step working:**
-1. By 9: digit sum 5+3+4+6 = 18, and 18 = 9 x 2. Divisible.
-2. By 11: digits from the right in odd places: 6 and 3, sum 9. Even places: 4 and 5, sum 9. Difference 9 - 9 = 0. Zero counts as a multiple of 11. Divisible.
-**Check:** 9 x 594 = 5,346 and 11 x 486 = 5,346.
-**Explain simply:**
-- Since 9 and 11 share no factor, being divisible by both means it is divisible by 99: 99 x 54 = 5,346.
-**Likely follow-ups:** *Is 2,849 divisible by 11?* (9+8) - (4+2) = 11, yes (11 x 259).
-**Common mistakes / traps:** Treating a difference of 0 as "not divisible".
-
-### Q9 ⭐⭐⭐ 🟢 Find the sum of the first 50 natural numbers.
+### Q15 ⭐⭐⭐ 🟢 Find the sum of the first 50 natural numbers.
 **Asked at:** commonly asked (no company-specific report found); a standard gap-fill formula question.
 **What the interviewer is checking:** Knowing n(n+1)/2.
 **Say this in the interview:** "Sum of first n natural numbers is n times n+1 over 2: 50 x 51 / 2 = 1,275."
@@ -143,7 +233,7 @@
 **Likely follow-ups:** *Sum of first 100?* 100 x 101 / 2 = 5,050.
 **Common mistakes / traps:** Forgetting to halve (answer 2,550); using n x n / 2.
 
-### Q10 ⭐⭐⭐ 🟢 What is the remainder when 7,893,456 is divided by 9, using the digit-sum method?
+### Q16 ⭐⭐⭐ 🟢 What is the remainder when 7,893,456 is divided by 9, using the digit-sum method?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Using the digit sum as a remainder shortcut.
 **Say this in the interview:** "A number leaves the same remainder mod 9 as its digit sum. 7+8+9+3+4+5+6 = 42, and 42 gives remainder 6, so the answer is 6."
@@ -158,53 +248,22 @@
 **Likely follow-ups:** *Remainder when divided by 3?* 42 mod 3 = 0.
 **Common mistakes / traps:** Answering 42 (the digit sum, not the remainder); forgetting that the remainder must be below 9.
 
-### Q11 ⭐⭐⭐ 🟡 Find the next number in the series 2, 3, 5, 9, 17, 33, ?
-**Asked at:** commonly asked (no company-specific report found); growing-difference series appear in practice-vendor material.
-**What the interviewer is checking:** Second-level pattern: doubling differences.
-**Say this in the interview:** "The differences are 1, 2, 4, 8, 16, doubling each time, so the next gap is 32 and the term is 65."
-**Answer:** **65**
+### Q17 ⭐⭐⭐ 🟢 What is the unit digit of the product 13 x 27 x 34?
+**Asked at:** commonly asked (no company-specific report found); unit-digit questions appear on prep sites (CCBP).
+**What the interviewer is checking:** That only last digits matter in a product.
+**Say this in the interview:** "Multiply only the unit digits: 3 x 7 = 21, keep 1; 1 x 4 = 4. The unit digit is 4."
+**Answer:** **4**
 **Step-by-step working:**
-1. Differences: 3-2 = 1, 5-3 = 2, 9-5 = 4, 17-9 = 8, 33-17 = 16.
-2. They double, so the next is 32.
-3. 33 + 32 = 65.
-**Fast method (30 seconds):** the terms are a power of 2 plus 1: (the terms are 1+1, 2+1, 4+1, 8+1, 16+1, 32+1), so the next is 64 + 1 = 65.
-**Check:** 64 + 1 = 65, and 65 - 33 = 32.
+1. Unit digits are 3, 7 and 4.
+2. 3 x 7 = 21, unit digit 1.
+3. 1 x 4 = 4.
+**Check:** full product 13 x 27 x 34 = 11,934, which ends in 4.
 **Explain simply:**
-- When differences themselves follow a pattern (here powers of 2), extend that pattern.
-**Likely follow-ups:** *Next after 65?* 65 + 64 = 129.
-**Common mistakes / traps:** Guessing 49 by treating the gaps as +16 again.
+- The last digit of a product depends only on the last digits of the factors.
+**Likely follow-ups:** *Unit digit of 15 x 22 x 9?* 5 x 2 = 10 gives 0; 0 x 9 = 0.
+**Common mistakes / traps:** Carrying the whole 21 forward instead of just the 1.
 
-### Q12 ⭐⭐⭐ 🟡 Find the next number in the series 4, 6, 12, 14, 28, 30, ?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Alternating operations.
-**Say this in the interview:** "The rule alternates: add 2, then multiply by 2. After 30 comes the multiply step: 60."
-**Answer:** **60**
-**Step-by-step working:**
-1. 4 + 2 = 6; 6 x 2 = 12; 12 + 2 = 14; 14 x 2 = 28; 28 + 2 = 30.
-2. The next operation is x 2: 30 x 2 = 60.
-**Check:** The pattern fits every term, and 30 x 2 = 60.
-**Explain simply:**
-- Alternating-operation series repeat a pair of steps.
-**Likely follow-ups:** *Next after 60?* 62.
-**Common mistakes / traps:** Seeing only "+2, +6, +2, +14" and failing to find the rule.
-
-### Q13 ⭐⭐⭐ 🟡 Find the next number in the series 2, 6, 12, 20, 30, 42, ?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Second differences or n(n+1).
-**Say this in the interview:** "The terms are 1x2, 2x3, 3x4, ... so the next is 7 x 8 = 56."
-**Answer:** **56**
-**Step-by-step working:**
-1. Differences: 4, 6, 8, 10, 12. They rise by 2.
-2. Next difference is 14.
-3. 42 + 14 = 56.
-**Fast method (30 seconds):** each term is n x (n+1): 2 = 1x2, 6 = 2x3, 12 = 3x4, 42 = 6x7, so the 7th is 7 x 8 = 56.
-**Check:** 7 x 8 = 56 = 42 + 14.
-**Explain simply:**
-- A constant second difference signals an "n squared" type series.
-**Likely follow-ups:** *Next after 56?* 8 x 9 = 72.
-**Common mistakes / traps:** Adding 12 again (54).
-
-### Q14 ⭐⭐⭐ 🟡 What is the unit digit of 7^45? Explain the cyclicity method.
+### Q18 ⭐⭐⭐ 🟡 What is the unit digit of 7^45? Explain the cyclicity method.
 **Asked at:** CCBP's prep-site article gives a similar unit-digit cyclicity question (unverified claim of company use); otherwise commonly asked.
 **What the interviewer is checking:** Cyclicity of last digits.
 **Say this in the interview:** "Powers of 7 end in 7, 9, 3, 1 and repeat every 4. 45 leaves remainder 1 on division by 4, so the digit is the first in the cycle: 7."
@@ -219,7 +278,7 @@
 **Likely follow-ups:** *Unit digit of 7^46?* Remainder 2, so 9.
 **Common mistakes / traps:** Treating remainder 0 as the first digit; wrong cycle length (units digits 2, 3, 7, 8 cycle by 4; 4 and 9 by 2; 0, 1, 5, 6 never change).
 
-### Q15 ⭐⭐⭐ 🟡 What is the remainder when 2^100 is divided by 7?
+### Q19 ⭐⭐⭐ 🟡 What is the remainder when 2^100 is divided by 7?
 **Asked at:** CCBP gives a similar "2^100 mod 3" question (prep-site, unverified); otherwise commonly asked.
 **What the interviewer is checking:** Finding a short repeating cycle of remainders.
 **Say this in the interview:** "2^3 = 8 leaves remainder 1 mod 7, so 2^99 leaves 1, and 2^100 leaves 2."
@@ -234,65 +293,6 @@
 - Remainders of successive powers repeat in a cycle, just like unit digits.
 **Likely follow-ups:** *Remainder of 2^101 mod 7?* 4.
 **Common mistakes / traps:** Answering 1 by forgetting the leftover single factor of 2.
-
-### Q16 ⭐⭐⭐ 🟡 What is the greatest number that divides 148, 246 and 623 leaving remainders 4, 6 and 11 respectively?
-**Asked at:** PrepInsta (TCS Ninja quiz) shows exactly these numbers (prep site, unverified use at TCS).
-**What the interviewer is checking:** Subtract the remainders, then take the HCF.
-**Say this in the interview:** "Subtract the remainders to get 144, 240 and 612, which the number must divide exactly. Their HCF is 12."
-**Answer:** **12**
-**Step-by-step working:**
-1. 148 - 4 = 144; 246 - 6 = 240; 623 - 11 = 612.
-2. HCF of 144 and 240: 240 - 144 = 96; HCF(144, 96) = 48.
-3. HCF of 48 and 612: 612 = 48 x 12 + 36; HCF(48, 36) = 12.
-4. 12 is bigger than every remainder (4, 6, 11), as required.
-**Check:** 148 = 12 x 12 + 4; 246 = 12 x 20 + 6; 623 = 12 x 51 + 11. All match.
-**Explain simply:**
-- A remainder must be smaller than the divisor, so the divisor must exceed 11.
-**Likely follow-ups:** *Same, but all leave remainder 5 for 59, 95, 131?* HCF(54, 90, 126) = 18.
-**Common mistakes / traps:** Taking the HCF of the original numbers (gives 1); not checking the divisor exceeds the remainders.
-
-### Q17 ⭐⭐⭐ 🟡 What is the least number which, when divided by 12, 15 and 20, leaves a remainder of 7 in each case?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** LCM plus the common remainder.
-**Say this in the interview:** "LCM of 12, 15 and 20 is 60, so the answer is 60 + 7 = 67."
-**Answer:** **67**
-**Step-by-step working:**
-1. 12 = 2^2 x 3; 15 = 3 x 5; 20 = 2^2 x 5.
-2. LCM = 2^2 x 3 x 5 = 60.
-3. Add the common remainder: 60 + 7 = 67.
-**Check:** 67 = 12 x 5 + 7 = 15 x 4 + 7 = 20 x 3 + 7. Also 7 is smaller than 12, 15 and 20.
-**Explain simply:**
-- A multiple of the LCM divides evenly; adding 7 leaves remainder 7 each time.
-**Likely follow-ups:** *Remainder 7 is replaced by "short by 1" each time?* 60 - 1 = 59.
-**Common mistakes / traps:** Answering 60 or 7.
-
-### Q18 ⭐⭐⭐ 🟡 The HCF of two numbers is 12 and their LCM is 180. If one number is 36, find the other.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Using HCF x LCM = product.
-**Say this in the interview:** "Product of the two numbers is 12 x 180 = 2,160, so the other is 2,160 / 36 = 60."
-**Answer:** **60**
-**Step-by-step working:**
-1. HCF x LCM = 12 x 180 = 2,160.
-2. 2,160 / 36 = 60.
-**Check:** HCF(36, 60) = 12 and LCM(36, 60) = 180.
-**Explain simply:**
-- For two numbers, HCF x LCM = number 1 x number 2.
-**Likely follow-ups:** *Could the LCM be 100 with HCF 12?* No, the LCM must be a multiple of the HCF.
-**Common mistakes / traps:** Dividing 180 by 36 (gives 5).
-
-### Q19 ⭐⭐⭐ 🟡 Three payroll batches run every 6, 8 and 12 days respectively, and all three ran together today. After how many days will all three next run on the same day?
-**Asked at:** commonly asked (no company-specific report found); HR-flavoured gap-fill of the standard LCM word problem.
-**What the interviewer is checking:** Recognising "together again" means LCM.
-**Say this in the interview:** "They coincide at common multiples; the first is the LCM of 6, 8 and 12, which is 24 days."
-**Answer:** **24 days**
-**Step-by-step working:**
-1. 6 = 2 x 3; 8 = 2^3; 12 = 2^2 x 3.
-2. Highest powers: 2^3 and 3, so LCM = 8 x 3 = 24.
-**Check:** 24 / 6 = 4, 24 / 8 = 3, 24 / 12 = 2 runs, all whole numbers; and no smaller number works (12 / 8 is not whole).
-**Explain simply:**
-- "Meet again" or "together again" problems use LCM; "split into equal groups" or "largest size" use HCF.
-**Likely follow-ups:** *Next time after that?* Day 48.
-**Common mistakes / traps:** Using HCF (gives 2) or multiplying all (576).
 
 ### Q20 ⭐⭐⭐ 🔴 What is the remainder when 17^23 is divided by 18? (Use the negative-remainder shortcut.)
 **Asked at:** FACE Prep's remainders guide describes the negative-remainder shortcut (prep site, unverified); otherwise commonly asked.
@@ -326,36 +326,171 @@
 **Likely follow-ups:** *Next after 2,125?* 2,125 x 6 + 6 = 12,756.
 **Common mistakes / traps:** Giving up on differences-only thinking; stopping at one example of the rule.
 
-### Q22 ⭐⭐ 🟢 What is the difference between natural numbers, whole numbers, integers, rational numbers and irrational numbers? Give one example of each.
-**Asked at:** commonly asked (no company-specific report found); a definitions item.
-**What the interviewer is checking:** Clean vocabulary of number types.
-**Say this in the interview:** "Each set contains the one before: natural, whole, integers, rational. Irrational numbers sit outside rational ones."
-**Answer:** **Definitions and examples below.**
-**Explain simply:**
-- Natural numbers: counting numbers 1, 2, 3, ... Example: 7 (headcount of a team).
-- Whole numbers: natural numbers plus zero. Example: 0 (open vacancies).
-- Integers: whole numbers plus negatives. Example: -4 (change in headcount).
-- Rational numbers: anything written as a fraction p/q of integers with q not zero; decimals end or repeat. Example: 3/4, or 0.333... = 1/3.
-- Irrational numbers: cannot be written as a fraction; decimals never end or repeat. Example: the square root of 2 (1.41421...) or pi.
-**Worked mini-example:** -3 is an integer and rational (-3/1) but not natural or whole. 0.5 is rational but not an integer.
-**Likely follow-ups:** 1) *Is 0 natural?* In most aptitude books no (it is whole). 2) *Is the square root of 16 irrational?* No, it equals 4.
-**Common mistakes / traps:** Calling 22/7 irrational (it is a fraction, so rational); thinking 0 is natural.
-
-### Q23 ⭐⭐ 🟢 Find the next number in the Fibonacci-type series 0, 1, 1, 2, 3, 5, 8, ?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Recognising "each term is the sum of the previous two".
-**Say this in the interview:** "Each term is the sum of the two before it, so 5 + 8 = 13."
-**Answer:** **13**
+### Q22 ⭐⭐ 🟢 What does the Excel formula =MOD(5346, 9) return, and how would you use MOD to test divisibility across a column of employee IDs?
+**Asked at:** commonly asked (no company-specific report found); Excel MOD is an analyst-flavoured gap-fill, not sourced to a company.
+**What the interviewer is checking:** Excel MOD and divisibility tests.
+**Say this in the interview:** MOD returns the remainder after division. 5,346 divided by 9 leaves nothing, so the result is 0. To test a column, I use =MOD(A2, n)=0 and filter for TRUE.
+**Answer:** **0** (5,346 is exactly divisible by 9)
 **Step-by-step working:**
-1. 0 + 1 = 1; 1 + 1 = 2; 1 + 2 = 3; 2 + 3 = 5; 3 + 5 = 8.
-2. Next: 5 + 8 = 13.
-**Check:** 13 - 8 = 5, the term before 8.
+1. =MOD(number, divisor) gives the remainder.
+2. 9 x 594 = 5,346, so remainder = 0.
+3. Test by digit sum: 5 + 3 + 4 + 6 = 18, and 18 is divisible by 9.
+4. For a column of employee IDs in A2:A100, put in B2: =MOD(A2, 5)=0 and fill down. TRUE means the ID is divisible by 5. Use =IF(MOD(A2,5)=0,"Yes","No") for words.
+**Fast method (30 seconds):** Rule for 9: a number is divisible by 9 if its digit sum is divisible by 9 (remainder of the digit sum gives the remainder).
+**Check:** Digit sum of 5,346 = 5 + 3 + 4 + 6 = 18, which is a multiple of 9, so remainder 0; 9 x 594 = 5,346.
 **Explain simply:**
-- This is the Fibonacci sequence; differences (1, 0, 1, 1, 2, 3) are the series itself.
-**Likely follow-ups:** *Next after 13?* 8 + 13 = 21.
-**Common mistakes / traps:** Looking for a constant difference and guessing 11 or 12.
+- Remainder is what is left over after dividing as many whole times as possible.
+- Equal to 0 means exactly divisible, which is how MOD is used in checks such as every 5th row or even/odd IDs (MOD(id, 2)).
+- The result keeps the sign of the divisor in Excel.
+**Likely follow-ups:** MOD(5347, 9)? 1. How do I highlight every 3rd employee? =MOD(ROW(),3)=0 in conditional formatting.
+**Common mistakes / traps:** Writing =MOD(A2,5) alone (gives remainders, not a test) or swapping the arguments: MOD(9, 5346) = 9.
 
-### Q24 ⭐⭐ 🟢 Find the next number in the series 11, 13, 17, 19, 23, ?
+### Q23 ⭐⭐ 🟢 Monthly sales are Rs 5,000, Rs 5,500, Rs 6,050 and Rs 6,655 in four consecutive months. If the same pattern continues, what are the sales in the fifth month?
+**Asked at:** commonly asked (no company-specific report found); growth-rate series are a natural business flavour of the geometric type.
+**What the interviewer is checking:** Spotting growth rate / GP.
+**Say this in the interview:** The sales grow by 10% each month (multiplying by 1.1), so month 5 is 6,655 x 1.1 = Rs 7,320.50.
+**Answer:** **Rs 7,320.50** (rounded to the paisa; about Rs 7,321)
+**Step-by-step working:**
+1. Differences: 500, 550, 605. They are not equal, so it is not a fixed addition.
+2. Ratios: 5,500/5,000 = 1.1, 6,050/5,500 = 1.1, 6,655/6,050 = 1.1. Constant ratio.
+3. Each month is 10% above the last.
+4. 6,655 x 1.1 = 6,655 + 665.5 = 7,320.5.
+**Fast method (30 seconds):** 10% of 6,655 is 665.5 (move the decimal one place). Add it on.
+**Check:** 5,500 / 5,000 = 1.1; 6,050 / 5,500 = 1.1; 6,655 / 6,050 = 1.1; 6,655 x 1.1 = 7,320.50.
+**Explain simply:**
+- This is a geometric progression (GP): each term is the previous one times a fixed ratio.
+- The differences also grow by 10% (500, 550, 605), which is a hint.
+**Likely follow-ups:** Month 6? 7,320.5 x 1.1 = Rs 8,052.55. If every month added a fixed Rs 500 instead (5,000, 5,500, 6,000, 6,500)? That would be an AP and month 5 would be Rs 7,000, but the given data adds 500, 550, 605, so it is not an AP.
+**Common mistakes / traps:** Adding the latest difference (605 + 55 = 660 gives 7,315) or adding Rs 600, instead of using the ratio. 7,315 is the trap.
+
+### Q24 ⭐⭐ 🟡 Find the next number in the series 1, 3, 7, 13, 21, 31, ?
+**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
+**What the interviewer is checking:** Difference-of-differences pattern.
+**Say this in the interview:** The differences are 2, 4, 6, 8, 10, growing by 2 each time, so the next difference is 12 and the next term is 31 + 12 = 43.
+**Answer:** **43**
+**Step-by-step working:**
+1. Differences: 3 - 1 = 2, 7 - 3 = 4, 13 - 7 = 6, 21 - 13 = 8, 31 - 21 = 10.
+2. The differences themselves go up by 2: next difference 12.
+3. 31 + 12 = 43.
+**Fast method (30 seconds):** Second-level difference is constant (2); extend the difference list by one.
+**Check:** Each term = n x n - n + 1 (n = 7 gives 49 - 7 + 1 = 43).
+**Explain simply:**
+- If first differences are not constant, take differences of differences.
+- A constant second difference means a quadratic pattern (involving n squared).
+**Likely follow-ups:** Next after 43? 43 + 14 = 57. Rule check: n = 6 gives 36 - 6 + 1 = 31, good.
+**Common mistakes / traps:** Adding 10 again (41) because you stop at the first differences.
+
+### Q25 ⭐⭐ 🟡 Find the next number in the series 2, 5, 11, 23, 47, ?
+**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
+**What the interviewer is checking:** Multiply-and-add series.
+**Say this in the interview:** Each term is double the previous plus 1. 47 x 2 + 1 = 95.
+**Answer:** **95**
+**Step-by-step working:**
+1. 2 x 2 + 1 = 5.
+2. 5 x 2 + 1 = 11.
+3. 11 x 2 + 1 = 23.
+4. 23 x 2 + 1 = 47.
+5. 47 x 2 + 1 = 94 + 1 = 95.
+**Fast method (30 seconds):** Differences are 3, 6, 12, 24, which double: next 48, 47 + 48 = 95. Doubling differences signal a x2 rule.
+**Check:** 2 x 2 + 1 = 5; 5 x 2 + 1 = 11; 11 x 2 + 1 = 23; 23 x 2 + 1 = 47; 47 x 2 + 1 = 95.
+**Explain simply:**
+- The rule has two parts: multiply by 2 and add 1.
+- If differences double, the series is multiply-and-add.
+**Likely follow-ups:** Next after 95? 191. If the rule was x2 - 1 starting from 2? 3, 5, 9, 17.
+**Common mistakes / traps:** Using only doubling (94) and forgetting the + 1; 94 is the trap.
+
+### Q26 ⭐⭐ 🟡 Find the next number in the series 2, 10, 4, 20, 6, 30, 8, ?
+**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
+**What the interviewer is checking:** Alternating series.
+**Say this in the interview:** This is two series woven together. The 1st, 3rd, 5th, 7th terms are 2, 4, 6, 8. The 2nd, 4th, 6th terms are 10, 20, 30. The 8th term is 40.
+**Answer:** **40**
+**Step-by-step working:**
+1. Split the odd places: 2, 4, 6, 8 (adding 2 each).
+2. Split the even places: 10, 20, 30, ? (adding 10 each).
+3. The question asks for position 8, which belongs to the second series.
+4. 30 + 10 = 40.
+**Fast method (30 seconds):** If the series zig-zags (small, big, small, big), split it into two.
+**Check:** Odd positions 2, 4, 6, 8 (+2); even positions 10, 20, 30, next 40.
+**Explain simply:**
+- An alternating series is two separate patterns shared across odd and even positions.
+- Check which position you need: the ? is the 8th term, an even position.
+**Likely follow-ups:** The 9th term? The first series continues (8 + 2), giving 10.
+**Common mistakes / traps:** Continuing the first series instead (answering 10) because you forgot which series the 8th place belongs to. 10 is the trap.
+
+### Q27 ⭐⭐ 🟡 Find the wrong number in the series 2, 5, 10, 17, 26, 37, 50, 64, 82.
+**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
+**What the interviewer is checking:** Wrong-term series.
+**Say this in the interview:** Each term is a perfect square plus 1 (1+1, 4+1, 9+1, ...). The 8th term should be 8^2 + 1 = 65, so 64 is the wrong number.
+**Answer:** **64** (it should be 65)
+**Step-by-step working:**
+1. Write the squares: 1, 4, 9, 16, 25, 36, 49, 64, 81.
+2. Add 1 to each: 2, 5, 10, 17, 26, 37, 50, 65, 82.
+3. Compare: the 8th term is 65 but the series shows 64.
+4. Everything else matches, so 64 is wrong.
+**Fast method (30 seconds):** The differences should be 3, 5, 7, 9, 11, 13, 15, 17. From 50, adding 15 gives 65.
+**Check:** Rule n^2 + 1: 2, 5, 10, 17, 26, 37, 50, 65, 82; the 8th term should be 65, not 64.
+**Explain simply:**
+- A wrong-number question has one term that breaks an otherwise clean rule.
+- Find the rule from the first few terms, then check each one.
+- Note that 82 matches the rule, which confirms 64 is the only fault.
+**Likely follow-ups:** Wrong number in 1, 4, 9, 16, 24, 36? 24 (should be 25). Wrong number in 3, 6, 12, 24, 40, 96? 40 (should be 48).
+**Common mistakes / traps:** Picking 82 because the end looks unusual, or answering 65 (the correct value, not the wrong number).
+
+### Q28 ⭐⭐ 🟡 Find the wrong number in the series 3, 7, 15, 31, 63, 127, 256.
+**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
+**What the interviewer is checking:** Wrong-term series.
+**Say this in the interview:** Each term is double the previous plus 1 (or 2^n - 1). Following 127 the term should be 255, so 256 is wrong.
+**Answer:** **256** (it should be 255)
+**Step-by-step working:**
+1. 3 x 2 + 1 = 7.
+2. 7 x 2 + 1 = 15.
+3. 15 x 2 + 1 = 31.
+4. 31 x 2 + 1 = 63.
+5. 63 x 2 + 1 = 127.
+6. 127 x 2 + 1 = 255, but 256 is given, so 256 is wrong.
+**Fast method (30 seconds):** Every term must be odd (double plus one). 256 is even, so it stands out immediately.
+**Check:** Rule 2^n - 1: 3, 7, 15, 31, 63, 127, 255. The last term should be 255, not 256.
+**Explain simply:**
+- Parity (odd or even) is a quick filter: all other terms are odd.
+- 2^n - 1 values are 1 less than powers of 2.
+**Likely follow-ups:** Wrong number in 2, 6, 14, 30, 62, 125? 125 (should be 126). What follows 255? 255 x 2 + 1 = 511.
+**Common mistakes / traps:** Choosing 127 because it looks large, or trusting 256 because it is a well-known power of 2.
+
+### Q29 ⭐⭐ 🟡 Find the next number in the series 6, 11, 21, 36, 56, ?
+**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
+**What the interviewer is checking:** Growing-difference series.
+**Say this in the interview:** The differences are 5, 10, 15, 20, so the next is 25. The next term is 56 + 25 = 81.
+**Answer:** **81**
+**Step-by-step working:**
+1. 11 - 6 = 5, 21 - 11 = 10, 36 - 21 = 15, 56 - 36 = 20.
+2. These increase by 5 each time, so the next difference is 25.
+3. 56 + 25 = 81.
+**Fast method (30 seconds):** The differences are multiples of 5 (5 x 1, 5 x 2, 5 x 3, ...): quick to see.
+**Check:** Differences 5, 10, 15, 20, 25 add up: 6 + 75 = 81.
+**Explain simply:**
+- The first differences form an arithmetic progression, giving a quadratic-type series.
+- This is a triangular-number pattern scaled by 5: 6 + 5 x (1 + 2 + ... ).
+**Likely follow-ups:** Next term after 81? 81 + 30 = 111.
+**Common mistakes / traps:** Adding 20 again (76) or adding 5 (61).
+
+### Q30 ⭐⭐ 🟡 Find the next number in the series 2, 12, 30, 56, 90, ?
+**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
+**What the interviewer is checking:** Product pattern.
+**Say this in the interview:** The terms are products of consecutive odd and even numbers: 1x2, 3x4, 5x6, 7x8, 9x10. The next is 11 x 12 = 132.
+**Answer:** **132**
+**Step-by-step working:**
+1. 2 = 1 x 2, 12 = 3 x 4, 30 = 5 x 6, 56 = 7 x 8, 90 = 9 x 10.
+2. Next pair: 11 and 12.
+3. 11 x 12 = 132.
+**Fast method (30 seconds):** Check by differences: 10, 18, 26, 34 (up by 8), so the next difference is 42, and 90 + 42 = 132.
+**Check:** Each term = (2n - 1) x 2n: 1x2, 3x4, 5x6, 7x8, 9x10, so the next is 11x12 = 132; differences 10, 18, 26, 34, 42 also give 90 + 42 = 132.
+**Explain simply:**
+- Two routes agree: factor pattern and difference pattern.
+- When terms look like products of nearby numbers, try factor pairs.
+**Likely follow-ups:** Next after 132? 13 x 14 = 182. If the first term was 6 (2x3, 4x5, 6x7)? Next 8x9 = 72.
+**Common mistakes / traps:** Not trying factor pairs and guessing from differences alone, which needs a second level of differences.
+
+### Q31 ⭐⭐ 🟢 Find the next number in the series 11, 13, 17, 19, 23, ?
 **Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
 **What the interviewer is checking:** Spotting a non-arithmetic pattern.
 **Say this in the interview:** "These are consecutive prime numbers, numbers with exactly two factors, 1 and themselves. After 23 the next prime is 29."
@@ -373,7 +508,7 @@
 **Likely follow-ups:** Next after 29? 31. Is 1 prime? No, it has only one factor.
 **Common mistakes / traps:** Looking for a pattern in differences (2, 4, 2, 4) and answering 25 (add 2). 25 is 5 x 5, so it is not prime.
 
-### Q25 ⭐⭐ 🟢 Find the next number in the series 1, 8, 27, 64, 125, ?
+### Q32 ⭐⭐ 🟢 Find the next number in the series 1, 8, 27, 64, 125, ?
 **Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
 **What the interviewer is checking:** Recognising squares/cubes.
 **Say this in the interview:** "The terms are perfect cubes: 1^3, 2^3, 3^3, 4^3, 5^3. The next is 6^3 = 216."
@@ -390,62 +525,169 @@
 **Likely follow-ups:** What is the next term after 216? 343 (7^3). What if the series was 2, 9, 28, 65, 126? Cubes plus 1 (n^3 + 1), so the next term is 6^3 + 1 = 217.
 **Common mistakes / traps:** Taking differences (7, 19, 37, 61) and getting lost; they form a second-level pattern, so cubes are the quick route. Another trap is answering 189 (adding 64 to 125).
 
-### Q26 ⭐⭐ 🟢 Find the sum of the first 10 even natural numbers.
-**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
-**What the interviewer is checking:** Sum-of-series formula.
-**Say this in the interview:** Add 2 + 4 + ... + 20. Use the pattern: sum of first n even numbers = n x (n + 1).
-**Answer:** **110**
-**Step-by-step working:**
-1. The first 10 even natural numbers are 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.
-2. Pair first and last: 2 + 20 = 22, 4 + 18 = 22, and so on: 5 pairs.
-3. 5 x 22 = 110.
-**Fast method (30 seconds):** Formula n x (n + 1) = 10 x 11 = 110. It works because the sum is 2 x (1 + 2 + ... + n) = 2 x n(n+1)/2.
-**Check:** Reverse: 110 / 10 = 11 = average of 2 and 20.
-**Explain simply:**
-- Natural numbers are the counting numbers 1, 2, 3...; even ones are divisible by 2.
-- Pairing the ends is the trick the mathematician Gauss is said to have used as a schoolboy: every pair adds to the same total.
-**Likely follow-ups:** Sum of first 10 odd numbers? 10 x 10 = 100. Sum of first 50 even numbers? 50 x 51 = 2,550.
-**Common mistakes / traps:** Using n x n (the formula for odd numbers, giving 100).
-
-### Q27 ⭐⭐ 🟢 Convert the recurring decimal 0.363636... into a fraction in its lowest terms.
+### Q33 ⭐⭐ 🟡 How many numbers from 1 to 200 are divisible by 3 or 5?
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Fractions from recurring decimals.
-**Say this in the interview:** Let x = 0.3636.... The repeating block is 2 digits, so multiply by 100, subtract, and simplify. Answer 4/11.
-**Answer:** **4/11**
+**What the interviewer is checking:** Inclusion-exclusion counting.
+**Say this in the interview:** I count multiples of 3, add multiples of 5, and subtract multiples of 15 so numbers divisible by both are not counted twice.
+**Answer:** **93**
 **Step-by-step working:**
-1. Let x = 0.363636...
-2. Two digits repeat, so multiply by 100: 100x = 36.363636...
-3. Subtract: 100x - x = 36, so 99x = 36.
-4. x = 36/99.
-5. Divide top and bottom by 9 (the highest common factor): 36/9 = 4, 99/9 = 11. So x = 4/11.
-**Fast method (30 seconds):** Repeating block over as many 9s as the block has digits: 36 over 99, then reduce. HCF of 36 and 99 is 9.
-**Check:** Reverse: 4 divided by 11 gives 0.363636... (long division repeats 36).
+1. Multiples of 3 up to 200: 200 / 3 = 66.67, so 66.
+2. Multiples of 5: 200 / 5 = 40.
+3. Multiples of both (15): 200 / 15 = 13.33, so 13.
+4. Total = 66 + 40 - 13 = 93.
+**Fast method (30 seconds):** Divide, drop the decimal, then add and subtract. This is the inclusion-exclusion rule (add the groups, subtract the overlap).
+**Check:** By listing: 66 multiples of 3 plus 40 of 5 minus 13 of 15 = 93.
 **Explain simply:**
-- A recurring decimal repeats a block forever; every such decimal is a fraction.
-- Multiplying by 10, 100, ... (as many zeros as repeating digits) moves the decimal point so the infinite tail cancels on subtraction.
-- Lowest terms means no further common factor.
-**Likely follow-ups:** 0.272727... as a fraction? 27/99 = 3/11. 0.1666...? (mixed repeat) 1/6.
-**Common mistakes / traps:** Leaving the answer as 36/99, or putting 36/100. 36/99 is correct in value but not in lowest terms, so a question asking for lowest terms expects 4/11.
+- Or means divisible by 3, or by 5, or by both.
+- Overlap is counted twice in 66 + 40, so subtract it once.
+- Both 3 and 5 means divisible by 15 (their LCM).
+**Likely follow-ups:** 3 or 5 up to 100? 33 + 20 - 6 = 47. Neither 3 nor 5 up to 200? 200 - 93 = 107.
+**Common mistakes / traps:** Answering 106 (66 + 40) and forgetting the overlap, or rounding 66.67 up to 67.
 
-### Q28 ⭐⭐ 🟢 What is the largest 4-digit number divisible by 16?
+### Q34 ⭐⭐ 🟡 How many numbers from 1 to 500 are divisible by both 4 and 6?
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Largest multiple below a limit.
-**Say this in the interview:** Take the largest 4-digit number 9999, divide by 16, and subtract the remainder.
-**Answer:** **9,984**
+**What the interviewer is checking:** LCM versus product.
+**Say this in the interview:** Divisible by both 4 and 6 means divisible by their LCM, 12. Count multiples of 12 up to 500: 500 / 12 = 41.67, so 41.
+**Answer:** **41**
 **Step-by-step working:**
-1. Largest 4-digit number is 9,999.
-2. 16 x 624 = 9,984 and 16 x 625 = 10,000 (too big).
-3. Remainder of 9,999 / 16 = 9,999 - 9,984 = 15.
-4. 9,999 - 15 = 9,984.
-**Fast method (30 seconds):** Largest number below a limit divisible by d: limit minus (limit mod d). Here 9,999 mod 16 = 15, so 9,999 - 15.
-**Check:** 9984 / 16 = 624 exactly; 9984 + 16 = 10,000, which has 5 digits.
+1. LCM of 4 and 6: 4 = 2 x 2, 6 = 2 x 3, LCM = 2 x 2 x 3 = 12.
+2. Numbers divisible by 12 up to 500: 500 / 12 = 41.67.
+3. Take the whole part: 41.
+4. Check: 12 x 41 = 492 and 12 x 42 = 504 which is over 500.
+**Fast method (30 seconds):** Do not multiply 4 x 6 = 24; that gives 20 and is wrong, because 12 is also divisible by both.
+**Check:** Multiples of 12: 12, 24, ..., 492 (41 numbers), next is 504 > 500.
 **Explain simply:**
-- Divisible means leaves remainder 0.
-- Subtracting the remainder moves you down to the nearest multiple.
-**Likely follow-ups:** Largest 4-digit number divisible by 25? 9,975. Smallest 4-digit divisible by 16? 1,008.
-**Common mistakes / traps:** Subtracting 16 from 9,999 or forgetting that 9,999 itself is not a multiple.
+- LCM = smallest number both divide into exactly.
+- Divisible by both 4 and 6 means divisible by 12, not by 24.
+**Likely follow-ups:** Divisible by both 6 and 8 up to 500? LCM 24, so 20. Divisible by 4 or 6? 125 + 83 - 41 = 167.
+**Common mistakes / traps:** Using 24 (the product), giving 20. That is the trap.
 
-### Q29 ⭐⭐ 🟢 How many prime numbers are there below 50? List them.
+### Q35 ⭐⭐ 🟡 What is the smallest 4-digit number exactly divisible by 12, 15 and 18?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** LCM and ceiling to a range.
+**Say this in the interview:** Find the LCM (lowest common multiple) of 12, 15 and 18, which is 180, then take the first multiple of 180 that reaches 1,000.
+**Answer:** **1,080**
+**Step-by-step working:**
+1. Prime factors: 12 = 2 x 2 x 3, 15 = 3 x 5, 18 = 2 x 3 x 3.
+2. LCM uses the highest power of each prime: 2^2 x 3^2 x 5 = 4 x 9 x 5 = 180.
+3. Multiples of 180: 180, 360, 540, 720, 900, 1,080.
+4. 900 is 3-digit; the first 4-digit multiple is 1,080 (180 x 6).
+**Fast method (30 seconds):** 1,000 / 180 = 5.55, so round up to 6; 6 x 180 = 1,080.
+**Check:** 1,080 / 12 = 90, / 15 = 72, / 18 = 60; 1,080 - 180 = 900, which has 3 digits.
+**Explain simply:**
+- A number divisible by several numbers must be a multiple of their LCM.
+- LCM takes each prime at its highest count; multiplying all three (3,240) would be too big.
+**Likely follow-ups:** Smallest 4-digit divisible by 12, 15, 20? LCM 60, answer 1,020. Largest 4-digit divisible by 180? 9,900.
+**Common mistakes / traps:** Multiplying the numbers, or answering 1,000 or 1,008 (divisible by 12 and 18 but not 15).
+
+### Q36 ⭐⭐ 🟡 How many numbers between 100 and 300 are divisible by 7?
+**Asked at:** commonly asked (no company-specific report found); 'between' wording is a known ambiguity in these tests.
+**What the interviewer is checking:** Counting multiples in a range.
+**Say this in the interview:** Multiples of 7 form an AP: the first above 100 is 105, the last below 300 is 294, so (294 - 105) / 7 + 1 = 28.
+**Answer:** **28**
+**Step-by-step working:**
+1. First multiple of 7 above 100: 7 x 14 = 98 (too low), 7 x 15 = 105.
+2. Last multiple of 7 below 300: 7 x 42 = 294 (7 x 43 = 301 is too high).
+3. Numbers are 7 x 15 up to 7 x 42.
+4. Count = 42 - 15 + 1 = 28.
+5. Check: (294 - 105) / 7 + 1 = 27 + 1 = 28.
+**Fast method (30 seconds):** Count of multiples to 300 minus count to 100: 300 / 7 = 42 (whole part), 100 / 7 = 14, 42 - 14 = 28.
+**Check:** Both ends: 100 and 300 are not multiples of 7, so including or excluding them gives the same count; the answer is 28 either way.
+**Explain simply:**
+- Counting a list from first to last: (last - first) / step + 1.
+- The +1 is needed because both end terms are counted.
+- The wording is safe here because neither 100 nor 300 is a multiple of 7; with other limits you must state whether ends are included.
+**Likely follow-ups:** Between 100 and 300 divisible by 5 (inclusive)? 41. Divisible by 7 between 1 and 100? 14.
+**Common mistakes / traps:** Forgetting the + 1 (27), or including 98.
+
+### Q37 ⭐⭐ 🟡 How many factors does 360 have?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Number of divisors.
+**Say this in the interview:** Prime factorise 360 = 2^3 x 3^2 x 5. Add 1 to each power and multiply: 4 x 3 x 2 = 24.
+**Answer:** **24 factors**
+**Step-by-step working:**
+1. 360 = 36 x 10 = (2 x 2 x 3 x 3) x (2 x 5) = 2^3 x 3^2 x 5^1.
+2. A factor takes 2 to the power 0 to 3 (4 choices), 3 to the power 0 to 2 (3 choices), 5 to the power 0 or 1 (2 choices).
+3. Total = 4 x 3 x 2 = 24.
+**Fast method (30 seconds):** Add 1 to each exponent and multiply: (3 + 1)(2 + 1)(1 + 1) = 24.
+**Check:** Counted divisors of 360 one by one: 24.
+**Explain simply:**
+- A factor (divisor) divides the number exactly, including 1 and the number itself.
+- Each factor is a choice of how many of each prime to include.
+- The same method shows only perfect squares have an odd number of factors.
+**Likely follow-ups:** Factors of 100? 2^2 x 5^2, so 9. Sum of factors of 360? (1+2+4+8)(1+3+9)(1+5) = 15 x 13 x 6 = 1,170.
+**Common mistakes / traps:** Counting only prime factors (3) or forgetting the +1 for the power 0 (2 x 2 x 1 = 4).
+
+### Q38 ⭐⭐ 🟡 How many trailing zeros does 50! have?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Trailing zeros of factorial.
+**Say this in the interview:** Each trailing zero needs one 10 = 2 x 5. There are always more 2s than 5s, so count the 5s in 50!. That is 10 + 2 = 12.
+**Answer:** **12**
+**Step-by-step working:**
+1. A zero at the end appears for each factor of 10, and 10 = 2 x 5.
+2. In 50! factors of 2 are plentiful, so the 5s decide.
+3. Multiples of 5 up to 50: 50 / 5 = 10.
+4. Multiples of 25 (which carry a second 5): 50 / 25 = 2.
+5. Total 5s = 10 + 2 = 12, so 12 trailing zeros.
+**Fast method (30 seconds):** Keep dividing by 5 and add the whole parts: 50 / 5 = 10, 10 / 5 = 2. 10 + 2 = 12.
+**Check:** 5s: 10 + 2 = 12 factors of 5; there are more than enough 2s.
+**Explain simply:**
+- n! (factorial) is 1 x 2 x 3 x ... x n.
+- Trailing zeros are the zeros at the very end of the number.
+- Numbers like 25 and 50 count extra because 25 = 5 x 5.
+**Likely follow-ups:** Trailing zeros in 100!? 20 + 4 = 24. In 30!? 6 + 1 = 7.
+**Common mistakes / traps:** Answering 10 (counting only multiples of 5 and forgetting 25 and 50).
+
+### Q39 ⭐⭐ 🟢 Find the 25th term of the series 4, 7, 10, 13, ...
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** AP nth term formula.
+**Say this in the interview:** It is an arithmetic progression with first term 4 and common difference 3, so term n = 4 + (n - 1) x 3. The 25th term is 76.
+**Answer:** **76**
+**Step-by-step working:**
+1. Differences: 7 - 4 = 3, 10 - 7 = 3, 13 - 10 = 3: constant.
+2. nth term = first term + (n - 1) x difference.
+3. 25th term = 4 + 24 x 3 = 4 + 72 = 76.
+**Fast method (30 seconds):** Shortcut: the rule is 3n + 1 (difference times n plus an offset: 3 x 1 + 1 = 4). 3 x 25 + 1 = 76.
+**Check:** Term 25 = 4 + 24 x 3 = 76; also 3 x 25 + 1 = 76.
+**Explain simply:**
+- An arithmetic progression (AP) adds the same number each step.
+- You take (n - 1) steps to reach term n, because the first term needs no steps.
+**Likely follow-ups:** 50th term? 4 + 49 x 3 = 151. Sum of first 25 terms? 25/2 x (4 + 76) = 1,000.
+**Common mistakes / traps:** Using 25 x 3 + 4 = 79, forgetting that only 24 steps are taken. 79 is the trap.
+
+### Q40 ⭐⭐ 🟡 An employee's monthly salary is Rs 30,000 in month 1 and rises by a fixed Rs 2,500 every month. What is the salary in month 12, and the total paid over the 12 months?
+**Asked at:** commonly asked (no company-specific report found); a business-flavoured arithmetic progression (gap-fill question, not from a source).
+**What the interviewer is checking:** Arithmetic progression: nth term and sum.
+**Say this in the interview:** "It is an arithmetic progression, first term 30,000, difference 2,500. Month 12 is 30,000 + 11 x 2,500 = 57,500, and total is 12 x average of first and last = 12 x 43,750 = Rs 5,25,000."
+**Answer:** **Month 12 salary: Rs 57,500; total over 12 months: Rs 5,25,000 (525,000).**
+**Step-by-step working:**
+1. nth term = first + (n - 1) x difference.
+2. Month 12 = 30,000 + 11 x 2,500 = 30,000 + 27,500 = 57,500.
+3. Sum = n x (first + last) / 2 = 12 x (30,000 + 57,500) / 2.
+4. 87,500 / 2 = 43,750; 12 x 43,750 = 525,000.
+**Fast method (30 seconds):** Total = number of months x average salary; in a steady rise the average is the midpoint of first and last.
+**Check:** Adding all 12 salaries one by one gives 525,000. Short check: months 6 and 7 are 42,500 and 45,000, average 43,750, and 43,750 x 12 = 525,000.
+**Explain simply:**
+- Arithmetic progression (AP): each term is the previous plus a fixed amount.
+- Counting trap: month 12 has 11 raises, not 12.
+**Likely follow-ups:** If the raise were Rs 2,000? Month 12 = 52,000; total = 12 x 41,000 = 4,92,000.
+**Common mistakes / traps:** Using 12 raises (giving 60,000), or multiplying 12 by the last salary.
+
+### Q41 ⭐⭐ 🟢 Find the next number in the Fibonacci-type series 0, 1, 1, 2, 3, 5, 8, ?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Recognising "each term is the sum of the previous two".
+**Say this in the interview:** "Each term is the sum of the two before it, so 5 + 8 = 13."
+**Answer:** **13**
+**Step-by-step working:**
+1. 0 + 1 = 1; 1 + 1 = 2; 1 + 2 = 3; 2 + 3 = 5; 3 + 5 = 8.
+2. Next: 5 + 8 = 13.
+**Check:** 13 - 8 = 5, the term before 8.
+**Explain simply:**
+- This is the Fibonacci sequence; differences (1, 0, 1, 1, 2, 3) are the series itself.
+**Likely follow-ups:** *Next after 13?* 8 + 13 = 21.
+**Common mistakes / traps:** Looking for a constant difference and guessing 11 or 12.
+
+### Q42 ⭐⭐ 🟢 How many prime numbers are there below 50? List them.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Prime-number facts.
 **Say this in the interview:** I cross out multiples of 2, 3, 5 and 7, because any composite number below 50 has a factor up to 7. 15 numbers survive.
@@ -467,42 +709,24 @@
 **Likely follow-ups:** How many primes below 100? 25. Is 51 prime? No, 3 x 17.
 **Common mistakes / traps:** Calling 1, 9, 15, 21, 27, 33, 39, 49 prime; 49 = 7 x 7 is the classic trap.
 
-### Q30 ⭐⭐ 🟢 Monthly sales are Rs 5,000, Rs 5,500, Rs 6,050 and Rs 6,655 in four consecutive months. If the same pattern continues, what are the sales in the fifth month?
-**Asked at:** commonly asked (no company-specific report found); growth-rate series are a natural business flavour of the geometric type.
-**What the interviewer is checking:** Spotting growth rate / GP.
-**Say this in the interview:** The sales grow by 10% each month (multiplying by 1.1), so month 5 is 6,655 x 1.1 = Rs 7,320.50.
-**Answer:** **Rs 7,320.50** (rounded to the paisa; about Rs 7,321)
+### Q43 ⭐⭐ 🟢 Find the sum of the first 10 even natural numbers.
+**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
+**What the interviewer is checking:** Sum-of-series formula.
+**Say this in the interview:** Add 2 + 4 + ... + 20. Use the pattern: sum of first n even numbers = n x (n + 1).
+**Answer:** **110**
 **Step-by-step working:**
-1. Differences: 500, 550, 605. They are not equal, so it is not a fixed addition.
-2. Ratios: 5,500/5,000 = 1.1, 6,050/5,500 = 1.1, 6,655/6,050 = 1.1. Constant ratio.
-3. Each month is 10% above the last.
-4. 6,655 x 1.1 = 6,655 + 665.5 = 7,320.5.
-**Fast method (30 seconds):** 10% of 6,655 is 665.5 (move the decimal one place). Add it on.
-**Check:** 5,500 / 5,000 = 1.1; 6,050 / 5,500 = 1.1; 6,655 / 6,050 = 1.1; 6,655 x 1.1 = 7,320.50.
+1. The first 10 even natural numbers are 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.
+2. Pair first and last: 2 + 20 = 22, 4 + 18 = 22, and so on: 5 pairs.
+3. 5 x 22 = 110.
+**Fast method (30 seconds):** Formula n x (n + 1) = 10 x 11 = 110. It works because the sum is 2 x (1 + 2 + ... + n) = 2 x n(n+1)/2.
+**Check:** Reverse: 110 / 10 = 11 = average of 2 and 20.
 **Explain simply:**
-- This is a geometric progression (GP): each term is the previous one times a fixed ratio.
-- The differences also grow by 10% (500, 550, 605), which is a hint.
-**Likely follow-ups:** Month 6? 7,320.5 x 1.1 = Rs 8,052.55. If every month added a fixed Rs 500 instead (5,000, 5,500, 6,000, 6,500)? That would be an AP and month 5 would be Rs 7,000, but the given data adds 500, 550, 605, so it is not an AP.
-**Common mistakes / traps:** Adding the latest difference (605 + 55 = 660 gives 7,315) or adding Rs 600, instead of using the ratio. 7,315 is the trap.
+- Natural numbers are the counting numbers 1, 2, 3...; even ones are divisible by 2.
+- Pairing the ends is the trick the mathematician Gauss is said to have used as a schoolboy: every pair adds to the same total.
+**Likely follow-ups:** Sum of first 10 odd numbers? 10 x 10 = 100. Sum of first 50 even numbers? 50 x 51 = 2,550.
+**Common mistakes / traps:** Using n x n (the formula for odd numbers, giving 100).
 
-### Q31 ⭐⭐ 🟢 Find the 25th term of the series 4, 7, 10, 13, ...
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** AP nth term formula.
-**Say this in the interview:** It is an arithmetic progression with first term 4 and common difference 3, so term n = 4 + (n - 1) x 3. The 25th term is 76.
-**Answer:** **76**
-**Step-by-step working:**
-1. Differences: 7 - 4 = 3, 10 - 7 = 3, 13 - 10 = 3: constant.
-2. nth term = first term + (n - 1) x difference.
-3. 25th term = 4 + 24 x 3 = 4 + 72 = 76.
-**Fast method (30 seconds):** Shortcut: the rule is 3n + 1 (difference times n plus an offset: 3 x 1 + 1 = 4). 3 x 25 + 1 = 76.
-**Check:** Term 25 = 4 + 24 x 3 = 76; also 3 x 25 + 1 = 76.
-**Explain simply:**
-- An arithmetic progression (AP) adds the same number each step.
-- You take (n - 1) steps to reach term n, because the first term needs no steps.
-**Likely follow-ups:** 50th term? 4 + 49 x 3 = 151. Sum of first 25 terms? 25/2 x (4 + 76) = 1,000.
-**Common mistakes / traps:** Using 25 x 3 + 4 = 79, forgetting that only 24 steps are taken. 79 is the trap.
-
-### Q32 ⭐⭐ 🟢 How many terms are there in the series 2, 4, 8, 16, ..., 1024?
+### Q44 ⭐⭐ 🟢 How many terms are there in the series 2, 4, 8, 16, ..., 1024?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** GP term counting.
 **Say this in the interview:** This is a doubling series: term k is 2^k. Since 1,024 = 2^10, there are 10 terms.
@@ -519,7 +743,45 @@
 **Likely follow-ups:** Terms in 3, 9, 27, ..., 729? 3^6 = 729, so 6 terms. If the series began at 1 (1, 2, 4...1024)? 11 terms.
 **Common mistakes / traps:** Dividing 1,024 by 2 (512 terms) as if it were an AP, or answering 9 by confusing 2^10 with the number of doublings.
 
-### Q33 ⭐⭐ 🟢 Find the square root of 5,929 without a calculator.
+### Q45 ⭐⭐ 🟢 Convert the recurring decimal 0.363636... into a fraction in its lowest terms.
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Fractions from recurring decimals.
+**Say this in the interview:** Let x = 0.3636.... The repeating block is 2 digits, so multiply by 100, subtract, and simplify. Answer 4/11.
+**Answer:** **4/11**
+**Step-by-step working:**
+1. Let x = 0.363636...
+2. Two digits repeat, so multiply by 100: 100x = 36.363636...
+3. Subtract: 100x - x = 36, so 99x = 36.
+4. x = 36/99.
+5. Divide top and bottom by 9 (the highest common factor): 36/9 = 4, 99/9 = 11. So x = 4/11.
+**Fast method (30 seconds):** Repeating block over as many 9s as the block has digits: 36 over 99, then reduce. HCF of 36 and 99 is 9.
+**Check:** Reverse: 4 divided by 11 gives 0.363636... (long division repeats 36).
+**Explain simply:**
+- A recurring decimal repeats a block forever; every such decimal is a fraction.
+- Multiplying by 10, 100, ... (as many zeros as repeating digits) moves the decimal point so the infinite tail cancels on subtraction.
+- Lowest terms means no further common factor.
+**Likely follow-ups:** 0.272727... as a fraction? 27/99 = 3/11. 0.1666...? (mixed repeat) 1/6.
+**Common mistakes / traps:** Leaving the answer as 36/99, or putting 36/100. 36/99 is correct in value but not in lowest terms, so a question asking for lowest terms expects 4/11.
+
+### Q46 ⭐⭐ 🟢 What is the largest 4-digit number divisible by 16?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Largest multiple below a limit.
+**Say this in the interview:** Take the largest 4-digit number 9999, divide by 16, and subtract the remainder.
+**Answer:** **9,984**
+**Step-by-step working:**
+1. Largest 4-digit number is 9,999.
+2. 16 x 624 = 9,984 and 16 x 625 = 10,000 (too big).
+3. Remainder of 9,999 / 16 = 9,999 - 9,984 = 15.
+4. 9,999 - 15 = 9,984.
+**Fast method (30 seconds):** Largest number below a limit divisible by d: limit minus (limit mod d). Here 9,999 mod 16 = 15, so 9,999 - 15.
+**Check:** 9984 / 16 = 624 exactly; 9984 + 16 = 10,000, which has 5 digits.
+**Explain simply:**
+- Divisible means leaves remainder 0.
+- Subtracting the remainder moves you down to the nearest multiple.
+**Likely follow-ups:** Largest 4-digit number divisible by 25? 9,975. Smallest 4-digit divisible by 16? 1,008.
+**Common mistakes / traps:** Subtracting 16 from 9,999 or forgetting that 9,999 itself is not a multiple.
+
+### Q47 ⭐⭐ 🟢 Find the square root of 5,929 without a calculator.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Mental square-root estimation.
 **Say this in the interview:** The root is between 70 and 80 and ends in 3 or 7; comparing with 75^2 = 5,625 picks 77.
@@ -537,265 +799,6 @@
 - The last digit of a square limits the possible last digits of the root.
 **Likely follow-ups:** Square root of 4,761? Between 60 and 70, ends in 1, so 61 or 69; 65^2 = 4,225 lower, so 69. Square root of 7,921? 89.
 **Common mistakes / traps:** Picking 73 without the midpoint check. 73^2 = 5,329.
-
-### Q34 ⭐⭐ 🟢 What does the Excel formula =MOD(5346, 9) return, and how would you use MOD to test divisibility across a column of employee IDs?
-**Asked at:** commonly asked (no company-specific report found); Excel MOD is an analyst-flavoured gap-fill, not sourced to a company.
-**What the interviewer is checking:** Excel MOD and divisibility tests.
-**Say this in the interview:** MOD returns the remainder after division. 5,346 divided by 9 leaves nothing, so the result is 0. To test a column, I use =MOD(A2, n)=0 and filter for TRUE.
-**Answer:** **0** (5,346 is exactly divisible by 9)
-**Step-by-step working:**
-1. =MOD(number, divisor) gives the remainder.
-2. 9 x 594 = 5,346, so remainder = 0.
-3. Test by digit sum: 5 + 3 + 4 + 6 = 18, and 18 is divisible by 9.
-4. For a column of employee IDs in A2:A100, put in B2: =MOD(A2, 5)=0 and fill down. TRUE means the ID is divisible by 5. Use =IF(MOD(A2,5)=0,"Yes","No") for words.
-**Fast method (30 seconds):** Rule for 9: a number is divisible by 9 if its digit sum is divisible by 9 (remainder of the digit sum gives the remainder).
-**Check:** Digit sum of 5,346 = 5 + 3 + 4 + 6 = 18, which is a multiple of 9, so remainder 0; 9 x 594 = 5,346.
-**Explain simply:**
-- Remainder is what is left over after dividing as many whole times as possible.
-- Equal to 0 means exactly divisible, which is how MOD is used in checks such as every 5th row or even/odd IDs (MOD(id, 2)).
-- The result keeps the sign of the divisor in Excel.
-**Likely follow-ups:** MOD(5347, 9)? 1. How do I highlight every 3rd employee? =MOD(ROW(),3)=0 in conditional formatting.
-**Common mistakes / traps:** Writing =MOD(A2,5) alone (gives remainders, not a test) or swapping the arguments: MOD(9, 5346) = 9.
-
-### Q35 ⭐⭐ 🟡 Find the next number in the series 1, 3, 7, 13, 21, 31, ?
-**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
-**What the interviewer is checking:** Difference-of-differences pattern.
-**Say this in the interview:** The differences are 2, 4, 6, 8, 10, growing by 2 each time, so the next difference is 12 and the next term is 31 + 12 = 43.
-**Answer:** **43**
-**Step-by-step working:**
-1. Differences: 3 - 1 = 2, 7 - 3 = 4, 13 - 7 = 6, 21 - 13 = 8, 31 - 21 = 10.
-2. The differences themselves go up by 2: next difference 12.
-3. 31 + 12 = 43.
-**Fast method (30 seconds):** Second-level difference is constant (2); extend the difference list by one.
-**Check:** Each term = n x n - n + 1 (n = 7 gives 49 - 7 + 1 = 43).
-**Explain simply:**
-- If first differences are not constant, take differences of differences.
-- A constant second difference means a quadratic pattern (involving n squared).
-**Likely follow-ups:** Next after 43? 43 + 14 = 57. Rule check: n = 6 gives 36 - 6 + 1 = 31, good.
-**Common mistakes / traps:** Adding 10 again (41) because you stop at the first differences.
-
-### Q36 ⭐⭐ 🟡 Find the next number in the series 2, 12, 30, 56, 90, ?
-**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
-**What the interviewer is checking:** Product pattern.
-**Say this in the interview:** The terms are products of consecutive odd and even numbers: 1x2, 3x4, 5x6, 7x8, 9x10. The next is 11 x 12 = 132.
-**Answer:** **132**
-**Step-by-step working:**
-1. 2 = 1 x 2, 12 = 3 x 4, 30 = 5 x 6, 56 = 7 x 8, 90 = 9 x 10.
-2. Next pair: 11 and 12.
-3. 11 x 12 = 132.
-**Fast method (30 seconds):** Check by differences: 10, 18, 26, 34 (up by 8), so the next difference is 42, and 90 + 42 = 132.
-**Check:** Each term = (2n - 1) x 2n: 1x2, 3x4, 5x6, 7x8, 9x10, so the next is 11x12 = 132; differences 10, 18, 26, 34, 42 also give 90 + 42 = 132.
-**Explain simply:**
-- Two routes agree: factor pattern and difference pattern.
-- When terms look like products of nearby numbers, try factor pairs.
-**Likely follow-ups:** Next after 132? 13 x 14 = 182. If the first term was 6 (2x3, 4x5, 6x7)? Next 8x9 = 72.
-**Common mistakes / traps:** Not trying factor pairs and guessing from differences alone, which needs a second level of differences.
-
-### Q37 ⭐⭐ 🟡 Find the next number in the series 6, 11, 21, 36, 56, ?
-**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
-**What the interviewer is checking:** Growing-difference series.
-**Say this in the interview:** The differences are 5, 10, 15, 20, so the next is 25. The next term is 56 + 25 = 81.
-**Answer:** **81**
-**Step-by-step working:**
-1. 11 - 6 = 5, 21 - 11 = 10, 36 - 21 = 15, 56 - 36 = 20.
-2. These increase by 5 each time, so the next difference is 25.
-3. 56 + 25 = 81.
-**Fast method (30 seconds):** The differences are multiples of 5 (5 x 1, 5 x 2, 5 x 3, ...): quick to see.
-**Check:** Differences 5, 10, 15, 20, 25 add up: 6 + 75 = 81.
-**Explain simply:**
-- The first differences form an arithmetic progression, giving a quadratic-type series.
-- This is a triangular-number pattern scaled by 5: 6 + 5 x (1 + 2 + ... ).
-**Likely follow-ups:** Next term after 81? 81 + 30 = 111.
-**Common mistakes / traps:** Adding 20 again (76) or adding 5 (61).
-
-### Q38 ⭐⭐ 🟡 Find the next number in the series 2, 10, 4, 20, 6, 30, 8, ?
-**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
-**What the interviewer is checking:** Alternating series.
-**Say this in the interview:** This is two series woven together. The 1st, 3rd, 5th, 7th terms are 2, 4, 6, 8. The 2nd, 4th, 6th terms are 10, 20, 30. The 8th term is 40.
-**Answer:** **40**
-**Step-by-step working:**
-1. Split the odd places: 2, 4, 6, 8 (adding 2 each).
-2. Split the even places: 10, 20, 30, ? (adding 10 each).
-3. The question asks for position 8, which belongs to the second series.
-4. 30 + 10 = 40.
-**Fast method (30 seconds):** If the series zig-zags (small, big, small, big), split it into two.
-**Check:** Odd positions 2, 4, 6, 8 (+2); even positions 10, 20, 30, next 40.
-**Explain simply:**
-- An alternating series is two separate patterns shared across odd and even positions.
-- Check which position you need: the ? is the 8th term, an even position.
-**Likely follow-ups:** The 9th term? The first series continues (8 + 2), giving 10.
-**Common mistakes / traps:** Continuing the first series instead (answering 10) because you forgot which series the 8th place belongs to. 10 is the trap.
-
-### Q39 ⭐⭐ 🟡 Find the next number in the series 2, 5, 11, 23, 47, ?
-**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
-**What the interviewer is checking:** Multiply-and-add series.
-**Say this in the interview:** Each term is double the previous plus 1. 47 x 2 + 1 = 95.
-**Answer:** **95**
-**Step-by-step working:**
-1. 2 x 2 + 1 = 5.
-2. 5 x 2 + 1 = 11.
-3. 11 x 2 + 1 = 23.
-4. 23 x 2 + 1 = 47.
-5. 47 x 2 + 1 = 94 + 1 = 95.
-**Fast method (30 seconds):** Differences are 3, 6, 12, 24, which double: next 48, 47 + 48 = 95. Doubling differences signal a x2 rule.
-**Check:** 2 x 2 + 1 = 5; 5 x 2 + 1 = 11; 11 x 2 + 1 = 23; 23 x 2 + 1 = 47; 47 x 2 + 1 = 95.
-**Explain simply:**
-- The rule has two parts: multiply by 2 and add 1.
-- If differences double, the series is multiply-and-add.
-**Likely follow-ups:** Next after 95? 191. If the rule was x2 - 1 starting from 2? 3, 5, 9, 17.
-**Common mistakes / traps:** Using only doubling (94) and forgetting the + 1; 94 is the trap.
-
-### Q40 ⭐⭐ 🟡 Find the wrong number in the series 2, 5, 10, 17, 26, 37, 50, 64, 82.
-**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
-**What the interviewer is checking:** Wrong-term series.
-**Say this in the interview:** Each term is a perfect square plus 1 (1+1, 4+1, 9+1, ...). The 8th term should be 8^2 + 1 = 65, so 64 is the wrong number.
-**Answer:** **64** (it should be 65)
-**Step-by-step working:**
-1. Write the squares: 1, 4, 9, 16, 25, 36, 49, 64, 81.
-2. Add 1 to each: 2, 5, 10, 17, 26, 37, 50, 65, 82.
-3. Compare: the 8th term is 65 but the series shows 64.
-4. Everything else matches, so 64 is wrong.
-**Fast method (30 seconds):** The differences should be 3, 5, 7, 9, 11, 13, 15, 17. From 50, adding 15 gives 65.
-**Check:** Rule n^2 + 1: 2, 5, 10, 17, 26, 37, 50, 65, 82; the 8th term should be 65, not 64.
-**Explain simply:**
-- A wrong-number question has one term that breaks an otherwise clean rule.
-- Find the rule from the first few terms, then check each one.
-- Note that 82 matches the rule, which confirms 64 is the only fault.
-**Likely follow-ups:** Wrong number in 1, 4, 9, 16, 24, 36? 24 (should be 25). Wrong number in 3, 6, 12, 24, 40, 96? 40 (should be 48).
-**Common mistakes / traps:** Picking 82 because the end looks unusual, or answering 65 (the correct value, not the wrong number).
-
-### Q41 ⭐⭐ 🟡 Find the wrong number in the series 3, 7, 15, 31, 63, 127, 256.
-**Asked at:** Number-series items are a standard part of service-company online aptitude rounds (prep sites such as FACE Prep claim 5-8 per Infosys paper; unverified); no company-specific report of this exact item found.
-**What the interviewer is checking:** Wrong-term series.
-**Say this in the interview:** Each term is double the previous plus 1 (or 2^n - 1). Following 127 the term should be 255, so 256 is wrong.
-**Answer:** **256** (it should be 255)
-**Step-by-step working:**
-1. 3 x 2 + 1 = 7.
-2. 7 x 2 + 1 = 15.
-3. 15 x 2 + 1 = 31.
-4. 31 x 2 + 1 = 63.
-5. 63 x 2 + 1 = 127.
-6. 127 x 2 + 1 = 255, but 256 is given, so 256 is wrong.
-**Fast method (30 seconds):** Every term must be odd (double plus one). 256 is even, so it stands out immediately.
-**Check:** Rule 2^n - 1: 3, 7, 15, 31, 63, 127, 255. The last term should be 255, not 256.
-**Explain simply:**
-- Parity (odd or even) is a quick filter: all other terms are odd.
-- 2^n - 1 values are 1 less than powers of 2.
-**Likely follow-ups:** Wrong number in 2, 6, 14, 30, 62, 125? 125 (should be 126). What follows 255? 255 x 2 + 1 = 511.
-**Common mistakes / traps:** Choosing 127 because it looks large, or trusting 256 because it is a well-known power of 2.
-
-### Q42 ⭐⭐ 🟡 What is the smallest 4-digit number exactly divisible by 12, 15 and 18?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** LCM and ceiling to a range.
-**Say this in the interview:** Find the LCM (lowest common multiple) of 12, 15 and 18, which is 180, then take the first multiple of 180 that reaches 1,000.
-**Answer:** **1,080**
-**Step-by-step working:**
-1. Prime factors: 12 = 2 x 2 x 3, 15 = 3 x 5, 18 = 2 x 3 x 3.
-2. LCM uses the highest power of each prime: 2^2 x 3^2 x 5 = 4 x 9 x 5 = 180.
-3. Multiples of 180: 180, 360, 540, 720, 900, 1,080.
-4. 900 is 3-digit; the first 4-digit multiple is 1,080 (180 x 6).
-**Fast method (30 seconds):** 1,000 / 180 = 5.55, so round up to 6; 6 x 180 = 1,080.
-**Check:** 1,080 / 12 = 90, / 15 = 72, / 18 = 60; 1,080 - 180 = 900, which has 3 digits.
-**Explain simply:**
-- A number divisible by several numbers must be a multiple of their LCM.
-- LCM takes each prime at its highest count; multiplying all three (3,240) would be too big.
-**Likely follow-ups:** Smallest 4-digit divisible by 12, 15, 20? LCM 60, answer 1,020. Largest 4-digit divisible by 180? 9,900.
-**Common mistakes / traps:** Multiplying the numbers, or answering 1,000 or 1,008 (divisible by 12 and 18 but not 15).
-
-### Q43 ⭐⭐ 🟡 How many numbers from 1 to 200 are divisible by 3 or 5?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Inclusion-exclusion counting.
-**Say this in the interview:** I count multiples of 3, add multiples of 5, and subtract multiples of 15 so numbers divisible by both are not counted twice.
-**Answer:** **93**
-**Step-by-step working:**
-1. Multiples of 3 up to 200: 200 / 3 = 66.67, so 66.
-2. Multiples of 5: 200 / 5 = 40.
-3. Multiples of both (15): 200 / 15 = 13.33, so 13.
-4. Total = 66 + 40 - 13 = 93.
-**Fast method (30 seconds):** Divide, drop the decimal, then add and subtract. This is the inclusion-exclusion rule (add the groups, subtract the overlap).
-**Check:** By listing: 66 multiples of 3 plus 40 of 5 minus 13 of 15 = 93.
-**Explain simply:**
-- Or means divisible by 3, or by 5, or by both.
-- Overlap is counted twice in 66 + 40, so subtract it once.
-- Both 3 and 5 means divisible by 15 (their LCM).
-**Likely follow-ups:** 3 or 5 up to 100? 33 + 20 - 6 = 47. Neither 3 nor 5 up to 200? 200 - 93 = 107.
-**Common mistakes / traps:** Answering 106 (66 + 40) and forgetting the overlap, or rounding 66.67 up to 67.
-
-### Q44 ⭐⭐ 🟡 How many numbers from 1 to 500 are divisible by both 4 and 6?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** LCM versus product.
-**Say this in the interview:** Divisible by both 4 and 6 means divisible by their LCM, 12. Count multiples of 12 up to 500: 500 / 12 = 41.67, so 41.
-**Answer:** **41**
-**Step-by-step working:**
-1. LCM of 4 and 6: 4 = 2 x 2, 6 = 2 x 3, LCM = 2 x 2 x 3 = 12.
-2. Numbers divisible by 12 up to 500: 500 / 12 = 41.67.
-3. Take the whole part: 41.
-4. Check: 12 x 41 = 492 and 12 x 42 = 504 which is over 500.
-**Fast method (30 seconds):** Do not multiply 4 x 6 = 24; that gives 20 and is wrong, because 12 is also divisible by both.
-**Check:** Multiples of 12: 12, 24, ..., 492 (41 numbers), next is 504 > 500.
-**Explain simply:**
-- LCM = smallest number both divide into exactly.
-- Divisible by both 4 and 6 means divisible by 12, not by 24.
-**Likely follow-ups:** Divisible by both 6 and 8 up to 500? LCM 24, so 20. Divisible by 4 or 6? 125 + 83 - 41 = 167.
-**Common mistakes / traps:** Using 24 (the product), giving 20. That is the trap.
-
-### Q45 ⭐⭐ 🟡 How many numbers between 100 and 300 are divisible by 7?
-**Asked at:** commonly asked (no company-specific report found); 'between' wording is a known ambiguity in these tests.
-**What the interviewer is checking:** Counting multiples in a range.
-**Say this in the interview:** Multiples of 7 form an AP: the first above 100 is 105, the last below 300 is 294, so (294 - 105) / 7 + 1 = 28.
-**Answer:** **28**
-**Step-by-step working:**
-1. First multiple of 7 above 100: 7 x 14 = 98 (too low), 7 x 15 = 105.
-2. Last multiple of 7 below 300: 7 x 42 = 294 (7 x 43 = 301 is too high).
-3. Numbers are 7 x 15 up to 7 x 42.
-4. Count = 42 - 15 + 1 = 28.
-5. Check: (294 - 105) / 7 + 1 = 27 + 1 = 28.
-**Fast method (30 seconds):** Count of multiples to 300 minus count to 100: 300 / 7 = 42 (whole part), 100 / 7 = 14, 42 - 14 = 28.
-**Check:** Both ends: 100 and 300 are not multiples of 7, so including or excluding them gives the same count; the answer is 28 either way.
-**Explain simply:**
-- Counting a list from first to last: (last - first) / step + 1.
-- The +1 is needed because both end terms are counted.
-- The wording is safe here because neither 100 nor 300 is a multiple of 7; with other limits you must state whether ends are included.
-**Likely follow-ups:** Between 100 and 300 divisible by 5 (inclusive)? 41. Divisible by 7 between 1 and 100? 14.
-**Common mistakes / traps:** Forgetting the + 1 (27), or including 98.
-
-### Q46 ⭐⭐ 🟡 How many trailing zeros does 50! have?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Trailing zeros of factorial.
-**Say this in the interview:** Each trailing zero needs one 10 = 2 x 5. There are always more 2s than 5s, so count the 5s in 50!. That is 10 + 2 = 12.
-**Answer:** **12**
-**Step-by-step working:**
-1. A zero at the end appears for each factor of 10, and 10 = 2 x 5.
-2. In 50! factors of 2 are plentiful, so the 5s decide.
-3. Multiples of 5 up to 50: 50 / 5 = 10.
-4. Multiples of 25 (which carry a second 5): 50 / 25 = 2.
-5. Total 5s = 10 + 2 = 12, so 12 trailing zeros.
-**Fast method (30 seconds):** Keep dividing by 5 and add the whole parts: 50 / 5 = 10, 10 / 5 = 2. 10 + 2 = 12.
-**Check:** 5s: 10 + 2 = 12 factors of 5; there are more than enough 2s.
-**Explain simply:**
-- n! (factorial) is 1 x 2 x 3 x ... x n.
-- Trailing zeros are the zeros at the very end of the number.
-- Numbers like 25 and 50 count extra because 25 = 5 x 5.
-**Likely follow-ups:** Trailing zeros in 100!? 20 + 4 = 24. In 30!? 6 + 1 = 7.
-**Common mistakes / traps:** Answering 10 (counting only multiples of 5 and forgetting 25 and 50).
-
-### Q47 ⭐⭐ 🟡 How many factors does 360 have?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Number of divisors.
-**Say this in the interview:** Prime factorise 360 = 2^3 x 3^2 x 5. Add 1 to each power and multiply: 4 x 3 x 2 = 24.
-**Answer:** **24 factors**
-**Step-by-step working:**
-1. 360 = 36 x 10 = (2 x 2 x 3 x 3) x (2 x 5) = 2^3 x 3^2 x 5^1.
-2. A factor takes 2 to the power 0 to 3 (4 choices), 3 to the power 0 to 2 (3 choices), 5 to the power 0 or 1 (2 choices).
-3. Total = 4 x 3 x 2 = 24.
-**Fast method (30 seconds):** Add 1 to each exponent and multiply: (3 + 1)(2 + 1)(1 + 1) = 24.
-**Check:** Counted divisors of 360 one by one: 24.
-**Explain simply:**
-- A factor (divisor) divides the number exactly, including 1 and the number itself.
-- Each factor is a choice of how many of each prime to include.
-- The same method shows only perfect squares have an odd number of factors.
-**Likely follow-ups:** Factors of 100? 2^2 x 5^2, so 9. Sum of factors of 360? (1+2+4+8)(1+3+9)(1+5) = 15 x 13 x 6 = 1,170.
-**Common mistakes / traps:** Counting only prime factors (3) or forgetting the +1 for the power 0 (2 x 2 x 1 = 4).
 
 ### Q48 ⭐⭐ 🟡 A two-digit number is 4 times the sum of its digits, and when its digits are reversed the number increases by 27. Find the number.
 **Asked at:** commonly asked (no company-specific report found); digit puzzles are a gap-fill from standard practice, not tied to a source.
@@ -885,25 +888,7 @@
 **Likely follow-ups:** Smallest number to add to 1,000 for a perfect square? 1,024 - 1,000 = 24.
 **Common mistakes / traps:** Using 1,024 and answering 24, which is the "add" version.
 
-### Q53 ⭐⭐ 🟡 An employee's monthly salary is Rs 30,000 in month 1 and rises by a fixed Rs 2,500 every month. What is the salary in month 12, and the total paid over the 12 months?
-**Asked at:** commonly asked (no company-specific report found); a business-flavoured arithmetic progression (gap-fill question, not from a source).
-**What the interviewer is checking:** Arithmetic progression: nth term and sum.
-**Say this in the interview:** "It is an arithmetic progression, first term 30,000, difference 2,500. Month 12 is 30,000 + 11 x 2,500 = 57,500, and total is 12 x average of first and last = 12 x 43,750 = Rs 5,25,000."
-**Answer:** **Month 12 salary: Rs 57,500; total over 12 months: Rs 5,25,000 (525,000).**
-**Step-by-step working:**
-1. nth term = first + (n - 1) x difference.
-2. Month 12 = 30,000 + 11 x 2,500 = 30,000 + 27,500 = 57,500.
-3. Sum = n x (first + last) / 2 = 12 x (30,000 + 57,500) / 2.
-4. 87,500 / 2 = 43,750; 12 x 43,750 = 525,000.
-**Fast method (30 seconds):** Total = number of months x average salary; in a steady rise the average is the midpoint of first and last.
-**Check:** Adding all 12 salaries one by one gives 525,000. Short check: months 6 and 7 are 42,500 and 45,000, average 43,750, and 43,750 x 12 = 525,000.
-**Explain simply:**
-- Arithmetic progression (AP): each term is the previous plus a fixed amount.
-- Counting trap: month 12 has 11 raises, not 12.
-**Likely follow-ups:** If the raise were Rs 2,000? Month 12 = 52,000; total = 12 x 41,000 = 4,92,000.
-**Common mistakes / traps:** Using 12 raises (giving 60,000), or multiplying 12 by the last salary.
-
-### Q54 ⭐⭐ 🟡 Why is the product of any three consecutive integers always divisible by 6?
+### Q53 ⭐⭐ 🟡 Why is the product of any three consecutive integers always divisible by 6?
 **Asked at:** commonly asked (no company-specific report found); a classic number-theory reasoning question.
 **What the interviewer is checking:** Can you justify a general claim, not just test examples.
 **Say this in the interview:** "Among any three consecutive integers, at least one is even and exactly one is a multiple of 3. Since 2 and 3 share no factor, the product is divisible by 2 x 3 = 6."
@@ -919,6 +904,21 @@
 - The same idea shows that four consecutive integers give a multiple of 24.
 **Likely follow-ups:** Is the product of 3 consecutive integers always divisible by 12? No: 1 x 2 x 3 = 6.
 **Common mistakes / traps:** Just listing examples (not a proof), or claiming divisibility by 4 or 12.
+
+### Q54 ⭐⭐ 🟢 What is the difference between natural numbers, whole numbers, integers, rational numbers and irrational numbers? Give one example of each.
+**Asked at:** commonly asked (no company-specific report found); a definitions item.
+**What the interviewer is checking:** Clean vocabulary of number types.
+**Say this in the interview:** "Each set contains the one before: natural, whole, integers, rational. Irrational numbers sit outside rational ones."
+**Answer:** **Definitions and examples below.**
+**Explain simply:**
+- Natural numbers: counting numbers 1, 2, 3, ... Example: 7 (headcount of a team).
+- Whole numbers: natural numbers plus zero. Example: 0 (open vacancies).
+- Integers: whole numbers plus negatives. Example: -4 (change in headcount).
+- Rational numbers: anything written as a fraction p/q of integers with q not zero; decimals end or repeat. Example: 3/4, or 0.333... = 1/3.
+- Irrational numbers: cannot be written as a fraction; decimals never end or repeat. Example: the square root of 2 (1.41421...) or pi.
+**Worked mini-example:** -3 is an integer and rational (-3/1) but not natural or whole. 0.5 is rational but not an integer.
+**Likely follow-ups:** 1) *Is 0 natural?* In most aptitude books no (it is whole). 2) *Is the square root of 16 irrational?* No, it equals 4.
+**Common mistakes / traps:** Calling 22/7 irrational (it is a fraction, so rational); thinking 0 is natural.
 
 ### Q55 ⭐ 🟢 Convert the binary number 1101 to decimal and the decimal number 45 to binary.
 **Asked at:** commonly asked (no company-specific report found); gap-fill from standard practice.
@@ -1193,4 +1193,3 @@
 - Write single-digit results with a leading zero: 07.
 **Likely follow-ups:** Last two digits of 7^2026? 7 x 7 = 49.
 **Common mistakes / traps:** Answering 7 (should be shown as 07), or using the unit-digit cycle only, which gives the last digit but not the second-last.
-

@@ -44,7 +44,7 @@
 **Say this in the interview:** "I open by defining the topic and listing the angles we could cover, then invite others. I avoid a hard 'I am fully for this' stand because it can lock me in and sound closed."
 **Explain simply:**
 - A first speaker gets noticed, but a weak or extreme opening is noticed more.
-- A firm stand early invites attack, and if it is challenged you may look defensive or have to flip (see {{Q23}}).
+- A firm stand early invites attack, and if it is challenged you may look defensive or have to flip (see Q23).
 - A framing opening shows structure: meaning of the topic, two or three angles, and a suggestion for how to proceed.
 - Open only if you are ready. A good second or third entry beats a poor first one.
 **Plan / steps:**
@@ -103,7 +103,7 @@
 2. Second, a link or example in the middle.
 3. Third, a clarification or a summary near the end.
 **Worked example or script (arithmetic):** 15 minutes = 900 seconds. If 8 people spoke equally, each would get about 112 seconds, roughly three to four 30-second turns. So 3 turns of 30 seconds is a fair share.
-**Likely follow-ups:** 1) *What if I only get one chance?* See {{Q33}}. 2) *Is silence fatal?* Long silence can hurt; see {{Q10}}.
+**Likely follow-ups:** 1) *What if I only get one chance?* See Q33. 2) *Is silence fatal?* Long silence can hurt; see Q12.
 **Common mistakes:** Counting turns instead of value; repeating the same point; talking over the shortest person.
 
 ### Q7 ⭐⭐ 🟡 Will AI take away more jobs than it creates? Show how you would structure your points in a GD on this topic.
@@ -124,72 +124,51 @@
 **Likely follow-ups:** 1) *Give a number.* Say you do not recall an exact figure and prefer to speak of direction. 2) *What about your own career?* One line on moving to analytics, no personal story.
 **Common mistakes:** All doom or all hype; fake statistics; reading out memorised points.
 
-### Q8 ⭐⭐ 🟢 You have never taken part in a GD. How would you prepare in two weeks?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you can build a practice plan and learn quickly.
-**Say this in the interview:** "I would learn the format, practise in small groups, record myself, and work on a few topic families."
-**Explain simply:**
-- Skills to train: structuring, listening, short speaking, and calm tone.
-- You need people: friends, a study group or a mock group (online practice sites exist, from memory, unverified).
-**Plan / steps:**
-1. Days 1 to 2: read what GDs score ({{Q1}}) and watch a few sample GD videos.
-2. Days 3 to 5: solo practice, speak 1 minute on a topic (claim, reason, example); record and listen.
-3. Days 6 to 9: mock GD with 3 to 5 people, 10 minutes, one gives feedback.
-4. Days 10 to 12: practise entering, disagreeing and summarising ({{Q2}}, {{Q5}}, {{Q12}}).
-5. Days 13 to 14: two full mocks including one case topic and one online mock.
-**Worked example or script:** Topic list for rotation: AI and jobs, work from home, privacy, gig economy, degree relevance, monitoring employees.
-**Likely follow-ups:** 1) *No group available?* Practise alone with a timer, then join an online mock. 2) *Should I memorise points?* No, memorise structures.
-**Common mistakes:** Only reading, never speaking; practising only monologues; no feedback.
+### Q8 ⭐⭐ 🟡 The GD topic is a case: a retailer's online orders fell 12 percent in a month, and your group must recommend three actions. How do you bring structure into the group?
+**Asked at:** commonly asked (no company-specific report found); scenario-style GDs are mentioned in a few analytics candidate reports (anecdotal, unverified).
+**What the interviewer is checking:** Whether you can organise a messy discussion and think like an analyst: define, split, prioritise.
+**Say this in the interview:** "Before we jump to fixes, can we agree what fell, and split the possible causes? Then we pick three actions."
 
-### Q9 ⭐⭐ 🟢 One participant dominates and nobody else gets a chance to speak. How do you bring yourself, and the quiet members, into the discussion without being rude?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Tact and leadership without aggression.
-**Say this in the interview:** "I acknowledge the dominant person's point, then politely widen the floor by asking the quiet members for their view."
 **Explain simply:**
-- Do not attack or interrupt rudely; appreciate first.
-- Invite by name: quiet people often have good points.
-**Plan / steps:**
-1. Thank the speaker for the point.
-2. Pivot: "Let us hear others too."
-3. Ask a quiet person a simple, easy question.
-4. Then add your own point.
-**Worked example or script:** "Thank you, Rahul, that is a clear point on cost. Before we move on, I would like to hear from Anita and Sam, who have not spoken yet. Anita, how do you see the people side?"
-**Likely follow-ups:** 1) *What if he keeps talking?* Try once more, then speak in the next pause. 2) *Is naming people risky?* Not if it is warm and the question is easy.
-**Common mistakes:** Saying "you are talking too much"; ignoring the problem; pushing a quiet person with a hard question.
+- Define first: 12 percent of what? Orders vs revenue, vs last month or last year, all products or some, all regions or some?
+- Split causes into inside the company (price, stock, website, delivery, marketing) and outside (competitors, season, events).
+- Then actions: quick fix, medium fix, longer fix; choose three that match the causes.
 
-### Q10 ⭐⭐ 🟢 You are the quietest person in the group and 10 minutes have passed without you speaking. What do you do now?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you recover and contribute usefully.
-**Say this in the interview:** "I speak now with a short, useful point: a new angle, an example, or a summary. Late is better than never."
+**Plan / steps:**
+1. Clarify the number: "Say 10,000 orders last month and 8,800 now; a drop of 1,200. Is it everywhere or one segment?" (invented figures to show the idea; 12% of 10,000 = 1,200).
+2. Propose a frame: traffic (fewer visitors), conversion (visitors not buying), and order size or repeat customers.
+3. List likely causes under each and ask the group which can be checked with data.
+4. Pick three actions linked to causes, with an owner and a measure.
+
+**Worked example or script:** "Let us agree the problem: orders are down 12 percent month on month. I suggest three buckets: fewer visitors, fewer buying, or fewer repeat buyers. If visitors fell, we look at ads and search; if buying fell, we check price, stock-outs and checkout problems. Based on what we guess, three actions: fix [checkout or stock issue] this week, run a [targeted offer] for lapsed customers, and set a weekly dashboard to watch visitors, conversion and repeat rate."
+
+**Likely follow-ups:** 1) *What if the group ignores your frame?* Offer it again as a question, not an order, and tie to someone's point. 2) *How do you pick the three?* Impact, speed, ease; say that out loud.
+**Common mistakes:** Jumping straight to "discount everything"; listing ten actions; never defining the 12 percent.
+
+### Q9 ⭐⭐ 🟡 The topic is 'Work from home versus work from office'. Give a balanced opening, two arguments for, two against, and a closing line.
+**Asked at:** commonly asked (no company-specific report found); workplace-culture topics appear on GD topic lists from placement blogs (overlapping, unverified).
+**What the interviewer is checking:** Whether you can see both sides and still land on a clear, practical view.
+**Say this in the interview:** "Both have a place. The better question is which work suits which setting, so I would look at benefits, risks and a middle path."
+
 **Explain simply:**
-- Do not apologise at length or repeat what was said.
-- Best late points: a new angle, a clarification, or a wrap-up of what has been covered so far.
-**Plan / steps:**
-1. Pick the best of your notes that no one has said.
-2. Raise a hand, wait for the pause.
-3. Speak for about 30 seconds.
-4. If time remains, speak once more.
-**Worked example or script:** "May I add a point that we have not covered? Everyone discussed productivity; one angle is how managers measure the work of remote teams, which affects fairness in appraisals."
-**Likely follow-ups:** 1) *What if no gap comes?* Use a hand signal and a polite "May I?". 2) *Will late entry hurt?* It is better than silence.
-**Common mistakes:** Staying silent hoping to be noticed; "sorry, I was quiet" speeches; repeating earlier points.
+- Open with a balanced frame, not a firm stand.
+- Two points each side, each with a reason.
+- Close with a middle path or a condition, not "both are good".
 
-### Q11 ⭐⭐ 🟢 Someone states a wrong statistic confidently. How do you correct it politely in a GD?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Courtesy plus honesty, and whether you can handle facts under uncertainty.
-**Say this in the interview:** "I say what I remember, admit if I am not sure, and focus on the point rather than the person."
-**Explain simply:**
-- You may not be sure either. Do not claim certainty you lack.
-- Correct the idea, not the person; offer a way to move on.
 **Plan / steps:**
-1. Soft opening ("Just to check that figure...").
-2. State what you recall and how sure you are.
-3. Show why it matters or say the argument still holds either way.
-4. Move on.
-**Worked example or script:** "Just to check that figure, Vikram. I remember it being lower, but I am not certain of the exact number. Either way, I think the direction of your point holds, so let us look at what it means for hiring."
-**Likely follow-ups:** 1) *What if I am sure?* Say so briefly and kindly; give the source if you truly know it. 2) *What if they argue?* Do not insist; move to the main point.
-**Common mistakes:** "You are wrong"; quoting a number you also invented; spending the discussion on the number.
+1. Opening: "This is not about one being always better. It depends on the job, the team and the person."
+2. For WFH: saves commute time and cost, widens the hiring pool (people can work from other cities).
+3. Against WFH: weaker teamwork and informal learning, harder for new joiners; blurred work-home boundaries.
+4. For office: faster collaboration, easier mentoring and onboarding.
+5. Against office: commute fatigue and cost; less flexibility.
+6. Close: a hybrid with clear rules.
 
-### Q12 ⭐⭐ 🟢 You disagree with the point a participant just made. Give the exact words you would use.
+**Worked example or script:** "Let me start with a balanced view: the answer depends on the type of work. For working from home, people save commute time and companies can hire from more places. The risks are that new joiners learn slowly, and teams can lose the quick chats that solve problems. In the office, collaboration and mentoring are easier, but long commutes drain energy and money. So my suggestion is a hybrid: set days together for teamwork and learning, and home days for focused work, with clear expectations. I would measure it by output and team feedback, not by hours seen." (No studies quoted; say "many people report", not a number.)
+
+**Likely follow-ups:** 1) *Which would you choose?* "For my own learning phase I would value office days; for deep analysis work, home days." Give an honest answer. 2) *Do you have data?* Only if you know it (see Q21).
+**Common mistakes:** Giving a firm side in the first sentence; quoting a made-up percentage; ending without any conclusion.
+
+### Q10 ⭐⭐ 🟢 You disagree with the point a participant just made. Give the exact words you would use.
 **Asked at:** commonly asked (no company-specific report found); GD tip lists (coaching sites, unverified) say to disagree with the point, not the person. GD itself is mostly a campus-era round, so treat this as preparation, not a promise.
 **What the interviewer is checking:** Whether you can disagree calmly, with a reason, and keep the group friendly.
 **Say this in the interview:** "I see your point on [X]. I would look at it a little differently, because [reason]."
@@ -212,7 +191,72 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 **Likely follow-ups:** 1) *What if they get angry?* Stay calm, say "Fair, let us look at the reason on both sides," and move on. 2) *Should I disagree at all?* Yes, once or twice with a reason; agreeing with everyone shows no thinking.
 **Common mistakes:** Saying "you are wrong" or "that is nonsense"; disagreeing with no reason; arguing back and forth with one person for the whole GD.
 
-### Q13 ⭐⭐ 🟢 The recruiter says there may be a group discussion round. You are an experienced candidate switching careers: how do you find out if it applies, and how do you prepare?
+### Q11 ⭐⭐ 🟢 One participant dominates and nobody else gets a chance to speak. How do you bring yourself, and the quiet members, into the discussion without being rude?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Tact and leadership without aggression.
+**Say this in the interview:** "I acknowledge the dominant person's point, then politely widen the floor by asking the quiet members for their view."
+**Explain simply:**
+- Do not attack or interrupt rudely; appreciate first.
+- Invite by name: quiet people often have good points.
+**Plan / steps:**
+1. Thank the speaker for the point.
+2. Pivot: "Let us hear others too."
+3. Ask a quiet person a simple, easy question.
+4. Then add your own point.
+**Worked example or script:** "Thank you, Rahul, that is a clear point on cost. Before we move on, I would like to hear from Anita and Sam, who have not spoken yet. Anita, how do you see the people side?"
+**Likely follow-ups:** 1) *What if he keeps talking?* Try once more, then speak in the next pause. 2) *Is naming people risky?* Not if it is warm and the question is easy.
+**Common mistakes:** Saying "you are talking too much"; ignoring the problem; pushing a quiet person with a hard question.
+
+### Q12 ⭐⭐ 🟢 You are the quietest person in the group and 10 minutes have passed without you speaking. What do you do now?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you recover and contribute usefully.
+**Say this in the interview:** "I speak now with a short, useful point: a new angle, an example, or a summary. Late is better than never."
+**Explain simply:**
+- Do not apologise at length or repeat what was said.
+- Best late points: a new angle, a clarification, or a wrap-up of what has been covered so far.
+**Plan / steps:**
+1. Pick the best of your notes that no one has said.
+2. Raise a hand, wait for the pause.
+3. Speak for about 30 seconds.
+4. If time remains, speak once more.
+**Worked example or script:** "May I add a point that we have not covered? Everyone discussed productivity; one angle is how managers measure the work of remote teams, which affects fairness in appraisals."
+**Likely follow-ups:** 1) *What if no gap comes?* Use a hand signal and a polite "May I?". 2) *Will late entry hurt?* It is better than silence.
+**Common mistakes:** Staying silent hoping to be noticed; "sorry, I was quiet" speeches; repeating earlier points.
+
+### Q13 ⭐⭐ 🟢 You have never taken part in a GD. How would you prepare in two weeks?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you can build a practice plan and learn quickly.
+**Say this in the interview:** "I would learn the format, practise in small groups, record myself, and work on a few topic families."
+**Explain simply:**
+- Skills to train: structuring, listening, short speaking, and calm tone.
+- You need people: friends, a study group or a mock group (online practice sites exist, from memory, unverified).
+**Plan / steps:**
+1. Days 1 to 2: read what GDs score (Q1) and watch a few sample GD videos.
+2. Days 3 to 5: solo practice, speak 1 minute on a topic (claim, reason, example); record and listen.
+3. Days 6 to 9: mock GD with 3 to 5 people, 10 minutes, one gives feedback.
+4. Days 10 to 12: practise entering, disagreeing and summarising (Q2, Q5, Q10).
+5. Days 13 to 14: two full mocks including one case topic and one online mock.
+**Worked example or script:** Topic list for rotation: AI and jobs, work from home, privacy, gig economy, degree relevance, monitoring employees.
+**Likely follow-ups:** 1) *No group available?* Practise alone with a timer, then join an online mock. 2) *Should I memorise points?* No, memorise structures.
+**Common mistakes:** Only reading, never speaking; practising only monologues; no feedback.
+
+### Q14 ⭐⭐ 🟢 Someone states a wrong statistic confidently. How do you correct it politely in a GD?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Courtesy plus honesty, and whether you can handle facts under uncertainty.
+**Say this in the interview:** "I say what I remember, admit if I am not sure, and focus on the point rather than the person."
+**Explain simply:**
+- You may not be sure either. Do not claim certainty you lack.
+- Correct the idea, not the person; offer a way to move on.
+**Plan / steps:**
+1. Soft opening ("Just to check that figure...").
+2. State what you recall and how sure you are.
+3. Show why it matters or say the argument still holds either way.
+4. Move on.
+**Worked example or script:** "Just to check that figure, Vikram. I remember it being lower, but I am not certain of the exact number. Either way, I think the direction of your point holds, so let us look at what it means for hiring."
+**Likely follow-ups:** 1) *What if I am sure?* Say so briefly and kindly; give the source if you truly know it. 2) *What if they argue?* Do not insist; move to the main point.
+**Common mistakes:** "You are wrong"; quoting a number you also invented; spending the discussion on the number.
+
+### Q15 ⭐⭐ 🟢 The recruiter says there may be a group discussion round. You are an experienced candidate switching careers: how do you find out if it applies, and how do you prepare?
 **Asked at:** commonly asked (no company-specific report found). Honest note: GD reports for analyst roles are mostly campus or fresher hiring (a few reports at mid-size analytics firms, unverified). We found no evidence that lateral hires usually get a GD, so the recruiter's mention is the best information you have.
 **What the interviewer is checking:** Whether you ask sensible questions and prepare calmly instead of panicking or assuming.
 **Say this in the interview:** "Thanks for telling me. Could you share the format, group size and time, and whether it is topic-based or a case? I will prepare accordingly."
@@ -231,10 +275,10 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 
 **Worked example or script:** Email: "Hello [Recruiter], thank you for the update. Could you tell me whether the group discussion applies to my profile, and its format (online or in person, group size, duration, topic or case)? I want to prepare well. Regards, [Name]."
 
-**Likely follow-ups:** 1) *What if they will not tell you?* Prepare for a topic GD plus a short case; both need structure. 2) *Should I mention my experience?* Briefly, only where it adds value (see {{Q19}}).
+**Likely follow-ups:** 1) *What if they will not tell you?* Prepare for a topic GD plus a short case; both need structure. 2) *Should I mention my experience?* Briefly, only where it adds value (see Q19).
 **Common mistakes:** Skipping the question and guessing; preparing memorised speeches; trying to prove seniority by dominating the group.
 
-### Q14 ⭐⭐ 🟡 What is the difference between a topic-based GD, a case-based GD and a group task with assigned roles, and how would you adjust your approach for each?
+### Q16 ⭐⭐ 🟡 What is the difference between a topic-based GD, a case-based GD and a group task with assigned roles, and how would you adjust your approach for each?
 **Asked at:** commonly asked (no company-specific report found). Reports mention topic GDs (for example Ugam 2021, campus) and scenario or case-style group tasks at some analytics firms (anecdotal, unverified); a Mu Sigma-type "group case activity" appears in one guide (unverified).
 **What the interviewer is checking:** Whether you know that the format changes what good behaviour looks like.
 **Say this in the interview:** "I would first read the format. In a topic GD I bring balanced points; in a case I bring structure; in a role task I do my role well and help the group finish."
@@ -253,50 +297,6 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 
 **Likely follow-ups:** 1) *Which is hardest?* Usually the case, because you must structure under time. 2) *If the format is unclear?* Ask the panel one clarifying question before starting.
 **Common mistakes:** Treating a case as an opinion debate; going out of role in a role task; ignoring the clock.
-
-### Q15 ⭐⭐ 🟡 The GD topic is a case: a retailer's online orders fell 12 percent in a month, and your group must recommend three actions. How do you bring structure into the group?
-**Asked at:** commonly asked (no company-specific report found); scenario-style GDs are mentioned in a few analytics candidate reports (anecdotal, unverified).
-**What the interviewer is checking:** Whether you can organise a messy discussion and think like an analyst: define, split, prioritise.
-**Say this in the interview:** "Before we jump to fixes, can we agree what fell, and split the possible causes? Then we pick three actions."
-
-**Explain simply:**
-- Define first: 12 percent of what? Orders vs revenue, vs last month or last year, all products or some, all regions or some?
-- Split causes into inside the company (price, stock, website, delivery, marketing) and outside (competitors, season, events).
-- Then actions: quick fix, medium fix, longer fix; choose three that match the causes.
-
-**Plan / steps:**
-1. Clarify the number: "Say 10,000 orders last month and 8,800 now; a drop of 1,200. Is it everywhere or one segment?" (invented figures to show the idea; 12% of 10,000 = 1,200).
-2. Propose a frame: traffic (fewer visitors), conversion (visitors not buying), and order size or repeat customers.
-3. List likely causes under each and ask the group which can be checked with data.
-4. Pick three actions linked to causes, with an owner and a measure.
-
-**Worked example or script:** "Let us agree the problem: orders are down 12 percent month on month. I suggest three buckets: fewer visitors, fewer buying, or fewer repeat buyers. If visitors fell, we look at ads and search; if buying fell, we check price, stock-outs and checkout problems. Based on what we guess, three actions: fix [checkout or stock issue] this week, run a [targeted offer] for lapsed customers, and set a weekly dashboard to watch visitors, conversion and repeat rate."
-
-**Likely follow-ups:** 1) *What if the group ignores your frame?* Offer it again as a question, not an order, and tie to someone's point. 2) *How do you pick the three?* Impact, speed, ease; say that out loud.
-**Common mistakes:** Jumping straight to "discount everything"; listing ten actions; never defining the 12 percent.
-
-### Q16 ⭐⭐ 🟡 The topic is 'Work from home versus work from office'. Give a balanced opening, two arguments for, two against, and a closing line.
-**Asked at:** commonly asked (no company-specific report found); workplace-culture topics appear on GD topic lists from placement blogs (overlapping, unverified).
-**What the interviewer is checking:** Whether you can see both sides and still land on a clear, practical view.
-**Say this in the interview:** "Both have a place. The better question is which work suits which setting, so I would look at benefits, risks and a middle path."
-
-**Explain simply:**
-- Open with a balanced frame, not a firm stand.
-- Two points each side, each with a reason.
-- Close with a middle path or a condition, not "both are good".
-
-**Plan / steps:**
-1. Opening: "This is not about one being always better. It depends on the job, the team and the person."
-2. For WFH: saves commute time and cost, widens the hiring pool (people can work from other cities).
-3. Against WFH: weaker teamwork and informal learning, harder for new joiners; blurred work-home boundaries.
-4. For office: faster collaboration, easier mentoring and onboarding.
-5. Against office: commute fatigue and cost; less flexibility.
-6. Close: a hybrid with clear rules.
-
-**Worked example or script:** "Let me start with a balanced view: the answer depends on the type of work. For working from home, people save commute time and companies can hire from more places. The risks are that new joiners learn slowly, and teams can lose the quick chats that solve problems. In the office, collaboration and mentoring are easier, but long commutes drain energy and money. So my suggestion is a hybrid: set days together for teamwork and learning, and home days for focused work, with clear expectations. I would measure it by output and team feedback, not by hours seen." (No studies quoted; say "many people report", not a number.)
-
-**Likely follow-ups:** 1) *Which would you choose?* "For my own learning phase I would value office days; for deep analysis work, home days." Give an honest answer. 2) *Do you have data?* Only if you know it (see {{Q21}}).
-**Common mistakes:** Giving a firm side in the first sentence; quoting a made-up percentage; ending without any conclusion.
 
 ### Q17 ⭐⭐ 🟡 The topic is 'Is data privacy more important than business convenience?' How would you argue it, using an example from HR data such as salary or health records?
 **Asked at:** commonly asked (no company-specific report found); data-privacy appears on GD topic lists (placement blogs, unverified).
@@ -359,7 +359,7 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 
 **Worked example or script:** "A degree is still relevant as a foundation and as a minimum filter in many fields. But for roles like analytics, skills often decide. From my HR side I have seen shortlists where the project or skill test counted for more than the college name. That does not mean degrees are useless; it means learning must continue after the degree. I would say: degree to start, skills to grow." (Use the HR line only if it matches your real experience.)
 
-**Likely follow-ups:** 1) *Are you saying your own switch proves it?* "No, it is one example; many fields need degrees." 2) *Do you have data on hiring?* Only say it if sure ({{Q21}}).
+**Likely follow-ups:** 1) *Are you saying your own switch proves it?* "No, it is one example; many fields need degrees." 2) *Do you have data on hiring?* Only say it if sure (Q21).
 **Common mistakes:** Telling your life story; claiming the "company never looks at degrees"; making a sweeping statement about all employers.
 
 ### Q20 ⭐⭐ 🟡 The topic is 'Should companies monitor employees' work hours and activity with software?' What points would you raise from an HR point of view?
@@ -456,7 +456,7 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 2. Write short keywords, not sentences, so you can still listen and speak.
 3. Speak in your first few minutes with a real point, so the panel hears you early.
 4. Give timed updates: "Five minutes gone, ten left."
-5. Near the end, use your notes for the summary (see {{Q5}} and {{Q22}}).
+5. Near the end, use your notes for the summary (see Q5 and Q22).
 **Worked example or script:** At minute 8 of 15: "We have covered three points so far: cost savings, team bonding, and travel time. Seven minutes remain. Maybe we can now talk about what a mixed model would look like." This is a role duty and also a contribution.
 **Likely follow-ups:** 1) *What if you are given a role and cannot speak?* Politely add your own point when someone finishes. 2) *Can you refuse?* You can say you would rather contribute freely, but refusing may look unhelpful; judge the room.
 **Common mistakes:** Writing for the whole time and never speaking; announcing time too often and sounding bossy; treating the role as a free pass on content.
@@ -608,4 +608,3 @@ Other openers: "I partly agree, but..." / "Can I add another angle?" / "That wor
 **Worked example or script:** Topic: AI and jobs. "Building on Ravi's point about new roles: the real question is who gets retrained. If companies and governments fund reskilling for affected workers, AI can add jobs rather than only remove them. So maybe the group can agree that reskilling is the common ground." (About 30 seconds; no invented statistics.)
 **Likely follow-ups:** 1) *What if someone takes your point first?* Build on it: "Adding to Meera's point, one more angle is..." 2) *Should you wait for the end?* Waiting is risky; if you do, make it a real summary.
 **Common mistakes:** Speaking too long and being cut off; saying something already said; opening with a firm extreme stand; saying nothing while waiting for the perfect moment.
-

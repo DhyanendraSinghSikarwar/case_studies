@@ -140,7 +140,7 @@
 **Explain simply:**
 - Every question is usually worth the same marks, so one stuck question costs you two or three easy ones.
 - Check whether wrong answers lose marks (negative marking) before deciding to guess.
-**Likely follow-ups:** 1) *What if there are 30 questions in 40 minutes?* 80 s each. 2) *When do you guess?* Only after eliminating options, and only if negative marking is small (see {{Q17}}).
+**Likely follow-ups:** 1) *What if there are 30 questions in 40 minutes?* 80 s each. 2) *When do you guess?* Only after eliminating options, and only if negative marking is small (see Q17).
 **Common mistakes / traps:** Spending 4-5 minutes to "win" one hard question; not checking the final minutes for unanswered items.
 
 ### Q9 ⭐⭐⭐ 🟢 Mock Set A, Q1 (target 60 s): An employee's salary of Rs 48,000 per month is raised by 12.5%. What is the new monthly salary?

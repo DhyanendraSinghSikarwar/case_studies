@@ -53,7 +53,7 @@ Your job title says HR, so the first screen of the resume must carry the analyti
 
 ### 1.3 Translating HR work into analytics achievements
 
-Bullet formula: **verb + what you analysed or built + tool + size of data + result or decision.** This formula comes from blogs (unverified) and is a template, not evidence. Book 0 Guide Section 5 has a short translation table and {{Book 0 Q83}} and {{Book 0 Q26}} answer the same question briefly; this table goes deeper. Book 10 Part 1 defines the HR metrics.
+Bullet formula: **verb + what you analysed or built + tool + size of data + result or decision.** This formula comes from blogs (unverified) and is a template, not evidence. Book 0 Guide Section 5 has a short translation table and Book 0 Q42 and Book 0 Q8 answer the same question briefly; this table goes deeper. Book 10 Part 1 defines the HR metrics.
 
 **Honesty rules (read before copying anything):**
 
@@ -102,13 +102,13 @@ Use only keywords you can demo.
 
 - **Pages:** Monster, CBS and Dice snippets say one page for career changers and for under about 10 years of experience. A ResumeGo 2018 study (482 respondents, US, simulated resumes, author sells resume services) favoured two pages. None is India data. **Decision rule:** one page unless a second page carries relevant evidence.
 - **File:** PDF with selectable text, named like `Name_DataAnalyst.pdf`. Send Word only if the employer asks (blog/vendor, unverified).
-- **Gaps:** label them briefly ("career break", "caregiving", "full-time study"), keep personal detail private, and show any learning or projects done in the gap (general advice snippets, not analytics-specific; no callback figure used). Interview side: {{Book 0 Q84}} and Book 11 Part 8.
+- **Gaps:** label them briefly ("career break", "caregiving", "full-time study"), keep personal detail private, and show any learning or projects done in the gap (general advice snippets, not analytics-specific; no callback figure used). Interview side: Book 0 Q40 and Book 11 Part 8.
 - **Certificates:** list only what you completed, with month and year. No analytics certificate (PL-300, Google Data Analytics) was named in any JD in our samples, so its hiring value is unverified. Full treatment is Section 5.
 - **Cover letter:** optional unless asked. If you write one, keep it to three short paragraphs: why this role, evidence from one project or piece of work, and your ask. **No reliable data found** on whether Indian recruiters read them. Decision rule: send one when applying by email or to a named person; skip it when a portal does not ask.
 
 ### 1.6 Interview-facing resume questions
 
-- **"Your resume shows no analytics experience."** Frame: transferable work (reports and data you already handled), proof project (link), and target role. Say it aloud in plain words: "My title was HR, but [N] years of my work was [reporting task] in [tool]. To show the analytics side I built [project], and I am targeting [role]." Fill the brackets with true facts. See Book 11 Part 1 and {{Book 0 Q19}}.
+- **"Your resume shows no analytics experience."** Frame: transferable work (reports and data you already handled), proof project (link), and target role. Say it aloud in plain words: "My title was HR, but [N] years of my work was [reporting task] in [tool]. To show the analytics side I built [project], and I am targeting [role]." Fill the brackets with true facts. See Book 11 Part 1 and Book 0 Q17.
 - **"Explain this bullet."** Every line must survive three follow-ups. Exercise: under each bullet write the three questions an interviewer would ask (How did you get the data? How did you calculate it? What did the manager do with it?) and write true answers. Delete any bullet you cannot defend.
 
 ### 1.7 Checks and tools
@@ -135,7 +135,7 @@ Use only keywords you can demo.
 
 ### 2.1 Purpose and rules
 
-A **portfolio** is a small set of projects showing you can do the tasks in the job description. Blog opinion (snippet, unverified) is that it earns a conversation, not an offer. The one sourced anchor: a project or resume walk-through appears in about 14 of 20 company interview profiles (IP Section 4, candidate-reported, not a statistical sample). {{Book 0 Q14}} holds the "how many" rule (2 to 3 first, our rule of thumb, no data on how many are enough); this section builds them.
+A **portfolio** is a small set of projects showing you can do the tasks in the job description. Blog opinion (snippet, unverified) is that it earns a conversation, not an offer. The one sourced anchor: a project or resume walk-through appears in about 14 of 20 company interview profiles (IP Section 4, candidate-reported, not a statistical sample). Book 0 Q7 holds the "how many" rule (2 to 3 first, our rule of thumb, no data on how many are enough); this section builds them.
 
 > **Data rule (strict).** Use only public or synthetic (invented) data. Never use employer data, candidate or employee records, salary files or screenshots of internal dashboards, even anonymised or "just the structure". Anything with real names, phone numbers or salaries of real people is out. Never present made-up results as real. Reason: confidentiality and possible legal risk (general statement, not legal advice; confirm with HR/legal).
 
@@ -240,14 +240,14 @@ hr-attrition-dashboard/
   images/        (dashboard screenshots)
 ```
 
-  Commit only data you are allowed to share; for large or restricted data, link and do not copy. See {{Book 0 Q100}} and Book 3 Part 11 (Jupyter).
+  Commit only data you are allowed to share; for large or restricted data, link and do not copy. See Book 0 Q94 and Book 3 Part 11 (Jupyter).
 - **Tableau Public:** free; save from Tableau Desktop Public Edition or web authoring. Everything, including the underlying data, becomes public (official help page, snippet only). Help pages differ on which edition can publish: check the current page.
 - **Power BI:** Publish to web lets anyone on the internet view the report with no sign-in, warns against confidential data, and needs a licence and an admin-enabled tenant setting (Microsoft Learn, snippet only; wording was revised in July 2025 per community posts). **No reliable data found** on what a free personal account can do. Alternatives: PDF export, screenshots, a short screen recording, or the `.pbix` file on GitHub (check file size and data licence). Never publish HR data to the web.
 - **Where to link:** resume header, LinkedIn Featured section (Section 3), pinned repositories on your GitHub profile.
 
 ### 2.5 Presenting a project in the interview
 
-**Expect follow-ups.** Typical ones (not a company's actual questions): "Why that chart?", "How did you check the number?", "What was your own part?", "Did you use AI, and where was it wrong?" ({{Q110}}). The same habit applies to every resume line ({{Q109}}).
+**Expect follow-ups.** Typical ones (not a company's actual questions): "Why that chart?", "How did you check the number?", "What was your own part?", "Did you use AI, and where was it wrong?" (Q33). The same habit applies to every resume line (Q1).
 
 **90-second structure** (blog guidance, unverified; no timing data): business question, data, what you did (tools and one hard problem), finding, what you would do next and one limitation. STAR (situation, task, action, result) can be the backbone, though critics say it sounds too story-like. Say "I" for what you did and "we" only for real team work.
 
@@ -267,7 +267,7 @@ hr-attrition-dashboard/
 | What if numbers disagree with another report? | Compare definitions first, then data |
 | What did you learn? | One true skill gained |
 
-**Honest-answer rules:** say which parts followed a tutorial; never claim business impact that did not happen. Say "if this were live, the HR head could [decision]." See Book 8 Part 8, Book 11 Parts 1 and 2, and {{Book 0 Q28}}.
+**Honest-answer rules:** say which parts followed a tutorial; never claim business impact that did not happen. Say "if this were live, the HR head could [decision]." See Book 8 Part 8, Book 11 Parts 1 and 2, and Book 0 Q6.
 
 **Self-check:** can you re-create the key number by hand from 10 rows? Can you explain each chart's axis and filter?
 
@@ -292,7 +292,7 @@ hr-attrition-dashboard/
 
 ### 3.1 What a profile does, and what we do not know
 
-A profile does two jobs. It lets a recruiter find you when they search by keyword, and it lets anyone you message check you out in about 30 seconds. For the role of each site in an analyst search, see {{Book 0 Q101}}. This section does not repeat it. It shows you how to build both profiles.
+A profile does two jobs. It lets a recruiter find you when they search by keyword, and it lets anyone you message check you out in about 30 seconds. For the role of each site in an analyst search, see Book 0 Q95. This section does not repeat it. It shows you how to build both profiles.
 
 Here is what nobody has measured in the research behind this book:
 
@@ -326,7 +326,7 @@ For orientation, this is how often skills were named in the JDs we sampled for t
 
 Label: n=186 non-random sample, about +/-7 points. Counts are keyword tallies, and the sample is skewed to sites we could reach; Naukri, Indeed, Glassdoor and foundit were blocked (MS Addendum). Treat this as a starting list, then build your own from the JDs you save.
 
-**Role-title variants.** Search and mention more than one title: MIS executive, reporting analyst, operations analyst, associate analyst. See {{Book 0 Q64}} for the list and the reasoning (MS Section 6). Do not repeat it here.
+**Role-title variants.** Search and mention more than one title: MIS executive, reporting analyst, operations analyst, associate analyst. See Book 0 Q52 for the list and the reasoning (MS Section 6). Do not repeat it here.
 
 **Worked example: JD to keyword list to headline (illustrative).** The three snippets below are invented for demonstration. Use real JDs.
 
@@ -442,7 +442,7 @@ No page from LinkedIn or Naukri was opened, so every platform feature is a snipp
 - Update Naukri and check Block Companies, then make one real edit each week.
 - Make titles, dates and employers identical on resume, LinkedIn and Naukri.
 
-**Pointers.** {{Book 0 Q19}}, {{Book 0 Q64}}, {{Book 0 Q75}}, {{Book 0 Q101}}; Book 10 Part 1 (HR domain vocabulary); Book 11 Part 8 (salary and notice period); Section 1 (resume), Section 2 (projects), Section 6 (tracker).
+**Pointers.** Book 0 Q17, Book 0 Q52, Book 0 Q62, Book 0 Q95; Book 10 Part 1 (HR domain vocabulary); Book 11 Part 8 (salary and notice period); Section 1 (resume), Section 2 (projects), Section 6 (tracker).
 
 ---
 
@@ -450,7 +450,7 @@ No page from LinkedIn or Naukri was opened, so every platform feature is a snipp
 
 ### 4.1 What this section is, and its limits
 
-A referral is when an employee submits or recommends your profile for a named opening. {{Book 0 Q74}} covers the "I have no network" case; this section adds the process and message shapes.
+A referral is when an employee submits or recommends your profile for a named opening. Book 0 Q85 covers the "I have no network" case; this section adds the process and message shapes.
 
 - **No reliable data found** on referral conversion for switchers, cold-message reply rates, the best follow-up timing, or the share of analyst hires that come through referrals or consultancies.
 - Trade-press items (TCS, Infosys, Home Credit referral schemes, 2025) show companies run referral programmes and often pay bonuses in stages after joining (**snippet only**). Their amounts are for tech and mid-level roles, so do not take them as expected for an analyst switcher.
@@ -481,7 +481,7 @@ Every template below is **illustrative**. Names are invented. Replace every fact
 
 > Hi Anita, I moved from HR into reporting and am applying for the Associate Analyst role at [Company]. Could I ask you two quick questions? Thanks, Ravi
 
-**2. Referral request to a known person.** Extends {{Book 0 Q74}}.
+**2. Referral request to a known person.** Extends Book 0 Q85.
 
 > Hi Suresh, hope you are well. I am applying for the [role name, ID if any] opening on your team. I built an attrition dashboard on a public dataset (link: [your link]). If you think I fit, would you be comfortable referring me? I can send the JD and a 3-line summary. No problem at all if not.
 
@@ -533,7 +533,7 @@ Fee ranges quoted online are **unverified**. To verify a firm, check its website
 
 ### 4.6 Etiquette, volume and ethics
 
-- **Volume:** 3 messages a week matches {{Book 0 Q74}}. That is a suggestion, not research.
+- **Volume:** 3 messages a week matches Book 0 Q85. That is a suggestion, not research.
 - Share a short work sample (a project link) before you ask anyone to vouch for you. Do not ask someone to vouch for skills they have not seen.
 - Employees may earn a referral bonus. Ask politely, and never offer money or favours.
 - Never misrepresent your experience or share employer data to impress anyone.
@@ -565,7 +565,7 @@ All templates and timings are suggestions from general advice, not tested on Ind
 - Ask any consultancy who the employer is, and never pay a fee.
 - Log every message and reply in your tracker.
 
-**Pointers.** {{Book 0 Q74}}, {{Book 0 Q58}}, {{Book 0 Q65}}; Section 6; Book 11 Parts 1, 2, 8; Sections 1, 2, 3.
+**Pointers.** Book 0 Q85, Book 0 Q32, Book 0 Q53; Section 6; Book 11 Parts 1, 2, 8; Sections 1, 2, 3.
 
 ---
 
@@ -579,7 +579,7 @@ A certification is a course or exam certificate from a vendor such as Google (th
 - **Value of a certificate in India: No reliable data found.** That covers how much employers weigh them, whether they raise salary, pass rates, and outcomes for HR switchers. Claims about placement or salary uplift come from the vendors and course sellers who profit from the sale (vendor marketing, unverified).
 - **Our rule:** a certificate is optional signalling. It is never a hiring filter and never ranks above a finished project.
 
-Order of work, from plan.md: Excel, then SQL, then a portfolio, then a certificate if you still want one. For learning content see Book 1 (Excel), Book 2 (SQL) and Book 4 (Power BI), and Section 2 of this book for projects. Book 0 already answers "certificate or projects?", "do placement guarantees work?" and "are bootcamp claims true?" in {{Book 0 Q55}}, {{Book 0 Q56}} and {{Book 0 Q57}}. This section does not repeat them.
+Order of work, from plan.md: Excel, then SQL, then a portfolio, then a certificate if you still want one. For learning content see Book 1 (Excel), Book 2 (SQL) and Book 4 (Power BI), and Section 2 of this book for projects. Book 0 already answers "certificate or projects?", "do placement guarantees work?" and "are bootcamp claims true?" in Book 0 Q69, Book 0 Q75 and Book 0 Q76. This section does not repeat them.
 
 ### 5.2 What each certificate is
 
@@ -596,7 +596,7 @@ Every cell below comes from a search snippet of an official or vendor page, not 
 Three details need care:
 
 - **Prices: we do not quote one.** The Google India page and the US Coursera page showed different monthly figures, and third-party sites quoted other rupee amounts. For PL-300 we found no official rupee price, and third-party guesses conflict (unverified). Open Coursera or the Microsoft exam page, look at the price in rupees today, and write it in your worksheet (5.5).
-- **Renewal of PL-300.** The official FAQ snippet says renewal is free through an online assessment taken before the certificate expires; if it lapses you must earn it again. {{Book 0 Q17}} mentions a 12-month renewal. Confirm the current rule on the Microsoft page.
+- **Renewal of PL-300.** The official FAQ snippet says renewal is free through an online assessment taken before the certificate expires; if it lapses you must earn it again. Book 0 Q26 mentions a 12-month renewal. Confirm the current rule on the Microsoft page.
 - **Tableau.** Tableau appeared in about 33% of the pooled postings and Power BI in about 40% (MS; n=186 non-random sample, about +/-7 points). That is no proof a Tableau certificate helps. It only says to consider Tableau if your target postings name it.
 
 ### 5.3 Decision rule when there is no data
@@ -616,12 +616,12 @@ The thresholds (0 to 2 of 10, 3 or more of 10) are our own rules of thumb, not r
 | Excel and SQL are weak | | Later | |
 | One finished dashboard and 3 or more of 10 JDs ask for Power BI | Reasonable | | |
 | You need a study structure and the fee is small to you | Optional | | |
-| A course promises a "guaranteed certificate" or placement | | | Skip (see {{Book 0 Q56}}, {{Book 0 Q57}}) |
+| A course promises a "guaranteed certificate" or placement | | | Skip (see Book 0 Q75, Book 0 Q76) |
 | Target JDs ask 3+ years and name a credential | | Later | Skip for a first role |
 
 ### 5.4 Worked examples (illustrative)
 
-**A. Two weeks: certificate or project?** (illustrative) You have 14 evenings of 1 hour. Suppose a certificate course needs "about 40 hours" (an invented figure; check the real one). A dashboard project takes you perhaps 20 to 30 hours, including cleaning data and writing a short README (a page explaining what the project is). Your 10 JDs name no certificate. Decision: do the project; a recruiter can open it and see your work. If you finish early, start the certificate. {{Q86}} works this through.
+**A. Two weeks: certificate or project?** (illustrative) You have 14 evenings of 1 hour. Suppose a certificate course needs "about 40 hours" (an invented figure; check the real one). A dashboard project takes you perhaps 20 to 30 hours, including cleaning data and writing a short README (a page explaining what the project is). Your 10 JDs name no certificate. Decision: do the project; a recruiter can open it and see your work. If you finish early, start the certificate. Q88 works this through.
 
 **B. Cost arithmetic.** (illustrative; replace every number with your own)
 
@@ -662,7 +662,7 @@ If you cannot name a job that needs it, the worst case should make you pause.
 - A certificate shows you passed an exam or course; it does not show you can build a dashboard from messy data.
 - Exam content changes. The PL-300 outline carries an April 2026 date, so older prep videos and books may be stale.
 - Do not list a certificate you have not earned.
-- Do not use exam dumps (leaked question banks) or pay someone to sit the exam. This is deceptive and can cost you the credential and your name with the vendor. {{Q94}} covers it.
+- Do not use exam dumps (leaked question banks) or pay someone to sit the exam. This is deceptive and can cost you the credential and your name with the vendor. Q95 covers it.
 - Do not buy bundles that "guarantee" a certificate or a job.
 - Never use your employer's data for practice projects; use public or invented data (Book 4 for Power BI practice).
 
@@ -687,7 +687,7 @@ If you cannot name a job that needs it, the worst case should make you pause.
 
 ### 6.1 Why track
 
-No source we found shows that tracking raises your chance of a job. We track because the Book 0 rule needs data: after 10 applications with no replies, change the resume, not the target (Book 0 FAQs, job-search answer; this is our own rule of thumb, not sourced, and 10 is illustrative; {{Q98}} walks through it). Without a record you cannot see which resume version or which board is working. Build the tracker in Excel (Book 1) or Google Sheets.
+No source we found shows that tracking raises your chance of a job. We track because the Book 0 rule needs data: after 10 applications with no replies, change the resume, not the target (Book 0 FAQs, job-search answer; this is our own rule of thumb, not sourced, and 10 is illustrative; Q98 walks through it). Without a record you cannot see which resume version or which board is working. Build the tracker in Excel (Book 1) or Google Sheets.
 
 ### 6.2 Tracker design
 
@@ -722,7 +722,7 @@ Add a small summary sheet (a pivot table, which counts rows by a category; Book 
 | Ghosted | No reply after your follow-ups | Close it after the cut-off in 6.8 |
 | Withdrawn | You pulled out | Note why |
 
-Follow-up convention from career blogs: first nudge about 1 to 2 weeks after applying, then at most 2 or 3 follow-ups (convention, unverified, not data). {{Q101}} covers wording.
+Follow-up convention from career blogs: first nudge about 1 to 2 weeks after applying, then at most 2 or 3 follow-ups (convention, unverified, not data). Q101 covers wording.
 
 ### 6.4 Worked example: a 4-week tracker and summary
 
@@ -756,7 +756,7 @@ Summary (reply rate = replies / applications):
 | Resume v2 | 6 | 4 | 67% |
 | All | 12 | 5 | 42% |
 
-In Excel, with Source in column D and Reply in column G, a rate is `=COUNTIFS(D:D,"Naukri",G:G,"Yes")/COUNTIF(D:D,"Naukri")`. Read the table with care: groups of 1 to 6 are far too small to rank anything. Even v1 versus v2 (1 of 6 against 4 of 6) is a hint to test, not a finding. Collect 4 to 6 weeks of rows before moving effort ({{Q99}}, {{Q100}}).
+In Excel, with Source in column D and Reply in column G, a rate is `=COUNTIFS(D:D,"Naukri",G:G,"Yes")/COUNTIF(D:D,"Naukri")`. Read the table with care: groups of 1 to 6 are far too small to rank anything. Even v1 versus v2 (1 of 6 against 4 of 6) is a hint to test, not a finding. Collect 4 to 6 weeks of rows before moving effort (Q103, Q102).
 
 ### 6.5 Weekly routine (our own design, not research)
 
@@ -772,7 +772,7 @@ Nothing in the research tells us how many applications make an offer: **No relia
 
 Where to apply, by public name: Naukri, LinkedIn, Indeed, company career pages, referrals and consultancies (Section 4). Naukri and Indeed pages are vendor sources. Indeed's Hiring Lab notes its India data skews to tech, management and sales. No source ranks boards by hit rate: **No reliable data found**. Rule: track response by source for 4 to 6 weeks, then move time to what answers you.
 
-Volume versus quality: tailor the top-fit JDs by matching 3 resume lines to each ({{Book 0 Q83}}). Do not mass-apply with an untailored resume. Never hide keywords or invent experience.
+Volume versus quality: tailor the top-fit JDs by matching 3 resume lines to each (Book 0 Q42). Do not mass-apply with an untailored resume. Never hide keywords or invent experience.
 
 ### 6.6 Silence and ghosting
 
@@ -810,11 +810,11 @@ Illustrative arithmetic (replace with your own contract terms):
 | Cost of buying out remaining days | Daily pay x days | about Rs 66,700 |
 | Cost of asking for a later start | Wait of 40 days | no payment; offer may lapse |
 
-No data on notice buyout norms by company: **No reliable data found**. See Book 11 Part 8 and {{Q103}}.
+No data on notice buyout norms by company: **No reliable data found**. See Book 11 Part 8 and Q105.
 
 ### 6.10 Scam and confidentiality hygiene
 
-Scams: a recruiter who asks for money is a red flag. Paying a recruiter or consultancy for a job is a warning sign (legality: unverified, confirm). Verify the opening on the official careers page. Never share an OTP or install a remote-access app. Be wary of WhatsApp-only offers with no interview. Report at cybercrime.gov.in or call 1930 (company and media pages, snippet only; check the live site). No scam-rate statistic was used. See {{Q106}}.
+Scams: a recruiter who asks for money is a red flag. Paying a recruiter or consultancy for a job is a warning sign (legality: unverified, confirm). Verify the opening on the official careers page. Never share an OTP or install a remote-access app. Be wary of WhatsApp-only offers with no interview. Report at cybercrime.gov.in or call 1930 (company and media pages, snippet only; check the live site). No scam-rate statistic was used. See Q109.
 
 Confidentiality: do not discuss your search at work, do not use office email or laptop, and keep your employer's data out of your portfolio and interviews. If employed, set LinkedIn "Open to work" to recruiters only or off; LinkedIn says it cannot guarantee privacy from recruiters at your current company (official help snippet; see Section 3 for current wording). Check the live setting.
 

@@ -399,7 +399,7 @@ Options: (a) Average resolution time also fell by about 12% over the same period
 **Common mistakes / traps:** Picking (c) or (d) because they sound related to the module; cost (b) is a distractor about value, not cause.
 **If you are short of time (our suggestion):** Do not skip; reasoning-style items are quick marks. If you must guess, pick the option that mentions a group without the module.
 
-### Q19 ⭐⭐ 🟡 Mock Set 2, Q9 (suggested time 60 seconds): After 6 minutes on question 2 of this set ({{Q12}}, a seating row) it still is not solved, 4 questions remain unattempted and the set has 9 minutes left. Explain what you do, with the time you give each remaining question, and why.
+### Q19 ⭐⭐ 🟡 Mock Set 2, Q9 (suggested time 60 seconds): After 6 minutes on question 2 of this set (Q12, a seating row) it still is not solved, 4 questions remain unattempted and the set has 9 minutes left. Explain what you do, with the time you give each remaining question, and why.
 **Asked at:** commonly asked (no company-specific report found); skip and time-split advice appears on prep sites (reported, unverified), and the splits below are our suggestion, not a research finding.
 **Target time:** 60 seconds (rule of thumb, as written in the heading).
 **What the interviewer is checking:** Whether you can cut a loss: stop spending time on a sunk puzzle and spread the remaining time sensibly.

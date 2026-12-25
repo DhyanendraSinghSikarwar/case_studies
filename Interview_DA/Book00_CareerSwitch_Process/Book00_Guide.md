@@ -337,7 +337,7 @@ Nobody publishes an official interview structure for data analyst roles. Everyth
 | anecdote | Fewer than 3 independent sources |
 | unverified | Single weak source or none |
 
-**Do this before every interview:** ask the recruiter, in writing, "How many rounds are there, what does each one test, and how long is each?" Recruiters usually answer. That answer beats everything in this section. Ask in the same message whether the test is proctored, what help is allowed (notes, Excel help, AI, a second screen) and whether any step is recorded or in person ({{Q124}}).
+**Do this before every interview:** ask the recruiter, in writing, "How many rounds are there, what does each one test, and how long is each?" Recruiters usually answer. That answer beats everything in this section. Ask in the same message whether the test is proctored, what help is allowed (notes, Excel help, AI, a second screen) and whether any step is recorded or in person (Q35).
 
 **Seen by December 2026** (search snippets only, no page opened):
 
@@ -494,13 +494,13 @@ Only guides mention it, for Zepto, and no first-hand DA report was found. Treat 
 
 - **What is tested.** Whether you really did what the resume says and can explain it end to end. Near-universal: about 14 profiles, including Deloitte, TCS, Wipro, Fractal, Tiger, LatentView, Mu Sigma and Flipkart. The research does not say how decisive it is for switchers; as guidance, your projects are your main proof, so prepare this round well.
 - **Prepare.** Book 8 Part 8 (project deep-dive questions), Book 12 for portfolio and resume, and have one project you can explain in plain business words.
-- **Typical follow-up chain:** "what was your own part?" then "how did you check the number?" then "did you use AI, and where was it wrong?" ({{Q109}}).
+- **Typical follow-up chain:** "what was your own part?" then "how did you check the number?" then "did you use AI, and where was it wrong?" (Q34).
 
 ### 4.9 Managerial and HR/behavioural rounds
 
 - **What is tested.** Managerial rounds can be almost non-technical (Wells Fargo, [S]). HR rounds cover career goals, relocation and your switch story. Amazon is the only company with consistent LP evidence: scenario and LP rounds with STAR-style answers. (IP 2.2, Section 5 item 11)
 - **How to do well.** Prepare your career-switch story first (Book 11 Parts 1-2), then STAR stories (Book 11 Part 3), HR logistics (Book 11 Part 8), and the Amazon Leadership Principles bank if you apply there (Book 11 Part 11).
-- **Typical follow-up chain for a switcher:** "why leave HR?" then "show me something you built" then "who used it?" then "what did not work, and what did you learn?" ({{Q18}}).
+- **Typical follow-up chain for a switcher:** "why leave HR?" then "show me something you built" then "who used it?" then "what did not work, and what did you learn?" (Q1).
 
 ### 4.10 Group discussion
 
@@ -578,7 +578,7 @@ Where to turn this into your story and resume: Book 11 Parts 1-2 (career-switch 
 
 ### 5.4 Honest limits
 
-1. **No pure people-analytics role at 0-2 years that names Workday, SuccessFactors or Visier was found** (MS Addendum "Other findings"; MIS/people sample: all Workday-reporting JDs asked 3+ years). Sources conflict here: MS Section 6 lists the Deutsche Bank Workday role as Entry, while the Addendum says Workday-reporting roles asked 3+ years. Two near-misses also exist in the pooled samples: Goldman Sachs "Human Capital Management Analyst - HRIS", Hyderabad, 1-3 years (Hyderabad sample), and McDonald's "HR Analytics" supervisor, Hyderabad, experience not stated (MIS/people sample). So the evidence is a handful of postings, not a market count, and a "people analytics first" plan is a bet on a thin market. See {{Q34}} and {{Q75}} in Section 7.
+1. **No pure people-analytics role at 0-2 years that names Workday, SuccessFactors or Visier was found** (MS Addendum "Other findings"; MIS/people sample: all Workday-reporting JDs asked 3+ years). Sources conflict here: MS Section 6 lists the Deutsche Bank Workday role as Entry, while the Addendum says Workday-reporting roles asked 3+ years. Two near-misses also exist in the pooled samples: Goldman Sachs "Human Capital Management Analyst - HRIS", Hyderabad, 1-3 years (Hyderabad sample), and McDonald's "HR Analytics" supervisor, Hyderabad, experience not stated (MIS/people sample). So the evidence is a handful of postings, not a market count, and a "people analytics first" plan is a bet on a thin market. See Q61 and Q62 in Section 7.
 2. **Domain does not replace SQL or Excel.** Interviews test SQL in about 19 of the 20 company profiles examined (candidate-reported, anonymous, one profile can rest on a single report; IP Section 4).
 3. **HR domain helps most in HR-related analyst roles and less in a product or e-commerce analyst role.** There, you will be compared with people who know funnels and SQL. For those, you need Book 10 Parts 2 onward and strong SQL (Book 2).
 4. **Domain knowledge is not a technical credential.** "I know attrition" must be followed by "and here is the query and the dashboard I built" (Book 12 Section 2).
@@ -593,7 +593,7 @@ Where to turn this into your story and resume: Book 11 Parts 1-2 (career-switch 
 
 ### 6.0 Read this first: these are targets, not research findings
 
-The week-by-week schedule, the hours per day, the monthly milestones and the "start applying" timing below are a **study-plan design** (plan.md Section 7). They are **not researched figures**. **No reliable data found** on how long this switch takes for a non-technical beginner, or on success rates for any plan. If you work full time, expect it to stretch; see {{Q2}}, {{Q13}}, {{Q49}} and {{Q52}}. Blog timelines in the research (B0S) come from training providers and platform founders and are not used as evidence.
+The week-by-week schedule, the hours per day, the monthly milestones and the "start applying" timing below are a **study-plan design** (plan.md Section 7). They are **not researched figures**. **No reliable data found** on how long this switch takes for a non-technical beginner, or on success rates for any plan. If you work full time, expect it to stretch; see Q15, Q28, Q70 and Q72. Blog timelines in the research (B0S) come from training providers and platform founders and are not used as evidence.
 
 ### 6.1 The time budget (arithmetic, not a promise)
 
@@ -637,10 +637,10 @@ Guidance, not data: if you target MIS or Excel-first operations roles, start app
 
 ### 6.5 Projects, practice material and certificates
 
-- **At least two to three portfolio projects.** No reliable data found on how many projects employers expect (B0S records no project-count finding). Treat two to three as a sensible minimum chosen for this plan, not a proven threshold; Book 12 Section 2 plans five. Details are in {{Q14}}.
+- **At least two to three portfolio projects.** No reliable data found on how many projects employers expect (B0S records no project-count finding). Treat two to three as a sensible minimum chosen for this plan, not a proven threshold; Book 12 Section 2 plans five. Details are in Q7.
 - **Free resources and practice datasets:** use each book's "How to Develop" part (Book 1 Part 12, Book 2 Part 12, Book 3 Part 12, Book 4 Part 12, Book 5 Part 12, Book 7 Part 9, Book 8 Part 9, Book 9 Part 12, Book 10 Part 8). This guide does not make external claims about specific courses.
-- **Certificates:** no certification (PL-300, Google Data Analytics, Tableau, CBAP) was named as a requirement in any of the 186 JDs; they appeared only as "advantages" in some postings. Value in India is unverified. Do them after SQL, Excel and portfolio, if at all (Book 12 Section 5; {{Q17}}, {{Q55}}).
-- **Bootcamp vs self-study:** the research has no comparison. A training blog claims costs of Rs 50,000-1.5 lakh (vendor/blog claim, unverified). That a bootcamp can give structure and a network is general knowledge, not checked. **No reliable data found** on placement rates. Decision rule: ask any bootcamp for the number placed, the number who enrolled, the salary and employer for each, and whether placement requires paying extra; if they cannot show it, treat claims as marketing ({{Q12}}, {{Q56}}, {{Q57}}).
+- **Certificates:** no certification (PL-300, Google Data Analytics, Tableau, CBAP) was named as a requirement in any of the 186 JDs; they appeared only as "advantages" in some postings. Value in India is unverified. Do them after SQL, Excel and portfolio, if at all (Book 12 Section 5; Q26, Q69).
+- **Bootcamp vs self-study:** the research has no comparison. A training blog claims costs of Rs 50,000-1.5 lakh (vendor/blog claim, unverified). That a bootcamp can give structure and a network is general knowledge, not checked. **No reliable data found** on placement rates. Decision rule: ask any bootcamp for the number placed, the number who enrolled, the salary and employer for each, and whether placement requires paying extra; if they cannot show it, treat claims as marketing (Q30, Q75, Q76).
 
 **Limitations of this section:** plan targets, not research. The month table follows plan.md Section 7 (checked), but the plan's week ranges are not the same as four-week months. Hours are arithmetic from a stated assumption. Month boundaries are approximate. The timing for applying and the project count are guidance, with no data behind them.
 
@@ -654,23 +654,23 @@ The 124 questions are in `Book00_FAQs.md` (answers in the same file). They are o
 
 | Group | Questions | When to read |
 |---|---|---|
-| 1. Realism and timeline | {{Q1}}, {{Q2}}, {{Q13}}, {{Q15}}, {{Q49}}, {{Q52}}, {{Q67}}, {{Q68}}, {{Q70}}, {{Q72}}, {{Q102}} | Before you commit time or money |
-| 2. Role choice | {{Q7}}, {{Q16}}, {{Q34}}, {{Q63}}, {{Q66}}, {{Q75}}, {{Q86}}, {{Q88}}, {{Q98}}, {{Q103}}, {{Q107}}, {{Q108}}, {{Q118}} | After Section 1; to choose your first target role |
-| 3. Pay | {{Q5}}, {{Q6}}, {{Q25}}, {{Q35}}, {{Q76}}, {{Q85}}, {{Q122}} | Before you set salary expectations (see Section 2b) |
-| 4. Skills order | {{Q3}}, {{Q4}}, {{Q11}}, {{Q20}}, {{Q44–Q48}}, {{Q51}}, {{Q87}}, {{Q89–Q92}}, {{Q109}}, {{Q111}} | Before you plan your learning order (Section 6) |
-| 5. Learning path (bootcamp, certificates, self-study) | {{Q12}}, {{Q17}}, {{Q21}}, {{Q24}}, {{Q32}}, {{Q33}}, {{Q50}}, {{Q53}}, {{Q55–Q57}}, {{Q69}}, {{Q93}}, {{Q94}}, {{Q104}}, {{Q106}}, {{Q112}} | When choosing courses and resources |
-| 6. Resume and HR framing | {{Q8}}, {{Q14}}, {{Q18}}, {{Q19}}, {{Q26}}, {{Q28}}, {{Q29}}, {{Q54}}, {{Q58}}, {{Q83}}, {{Q100}}, {{Q101}} | Before you write your resume and your story |
-| 7. Company types, cities and job search | {{Q23}}, {{Q27}}, {{Q36–Q40}}, {{Q64}}, {{Q65}}, {{Q73}}, {{Q74}}, {{Q77–Q80}}, {{Q96}}, {{Q97}}, {{Q99}}, {{Q114}}, {{Q115}}, {{Q123}} | When building your target list and applying (Section 3) |
-| 8. Interview process and answering technical questions | {{Q9}}, {{Q10}}, {{Q30}}, {{Q41–Q43}}, {{Q71}}, {{Q81}}, {{Q82}}, {{Q110}}, {{Q124}} | Before your first interview (Sections 3 and 4) |
-| 9. HR round and offers | {{Q22}}, {{Q59–Q62}}, {{Q116}}, {{Q117}}, {{Q119}} | Before the HR round and when negotiating |
-| 10. Special situations (age, gaps, seniority, family, first job) | {{Q31}}, {{Q84}}, {{Q95}}, {{Q105}}, {{Q113}}, {{Q120}}, {{Q121}} | If any of these describes you |
+| 1. Realism and timeline | Q14, Q15, Q28, Q25, Q70, Q72, Q87, Q63, Q54, Q83, Q111 | Before you commit time or money |
+| 2. Role choice | Q16, Q20, Q61, Q51, Q86, Q62, Q88, Q104, Q91, Q121, Q89, Q114, Q96 | After Section 1; to choose your first target role |
+| 3. Pay | Q22, Q24, Q23, Q67, Q68, Q66, Q119 | Before you set salary expectations (see Section 2b) |
+| 4. Skills order | Q13, Q18, Q4, Q27, Q56, Q57, Q58, Q60, Q74, Q59, Q101, Q99, Q100, Q102, Q103, Q34, Q105 | Before you plan your learning order (Section 6) |
+| 5. Learning path (bootcamp, certificates, self-study) | Q30, Q26, Q29, Q19, Q77, Q78, Q71, Q73, Q69, Q75, Q76, Q64, Q122, Q123, Q112, Q113, Q124 | When choosing courses and resources |
+| 6. Resume and HR framing | Q2, Q7, Q1, Q17, Q8, Q6, Q12, Q33, Q32, Q42, Q94, Q95 | Before you write your resume and your story |
+| 7. Company types, cities and job search | Q31, Q21, Q36, Q41, Q79, Q80, Q81, Q52, Q53, Q84, Q85, Q46–Q49, Q106, Q110, Q92, Q115, Q116, Q120 | When building your target list and applying (Section 3) |
+| 8. Interview process and answering technical questions | Q9, Q10, Q11, Q5, Q43, Q50, Q55, Q44, Q45, Q93, Q35 | Before your first interview (Sections 3 and 4) |
+| 9. HR round and offers | Q3, Q37, Q38, Q39, Q82, Q98, Q90, Q97 | Before the HR round and when negotiating |
+| 10. Special situations (age, gaps, seniority, family, first job) | Q65, Q40, Q109, Q107, Q108, Q117, Q118 | If any of these describes you |
 
 ### 7.2 How to use them
 
 1. **Read the three-star questions first.** They are at the top of the FAQ file and cover the most common doubts.
 2. **Then read your group.** Use the table above to jump to your situation.
 3. **Look at the evidence line in each answer.** Every answer says what the research shows and how reliable that is, or says "No reliable data found" and gives a decision rule. The decision rules are meant to be used with your own numbers.
-4. **Use the scripts, but make them yours.** Interview-facing answers (for example {{Q8}}, {{Q18}}, {{Q22}}, {{Q28–Q30}}, {{Q54}}, {{Q58–Q61}}, {{Q84}}, {{Q117}}) include a "Say this in the interview" line. Say it in your words, and only say what is true for you.
+4. **Use the scripts, but make them yours.** Interview-facing answers (for example Q2, Q1, Q3, Q6, Q11, Q12, Q33, Q32, Q37, Q38, Q39, Q40, Q90) include a "Say this in the interview" line. Say it in your words, and only say what is true for you.
 5. **Follow the pointers** in "Where this is covered" to the relevant book part or guide section.
 6. **Re-check anything time-sensitive.** The market evidence was collected in October 2026 from a limited sample (see Limitations).
 

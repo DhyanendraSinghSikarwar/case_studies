@@ -62,7 +62,7 @@ ravi@corp.com           2
 **Edge cases:** Two employees with a NULL email: GROUP BY puts all NULLs in one bucket, so without `email IS NOT NULL` you would get a fake 'duplicate' with 2 rows. Case or spaces ('Asha@corp.com ') make duplicates invisible; clean with `LOWER(TRIM(email))` first. In pandas `groupby` drops NaN keys by default, so it behaves like the filtered SQL.
 **Likely follow-ups:**
 - Show the full duplicate rows? `SELECT e.* FROM employees e JOIN (above query) d ON d.email = e.email`.
-- Duplicates on several columns? See {{Q13}}.
+- Duplicates on several columns? See Q13.
 - How would you check the result? Add up (count - 1) over the groups: it should equal `COUNT(email) - COUNT(DISTINCT email)`, the number of extra copies (NULL emails left out of both).
 **Common mistakes:** Putting `COUNT(*) > 1` in WHERE, selecting non-grouped columns, and forgetting NULLs.
 
@@ -117,7 +117,7 @@ Result (actual run):
 
 **Edge cases:** Only one distinct salary: the inner filter leaves no rows and MAX returns NULL (pandas gives NaN), which is the right 'does not exist' answer. NULL salaries are ignored by MAX. This returns the salary only, not who earns it; to get names, use `WHERE salary = (...)`.
 **Likely follow-ups:**
-- Third highest? Nest again, but use {{Q3}} or {{Q6}} for general N.
+- Third highest? Nest again, but use Q3 or Q7 for general N.
 - Who earns it? Wrap the query: `SELECT name FROM employees WHERE salary = (this query)`.
 - What if there is no second salary? The query returns one row holding NULL, because MAX of no rows is NULL.
 **Common mistakes:** Using `<=` (returns the top salary), or `ORDER BY salary DESC LIMIT 1 OFFSET 1` without DISTINCT, which returns 90000 here because of the tie.
@@ -177,12 +177,12 @@ Result (actual run):
 70000
 ```
 
-**Edge cases:** If N is larger than the number of distinct salaries you get an empty result (no row), not NULL; wrap it in a scalar subquery if the app needs NULL (see {{Q7}}). NULL salaries sort first in PostgreSQL descending order (last in SQLite/MySQL), so filter `WHERE salary IS NOT NULL` first. Per department: add `PARTITION BY dept`.
+**Edge cases:** If N is larger than the number of distinct salaries you get an empty result (no row), not NULL; wrap it in a scalar subquery if the app needs NULL (see Q6). NULL salaries sort first in PostgreSQL descending order (last in SQLite/MySQL), so filter `WHERE salary IS NOT NULL` first. Per department: add `PARTITION BY dept`.
 **Likely follow-ups:**
 - Return the employees, not just the value? Drop DISTINCT and select `name, salary`.
 - Nth highest per department? Add `PARTITION BY dept` (Part 5 covers top-N per group).
-- What if there is no Nth salary? You get no rows. Wrap it in a scalar subquery if you need NULL (see {{Q7}}).
-**Common mistakes:** Using ROW_NUMBER or RANK (see {{Q4}}), or forgetting that N is counted over distinct salaries.
+- What if there is no Nth salary? You get no rows. Wrap it in a scalar subquery if you need NULL (see Q6).
+**Common mistakes:** Using ROW_NUMBER or RANK (see Q4), or forgetting that N is counted over distinct salaries.
 
 ### Q4 ⭐⭐⭐ 🟢 Why do we use DENSE_RANK (not ROW_NUMBER or RANK) for the Nth highest salary when two people have the same salary?
 **Asked at:** commonly asked (no company-specific report found).
@@ -194,7 +194,7 @@ Result (actual run):
 - **DENSE_RANK**: ties share a rank, no jump (1, 1, 2).
 - 'Second highest salary' means second highest *value*, which is exactly what DENSE_RANK counts.
 **Example:** Two people earn 90000 and one earns 80000. The correct second highest is 80000.
-**Sample data:** the `employees` table from {{Q1}} (top salaries: 90000, 90000, 80000, 70000, 70000...).
+**Sample data:** the `employees` table from Q1 (top salaries: 90000, 90000, 80000, 70000, 70000...).
 **SQL:**
 ```sql
 SELECT name, salary,
@@ -241,7 +241,7 @@ UNION ALL SELECT 'DENSE_RANK = 2',  GROUP_CONCAT(salary) FROM r WHERE dr = 2;
 **Edge cases:** ROW_NUMBER is only right if salaries are guaranteed unique, which is rarely true. RANK is right only when you want 'the person at position N counting ties as sharing a place'.
 **Likely follow-ups:**
 - When would you use RANK? For competition-style results ('two golds, no silver').
-- When ROW_NUMBER? De-duplication and picking exactly one row per group ({{Q5}}).
+- When ROW_NUMBER? De-duplication and picking exactly one row per group (Q5).
 **Common mistakes:** Using `ROW_NUMBER() = 2` and silently returning 90000, or using `RANK() = 2` and getting an empty result.
 
 ### Q5 ⭐⭐⭐ 🟡 Delete duplicate rows from a table but keep exactly one copy of each (ROW_NUMBER with a CTE).
@@ -312,60 +312,14 @@ Result (actual run, same rows as the SQL left):
       8  Neha            NaN
 ```
 
-**Edge cases:** Without `WHERE email IS NOT NULL`, all NULL emails fall into one group and id 8 would be deleted too: I ran that unsafe version and it left 6 rows instead of 7. Ties in `ORDER BY` make the survivor arbitrary, so use a unique tie-breaker like the id. If whole rows are identical and there is no id, see {{Q19}}.
+**Edge cases:** Without `WHERE email IS NOT NULL`, all NULL emails fall into one group and id 8 would be deleted too: I ran that unsafe version and it left 6 rows instead of 7. Ties in `ORDER BY` make the survivor arbitrary, so use a unique tie-breaker like the id. If whole rows are identical and there is no id, see Q23.
 **Likely follow-ups:**
-- Keep the latest instead of the oldest? `ORDER BY updated_at DESC` ({{Q17}}).
-- How to stop it recurring? Add a UNIQUE constraint on email ({{Q35}}).
+- Keep the latest instead of the oldest? `ORDER BY updated_at DESC` (Q15).
+- How to stop it recurring? Add a UNIQUE constraint on email (Q37).
 - How do you check before deleting? Run the same CTE with `SELECT * FROM numbered WHERE rn > 1`, check the count, and delete inside a transaction so you can roll back.
 **Common mistakes:** Running the DELETE without previewing, not partitioning by the right columns, and deleting NULL groups.
 
-### Q6 ⭐⭐⭐ 🟡 Find the Nth highest salary without window functions (correlated subquery / COUNT DISTINCT).
-**Asked at:** commonly asked (no company-specific report found); the COUNT DISTINCT correlated form appears in public prep blogs.
-**What the interviewer is checking:** Whether you understand a correlated subquery and can do Nth-highest without window functions.
-**Say this in the interview:** For each salary I count how many distinct salaries are higher. The Nth highest is the one with exactly N-1 higher distinct salaries.
-**Explain simply:**
-- A **correlated subquery** re-runs for every row of the outer query, using that row's value (`e1.salary`).
-- `COUNT(DISTINCT ...)` counts different salaries once each, so ties do not inflate the count.
-- Top salary has 0 higher; second has 1 higher; third has 2 higher.
-- It is simple but slow on big tables (it compares every row with every other row). Window functions ({{Q3}}) scale better.
-**Example:** For 70000: salaries above it are 90000 and 80000, so 2 distinct higher = third highest.
-**Sample data:** the `employees` table from {{Q1}}.
-**SQL:**
-```sql
-SELECT DISTINCT e1.salary AS nth_highest
-FROM employees e1
-WHERE (SELECT COUNT(DISTINCT e2.salary)
-       FROM employees e2
-       WHERE e2.salary > e1.salary) = 3 - 1;   -- N = 3, so 2 distinct salaries must be higher
-```
-
-Alternative (not run here, from memory): `SELECT TOP 1 salary FROM (SELECT DISTINCT TOP 3 salary FROM employees ORDER BY salary DESC) t ORDER BY salary` in SQL Server; `ORDER BY ... LIMIT 1 OFFSET 2` in MySQL/PostgreSQL/SQLite (see {{Q7}}).
-**Output:**
-
-| nth_highest |
-|---|
-| 70000 |
-
-**pandas equivalent:**
-```python
-def nth(s, n):
-    # count how many distinct salaries are higher, like the SQL does
-    u = s.dropna().unique()
-    return sorted(v for v in u if (u > v).sum() == n - 1)
-result = pd.Series(nth(df["salary"], 3), name="nth_highest")
-```
-Result (actual run):
-```text
-70000
-```
-
-**Edge cases:** N larger than the count of distinct salaries returns no rows. NULL salaries: `x > NULL` is unknown, so a NULL-salary row counts 0 higher salaries and would be returned as the 'highest' when N = 1. Filter `salary IS NOT NULL` in the outer query to be safe.
-**Likely follow-ups:**
-- Why `DISTINCT` inside COUNT? Without it, ties push the count up and you skip a salary.
-- Faster way? DENSE_RANK ({{Q3}}) or LIMIT/OFFSET ({{Q7}}).
-**Common mistakes:** `COUNT(*)` instead of `COUNT(DISTINCT ...)`, `>=` instead of `>`, and an off-by-one (N versus N-1).
-
-### Q7 ⭐⭐⭐ 🟡 Find the second highest salary using LIMIT/OFFSET, and return NULL when it does not exist.
+### Q6 ⭐⭐⭐ 🟡 Find the second highest salary using LIMIT/OFFSET, and return NULL when it does not exist.
 **Asked at:** Product / e-commerce and service MNC: Glassdoor interview reports (Myntra, Bengaluru, first round; Infosys, Hyderabad, technical round, about Jul 2025) mention a second-highest-salary question; anonymous, self-reported, so treat as indicative only.
 **What the interviewer is checking:** Whether you know LIMIT/OFFSET, DISTINCT for ties, and how to return NULL instead of an empty result.
 **Say this in the interview:** I take the distinct salaries in descending order, skip one with OFFSET 1 and take one with LIMIT 1. I wrap that in a SELECT so that, if there is no second salary, the answer comes back as NULL instead of no rows.
@@ -374,7 +328,7 @@ Result (actual run):
 - `DISTINCT` makes the tied 90000s count once.
 - A query with no matching row returns an empty table, which many apps treat as an error. A **scalar subquery** (a query in brackets used as one value) turns 'no row' into NULL.
 **Example:** A new team with one employee has no second highest salary, so the report should show NULL.
-**Sample data:** the `employees` table from {{Q1}}, plus a one-row table `solo(salary)` holding 75000.
+**Sample data:** the `employees` table from Q1, plus a one-row table `solo(salary)` holding 75000.
 **SQL:**
 ```sql
 SELECT (SELECT DISTINCT salary
@@ -417,195 +371,53 @@ one-row table             NaN
 - Which employees? Filter `WHERE salary = (this scalar)`.
 **Common mistakes:** Forgetting DISTINCT, forgetting that OFFSET starts at 0, and returning an empty set instead of NULL.
 
-### Q8 ⭐⭐⭐ 🟡 A query is running slowly. Walk through how you would optimise it.
-**Asked at:** commonly asked (no company-specific report found); no source found for a company-specific optimisation round.
-**What the interviewer is checking:** Whether you have a method (measure, read the plan, fix the biggest cost) rather than random tricks.
-**Say this in the interview:** I first get the query plan to see where the time goes, usually a full table scan. Then I check the filters can use an index, select only the columns I need, reduce rows early, and re-check the plan and timing after each change.
+### Q7 ⭐⭐⭐ 🟡 Find the Nth highest salary without window functions (correlated subquery / COUNT DISTINCT).
+**Asked at:** commonly asked (no company-specific report found); the COUNT DISTINCT correlated form appears in public prep blogs.
+**What the interviewer is checking:** Whether you understand a correlated subquery and can do Nth-highest without window functions.
+**Say this in the interview:** For each salary I count how many distinct salaries are higher. The Nth highest is the one with exactly N-1 higher distinct salaries.
 **Explain simply:**
-- **Step 1, measure:** note the current run time and row counts; look at the plan ({{Q9}}).
-- **Step 2, fewer rows early:** filter in WHERE as soon as possible; avoid functions on filtered columns ({{Q10}}).
-- **Step 3, index the filter/join columns:** an **index** is a sorted lookup list, like a book's index, that lets the database jump to rows instead of reading every page.
-- **Step 4, fewer columns:** avoid `SELECT *` ({{Q15}}); avoid DISTINCT or ORDER BY you do not need.
-- **Step 5, re-measure.** Indexes slow down inserts and updates and take space, so add only what the query needs. Refresh statistics (`ANALYZE`) if the plan looks wrong.
-**Example:** HR table with 20,000 employees (generated test data); report: Sales hires since 1 Jan 2025 (a few hundred rows match).
-**Sample data:** `employees(emp_id, name, dept, hire_date, salary, emp_code)`, 20,000 generated rows (5 departments, hire dates 2015-2025, seed 7).
+- A **correlated subquery** re-runs for every row of the outer query, using that row's value (`e1.salary`).
+- `COUNT(DISTINCT ...)` counts different salaries once each, so ties do not inflate the count.
+- Top salary has 0 higher; second has 1 higher; third has 2 higher.
+- It is simple but slow on big tables (it compares every row with every other row). Window functions (Q3) scale better.
+**Example:** For 70000: salaries above it are 90000 and 80000, so 2 distinct higher = third highest.
+**Sample data:** the `employees` table from Q1.
 **SQL:**
 ```sql
--- the slow query
-SELECT emp_id, salary FROM employees WHERE dept = 'Sales' AND hire_date >= '2025-01-01';
-
--- the fix
-CREATE INDEX idx_dept_hire ON employees(dept, hire_date);
-```
-**Output:** real `EXPLAIN QUERY PLAN` from SQLite 3.45.1.
-
-Before the index:
-```text
-SCAN employees
-```
-After the index:
-```text
-SEARCH employees USING INDEX idx_dept_hire (dept=? AND hire_date>?)
-```
-Reading it: SCAN means every row is read; SEARCH ... USING INDEX (dept=? AND hire_date>?) means the database jumps to the Sales rows and then walks only the 2025 dates (equality on the first column, range on the second, per the multi-column rule in the PostgreSQL docs, https://www.postgresql.org/docs/current/indexes-multicolumn.html).
-**Edge cases:** On a tiny table a scan can be faster than an index, and the planner may choose it (MySQL docs say the same: https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html). If the query returns most of the table, an index does not help. Stale statistics give bad plans. In PostgreSQL, compare estimated and actual rows in `EXPLAIN ANALYZE`; a big mismatch usually means run `ANALYZE` (https://www.postgresql.org/docs/current/using-explain.html).
-**Likely follow-ups:**
-- Index did not help, why? The filter uses a function or leading wildcard ({{Q10}}, {{Q28}}), or returns too many rows.
-- Other levers? Rewrite correlated subqueries as joins ({{Q43}}), partition huge tables ({{Q40}}), pre-aggregate in a summary table.
-**Common mistakes:** Adding indexes on every column, tuning without reading the plan, and testing on tiny data.
-
-### Q9 ⭐⭐ 🟡 What does EXPLAIN show, and how do you read a query plan (scan vs index lookup, cost, rows)?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you can read a plan to see if the database scans everything or jumps through an index.
-**Say this in the interview:** EXPLAIN shows the plan the database intends to use without (normally) running the query. I look for full scans versus index lookups, the join order, and in PostgreSQL the cost and estimated row counts.
-**Explain simply:**
-- **Seq/Full scan** (`SCAN` in SQLite): reads every row. **Index lookup** (`SEARCH ... USING INDEX`): jumps to matching rows.
-- PostgreSQL reads like `cost=startup..total` in arbitrary units (not milliseconds) and `rows` = estimated rows. `Index Cond` is applied through the index; `Filter` is checked row by row. (From the PostgreSQL docs: https://www.postgresql.org/docs/current/using-explain.html)
-- PostgreSQL `EXPLAIN ANALYZE` actually **runs** the statement and adds real time in ms and real row counts; wrap INSERT/UPDATE/DELETE in `BEGIN ... ROLLBACK`. Moderate selectivity can show a Bitmap Index/Heap Scan.
-- SQLite's `EXPLAIN QUERY PLAN` is simpler: no costs or row estimates, just the access method. Syntax differs: `EXPLAIN` (PostgreSQL/MySQL), `EXPLAIN QUERY PLAN` (SQLite), `SET SHOWPLAN_ALL ON` or the graphical plan (SQL Server, from memory).
-**Example:** The HR report 'employees in IT' on 20,000 rows: after indexing dept, the plan changes from SCAN to SEARCH.
-**Sample data:** the 20,000-row `employees` table from {{Q8}} with `PRIMARY KEY(emp_id)` and `CREATE INDEX idx_dept ON employees(dept)`.
-**SQL:**
-```sql
-EXPLAIN QUERY PLAN SELECT * FROM employees WHERE dept = 'IT';   -- SQLite
--- PostgreSQL / MySQL (not run here): EXPLAIN SELECT ...;  EXPLAIN ANALYZE SELECT ...;
-```
-**Output (real SQLite plans):**
-
-| Situation | Query | SQLite plan (actual run) |
-|---|---|---|
-| Filter on an unindexed column | `SELECT * FROM employees WHERE salary > 140000` | `SCAN employees` |
-| Lookup by primary key | `SELECT * FROM employees WHERE emp_id = 500` | `SEARCH employees USING INTEGER PRIMARY KEY (rowid=?)` |
-| Filter on an indexed column | `SELECT * FROM employees WHERE dept = 'IT'` | `SEARCH employees USING INDEX idx_dept (dept=?)` |
-| Count answered from the index alone | `SELECT dept, COUNT(*) FROM employees GROUP BY dept` | `SCAN employees USING COVERING INDEX idx_dept` |
-| Sort on an unindexed column | `SELECT * FROM employees ORDER BY salary DESC` | `SCAN employees ; USE TEMP B-TREE FOR ORDER BY` |
-
-**Edge cases:** PostgreSQL costs are only comparable inside the same server and statistics. A big gap between estimated and actual rows means stale statistics (run `ANALYZE`). The plan can change as data grows.
-**Likely follow-ups:**
-- Is EXPLAIN ANALYZE safe on a DELETE? No, it executes it; use a transaction and ROLLBACK.
-- What is a covering index? {{Q39}}.
-**Common mistakes:** Reading cost as seconds, trusting a plan from a tiny test table, and running EXPLAIN ANALYZE on writes.
-
-### Q10 ⭐⭐ 🟡 When will a database NOT use an index? (Functions on columns, type mismatch, non-sargable filters.)
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you know 'sargable' rules: the database can use an index only when the bare column is compared directly.
-**Say this in the interview:** An index is sorted by the raw column value. If I wrap the column in a function, do math on it, or start a LIKE with a wildcard, the database cannot use that sorted order, so it scans every row. I keep the column bare and move the work to the other side.
-**Explain simply:**
-- **Sargable** = 'search-argument-able': the filter can use an index.
-- Non-sargable: `YEAR(hire_date) = 2025`, `salary * 12 > ...`, `name LIKE '%99'`, `COALESCE(col, 0) = 5`.
-- **Type mismatch**: comparing a text column to a number can force a conversion of every row in some databases (MySQL and PostgreSQL can behave this way; from memory, not run here). I ran it on SQLite and the index was still used, because SQLite applies the column's type to the value: do not assume the same elsewhere.
-- Other reasons: the table is tiny or the filter matches most rows (scan is cheaper), stale statistics, or the query uses a column that is not the leftmost of a composite index ({{Q27}}).
-**Example:** 'Employees hired in 2025' written as `strftime('%Y', hire_date) = '2025'` scans 20,000 rows; as a date range it jumps straight in.
-**Sample data:** the 20,000-row `employees` table from {{Q8}} with indexes on `hire_date`, `name`, `salary`, `emp_code`.
-**SQL:**
-```sql
-EXPLAIN QUERY PLAN SELECT * FROM employees WHERE strftime('%Y', hire_date) = '2025';   -- scan
-EXPLAIN QUERY PLAN SELECT * FROM employees WHERE hire_date >= '2025-01-01' AND hire_date < '2026-01-01';  -- index
--- PostgreSQL/MySQL equivalent function version: WHERE EXTRACT(YEAR FROM hire_date) = 2025 (not run here)
-```
-**Output (real SQLite plans):**
-
-| Case | Query | SQLite plan (actual run) |
-|---|---|---|
-| Function on the column | `SELECT * FROM employees WHERE strftime('%Y', hire_date) = '2025'` | `SCAN employees` |
-| Range on the bare column | `SELECT * FROM employees WHERE hire_date >= '2025-01-01' AND hire_date < '2026-01-01'` | `SEARCH employees USING INDEX idx_hire (hire_date>? AND hire_date<?)` |
-| Arithmetic on the column | `SELECT * FROM employees WHERE salary * 12 > 1800000` | `SCAN employees` |
-| Move the math to the other side | `SELECT * FROM employees WHERE salary > 1800000 / 12` | `SEARCH employees USING INDEX idx_sal (salary>?)` |
-| Leading wildcard | `SELECT * FROM employees WHERE name LIKE '%99'` | `SCAN employees` |
-| No leading wildcard (see note) | `SELECT * FROM employees WHERE name >= 'emp99' AND name < 'emp9:'` | `SEARCH employees USING INDEX idx_name (name>? AND name<?)` |
-| Number compared with a text column | `SELECT * FROM employees WHERE emp_code = 100500` | `SEARCH employees USING INDEX idx_code (emp_code=?)` |
-
-Notes from the run: a plain `LIKE 'emp99%'` still showed a scan in SQLite 3.45.1 here, because its LIKE optimisation needs case-insensitive-compatible settings; the range rewrite shown above does use the index. PostgreSQL can use a B-tree for `LIKE 'abc%'` only with a suitable operator class or C collation (from memory, not run here); see {{Q28}}.
-**Edge cases:** PostgreSQL can index an expression (`CREATE INDEX ON employees ((EXTRACT(YEAR FROM hire_date)))`) so a function filter becomes usable; SQLite also supports expression indexes (not run here).
-**Likely follow-ups:**
-- Can you fix a function filter without rewriting? Create an expression index (above).
-- Does OR kill indexes? Sometimes; modern planners can union indexes, check the plan.
-**Common mistakes:** `WHERE YEAR(date) = ...`, `WHERE col + 1 = ...`, `LIKE '%x'`, and assuming 'indexed' means 'always used'.
-
-### Q11 ⭐⭐ 🔴 Using a recursive CTE, list all direct and indirect reports of a given manager from an employee table (employee_id, manager_id).
-**Asked at:** commonly asked (no company-specific report found); no source found for a company-specific recursive CTE round.
-**What the interviewer is checking:** Whether you know the anchor + recursive-step structure and can walk a hierarchy of unknown depth.
-**Say this in the interview:** A recursive CTE has two parts glued by UNION ALL. The anchor selects the manager's direct reports; the recursive part keeps joining the table to the rows found so far to pick up the next level, and it stops when a step finds nobody new.
-**Explain simply:**
-- A **recursive CTE** is a query that refers to itself. The database repeats the second part, feeding it the rows from the previous round, until no new rows appear (PostgreSQL docs: https://www.postgresql.org/docs/current/queries-with.html).
-- **Anchor** = starting rows. **Recursive step** = 'find the people who report to anyone found so far'.
-- The `level` column counts the distance from the manager: 1 = direct report, 2 = report of a report.
-- A plain self-join only goes a fixed number of levels; recursion handles any depth.
-**Example:** Rahul manages Vikram and Sunita; Vikram manages Neeta and Omar; Sunita manages Pooja. Rahul's full team is 5 people.
-**Sample data:**
-
-`emp_org`
-
-| employee_id | name | manager_id |
-|---|---|---|
-| 1 | Anita | NULL |
-| 2 | Rahul | 1 |
-| 3 | Priya | 1 |
-| 4 | Vikram | 2 |
-| 5 | Sunita | 2 |
-| 6 | Arjun | 3 |
-| 7 | Neeta | 4 |
-| 8 | Omar | 4 |
-| 9 | Pooja | 5 |
-| 10 | Dev | 6 |
-
-**SQL:**
-```sql
-WITH RECURSIVE reports AS (
-    -- anchor: the direct reports of manager 2 (Rahul)
-    SELECT employee_id, name, manager_id, 1 AS level
-    FROM emp_org
-    WHERE manager_id = 2
-    UNION ALL
-    -- recursive step: people who report to someone already found
-    SELECT e.employee_id, e.name, e.manager_id, r.level + 1
-    FROM emp_org e
-    JOIN reports r ON e.manager_id = r.employee_id
-)
-SELECT employee_id, name, manager_id, level
-FROM reports
-ORDER BY level, employee_id;
+SELECT DISTINCT e1.salary AS nth_highest
+FROM employees e1
+WHERE (SELECT COUNT(DISTINCT e2.salary)
+       FROM employees e2
+       WHERE e2.salary > e1.salary) = 3 - 1;   -- N = 3, so 2 distinct salaries must be higher
 ```
 
-Dialect note: PostgreSQL and MySQL 8 need the word `RECURSIVE` (SQLite accepts it but does not require it); SQL Server writes just `WITH` (from memory, not run here).
+Alternative (not run here, from memory): `SELECT TOP 1 salary FROM (SELECT DISTINCT TOP 3 salary FROM employees ORDER BY salary DESC) t ORDER BY salary` in SQL Server; `ORDER BY ... LIMIT 1 OFFSET 2` in MySQL/PostgreSQL/SQLite (see Q6).
 **Output:**
 
-| employee_id | name | manager_id | level |
-|---|---|---|---|
-| 4 | Vikram | 2 | 1 |
-| 5 | Sunita | 2 | 1 |
-| 7 | Neeta | 4 | 2 |
-| 8 | Omar | 4 | 2 |
-| 9 | Pooja | 5 | 2 |
+| nth_highest |
+|---|
+| 70000 |
 
 **pandas equivalent:**
 ```python
-def reports_of(org, boss):
-    found, frontier, level = [], org[org["manager_id"] == boss], 1
-    while len(frontier):
-        found.append(frontier.assign(level=level))
-        frontier = org[org["manager_id"].isin(frontier["employee_id"])]
-        level += 1
-    return pd.concat(found).sort_values(["level","employee_id"]).reset_index(drop=True)
-result = reports_of(org_df, 2)[["employee_id","name","manager_id","level"]]
+def nth(s, n):
+    # count how many distinct salaries are higher, like the SQL does
+    u = s.dropna().unique()
+    return sorted(v for v in u if (u > v).sum() == n - 1)
+result = pd.Series(nth(df["salary"], 3), name="nth_highest")
 ```
 Result (actual run):
 ```text
- employee_id   name  manager_id  level
-           4 Vikram         2.0      1
-           5 Sunita         2.0      1
-           7  Neeta         4.0      2
-           8   Omar         4.0      2
-           9  Pooja         5.0      2
+70000
 ```
 
-**Edge cases:** Rahul himself is not listed (the anchor starts at his reports). A manager with no reports returns an empty result. A manager in a loop (A reports to B, B to A) would run forever: see {{Q33}}. Use UNION ALL; plain UNION removes duplicates and is slower.
+**Edge cases:** N larger than the count of distinct salaries returns no rows. NULL salaries: `x > NULL` is unknown, so a NULL-salary row counts 0 higher salaries and would be returned as the 'highest' when N = 1. Filter `salary IS NOT NULL` in the outer query to be safe.
 **Likely follow-ups:**
-- Include the manager in the list? Anchor on `employee_id = 2` instead.
-- Add the depth or the chain text? {{Q24}} and {{Q32}}.
-**Common mistakes:** Forgetting the join condition direction (`e.manager_id = r.employee_id`), forgetting `RECURSIVE`, and having no stop for cycles.
+- Why `DISTINCT` inside COUNT? Without it, ties push the count up and you skip a salary.
+- Faster way? DENSE_RANK (Q3) or LIMIT/OFFSET (Q6).
+**Common mistakes:** `COUNT(*)` instead of `COUNT(DISTINCT ...)`, `>=` instead of `>`, and an off-by-one (N versus N-1).
 
-### Q12 ⭐⭐⭐ 🔴 Gaps and islands: find the longest streak of consecutive login days for each user.
+### Q8 ⭐⭐⭐ 🔴 Gaps and islands: find the longest streak of consecutive login days for each user.
 **Asked at:** commonly asked (no company-specific report found); the row-number trick is documented in public technical articles such as Red Gate's Simple Talk gaps-and-islands piece (not opened in full here).
 **What the interviewer is checking:** Whether you know the 'date minus row number' trick to label consecutive runs.
 **Say this in the interview:** I keep one row per user per day, number the days, and subtract that number from the date. Consecutive days produce the same result, so that value labels each streak. I then group by it, count days, and pick the longest per user.
@@ -698,6 +510,194 @@ Result (actual run):
 - Streaks that are not daily (30-minute sessions)? The row-number trick does not apply; use LAG plus a running sum.
 **Common mistakes:** Forgetting DISTINCT, skipping the PARTITION BY user, and subtracting from a timestamp instead of a date.
 
+### Q9 ⭐⭐⭐ 🟡 A query is running slowly. Walk through how you would optimise it.
+**Asked at:** commonly asked (no company-specific report found); no source found for a company-specific optimisation round.
+**What the interviewer is checking:** Whether you have a method (measure, read the plan, fix the biggest cost) rather than random tricks.
+**Say this in the interview:** I first get the query plan to see where the time goes, usually a full table scan. Then I check the filters can use an index, select only the columns I need, reduce rows early, and re-check the plan and timing after each change.
+**Explain simply:**
+- **Step 1, measure:** note the current run time and row counts; look at the plan (Q11).
+- **Step 2, fewer rows early:** filter in WHERE as soon as possible; avoid functions on filtered columns (Q10).
+- **Step 3, index the filter/join columns:** an **index** is a sorted lookup list, like a book's index, that lets the database jump to rows instead of reading every page.
+- **Step 4, fewer columns:** avoid `SELECT *` (Q25); avoid DISTINCT or ORDER BY you do not need.
+- **Step 5, re-measure.** Indexes slow down inserts and updates and take space, so add only what the query needs. Refresh statistics (`ANALYZE`) if the plan looks wrong.
+**Example:** HR table with 20,000 employees (generated test data); report: Sales hires since 1 Jan 2025 (a few hundred rows match).
+**Sample data:** `employees(emp_id, name, dept, hire_date, salary, emp_code)`, 20,000 generated rows (5 departments, hire dates 2015-2025, seed 7).
+**SQL:**
+```sql
+-- the slow query
+SELECT emp_id, salary FROM employees WHERE dept = 'Sales' AND hire_date >= '2025-01-01';
+
+-- the fix
+CREATE INDEX idx_dept_hire ON employees(dept, hire_date);
+```
+**Output:** real `EXPLAIN QUERY PLAN` from SQLite 3.45.1.
+
+Before the index:
+```text
+SCAN employees
+```
+After the index:
+```text
+SEARCH employees USING INDEX idx_dept_hire (dept=? AND hire_date>?)
+```
+Reading it: SCAN means every row is read; SEARCH ... USING INDEX (dept=? AND hire_date>?) means the database jumps to the Sales rows and then walks only the 2025 dates (equality on the first column, range on the second, per the multi-column rule in the PostgreSQL docs, https://www.postgresql.org/docs/current/indexes-multicolumn.html).
+**Edge cases:** On a tiny table a scan can be faster than an index, and the planner may choose it (MySQL docs say the same: https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html). If the query returns most of the table, an index does not help. Stale statistics give bad plans. In PostgreSQL, compare estimated and actual rows in `EXPLAIN ANALYZE`; a big mismatch usually means run `ANALYZE` (https://www.postgresql.org/docs/current/using-explain.html).
+**Likely follow-ups:**
+- Index did not help, why? The filter uses a function or leading wildcard (Q10, Q27), or returns too many rows.
+- Other levers? Rewrite correlated subqueries as joins (Q35), partition huge tables (Q43), pre-aggregate in a summary table.
+**Common mistakes:** Adding indexes on every column, tuning without reading the plan, and testing on tiny data.
+
+### Q10 ⭐⭐ 🟡 When will a database NOT use an index? (Functions on columns, type mismatch, non-sargable filters.)
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you know 'sargable' rules: the database can use an index only when the bare column is compared directly.
+**Say this in the interview:** An index is sorted by the raw column value. If I wrap the column in a function, do math on it, or start a LIKE with a wildcard, the database cannot use that sorted order, so it scans every row. I keep the column bare and move the work to the other side.
+**Explain simply:**
+- **Sargable** = 'search-argument-able': the filter can use an index.
+- Non-sargable: `YEAR(hire_date) = 2025`, `salary * 12 > ...`, `name LIKE '%99'`, `COALESCE(col, 0) = 5`.
+- **Type mismatch**: comparing a text column to a number can force a conversion of every row in some databases (MySQL and PostgreSQL can behave this way; from memory, not run here). I ran it on SQLite and the index was still used, because SQLite applies the column's type to the value: do not assume the same elsewhere.
+- Other reasons: the table is tiny or the filter matches most rows (scan is cheaper), stale statistics, or the query uses a column that is not the leftmost of a composite index (Q26).
+**Example:** 'Employees hired in 2025' written as `strftime('%Y', hire_date) = '2025'` scans 20,000 rows; as a date range it jumps straight in.
+**Sample data:** the 20,000-row `employees` table from Q9 with indexes on `hire_date`, `name`, `salary`, `emp_code`.
+**SQL:**
+```sql
+EXPLAIN QUERY PLAN SELECT * FROM employees WHERE strftime('%Y', hire_date) = '2025';   -- scan
+EXPLAIN QUERY PLAN SELECT * FROM employees WHERE hire_date >= '2025-01-01' AND hire_date < '2026-01-01';  -- index
+-- PostgreSQL/MySQL equivalent function version: WHERE EXTRACT(YEAR FROM hire_date) = 2025 (not run here)
+```
+**Output (real SQLite plans):**
+
+| Case | Query | SQLite plan (actual run) |
+|---|---|---|
+| Function on the column | `SELECT * FROM employees WHERE strftime('%Y', hire_date) = '2025'` | `SCAN employees` |
+| Range on the bare column | `SELECT * FROM employees WHERE hire_date >= '2025-01-01' AND hire_date < '2026-01-01'` | `SEARCH employees USING INDEX idx_hire (hire_date>? AND hire_date<?)` |
+| Arithmetic on the column | `SELECT * FROM employees WHERE salary * 12 > 1800000` | `SCAN employees` |
+| Move the math to the other side | `SELECT * FROM employees WHERE salary > 1800000 / 12` | `SEARCH employees USING INDEX idx_sal (salary>?)` |
+| Leading wildcard | `SELECT * FROM employees WHERE name LIKE '%99'` | `SCAN employees` |
+| No leading wildcard (see note) | `SELECT * FROM employees WHERE name >= 'emp99' AND name < 'emp9:'` | `SEARCH employees USING INDEX idx_name (name>? AND name<?)` |
+| Number compared with a text column | `SELECT * FROM employees WHERE emp_code = 100500` | `SEARCH employees USING INDEX idx_code (emp_code=?)` |
+
+Notes from the run: a plain `LIKE 'emp99%'` still showed a scan in SQLite 3.45.1 here, because its LIKE optimisation needs case-insensitive-compatible settings; the range rewrite shown above does use the index. PostgreSQL can use a B-tree for `LIKE 'abc%'` only with a suitable operator class or C collation (from memory, not run here); see Q27.
+**Edge cases:** PostgreSQL can index an expression (`CREATE INDEX ON employees ((EXTRACT(YEAR FROM hire_date)))`) so a function filter becomes usable; SQLite also supports expression indexes (not run here).
+**Likely follow-ups:**
+- Can you fix a function filter without rewriting? Create an expression index (above).
+- Does OR kill indexes? Sometimes; modern planners can union indexes, check the plan.
+**Common mistakes:** `WHERE YEAR(date) = ...`, `WHERE col + 1 = ...`, `LIKE '%x'`, and assuming 'indexed' means 'always used'.
+
+### Q11 ⭐⭐ 🟡 What does EXPLAIN show, and how do you read a query plan (scan vs index lookup, cost, rows)?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you can read a plan to see if the database scans everything or jumps through an index.
+**Say this in the interview:** EXPLAIN shows the plan the database intends to use without (normally) running the query. I look for full scans versus index lookups, the join order, and in PostgreSQL the cost and estimated row counts.
+**Explain simply:**
+- **Seq/Full scan** (`SCAN` in SQLite): reads every row. **Index lookup** (`SEARCH ... USING INDEX`): jumps to matching rows.
+- PostgreSQL reads like `cost=startup..total` in arbitrary units (not milliseconds) and `rows` = estimated rows. `Index Cond` is applied through the index; `Filter` is checked row by row. (From the PostgreSQL docs: https://www.postgresql.org/docs/current/using-explain.html)
+- PostgreSQL `EXPLAIN ANALYZE` actually **runs** the statement and adds real time in ms and real row counts; wrap INSERT/UPDATE/DELETE in `BEGIN ... ROLLBACK`. Moderate selectivity can show a Bitmap Index/Heap Scan.
+- SQLite's `EXPLAIN QUERY PLAN` is simpler: no costs or row estimates, just the access method. Syntax differs: `EXPLAIN` (PostgreSQL/MySQL), `EXPLAIN QUERY PLAN` (SQLite), `SET SHOWPLAN_ALL ON` or the graphical plan (SQL Server, from memory).
+**Example:** The HR report 'employees in IT' on 20,000 rows: after indexing dept, the plan changes from SCAN to SEARCH.
+**Sample data:** the 20,000-row `employees` table from Q9 with `PRIMARY KEY(emp_id)` and `CREATE INDEX idx_dept ON employees(dept)`.
+**SQL:**
+```sql
+EXPLAIN QUERY PLAN SELECT * FROM employees WHERE dept = 'IT';   -- SQLite
+-- PostgreSQL / MySQL (not run here): EXPLAIN SELECT ...;  EXPLAIN ANALYZE SELECT ...;
+```
+**Output (real SQLite plans):**
+
+| Situation | Query | SQLite plan (actual run) |
+|---|---|---|
+| Filter on an unindexed column | `SELECT * FROM employees WHERE salary > 140000` | `SCAN employees` |
+| Lookup by primary key | `SELECT * FROM employees WHERE emp_id = 500` | `SEARCH employees USING INTEGER PRIMARY KEY (rowid=?)` |
+| Filter on an indexed column | `SELECT * FROM employees WHERE dept = 'IT'` | `SEARCH employees USING INDEX idx_dept (dept=?)` |
+| Count answered from the index alone | `SELECT dept, COUNT(*) FROM employees GROUP BY dept` | `SCAN employees USING COVERING INDEX idx_dept` |
+| Sort on an unindexed column | `SELECT * FROM employees ORDER BY salary DESC` | `SCAN employees ; USE TEMP B-TREE FOR ORDER BY` |
+
+**Edge cases:** PostgreSQL costs are only comparable inside the same server and statistics. A big gap between estimated and actual rows means stale statistics (run `ANALYZE`). The plan can change as data grows.
+**Likely follow-ups:**
+- Is EXPLAIN ANALYZE safe on a DELETE? No, it executes it; use a transaction and ROLLBACK.
+- What is a covering index? Q38.
+**Common mistakes:** Reading cost as seconds, trusting a plan from a tiny test table, and running EXPLAIN ANALYZE on writes.
+
+### Q12 ⭐⭐ 🔴 Using a recursive CTE, list all direct and indirect reports of a given manager from an employee table (employee_id, manager_id).
+**Asked at:** commonly asked (no company-specific report found); no source found for a company-specific recursive CTE round.
+**What the interviewer is checking:** Whether you know the anchor + recursive-step structure and can walk a hierarchy of unknown depth.
+**Say this in the interview:** A recursive CTE has two parts glued by UNION ALL. The anchor selects the manager's direct reports; the recursive part keeps joining the table to the rows found so far to pick up the next level, and it stops when a step finds nobody new.
+**Explain simply:**
+- A **recursive CTE** is a query that refers to itself. The database repeats the second part, feeding it the rows from the previous round, until no new rows appear (PostgreSQL docs: https://www.postgresql.org/docs/current/queries-with.html).
+- **Anchor** = starting rows. **Recursive step** = 'find the people who report to anyone found so far'.
+- The `level` column counts the distance from the manager: 1 = direct report, 2 = report of a report.
+- A plain self-join only goes a fixed number of levels; recursion handles any depth.
+**Example:** Rahul manages Vikram and Sunita; Vikram manages Neeta and Omar; Sunita manages Pooja. Rahul's full team is 5 people.
+**Sample data:**
+
+`emp_org`
+
+| employee_id | name | manager_id |
+|---|---|---|
+| 1 | Anita | NULL |
+| 2 | Rahul | 1 |
+| 3 | Priya | 1 |
+| 4 | Vikram | 2 |
+| 5 | Sunita | 2 |
+| 6 | Arjun | 3 |
+| 7 | Neeta | 4 |
+| 8 | Omar | 4 |
+| 9 | Pooja | 5 |
+| 10 | Dev | 6 |
+
+**SQL:**
+```sql
+WITH RECURSIVE reports AS (
+    -- anchor: the direct reports of manager 2 (Rahul)
+    SELECT employee_id, name, manager_id, 1 AS level
+    FROM emp_org
+    WHERE manager_id = 2
+    UNION ALL
+    -- recursive step: people who report to someone already found
+    SELECT e.employee_id, e.name, e.manager_id, r.level + 1
+    FROM emp_org e
+    JOIN reports r ON e.manager_id = r.employee_id
+)
+SELECT employee_id, name, manager_id, level
+FROM reports
+ORDER BY level, employee_id;
+```
+
+Dialect note: PostgreSQL and MySQL 8 need the word `RECURSIVE` (SQLite accepts it but does not require it); SQL Server writes just `WITH` (from memory, not run here).
+**Output:**
+
+| employee_id | name | manager_id | level |
+|---|---|---|---|
+| 4 | Vikram | 2 | 1 |
+| 5 | Sunita | 2 | 1 |
+| 7 | Neeta | 4 | 2 |
+| 8 | Omar | 4 | 2 |
+| 9 | Pooja | 5 | 2 |
+
+**pandas equivalent:**
+```python
+def reports_of(org, boss):
+    found, frontier, level = [], org[org["manager_id"] == boss], 1
+    while len(frontier):
+        found.append(frontier.assign(level=level))
+        frontier = org[org["manager_id"].isin(frontier["employee_id"])]
+        level += 1
+    return pd.concat(found).sort_values(["level","employee_id"]).reset_index(drop=True)
+result = reports_of(org_df, 2)[["employee_id","name","manager_id","level"]]
+```
+Result (actual run):
+```text
+ employee_id   name  manager_id  level
+           4 Vikram         2.0      1
+           5 Sunita         2.0      1
+           7  Neeta         4.0      2
+           8   Omar         4.0      2
+           9  Pooja         5.0      2
+```
+
+**Edge cases:** Rahul himself is not listed (the anchor starts at his reports). A manager with no reports returns an empty result. A manager in a loop (A reports to B, B to A) would run forever: see Q32. Use UNION ALL; plain UNION removes duplicates and is slower.
+**Likely follow-ups:**
+- Include the manager in the list? Anchor on `employee_id = 2` instead.
+- Add the depth or the chain text? Q30 and Q31.
+**Common mistakes:** Forgetting the join condition direction (`e.manager_id = r.employee_id`), forgetting `RECURSIVE`, and having no stop for cycles.
+
 ### Q13 ⭐⭐ 🟢 Find duplicates based on a combination of columns (e.g., same name + date of birth + department).
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you extend GROUP BY / HAVING to a combination of columns and think about NULLs.
@@ -760,246 +760,10 @@ Meena 1988-01-30   IT       3     5,6,7
 **Edge cases:** NULL dob rows (Karan) are grouped as duplicates in both SQL and pandas (`dropna=False` is needed in pandas). Spelling and case differences ('asha' vs 'Asha') hide duplicates; use `LOWER(TRIM(name))`. Two real people can share name and dob, so confirm with another field.
 **Likely follow-ups:**
 - Show all the duplicate rows? Join the result back on the three columns (use `IS` or `COALESCE` for NULL-safe matching).
-- Delete extras? {{Q5}} with `PARTITION BY name, dob, dept`.
+- Delete extras? Q5 with `PARTITION BY name, dob, dept`.
 **Common mistakes:** Grouping by too few columns (false duplicates) or too many (misses real ones), and ignoring NULLs.
 
-### Q14 ⭐⭐ 🟢 How do you quickly check whether a table has duplicates by comparing COUNT(*) with COUNT(DISTINCT column)?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you know how COUNT treats NULLs, and have a fast way to test uniqueness.
-**Say this in the interview:** If COUNT of the column is bigger than COUNT DISTINCT of it, some values repeat. COUNT(*) counts all rows, COUNT(column) skips NULLs, and COUNT(DISTINCT column) counts each different non-NULL value once.
-**Explain simply:**
-- `COUNT(*)` = number of rows. `COUNT(email)` = rows where email is not NULL. `COUNT(DISTINCT email)` = different emails.
-- If `COUNT(email) = COUNT(DISTINCT email)`, no non-NULL email repeats.
-- The difference is the number of *extra* copies, not the number of duplicated emails (3 copies of one email = 2 extra).
-- It is a quick yes/no check; use GROUP BY / HAVING ({{Q1}}) to see which ones.
-**Example:** 9 employee rows, 7 have emails, 5 are different: 2 extra duplicate rows.
-**Sample data:** the `employees` table from {{Q1}}.
-**SQL:**
-```sql
-SELECT COUNT(*)                 AS total_rows,
-       COUNT(email)              AS non_null_emails,
-       COUNT(DISTINCT email)     AS distinct_emails,
-       COUNT(email) - COUNT(DISTINCT email) AS extra_duplicate_rows
-FROM employees;
-```
-
-**Output:**
-
-| total_rows | non_null_emails | distinct_emails | extra_duplicate_rows |
-|---|---|---|---|
-| 9 | 7 | 5 | 2 |
-
-**pandas equivalent:**
-```python
-result = pd.DataFrame([{"total_rows": len(df), "non_null_emails": df["email"].notna().sum(),
-    "distinct_emails": df["email"].nunique(),
-    "extra_duplicate_rows": df["email"].notna().sum() - df["email"].nunique()}])
-```
-Result (actual run):
-```text
- total_rows  non_null_emails  distinct_emails  extra_duplicate_rows
-          9                7                5                     2
-```
-
-**Edge cases:** Comparing `COUNT(*)` with `COUNT(DISTINCT email)` would wrongly count the 2 NULL rows as extra (9 vs 5 = 4, not 2). On a column that should be unique, NULLs may be allowed by a UNIQUE constraint (most databases allow several NULLs), so decide separately whether NULLs are acceptable. COUNT(DISTINCT) on very big tables is expensive.
-**Likely follow-ups:**
-- Check two columns together? Count distinct pairs by subquery: `SELECT COUNT(*) FROM (SELECT DISTINCT a, b FROM t)`.
-- How to see which? GROUP BY ... HAVING ({{Q1}}).
-**Common mistakes:** Using `COUNT(*)` in the comparison, and reading the difference as 'number of duplicated values'.
-
-### Q15 ⭐⭐ 🟢 Why is SELECT * discouraged in production queries?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Whether you think about performance, network cost and code that breaks when the table changes.
-**Say this in the interview:** SELECT * reads and ships every column, even ones I do not need, which blocks index-only reads, wastes network and memory, and can break downstream code when someone adds or reorders a column. In production I list the columns I need.
-**Explain simply:**
-- **More data moved:** wide columns (notes, documents) travel to the app even if unused.
-- **Index-only reads blocked:** if the query asks only for columns inside an index, the database can answer from the index alone (a **covering index**, {{Q39}}). `SELECT *` rules that out.
-- **Fragile code:** inserting with `SELECT *` or relying on column position breaks when the table changes.
-- **Readability:** the reader sees exactly which fields matter. (Fine for quick exploration.)
-**Example:** A payroll screen needs name and salary, but `SELECT *` also pulls bank details: wasteful and a privacy risk.
-**Sample data:** the 20,000-row `employees` table from {{Q8}} with `CREATE INDEX idx_dept_sal ON employees(dept, salary)`; and a small `hr_emp` / `hr_emp_archive` pair.
-**SQL:**
-```sql
--- 1. Plans with and without SELECT *
-EXPLAIN QUERY PLAN SELECT * FROM employees WHERE dept = 'IT';
-EXPLAIN QUERY PLAN SELECT dept, salary FROM employees WHERE dept = 'IT';
-
--- 2. Fragile code: copy to archive using SELECT *
-INSERT INTO hr_emp_archive SELECT * FROM hr_emp;      -- fine today
-ALTER TABLE hr_emp ADD COLUMN salary INTEGER;         -- schema changes later
-INSERT INTO hr_emp_archive SELECT * FROM hr_emp;      -- now fails
-```
-**Output (real run):**
-```text
-SELECT *            -> SEARCH employees USING INDEX idx_dept_sal (dept=?)
-SELECT dept, salary -> SEARCH employees USING COVERING INDEX idx_dept_sal (dept=?)
-Second INSERT ... SELECT * error: table hr_emp_archive has 3 columns but 4 values were supplied
-```
-**Edge cases:** For a table with only the columns you need, `SELECT *` costs little; the real harm grows with wide tables, joins (duplicate column names such as `id`) and views. `SELECT COUNT(*)` is fine: the star there means 'rows', not columns. `EXISTS (SELECT * ...)` is also fine.
-**Likely follow-ups:**
-- Is `SELECT *` ever fine? Ad-hoc exploration and `COUNT(*)`.
-- Does it hurt in columnar warehouses? Usually yes: they bill by columns read (from memory, product-specific).
-**Common mistakes:** Using `SELECT *` in views and ETL jobs, and `INSERT INTO t SELECT *` without naming columns.
-
-### Q16 ⭐⭐ 🟡 Remove duplicate rows without ROW_NUMBER (using MIN(id) / self join).
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you can de-duplicate with plain GROUP BY / self join when window functions are not allowed, and whether you protect rows with NULLs.
-**Say this in the interview:** I group the rows by the duplicate key, take the smallest id in each group as the copy to keep, and delete every row whose id is not one of those. The self-join version deletes any row that has an earlier row with the same key.
-**Explain simply:**
-- A **duplicate** here means two rows with the same email but different `id`. The `id` is the only thing that tells the copies apart.
-- `MIN(id)` per email picks exactly one survivor per group (the oldest row). `NOT IN` then removes all the others.
-- A **self join** (a table joined to itself under two nicknames) lets a row ask 'is there an older row with my email?'. If yes, it is a copy and goes.
-- This works on any database, including old ones with no `ROW_NUMBER` (that window function arrived in MySQL 8.0, from memory).
-**Example:** HR keeps the same candidate three times because the recruiter pasted Asha's CV thrice: ids 1, 3, 6. We keep id 1 and delete 3 and 6.
-**Sample data:**
-
-`contacts`
-
-| id | name | email |
-|---|---|---|
-| 1 | Asha | asha@x.com |
-| 2 | Ravi | ravi@x.com |
-| 3 | Asha | asha@x.com |
-| 4 | Meena | meena@x.com |
-| 5 | Ravi | ravi@x.com |
-| 6 | Asha | asha@x.com |
-| 7 | Karan | NULL |
-| 8 | Divya | NULL |
-
-**SQL:**
-```sql
--- main query (run in SQLite 3.45.1): keep the smallest id per email
-DELETE FROM contacts
-WHERE email IS NOT NULL                       -- do not treat NULL emails as duplicates
-  AND id NOT IN (SELECT MIN(id) FROM contacts
-                 WHERE email IS NOT NULL
-                 GROUP BY email);
-
--- self-join style (also run here, same final table). In MySQL the multi-table form is
--- DELETE c FROM contacts c JOIN contacts o ON o.email = c.email AND o.id < c.id;   -- not run here
-DELETE FROM contacts
-WHERE EXISTS (SELECT 1 FROM contacts older
-              WHERE older.email = contacts.email   -- same email
-                AND older.id    < contacts.id);    -- but an earlier row exists
-```
-
-**Output:** (rows deleted: 3; remaining table)
-
-| id | name | email |
-|---|---|---|
-| 1 | Asha | asha@x.com |
-| 2 | Ravi | ravi@x.com |
-| 4 | Meena | meena@x.com |
-| 7 | Karan | NULL |
-| 8 | Divya | NULL |
-
-Both versions leave exactly the same rows (3 deleted by the self-join version).
-
-**pandas equivalent:**
-```python
-keep = contacts["email"].isna() | ~contacts.duplicated("email", keep="first")
-result = contacts[keep].sort_values("id").reset_index(drop=True)
-```
-Result (actual run):
-```text
- id  name       email
-  1  Asha  asha@x.com
-  2  Ravi  ravi@x.com
-  4 Meena meena@x.com
-  7 Karan         NaN
-  8 Divya         NaN
-```
-**Edge cases:** NULL emails: `GROUP BY` puts all NULLs in one group, so without the `IS NOT NULL` guard Divya (id 8) would be deleted because Karan (id 7) also has a NULL email, although they are different people. Ties cannot happen on `id` if it is unique. Always run the matching `SELECT` first to preview what will go.
-**Likely follow-ups:**
-- Keep the newest instead? Use `MAX(id)` (or compare dates), see {{Q17}}.
-- Why can `NOT IN` be dangerous? If the subquery returns a NULL, `NOT IN` returns nothing. `MIN(id)` is never NULL for the grouped rows, so it is safe here.
-- MySQL error 'You can't specify target table for update in FROM clause' (error 1093, from memory) appears when the subquery reads the table being deleted; wrap the subquery in a derived table or use the join form.
-**Common mistakes:** Deleting without a backup or a preview `SELECT`, grouping by too few columns (deleting real different people), and forgetting that NULLs group together.
-
-### Q17 ⭐⭐ 🟡 Among duplicate records for each customer, keep only the latest one (by updated date).
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you can pick 'the latest row per key' and decide what happens on a tie.
-**Say this in the interview:** For each customer I keep the row that has no newer row after it. If two rows share the same date I break the tie with the higher id, so exactly one row survives.
-**Explain simply:**
-- 'Latest' means largest `updated_at`. A row is the latest if **no other row** of the same customer is newer (that is the `NOT EXISTS`).
-- **Ties** (same date twice) would keep both rows, so we add a second rule: the higher `rec_id` wins.
-- To actually remove the old rows, flip the test: delete every row that **does** have a newer copy.
-- The window function version (`ROW_NUMBER ... ORDER BY updated_at DESC`) gives the same answer and is shorter; use it where available.
-**Example:** A customer changed email on 5 March. The old record (10 Jan) is stale and should go; the 5 March record stays.
-**Sample data:**
-
-`customer_records`
-
-| rec_id | customer_id | email | updated_at |
-|---|---|---|---|
-| 1 | 101 | old@a.com | 2025-01-10 |
-| 2 | 101 | new@a.com | 2025-03-05 |
-| 3 | 102 | r@b.com | 2025-02-01 |
-| 4 | 103 | m1@c.com | 2025-01-15 |
-| 5 | 103 | m2@c.com | 2025-01-15 |
-| 6 | 103 | m3@c.com | 2024-12-01 |
-| 7 | 104 | k@d.com | 2025-04-01 |
-
-**SQL:**
-```sql
--- main query (SQLite 3.45.1): preview the rows to KEEP
-SELECT c.*
-FROM customer_records c
-WHERE NOT EXISTS (SELECT 1 FROM customer_records n          -- is there a newer copy?
-                  WHERE n.customer_id = c.customer_id
-                    AND (n.updated_at > c.updated_at
-                         OR (n.updated_at = c.updated_at AND n.rec_id > c.rec_id)))  -- tie-break
-ORDER BY c.customer_id;
-
--- shorter version with a window function (also run, same result)
-SELECT rec_id, customer_id, email, updated_at
-FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id
-                                   ORDER BY updated_at DESC, rec_id DESC) AS rn
-      FROM customer_records)
-WHERE rn = 1
-ORDER BY customer_id;
-
--- to remove the older copies (run here; afterwards the table equals the output below)
-DELETE FROM customer_records
-WHERE EXISTS (SELECT 1 FROM customer_records n
-              WHERE n.customer_id = customer_records.customer_id
-                AND (n.updated_at > customer_records.updated_at
-                     OR (n.updated_at = customer_records.updated_at
-                         AND n.rec_id > customer_records.rec_id)));
-```
-
-**Output:**
-
-| rec_id | customer_id | email | updated_at |
-|---|---|---|---|
-| 2 | 101 | new@a.com | 2025-03-05 |
-| 3 | 102 | r@b.com | 2025-02-01 |
-| 5 | 103 | m2@c.com | 2025-01-15 |
-| 7 | 104 | k@d.com | 2025-04-01 |
-
-(The DELETE removed 3 rows; the remaining table is identical to this output.)
-
-**pandas equivalent:**
-```python
-result = (df.sort_values(["updated_at", "rec_id"])
-            .drop_duplicates("customer_id", keep="last")
-            .sort_values("customer_id").reset_index(drop=True))
-```
-Result (actual run):
-```text
- rec_id  customer_id     email updated_at
-      2          101 new@a.com 2025-03-05
-      3          102   r@b.com 2025-02-01
-      5          103  m2@c.com 2025-01-15
-      7          104   k@d.com 2025-04-01
-```
-**Edge cases:** Customer 103 has two rows with the same date (rows 4 and 5): the tie-break keeps row 5. A NULL `updated_at` is never greater than anything, so such a row would lose to any dated row; decide whether that is what the business wants. Compare real dates, not text in `DD-MM-YYYY` format.
-**Likely follow-ups:**
-- Why not `GROUP BY customer_id` with `MAX(updated_at)`? You lose the other columns (the email) unless you join back, and ties then return two rows.
-- Which is faster? Index on `(customer_id, updated_at)` helps all versions; test with `EXPLAIN` on your data.
-**Common mistakes:** No tie-break rule, joining back on `MAX(updated_at)` alone (returns duplicates on ties), and deleting before previewing.
-
-### Q18 ⭐⭐ 🟡 Find the top 3 distinct salaries in the company (including ties).
+### Q14 ⭐⭐ 🟡 Find the top 3 distinct salaries in the company (including ties).
 **Asked at:** commonly asked (no company-specific report found); the related 'second highest salary' form appears in anonymous Glassdoor reviews (Myntra, Infosys) listed in research/Book02_Part10_sources.md (self-reported)
 **What the interviewer is checking:** Whether you know the difference between top 3 rows and top 3 distinct values, and how ties behave.
 **Say this in the interview:** I take the distinct salaries, sort them high to low and keep three. If I also need the people, I use DENSE_RANK and keep rank 3 or less, so everyone tied on a salary is included.
@@ -1089,459 +853,94 @@ Priya 60000.0    3
 ```
 **Edge cases:** NULL salary (Neha) is excluded explicitly: SQLite sorts NULL last on `DESC` but PostgreSQL sorts NULL **first** on `DESC` (from memory), so the guard keeps the answer portable. Fewer than 3 distinct salaries simply returns fewer rows.
 **Likely follow-ups:**
-- Top 3 *employees* even with ties? Use `RANK` or `ROW_NUMBER` depending on whether ties should be cut off (see {{Q4}}).
-- Third highest only? {{Q3}} / {{Q6}}.
+- Top 3 *employees* even with ties? Use `RANK` or `ROW_NUMBER` depending on whether ties should be cut off (see Q4).
+- Third highest only? Q3 / Q7.
 **Common mistakes:** Forgetting `DISTINCT`, using `ROW_NUMBER` (cuts ties), and letting NULL salaries sneak into the ranking.
 
-### Q19 ⭐⭐ 🟡 How do you delete duplicates from a table that has no primary key or unique ID?
+### Q15 ⭐⭐ 🟡 Among duplicate records for each customer, keep only the latest one (by updated date).
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you know a table with no key still has a hidden way to tell rows apart, or that you can rebuild it with DISTINCT.
-**Say this in the interview:** Two safe ways: use the database's hidden row identifier to keep one copy, or write the distinct rows into a new table, check it, then swap it in. The rebuild is the safest.
+**What the interviewer is checking:** Whether you can pick 'the latest row per key' and decide what happens on a tie.
+**Say this in the interview:** For each customer I keep the row that has no newer row after it. If two rows share the same date I break the tie with the higher id, so exactly one row survives.
 **Explain simply:**
-- With no `id`, identical rows are truly indistinguishable by their values, so you need something else: SQLite's `rowid`, PostgreSQL's `ctid`, Oracle's `ROWID` (the last two from memory, not run here).
-- SQL Server has no such column but allows deleting through a CTE: `WITH x AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY emp_id, log_date, status ORDER BY (SELECT NULL)) rn FROM t) DELETE FROM x WHERE rn > 1;` (not run here).
-- The portable alternative: `CREATE TABLE new AS SELECT DISTINCT ...`, verify counts, drop the old table, rename. Indexes and constraints must be recreated.
-- Afterwards add a primary key or `UNIQUE (emp_id, log_date)` so it cannot happen again.
-**Example:** The biometric attendance machine uploaded Asha's 1 June punch twice and employee 3's (Meena) three times: 7 rows in the table, 4 clean rows after de-duplication.
+- 'Latest' means largest `updated_at`. A row is the latest if **no other row** of the same customer is newer (that is the `NOT EXISTS`).
+- **Ties** (same date twice) would keep both rows, so we add a second rule: the higher `rec_id` wins.
+- To actually remove the old rows, flip the test: delete every row that **does** have a newer copy.
+- The window function version (`ROW_NUMBER ... ORDER BY updated_at DESC`) gives the same answer and is shorter; use it where available.
+**Example:** A customer changed email on 5 March. The old record (10 Jan) is stale and should go; the 5 March record stays.
 **Sample data:**
 
-`attendance_log` (no primary key; 7 rows)
+`customer_records`
 
-| emp_id | log_date | status |
-|---|---|---|
-| 1 | 2025-06-01 | P |
-| 1 | 2025-06-01 | P |
-| 2 | 2025-06-01 | A |
-| 3 | 2025-06-01 | P |
-| 3 | 2025-06-01 | P |
-| 3 | 2025-06-01 | P |
-| 2 | 2025-06-02 | P |
-
-**SQL:**
-```sql
--- main query (SQLite 3.45.1): keep the first physical copy of each identical row
-DELETE FROM attendance_log
-WHERE rowid NOT IN (SELECT MIN(rowid)               -- rowid = SQLite's hidden row number
-                    FROM attendance_log
-                    GROUP BY emp_id, log_date, status);
-
--- alternative to the DELETE: rebuild the table (also run, same result)
-CREATE TABLE attendance_clean AS
-SELECT DISTINCT emp_id, log_date, status FROM attendance_log;
--- then DROP the old table and rename attendance_clean (after taking a backup)
-```
-
-**Output:** (rows deleted: 3; remaining rows)
-
-| emp_id | log_date | status |
-|---|---|---|
-| 1 | 2025-06-01 | P |
-| 2 | 2025-06-01 | A |
-| 2 | 2025-06-02 | P |
-| 3 | 2025-06-01 | P |
-
-The rebuild approach returned the same 4 rows.
-
-**pandas equivalent:**
-```python
-result = df.drop_duplicates().sort_values(["emp_id", "log_date", "status"]).reset_index(drop=True)
-```
-Result (actual run):
-```text
- emp_id   log_date status
-      1 2025-06-01      P
-      2 2025-06-01      A
-      2 2025-06-02      P
-      3 2025-06-01      P
-```
-**Edge cases:** `GROUP BY` and `DISTINCT` treat NULLs as equal, so two rows that are NULL in the same columns count as duplicates. If rows differ in any column (even a timestamp) they are not duplicates; choose the columns deliberately. Run inside a transaction with a backup.
-**Likely follow-ups:**
-- Why not `DELETE ... WHERE (a,b,c) IN (SELECT a,b,c ... HAVING COUNT(*)>1)`? That deletes **all** copies, including the one you wanted to keep.
-**Common mistakes:** Deleting every copy, assuming `rowid` exists everywhere, and not adding a constraint afterwards.
-
-### Q20 ⭐⭐ 🟡 Find the missing numbers in a sequence (e.g., missing invoice or order IDs).
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you can build the full list of numbers that should exist and subtract what exists (anti-join).
-**Say this in the interview:** I generate every number from the smallest to the largest invoice with a recursive CTE, left join the real invoices, and keep the numbers that found no match. For ranges of gaps I can use LEAD instead.
-**Explain simply:**
-- You cannot find a row that is not there, so first create the **complete list** 1001..1010 (a *number series*), then compare.
-- A **recursive CTE** is a query that calls itself; here it starts at the minimum and adds 1 until the maximum (see {{Q22}}).
-- A **LEFT JOIN ... WHERE right side IS NULL** is called an anti-join: it keeps only numbers with no real invoice.
-- The `LEAD` version looks at the next invoice number; if it jumps by more than 1, there is a gap between them.
-**Example:** Finance audit: invoice numbers must be continuous. 1003, 1004 and 1008 are missing: were they cancelled or lost?
-**Sample data:**
-
-`invoices`
-
-| invoice_no | amount |
-|---|---|
-| 1001 | 500 |
-| 1002 | 700 |
-| 1005 | 300 |
-| 1006 | 900 |
-| 1007 | 150 |
-| 1009 | 400 |
-| 1010 | 250 |
-
-**SQL:**
-```sql
--- main query (SQLite 3.45.1): list each missing number
-WITH RECURSIVE seq(n) AS (
-    SELECT MIN(invoice_no) FROM invoices
-    UNION ALL
-    SELECT n + 1 FROM seq WHERE n < (SELECT MAX(invoice_no) FROM invoices)
-)
-SELECT n AS missing_invoice
-FROM seq
-LEFT JOIN invoices i ON i.invoice_no = seq.n
-WHERE i.invoice_no IS NULL
-ORDER BY n;
--- PostgreSQL could use generate_series(min, max) instead of the CTE;
--- SQL Server omits the word RECURSIVE and defaults to MAXRECURSION 100 (not run here, from memory)
-
--- gap ranges with LEAD (also run)
-SELECT invoice_no + 1 AS gap_start, next_no - 1 AS gap_end
-FROM (SELECT invoice_no, LEAD(invoice_no) OVER (ORDER BY invoice_no) AS next_no
-      FROM invoices)
-WHERE next_no - invoice_no > 1
-ORDER BY gap_start;
-```
-
-**Output (missing numbers):**
-
-| missing_invoice |
-|---|
-| 1003 |
-| 1004 |
-| 1008 |
-
-**Output (gap ranges):**
-
-| gap_start | gap_end |
-|---|---|
-| 1003 | 1004 |
-| 1008 | 1008 |
-
-**pandas equivalent:**
-```python
-full = pd.DataFrame({"missing_invoice": range(df["invoice_no"].min(), df["invoice_no"].max() + 1)})
-result = full[~full["missing_invoice"].isin(df["invoice_no"])].reset_index(drop=True)
-s = df["invoice_no"].sort_values().reset_index(drop=True)
-nxt = s.shift(-1)
-gaps = nxt - s > 1
-gap_ranges = pd.DataFrame({"gap_start": s[gaps] + 1, "gap_end": (nxt[gaps] - 1).astype(int)}).reset_index(drop=True)
-```
-Result (actual run, missing numbers):
-```text
- missing_invoice
-            1003
-            1004
-            1008
-```
-Result (actual run, gap ranges):
-```text
- gap_start  gap_end
-      1003     1004
-      1008     1008
-```
-**Edge cases:** Numbers missing **before the minimum or after the maximum** cannot be detected from the table itself (1000 or 1011): you need the expected start and end from the business. Duplicates do not hurt (the join only checks existence). A very wide range (millions) makes the recursive series slow: use a numbers table or `generate_series`.
-**Likely follow-ups:**
-- Missing **dates**? Same idea, see {{Q23}}.
-- Is `NOT IN (SELECT ...)` an option? Yes, but it breaks if the subquery contains a NULL.
-**Common mistakes:** Comparing only neighbours without thinking about the ends, and forgetting the stop condition of the recursion.
-
-### Q21 ⭐⭐ 🟡 Find employees who were absent on 3 or more consecutive days from an attendance table (gaps and islands).
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you know the gaps-and-islands trick: date minus row number is constant inside an unbroken streak.
-**Say this in the interview:** I keep only absent rows, number them per employee, and subtract that number of days from each date. Consecutive days all give the same result, so I group by it and keep groups with 3 or more days.
-**Explain simply:**
-- An **island** is an unbroken run of consecutive days; a **gap** is the break between runs.
-- Take absent days 2, 3, 4 June with row numbers 1, 2, 3. Date minus row number = 1 June each time. A later absence on 6 June has row number 4 → 2 June, a different key, so it is a new island.
-- Group by employee and that key; `MIN`/`MAX` date give the streak start and end; `COUNT(*)` its length.
-- The `date(x, '-n days')` syntax is SQLite. SQL Server: `DATEADD(day, -rn, att_date)`; MySQL: `DATE_SUB(att_date, INTERVAL rn DAY)`; PostgreSQL: `att_date - rn` for a DATE column (not run here, from memory).
-**Example:** HR policy: 3 or more absent days in a row triggers a check-in call. Asha (Mon-Wed) and Meena (all week) qualify; Ravi's two days do not.
-**Sample data:** `attendance(emp_id, att_date, status)`, P = present, A = absent, shown as a grid (20 rows in the table)
-
-| emp_id | Mon 02 | Tue 03 | Wed 04 | Thu 05 | Fri 06 |
-|---|---|---|---|---|---|
-| 1 | A | A | A | P | A |
-| 2 | A | A | P | A | P |
-| 3 | A | A | A | A | A |
-| 4 | P | P | P | P | P |
-
-**SQL:**
-```sql
--- SQLite 3.45.1 (run here)
-WITH absent AS (
-    SELECT emp_id, att_date,
-           ROW_NUMBER() OVER (PARTITION BY emp_id ORDER BY att_date) AS rn
-    FROM attendance
-    WHERE status = 'A'
-),
-islands AS (
-    SELECT emp_id, att_date,
-           date(att_date, '-' || rn || ' days') AS island_key   -- same key = consecutive days
-    FROM absent
-)
-SELECT emp_id,
-       MIN(att_date) AS streak_start,
-       MAX(att_date) AS streak_end,
-       COUNT(*)      AS days_absent
-FROM islands
-GROUP BY emp_id, island_key
-HAVING COUNT(*) >= 3
-ORDER BY emp_id, streak_start;
-```
-
-**Output:**
-
-| emp_id | streak_start | streak_end | days_absent |
+| rec_id | customer_id | email | updated_at |
 |---|---|---|---|
-| 1 | 2025-06-02 | 2025-06-04 | 3 |
-| 3 | 2025-06-02 | 2025-06-06 | 5 |
+| 1 | 101 | old@a.com | 2025-01-10 |
+| 2 | 101 | new@a.com | 2025-03-05 |
+| 3 | 102 | r@b.com | 2025-02-01 |
+| 4 | 103 | m1@c.com | 2025-01-15 |
+| 5 | 103 | m2@c.com | 2025-01-15 |
+| 6 | 103 | m3@c.com | 2024-12-01 |
+| 7 | 104 | k@d.com | 2025-04-01 |
 
-**pandas equivalent:**
-```python
-a = df[df["status"] == "A"].copy()
-a["att_date"] = pd.to_datetime(a["att_date"])
-a = a.sort_values(["emp_id", "att_date"])
-a["rn"] = a.groupby("emp_id").cumcount() + 1
-a["island_key"] = a["att_date"] - pd.to_timedelta(a["rn"], unit="D")
-g = a.groupby(["emp_id", "island_key"]).agg(streak_start=("att_date", "min"),
-                                           streak_end=("att_date", "max"),
-                                           days_absent=("att_date", "size")).reset_index()
-result = g[g["days_absent"] >= 3].drop(columns="island_key").sort_values(["emp_id", "streak_start"]).reset_index(drop=True)
-```
-Result (actual run):
-```text
- emp_id streak_start streak_end  days_absent
-      1   2025-06-02 2025-06-04            3
-      3   2025-06-02 2025-06-06            5
-```
-**Edge cases:** Duplicate rows for the same day break the numbering (the key drifts): de-duplicate first. Weekends and holidays: Friday and next Monday absences are not consecutive **calendar** days; to treat them as consecutive, number the working days (from a calendar table) instead of using dates. Employees with no absence simply return no row. Decide whether the streak must be inside one month or may cross it (dates handle crossing naturally).
-**Likely follow-ups:**
-- Longest streak per user? Same pattern, then take `MAX(days)` (see {{Q12}}).
-- Can I do it with `LAG`? Yes: flag a row as a new streak when the previous date is not yesterday, then running-sum the flags (works for thresholds like '30 minutes' too).
-**Common mistakes:** Not filtering to absent rows before numbering, numbering over all rows, and subtracting from the wrong data type.
-
-### Q22 ⭐⭐ 🟡 Use a recursive CTE to generate numbers from 1 to 10.
-**Asked at:** commonly asked (no company-specific report found) for recursive CTEs: no company-specific source found (standard SQL curriculum, per research/Book02_Part10_sources.md)
-**What the interviewer is checking:** Whether you understand the two parts of a recursive CTE and the stop condition.
-**Say this in the interview:** A recursive CTE has an anchor row (start at 1) and a recursive step that adds 1 to the previous row, with a WHERE that stops it at 10. The database repeats the step until it returns no new rows.
-**Explain simply:**
-- **CTE** = a named temporary result written with `WITH`. **Recursive** = the CTE refers to itself.
-- Shape: anchor query, `UNION ALL`, recursive query. PostgreSQL's documentation describes it as evaluated step by step: each round feeds only the rows from the previous round into the recursive part, until a round returns zero rows (https://www.postgresql.org/docs/current/queries-with.html).
-- No stop condition means an endless loop. Always include `WHERE n < 10` or similar.
-- Why bother? Number lists and date calendars ({{Q20}}, {{Q23}}) and org charts ({{Q24}}).
-**Example:** Need a 1..12 list to show every month even when no one was hired in some month.
 **SQL:**
 ```sql
--- main query (SQLite 3.45.1, run here)
-WITH RECURSIVE nums(n) AS (
-    SELECT 1                           -- anchor: the starting row
-    UNION ALL
-    SELECT n + 1 FROM nums WHERE n < 10   -- recursive step with a stop condition
-)
-SELECT n FROM nums;
--- PostgreSQL shortcut: SELECT generate_series(1, 10);                     -- not run here
--- SQL Server: drop the word RECURSIVE; default limit 100 rows (OPTION (MAXRECURSION n))  -- not run here, from memory
--- MySQL 8.0+: needs WITH RECURSIVE; limit set by cte_max_recursion_depth (default 1000)  -- not run here, from memory
+-- main query (SQLite 3.45.1): preview the rows to KEEP
+SELECT c.*
+FROM customer_records c
+WHERE NOT EXISTS (SELECT 1 FROM customer_records n          -- is there a newer copy?
+                  WHERE n.customer_id = c.customer_id
+                    AND (n.updated_at > c.updated_at
+                         OR (n.updated_at = c.updated_at AND n.rec_id > c.rec_id)))  -- tie-break
+ORDER BY c.customer_id;
+
+-- shorter version with a window function (also run, same result)
+SELECT rec_id, customer_id, email, updated_at
+FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY customer_id
+                                   ORDER BY updated_at DESC, rec_id DESC) AS rn
+      FROM customer_records)
+WHERE rn = 1
+ORDER BY customer_id;
+
+-- to remove the older copies (run here; afterwards the table equals the output below)
+DELETE FROM customer_records
+WHERE EXISTS (SELECT 1 FROM customer_records n
+              WHERE n.customer_id = customer_records.customer_id
+                AND (n.updated_at > customer_records.updated_at
+                     OR (n.updated_at = customer_records.updated_at
+                         AND n.rec_id > customer_records.rec_id)));
 ```
 
 **Output:**
 
-| n |
-|---|
-| 1 |
-| 2 |
-| 3 |
-| 4 |
-| 5 |
-| 6 |
-| 7 |
-| 8 |
-| 9 |
-| 10 |
-
-**pandas equivalent:**
-```python
-result = pd.DataFrame({"n": range(1, 11)})
-```
-Result (actual run):
-```text
- n
- 1
- 2
- 3
- 4
- 5
- 6
- 7
- 8
- 9
-10
-```
-**Edge cases:** Use `UNION ALL` (cheaper, keeps all rows); `UNION` removes duplicates each round and is only needed for cycle-prone data. If the stop condition is wrong the query may run forever (or hit the engine's recursion limit).
-**Likely follow-ups:**
-- What if I forget the stop? Infinite loop or a recursion-limit error depending on the database.
-- Dates instead of numbers? Replace `n + 1` by `date(d, '+1 day')` in SQLite (see {{Q23}}).
-**Common mistakes:** Missing stop condition, using `UNION` unnecessarily, and writing `n < 10` but expecting the 11th row (the check happens before adding).
-
-### Q23 ⭐⭐ 🟡 Use a recursive CTE to generate a calendar of dates and find the dates with no sales.
-**Asked at:** commonly asked (no company-specific report found) for recursive CTEs: no company-specific source found
-**What the interviewer is checking:** Whether you know that missing dates must come from a generated calendar, since a sales table cannot show days with no rows.
-**Say this in the interview:** I generate every date in the period with a recursive CTE, left join the sales table, and keep the dates where no sale was found.
-**Explain simply:**
-- The `sales` table only has rows for days when something sold, so zero-sale days do not exist in it. Build the **calendar** first.
-- `date(d, '+1 day')` adds a day in SQLite. PostgreSQL: `generate_series(date '2025-01-01', date '2025-01-10', interval '1 day')`; SQL Server: `DATEADD(day, 1, d)`; MySQL: `DATE_ADD(d, INTERVAL 1 DAY)` (not run here, from memory).
-- `LEFT JOIN ... WHERE s.sale_id IS NULL` keeps calendar days with no match. Two sales on 2 January make two joined rows but that day is filtered out anyway.
-- In real work the start/end dates come from parameters or a permanent date table.
-**Example:** Store sales for 1-10 January: nothing sold on the 3rd, 6th, 7th and 10th: are these holidays, stock-outs or data load failures?
-**Sample data:**
-
-`sales`
-
-| sale_id | sale_date | amount |
-|---|---|---|
-| 1 | 2025-01-01 | 1200 |
-| 2 | 2025-01-02 | 800 |
-| 3 | 2025-01-02 | 450 |
-| 4 | 2025-01-04 | 950 |
-| 5 | 2025-01-05 | 700 |
-| 6 | 2025-01-08 | 1100 |
-| 7 | 2025-01-09 | 300 |
-
-**SQL:**
-```sql
--- SQLite 3.45.1 (run here)
-WITH RECURSIVE calendar(d) AS (
-    SELECT '2025-01-01'
-    UNION ALL
-    SELECT date(d, '+1 day') FROM calendar WHERE d < '2025-01-10'
-)
-SELECT c.d AS date_without_sales
-FROM calendar c
-LEFT JOIN sales s ON s.sale_date = c.d
-WHERE s.sale_id IS NULL
-ORDER BY c.d;
-```
-
-**Output:**
-
-| date_without_sales |
-|---|
-| 2025-01-03 |
-| 2025-01-06 |
-| 2025-01-07 |
-| 2025-01-10 |
-
-**pandas equivalent:**
-```python
-cal = pd.date_range("2025-01-01", "2025-01-10")
-sold = pd.to_datetime(df["sale_date"])
-result = pd.DataFrame({"date_without_sales": cal[~cal.isin(sold)]})
-```
-Result (actual run):
-```text
-date_without_sales
-        2025-01-03
-        2025-01-06
-        2025-01-07
-        2025-01-10
-```
-**Edge cases:** Dates stored with a time part (`2025-01-03 14:20`) will not match the calendar date: convert with `date(sale_date)`. Sales dates outside the calendar range are ignored. If the range is long, set a recursion limit appropriate for your database.
-**Likely follow-ups:**
-- Show 0 instead of missing? `LEFT JOIN` and `COALESCE(SUM(amount), 0) ... GROUP BY c.d`.
-- List the gaps as ranges? See {{Q42}}.
-**Common mistakes:** Trying to find missing dates directly from the sales table, and joining the wrong way round (INNER JOIN drops the empty days).
-
-### Q24 ⭐⭐ 🟡 Use a recursive CTE to show the level (depth) of each employee in the org chart (CEO = level 1).
-**Asked at:** commonly asked (no company-specific report found) for recursive CTEs: no company-specific source found
-**What the interviewer is checking:** Whether you can walk a manager-employee hierarchy and carry a counter down each step.
-**Say this in the interview:** I start with the top person (no manager) at level 1, then repeatedly join employees whose manager is someone already found, adding 1 to the level each time.
-**Explain simply:**
-- The table stores each person's **manager_id**, pointing at another row of the same table (a **self-referencing** hierarchy).
-- Anchor: the CEO, `manager_id IS NULL`, level 1. Recursive part: find people whose boss is already in the result, level = boss's level + 1.
-- It stops by itself when no one reports to the last group found (no new rows).
-- Level 1 = CEO, level 2 = direct reports of the CEO, and so on.
-**Example:** Anita is CEO (1). Rahul and Sneha report to her (2). Vikram, Pooja, Arjun are level 3, and Divya and Karan under Vikram are level 4.
-**Sample data:**
-
-`employees`
-
-| emp_id | name | manager_id |
-|---|---|---|
-| 1 | Anita | NULL |
-| 2 | Rahul | 1 |
-| 3 | Sneha | 1 |
-| 4 | Vikram | 2 |
-| 5 | Pooja | 2 |
-| 6 | Arjun | 3 |
-| 7 | Divya | 4 |
-| 8 | Karan | 4 |
-
-**SQL:**
-```sql
--- SQLite 3.45.1 (run here). SQL Server: omit the word RECURSIVE (not run here).
-WITH RECURSIVE org(emp_id, name, manager_id, level) AS (
-    SELECT emp_id, name, manager_id, 1          -- anchor: the CEO has no manager
-    FROM employees
-    WHERE manager_id IS NULL
-    UNION ALL
-    SELECT e.emp_id, e.name, e.manager_id, o.level + 1   -- each step goes one level down
-    FROM employees e
-    JOIN org o ON e.manager_id = o.emp_id
-)
-SELECT emp_id, name, manager_id, level
-FROM org
-ORDER BY level, emp_id;
-```
-
-**Output:**
-
-| emp_id | name | manager_id | level |
+| rec_id | customer_id | email | updated_at |
 |---|---|---|---|
-| 1 | Anita | NULL | 1 |
-| 2 | Rahul | 1 | 2 |
-| 3 | Sneha | 1 | 2 |
-| 4 | Vikram | 2 | 3 |
-| 5 | Pooja | 2 | 3 |
-| 6 | Arjun | 3 | 3 |
-| 7 | Divya | 4 | 4 |
-| 8 | Karan | 4 | 4 |
+| 2 | 101 | new@a.com | 2025-03-05 |
+| 3 | 102 | r@b.com | 2025-02-01 |
+| 5 | 103 | m2@c.com | 2025-01-15 |
+| 7 | 104 | k@d.com | 2025-04-01 |
+
+(The DELETE removed 3 rows; the remaining table is identical to this output.)
 
 **pandas equivalent:**
 ```python
-lvl = {}
-cur = df[df["manager_id"].isna()]["emp_id"].tolist()
-d = 1
-while cur:
-    for e in cur:
-        lvl[e] = d
-    cur = df[df["manager_id"].isin(cur)]["emp_id"].tolist()
-    d += 1
-result = df.assign(level=df["emp_id"].map(lvl)).sort_values(["level", "emp_id"]).reset_index(drop=True)
-result["manager_id"] = result["manager_id"].astype("Int64")
+result = (df.sort_values(["updated_at", "rec_id"])
+            .drop_duplicates("customer_id", keep="last")
+            .sort_values("customer_id").reset_index(drop=True))
 ```
 Result (actual run):
 ```text
- emp_id   name  manager_id  level
-      1  Anita        <NA>      1
-      2  Rahul           1      2
-      3  Sneha           1      2
-      4 Vikram           2      3
-      5  Pooja           2      3
-      6  Arjun           3      3
-      7  Divya           4      4
-      8  Karan           4      4
+ rec_id  customer_id     email updated_at
+      2          101 new@a.com 2025-03-05
+      3          102   r@b.com 2025-02-01
+      5          103  m2@c.com 2025-01-15
+      7          104   k@d.com 2025-04-01
 ```
-**Edge cases:** More than one top person (several NULL managers) all get level 1. An employee whose `manager_id` points to a missing row never appears (orphan). A cycle (A manages B manages A) loops forever: see {{Q33}}. The `Int64` cast in pandas only keeps the manager id as a whole number with a missing value.
+**Edge cases:** Customer 103 has two rows with the same date (rows 4 and 5): the tie-break keeps row 5. A NULL `updated_at` is never greater than anything, so such a row would lose to any dated row; decide whether that is what the business wants. Compare real dates, not text in `DD-MM-YYYY` format.
 **Likely follow-ups:**
-- Show the chain as text? {{Q32}}.
-- Count people per level? `GROUP BY level` on the CTE.
-**Common mistakes:** Anchoring on the wrong row, joining on the wrong direction (`e.emp_id = o.manager_id` goes UP the tree), and no stop for cycles.
+- Why not `GROUP BY customer_id` with `MAX(updated_at)`? You lose the other columns (the email) unless you join back, and ties then return two rows.
+- Which is faster? Index on `(customer_id, updated_at)` helps all versions; test with `EXPLAIN` on your data.
+**Common mistakes:** No tie-break rule, joining back on `MAX(updated_at)` alone (returns duplicates on ties), and deleting before previewing.
 
-### Q25 ⭐⭐ 🟡 Is it faster to filter with WHERE or HAVING? Explain when each is applied.
+### Q16 ⭐⭐ 🟡 Is it faster to filter with WHERE or HAVING? Explain when each is applied.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you know the order in which SQL runs (WHERE, GROUP BY, HAVING) rather than just a speed rule.
 **Say this in the interview:** They do different jobs: WHERE filters individual rows before grouping, HAVING filters groups after the aggregate is calculated. A condition on a plain column belongs in WHERE because it throws rows away early; a condition on SUM/AVG/COUNT needs HAVING.
@@ -1608,7 +1007,7 @@ dept  headcount  avg_salary
 - Which do I use for 'departments with more than 5 people'? HAVING COUNT(*) > 5.
 **Common mistakes:** Using an aggregate inside WHERE (error), and moving plain filters to HAVING out of habit.
 
-### Q26 ⭐⭐ 🟡 Compare EXISTS, IN and JOIN: which is faster for checking presence and why?
+### Q17 ⭐⭐ 🟡 Compare EXISTS, IN and JOIN: which is faster for checking presence and why?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you understand that these three can look alike but differ on duplicates and NULLs, and that speed depends on the optimiser and indexes.
 **Say this in the interview:** For 'does a matching row exist', I use EXISTS or IN: they never multiply rows. A JOIN can repeat the left row once per match, so it needs DISTINCT. On modern databases the first two are usually planned the same way, so I choose by correctness and readability, and check EXPLAIN.
@@ -1693,110 +1092,424 @@ Result (actual run, EXISTS/IN):
 - Does the optimiser rewrite one into the other? Often yes; that is why plans may look identical (from memory; here EXPLAIN is the evidence).
 **Common mistakes:** Claiming one is always fastest, forgetting DISTINCT after a JOIN, and using `NOT IN` on a nullable column.
 
-### Q27 ⭐⭐ 🟡 In a composite (multi-column) index, why does column order matter?
+### Q18 ⭐⭐ 🟡 Find the missing numbers in a sequence (e.g., missing invoice or order IDs).
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you know the 'leftmost prefix' idea: a multi-column index is sorted by the first column, then the second inside it.
-**Say this in the interview:** A composite index is like a phone book sorted by surname then first name. It helps when you filter on the first column (or first plus second), but not when you filter only on the second. So put the column you always filter by with equals first, and the range column after it.
+**What the interviewer is checking:** Whether you can build the full list of numbers that should exist and subtract what exists (anti-join).
+**Say this in the interview:** I generate every number from the smallest to the largest invoice with a recursive CTE, left join the real invoices, and keep the numbers that found no match. For ranges of gaps I can use LEAD instead.
 **Explain simply:**
-- The index `(dept_id, hire_date)` is sorted by department, and inside each department by hire date. A search for dept 7 and hire date after 2024 jumps straight to one small slice.
-- Searching only by hire date cannot use that order: dates are scattered across all 50 departments. Same for a phone book searched by first name only.
-- Rule of thumb: equality columns first, then the range column; and consider your most common queries. PostgreSQL's documentation says the same: a B-tree is most efficient with constraints on the leftmost columns, and `WHERE minor = 2` alone on an index `(major, minor)` is usually inefficient (https://www.postgresql.org/docs/current/indexes-multicolumn.html). MySQL's manual describes the leftmost-prefix rule (https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html).
-- Every extra index slows down inserts/updates and uses space, so do not index everything.
-**Example:** HR portal: 'employees in department 7 hired after 1 Jan 2024' runs thousands of times a day, so `(dept_id, hire_date)` is the right index.
-**Sample data:** a generated table `emp(emp_id, dept_id, hire_date, salary, name)` with 50,000 random rows (Python `random.seed(7)`, 50 departments, hire dates 2015 to 2025).
+- You cannot find a row that is not there, so first create the **complete list** 1001..1010 (a *number series*), then compare.
+- A **recursive CTE** is a query that calls itself; here it starts at the minimum and adds 1 until the maximum (see Q28).
+- A **LEFT JOIN ... WHERE right side IS NULL** is called an anti-join: it keeps only numbers with no real invoice.
+- The `LEAD` version looks at the next invoice number; if it jumps by more than 1, there is a gap between them.
+**Example:** Finance audit: invoice numbers must be continuous. 1003, 1004 and 1008 are missing: were they cancelled or lost?
+**Sample data:**
+
+`invoices`
+
+| invoice_no | amount |
+|---|---|
+| 1001 | 500 |
+| 1002 | 700 |
+| 1005 | 300 |
+| 1006 | 900 |
+| 1007 | 150 |
+| 1009 | 400 |
+| 1010 | 250 |
 
 **SQL:**
 ```sql
--- SQLite 3.45.1 (run here); EXPLAIN QUERY PLAN output in the table below
-CREATE INDEX idx_dept_hire ON emp(dept_id, hire_date);       -- test A
--- (dropped, then) CREATE INDEX idx_hire_dept ON emp(hire_date, dept_id);  -- test B
-EXPLAIN QUERY PLAN SELECT * FROM emp WHERE dept_id = 7 AND hire_date >= '2024-01-01';
-EXPLAIN QUERY PLAN SELECT * FROM emp WHERE dept_id = 7;
-EXPLAIN QUERY PLAN SELECT * FROM emp WHERE hire_date >= '2024-01-01';
+-- main query (SQLite 3.45.1): list each missing number
+WITH RECURSIVE seq(n) AS (
+    SELECT MIN(invoice_no) FROM invoices
+    UNION ALL
+    SELECT n + 1 FROM seq WHERE n < (SELECT MAX(invoice_no) FROM invoices)
+)
+SELECT n AS missing_invoice
+FROM seq
+LEFT JOIN invoices i ON i.invoice_no = seq.n
+WHERE i.invoice_no IS NULL
+ORDER BY n;
+-- PostgreSQL could use generate_series(min, max) instead of the CTE;
+-- SQL Server omits the word RECURSIVE and defaults to MAXRECURSION 100 (not run here, from memory)
+
+-- gap ranges with LEAD (also run)
+SELECT invoice_no + 1 AS gap_start, next_no - 1 AS gap_end
+FROM (SELECT invoice_no, LEAD(invoice_no) OVER (ORDER BY invoice_no) AS next_no
+      FROM invoices)
+WHERE next_no - invoice_no > 1
+ORDER BY gap_start;
 ```
 
-**Output (real plans, before and after):**
+**Output (missing numbers):**
 
-| query filter | rows returned | no index | index (dept_id, hire_date) | index (hire_date, dept_id) |
-|---|---|---|---|---|
-| dept_id = 7 AND hire_date >= '2024-01-01' | 136 | SCAN emp | SEARCH emp USING INDEX idx_dept_hire (dept_id=? AND hire_date>?) | SEARCH emp USING INDEX idx_hire_dept (hire_date>?) |
-| dept_id = 7 only | 1018 | SCAN emp | SEARCH emp USING INDEX idx_dept_hire (dept_id=?) | SCAN emp |
-| hire_date >= '2024-01-01' only | 7881 | SCAN emp | SCAN emp | SEARCH emp USING INDEX idx_hire_dept (hire_date>?) |
+| missing_invoice |
+|---|
+| 1003 |
+| 1004 |
+| 1008 |
 
-(SCAN = reads the whole table; SEARCH ... USING INDEX = jumps through the index.) Another database may choose differently from SQLite: this is real SQLite 3.45.1 output only.
+**Output (gap ranges):**
 
-**pandas equivalent:** pandas has no indexes of this kind (it filters in memory); this only confirms the row counts.
+| gap_start | gap_end |
+|---|---|
+| 1003 | 1004 |
+| 1008 | 1008 |
+
+**pandas equivalent:**
 ```python
-m1 = (dfe["dept_id"] == 7) & (dfe["hire_date"] >= "2024-01-01")
-result = pd.Series({"both": int(m1.sum()), "dept only": int((dfe["dept_id"] == 7).sum()),
-                    "date only": int((dfe["hire_date"] >= "2024-01-01").sum())}).rename("rows").reset_index()
+full = pd.DataFrame({"missing_invoice": range(df["invoice_no"].min(), df["invoice_no"].max() + 1)})
+result = full[~full["missing_invoice"].isin(df["invoice_no"])].reset_index(drop=True)
+s = df["invoice_no"].sort_values().reset_index(drop=True)
+nxt = s.shift(-1)
+gaps = nxt - s > 1
+gap_ranges = pd.DataFrame({"gap_start": s[gaps] + 1, "gap_end": (nxt[gaps] - 1).astype(int)}).reset_index(drop=True)
 ```
-Result (actual run):
+Result (actual run, missing numbers):
 ```text
-    index  rows
-     both   136
-dept only  1018
-date only  7881
+ missing_invoice
+            1003
+            1004
+            1008
 ```
-**Edge cases:** If a filter matches most of the table, the optimiser may ignore the index anyway. Low-cardinality leading columns (e.g. only 2 genders) are poor first columns. Skip-scan optimisation (PostgreSQL 18, SQLite after `ANALYZE`) can reduce the penalty (from memory; not tested here).
+Result (actual run, gap ranges):
+```text
+ gap_start  gap_end
+      1003     1004
+      1008     1008
+```
+**Edge cases:** Numbers missing **before the minimum or after the maximum** cannot be detected from the table itself (1000 or 1011): you need the expected start and end from the business. Duplicates do not hurt (the join only checks existence). A very wide range (millions) makes the recursive series slow: use a numbers table or `generate_series`.
 **Likely follow-ups:**
-- Does order matter for `ORDER BY`? Yes, an index can also supply sort order if columns match its order.
-- How many columns? PostgreSQL docs advise sparing use; more than 3 rarely helps.
-**Common mistakes:** Putting the range column first, creating one index per column and expecting them to combine, and never checking the plan.
+- Missing **dates**? Same idea, see Q29.
+- Is `NOT IN (SELECT ...)` an option? Yes, but it breaks if the subquery contains a NULL.
+**Common mistakes:** Comparing only neighbours without thinking about the ends, and forgetting the stop condition of the recursion.
 
-### Q28 ⭐⭐ 🟡 Why is LIKE '%abc' slow while LIKE 'abc%' can use an index?
+### Q19 ⭐⭐ 🟡 Find employees who were absent on 3 or more consecutive days from an attendance table (gaps and islands).
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you understand that an index is a sorted list, so only a known starting point (a prefix) can be searched quickly.
-**Say this in the interview:** An index is sorted from the first letter, like a dictionary. 'abc%' says where to start looking, so the database can jump there. '%abc' could begin with anything, so every entry must be checked.
+**What the interviewer is checking:** Whether you know the gaps-and-islands trick: date minus row number is constant inside an unbroken streak.
+**Say this in the interview:** I keep only absent rows, number them per employee, and subtract that number of days from each date. Consecutive days all give the same result, so I group by it and keep groups with 3 or more days.
 **Explain simply:**
-- A **B-tree index** keeps values sorted. Finding 'Abra...' is like opening a dictionary at A-b-r: all matches sit together.
-- `LIKE '%bra%'` has a wildcard first, so matches are spread everywhere: no starting point, so the plan is a full scan (shown below).
-- 'Can use an index' is conditional. In SQLite here, the plain index was **not** used for `LIKE 'Abra%'` because SQLite's `LIKE` ignores upper/lower case by default while a normal index is case-sensitive. It was used with a `COLLATE NOCASE` index, with `GLOB`, or with `PRAGMA case_sensitive_like=ON` (see table). That behaviour is shown by EXPLAIN here only; the optimiser rules are from memory (SQLite docs page was unreachable).
-- PostgreSQL and MySQL also have conditions (PostgreSQL needs a `text_pattern_ops` index or the C collation for non-C locales; MySQL uses a B-tree index for a constant prefix): from memory, not run here. For 'contains' searches use full-text search or trigram indexes (PostgreSQL `pg_trgm`).
-**Example:** HR search box: typing 'Abra' should find employees quickly, but searching for names *containing* 'bra' on 30,000 rows is a full scan.
-**Sample data:** generated table `emp(emp_id, name)` with 30,000 names such as `Abrakamo123` (random syllables, `random.seed(11)`).
+- An **island** is an unbroken run of consecutive days; a **gap** is the break between runs.
+- Take absent days 2, 3, 4 June with row numbers 1, 2, 3. Date minus row number = 1 June each time. A later absence on 6 June has row number 4 → 2 June, a different key, so it is a new island.
+- Group by employee and that key; `MIN`/`MAX` date give the streak start and end; `COUNT(*)` its length.
+- The `date(x, '-n days')` syntax is SQLite. SQL Server: `DATEADD(day, -rn, att_date)`; MySQL: `DATE_SUB(att_date, INTERVAL rn DAY)`; PostgreSQL: `att_date - rn` for a DATE column (not run here, from memory).
+**Example:** HR policy: 3 or more absent days in a row triggers a check-in call. Asha (Mon-Wed) and Meena (all week) qualify; Ravi's two days do not.
+**Sample data:** `attendance(emp_id, att_date, status)`, P = present, A = absent, shown as a grid (20 rows in the table)
+
+| emp_id | Mon 02 | Tue 03 | Wed 04 | Thu 05 | Fri 06 |
+|---|---|---|---|---|---|
+| 1 | A | A | A | P | A |
+| 2 | A | A | P | A | P |
+| 3 | A | A | A | A | A |
+| 4 | P | P | P | P | P |
 
 **SQL:**
 ```sql
 -- SQLite 3.45.1 (run here)
-CREATE INDEX idx_name ON emp(name);
-EXPLAIN QUERY PLAN SELECT * FROM emp WHERE name LIKE 'Abra%';
-EXPLAIN QUERY PLAN SELECT * FROM emp WHERE name LIKE '%bra%';
-CREATE INDEX idx_name_nc ON emp(name COLLATE NOCASE);   -- the variant that makes LIKE indexable in SQLite
+WITH absent AS (
+    SELECT emp_id, att_date,
+           ROW_NUMBER() OVER (PARTITION BY emp_id ORDER BY att_date) AS rn
+    FROM attendance
+    WHERE status = 'A'
+),
+islands AS (
+    SELECT emp_id, att_date,
+           date(att_date, '-' || rn || ' days') AS island_key   -- same key = consecutive days
+    FROM absent
+)
+SELECT emp_id,
+       MIN(att_date) AS streak_start,
+       MAX(att_date) AS streak_end,
+       COUNT(*)      AS days_absent
+FROM islands
+GROUP BY emp_id, island_key
+HAVING COUNT(*) >= 3
+ORDER BY emp_id, streak_start;
 ```
 
-**Output (real plans):**
+**Output:**
 
-| setup | filter | real EXPLAIN QUERY PLAN |
-|---|---|---|
-| no index | LIKE 'Abra%' | SCAN emp |
-| index on name (default BINARY) | LIKE 'Abra%' | SCAN emp |
-| index on name (default BINARY) | GLOB 'Abra*' | SEARCH emp USING COVERING INDEX idx_name (name>? AND name<?) |
-| index on name (default BINARY) | LIKE '%bra%' | SCAN emp |
-| index on name COLLATE NOCASE | LIKE 'Abra%' | SEARCH emp USING COVERING INDEX idx_name_nc (name>? AND name<?) |
-| index on name COLLATE NOCASE | LIKE '%bra%' | SCAN emp |
-| default index, PRAGMA case_sensitive_like=ON | LIKE 'Abra%' | SEARCH emp USING COVERING INDEX idx_name (name>? AND name<?) |
+| emp_id | streak_start | streak_end | days_absent |
+|---|---|---|---|
+| 1 | 2025-06-02 | 2025-06-04 | 3 |
+| 3 | 2025-06-02 | 2025-06-06 | 5 |
 
-Rows matching: `LIKE 'Abra%'` 275, `LIKE '%bra%'` 579.
-
-**pandas equivalent:** no index concept; this only confirms the match counts.
+**pandas equivalent:**
 ```python
-result = pd.Series({"starts with Abra": int(dfe["name"].str.startswith("Abra").sum()),
-                    "contains bra": int(dfe["name"].str.contains("bra", regex=False).sum())}).rename("rows").reset_index()
+a = df[df["status"] == "A"].copy()
+a["att_date"] = pd.to_datetime(a["att_date"])
+a = a.sort_values(["emp_id", "att_date"])
+a["rn"] = a.groupby("emp_id").cumcount() + 1
+a["island_key"] = a["att_date"] - pd.to_timedelta(a["rn"], unit="D")
+g = a.groupby(["emp_id", "island_key"]).agg(streak_start=("att_date", "min"),
+                                           streak_end=("att_date", "max"),
+                                           days_absent=("att_date", "size")).reset_index()
+result = g[g["days_absent"] >= 3].drop(columns="island_key").sort_values(["emp_id", "streak_start"]).reset_index(drop=True)
 ```
 Result (actual run):
 ```text
-           index  rows
-starts with Abra   275
-    contains bra   579
+ emp_id streak_start streak_end  days_absent
+      1   2025-06-02 2025-06-04            3
+      3   2025-06-02 2025-06-06            5
 ```
-**Edge cases:** Leading wildcard, wildcard in the middle (`'A%c'` uses the prefix `A` only), case-insensitive matching, and `LOWER(name) LIKE ...` (function on the column breaks the index, see {{Q10}}). Collation and character set matter in every database.
+**Edge cases:** Duplicate rows for the same day break the numbering (the key drifts): de-duplicate first. Weekends and holidays: Friday and next Monday absences are not consecutive **calendar** days; to treat them as consecutive, number the working days (from a calendar table) instead of using dates. Employees with no absence simply return no row. Decide whether the streak must be inside one month or may cross it (dates handle crossing naturally).
 **Likely follow-ups:**
-- How to make '%abc' fast? Store the reversed string and search prefix, full-text search, or trigram index.
-- Does `LIKE 'abc%'` always use an index? No: depends on collation and optimiser (shown above).
-**Common mistakes:** Saying 'prefix LIKE always uses the index', and applying functions to the column.
+- Longest streak per user? Same pattern, then take `MAX(days)` (see Q8).
+- Can I do it with `LAG`? Yes: flag a row as a new streak when the previous date is not yesterday, then running-sum the flags (works for thresholds like '30 minutes' too).
+**Common mistakes:** Not filtering to absent rows before numbering, numbering over all rows, and subtracting from the wrong data type.
 
-### Q29 ⭐⭐ 🟡 CTE vs temp table vs subquery: which is faster for reuse of an intermediate result?
+### Q20 ⭐⭐ 🟡 Gaps and islands: group consecutive employee IDs into ranges with start and end (e.g., 1-3, 7-9).
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you know the classic "gaps and islands" trick: subtract a row number from the value so every consecutive run gets the same label.
+**Say this in the interview:** I number the IDs 1, 2, 3... in order and subtract that number from each ID. Inside an unbroken run the answer stays constant, and it jumps whenever there is a gap. So I group by that constant and take MIN and MAX as the start and end.
+**Explain simply:**
+- An **island** is a block of consecutive values (1, 2, 3). A **gap** is the hole between two islands.
+- `ROW_NUMBER()` is a **window function**: it hands out 1, 2, 3... down the sorted rows without collapsing them.
+- IDs 1, 2, 3 minus row numbers 1, 2, 3 all give 0. ID 7 minus row number 4 gives 3, a new label, so 7 starts a new island.
+- `GROUP BY` that label, then `MIN`/`MAX` give the range ends.
+**Example:** Employee IDs issued to a department are 1, 2, 3, 7, 8, 9, 12. HR wants to know which ID blocks are in use: 1-3, 7-9 and 12-12.
+**Sample data:**
+
+`employees` (only emp_id matters; name omitted from the print)
+
+| emp_id |
+|---|
+| 1 |
+| 2 |
+| 3 |
+| 7 |
+| 8 |
+| 9 |
+| 12 |
+
+**SQL:**
+```sql
+WITH g AS (
+  SELECT emp_id,
+         emp_id - ROW_NUMBER() OVER (ORDER BY emp_id) AS grp   -- same grp = same island
+  FROM employees
+)
+SELECT MIN(emp_id) AS start_id, MAX(emp_id) AS end_id, COUNT(*) AS ids_in_range,
+       MIN(emp_id) || '-' || MAX(emp_id) AS range_text
+FROM g
+GROUP BY grp
+ORDER BY start_id;
+```
+
+**Output:**
+
+| start_id | end_id | ids_in_range | range_text |
+|---|---|---|---|
+| 1 | 3 | 3 | 1-3 |
+| 7 | 9 | 3 | 7-9 |
+| 12 | 12 | 1 | 12-12 |
+
+**pandas equivalent:**
+```python
+e = employees.sort_values("emp_id").reset_index(drop=True)
+e["grp"] = e["emp_id"] - (e.index + 1)          # same trick: id minus row number
+result = (e.groupby("grp")["emp_id"].agg(start_id="min", end_id="max", ids_in_range="count")
+            .reset_index(drop=True))
+result["range_text"] = result["start_id"].astype(str) + "-" + result["end_id"].astype(str)
+```
+Result (actual run):
+```text
+ start_id  end_id  ids_in_range range_text
+        1       3             3        1-3
+        7       9             3        7-9
+       12      12             1      12-12
+```
+**Edge cases:** The trick needs unique values: if an ID can repeat, use `SELECT DISTINCT` first or `DENSE_RANK()` instead of `ROW_NUMBER()`, or the labels drift. A single ID (12) becomes a range 12-12. NULL IDs should be filtered out. An empty table returns no rows. `||` joins text in SQLite/PostgreSQL; MySQL uses `CONCAT()`, SQL Server `CONCAT()` or `+` (not run here).
+**Likely follow-ups:**
+- *Same problem with dates?* Subtract the row number in days: `date - ROW_NUMBER()` (PostgreSQL `sale_date - rn * INTERVAL '1 day'`, not run here).
+- *Do the gaps instead?* See Q41: use `LEAD` and compare to the next value.
+**Common mistakes:** Using `RANK()` or forgetting `DISTINCT` (labels break with duplicates); ordering the window differently from the final `ORDER BY`; trying a self join when one window function does it.
+
+### Q21 ⭐⭐ 🟢 How do you quickly check whether a table has duplicates by comparing COUNT(*) with COUNT(DISTINCT column)?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you know how COUNT treats NULLs, and have a fast way to test uniqueness.
+**Say this in the interview:** If COUNT of the column is bigger than COUNT DISTINCT of it, some values repeat. COUNT(*) counts all rows, COUNT(column) skips NULLs, and COUNT(DISTINCT column) counts each different non-NULL value once.
+**Explain simply:**
+- `COUNT(*)` = number of rows. `COUNT(email)` = rows where email is not NULL. `COUNT(DISTINCT email)` = different emails.
+- If `COUNT(email) = COUNT(DISTINCT email)`, no non-NULL email repeats.
+- The difference is the number of *extra* copies, not the number of duplicated emails (3 copies of one email = 2 extra).
+- It is a quick yes/no check; use GROUP BY / HAVING (Q1) to see which ones.
+**Example:** 9 employee rows, 7 have emails, 5 are different: 2 extra duplicate rows.
+**Sample data:** the `employees` table from Q1.
+**SQL:**
+```sql
+SELECT COUNT(*)                 AS total_rows,
+       COUNT(email)              AS non_null_emails,
+       COUNT(DISTINCT email)     AS distinct_emails,
+       COUNT(email) - COUNT(DISTINCT email) AS extra_duplicate_rows
+FROM employees;
+```
+
+**Output:**
+
+| total_rows | non_null_emails | distinct_emails | extra_duplicate_rows |
+|---|---|---|---|
+| 9 | 7 | 5 | 2 |
+
+**pandas equivalent:**
+```python
+result = pd.DataFrame([{"total_rows": len(df), "non_null_emails": df["email"].notna().sum(),
+    "distinct_emails": df["email"].nunique(),
+    "extra_duplicate_rows": df["email"].notna().sum() - df["email"].nunique()}])
+```
+Result (actual run):
+```text
+ total_rows  non_null_emails  distinct_emails  extra_duplicate_rows
+          9                7                5                     2
+```
+
+**Edge cases:** Comparing `COUNT(*)` with `COUNT(DISTINCT email)` would wrongly count the 2 NULL rows as extra (9 vs 5 = 4, not 2). On a column that should be unique, NULLs may be allowed by a UNIQUE constraint (most databases allow several NULLs), so decide separately whether NULLs are acceptable. COUNT(DISTINCT) on very big tables is expensive.
+**Likely follow-ups:**
+- Check two columns together? Count distinct pairs by subquery: `SELECT COUNT(*) FROM (SELECT DISTINCT a, b FROM t)`.
+- How to see which? GROUP BY ... HAVING (Q1).
+**Common mistakes:** Using `COUNT(*)` in the comparison, and reading the difference as 'number of duplicated values'.
+
+### Q22 ⭐⭐ 🟡 Remove duplicate rows without ROW_NUMBER (using MIN(id) / self join).
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you can de-duplicate with plain GROUP BY / self join when window functions are not allowed, and whether you protect rows with NULLs.
+**Say this in the interview:** I group the rows by the duplicate key, take the smallest id in each group as the copy to keep, and delete every row whose id is not one of those. The self-join version deletes any row that has an earlier row with the same key.
+**Explain simply:**
+- A **duplicate** here means two rows with the same email but different `id`. The `id` is the only thing that tells the copies apart.
+- `MIN(id)` per email picks exactly one survivor per group (the oldest row). `NOT IN` then removes all the others.
+- A **self join** (a table joined to itself under two nicknames) lets a row ask 'is there an older row with my email?'. If yes, it is a copy and goes.
+- This works on any database, including old ones with no `ROW_NUMBER` (that window function arrived in MySQL 8.0, from memory).
+**Example:** HR keeps the same candidate three times because the recruiter pasted Asha's CV thrice: ids 1, 3, 6. We keep id 1 and delete 3 and 6.
+**Sample data:**
+
+`contacts`
+
+| id | name | email |
+|---|---|---|
+| 1 | Asha | asha@x.com |
+| 2 | Ravi | ravi@x.com |
+| 3 | Asha | asha@x.com |
+| 4 | Meena | meena@x.com |
+| 5 | Ravi | ravi@x.com |
+| 6 | Asha | asha@x.com |
+| 7 | Karan | NULL |
+| 8 | Divya | NULL |
+
+**SQL:**
+```sql
+-- main query (run in SQLite 3.45.1): keep the smallest id per email
+DELETE FROM contacts
+WHERE email IS NOT NULL                       -- do not treat NULL emails as duplicates
+  AND id NOT IN (SELECT MIN(id) FROM contacts
+                 WHERE email IS NOT NULL
+                 GROUP BY email);
+
+-- self-join style (also run here, same final table). In MySQL the multi-table form is
+-- DELETE c FROM contacts c JOIN contacts o ON o.email = c.email AND o.id < c.id;   -- not run here
+DELETE FROM contacts
+WHERE EXISTS (SELECT 1 FROM contacts older
+              WHERE older.email = contacts.email   -- same email
+                AND older.id    < contacts.id);    -- but an earlier row exists
+```
+
+**Output:** (rows deleted: 3; remaining table)
+
+| id | name | email |
+|---|---|---|
+| 1 | Asha | asha@x.com |
+| 2 | Ravi | ravi@x.com |
+| 4 | Meena | meena@x.com |
+| 7 | Karan | NULL |
+| 8 | Divya | NULL |
+
+Both versions leave exactly the same rows (3 deleted by the self-join version).
+
+**pandas equivalent:**
+```python
+keep = contacts["email"].isna() | ~contacts.duplicated("email", keep="first")
+result = contacts[keep].sort_values("id").reset_index(drop=True)
+```
+Result (actual run):
+```text
+ id  name       email
+  1  Asha  asha@x.com
+  2  Ravi  ravi@x.com
+  4 Meena meena@x.com
+  7 Karan         NaN
+  8 Divya         NaN
+```
+**Edge cases:** NULL emails: `GROUP BY` puts all NULLs in one group, so without the `IS NOT NULL` guard Divya (id 8) would be deleted because Karan (id 7) also has a NULL email, although they are different people. Ties cannot happen on `id` if it is unique. Always run the matching `SELECT` first to preview what will go.
+**Likely follow-ups:**
+- Keep the newest instead? Use `MAX(id)` (or compare dates), see Q15.
+- Why can `NOT IN` be dangerous? If the subquery returns a NULL, `NOT IN` returns nothing. `MIN(id)` is never NULL for the grouped rows, so it is safe here.
+- MySQL error 'You can't specify target table for update in FROM clause' (error 1093, from memory) appears when the subquery reads the table being deleted; wrap the subquery in a derived table or use the join form.
+**Common mistakes:** Deleting without a backup or a preview `SELECT`, grouping by too few columns (deleting real different people), and forgetting that NULLs group together.
+
+### Q23 ⭐⭐ 🟡 How do you delete duplicates from a table that has no primary key or unique ID?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you know a table with no key still has a hidden way to tell rows apart, or that you can rebuild it with DISTINCT.
+**Say this in the interview:** Two safe ways: use the database's hidden row identifier to keep one copy, or write the distinct rows into a new table, check it, then swap it in. The rebuild is the safest.
+**Explain simply:**
+- With no `id`, identical rows are truly indistinguishable by their values, so you need something else: SQLite's `rowid`, PostgreSQL's `ctid`, Oracle's `ROWID` (the last two from memory, not run here).
+- SQL Server has no such column but allows deleting through a CTE: `WITH x AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY emp_id, log_date, status ORDER BY (SELECT NULL)) rn FROM t) DELETE FROM x WHERE rn > 1;` (not run here).
+- The portable alternative: `CREATE TABLE new AS SELECT DISTINCT ...`, verify counts, drop the old table, rename. Indexes and constraints must be recreated.
+- Afterwards add a primary key or `UNIQUE (emp_id, log_date)` so it cannot happen again.
+**Example:** The biometric attendance machine uploaded Asha's 1 June punch twice and employee 3's (Meena) three times: 7 rows in the table, 4 clean rows after de-duplication.
+**Sample data:**
+
+`attendance_log` (no primary key; 7 rows)
+
+| emp_id | log_date | status |
+|---|---|---|
+| 1 | 2025-06-01 | P |
+| 1 | 2025-06-01 | P |
+| 2 | 2025-06-01 | A |
+| 3 | 2025-06-01 | P |
+| 3 | 2025-06-01 | P |
+| 3 | 2025-06-01 | P |
+| 2 | 2025-06-02 | P |
+
+**SQL:**
+```sql
+-- main query (SQLite 3.45.1): keep the first physical copy of each identical row
+DELETE FROM attendance_log
+WHERE rowid NOT IN (SELECT MIN(rowid)               -- rowid = SQLite's hidden row number
+                    FROM attendance_log
+                    GROUP BY emp_id, log_date, status);
+
+-- alternative to the DELETE: rebuild the table (also run, same result)
+CREATE TABLE attendance_clean AS
+SELECT DISTINCT emp_id, log_date, status FROM attendance_log;
+-- then DROP the old table and rename attendance_clean (after taking a backup)
+```
+
+**Output:** (rows deleted: 3; remaining rows)
+
+| emp_id | log_date | status |
+|---|---|---|
+| 1 | 2025-06-01 | P |
+| 2 | 2025-06-01 | A |
+| 2 | 2025-06-02 | P |
+| 3 | 2025-06-01 | P |
+
+The rebuild approach returned the same 4 rows.
+
+**pandas equivalent:**
+```python
+result = df.drop_duplicates().sort_values(["emp_id", "log_date", "status"]).reset_index(drop=True)
+```
+Result (actual run):
+```text
+ emp_id   log_date status
+      1 2025-06-01      P
+      2 2025-06-01      A
+      2 2025-06-02      P
+      3 2025-06-01      P
+```
+**Edge cases:** `GROUP BY` and `DISTINCT` treat NULLs as equal, so two rows that are NULL in the same columns count as duplicates. If rows differ in any column (even a timestamp) they are not duplicates; choose the columns deliberately. Run inside a transaction with a backup.
+**Likely follow-ups:**
+- Why not `DELETE ... WHERE (a,b,c) IN (SELECT a,b,c ... HAVING COUNT(*)>1)`? That deletes **all** copies, including the one you wanted to keep.
+**Common mistakes:** Deleting every copy, assuming `rowid` exists everywhere, and not adding a constraint afterwards.
+
+### Q24 ⭐⭐ 🟡 CTE vs temp table vs subquery: which is faster for reuse of an intermediate result?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you know what each tool is for, and that 'faster' depends on the database and how often you reuse the result.
 **Say this in the interview:** A CTE and a subquery are just ways of writing the query; the database may recompute them each time they are used. A temp table is stored once, so it can win when the same expensive result is reused many times or needs an index. I decide by testing the plan.
@@ -1869,149 +1582,361 @@ dept  total
 - When is a CTE better? Readability, recursion, single use.
 **Common mistakes:** Believing CTEs always cache their result, and using temp tables for tiny one-off queries.
 
-### Q30 ⭐⭐ 🟡 Compute a running total without window functions (self join or correlated subquery).
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you can build a running total from first principles: 'add up everything up to and including this row'.
-**Say this in the interview:** For each row I add up all rows whose date is less than or equal to that row's date, either with a self join and GROUP BY or with a correlated subquery. The window function is shorter and faster, but this works on any database.
+### Q25 ⭐⭐ 🟢 Why is SELECT * discouraged in production queries?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Whether you think about performance, network cost and code that breaks when the table changes.
+**Say this in the interview:** SELECT * reads and ships every column, even ones I do not need, which blocks index-only reads, wastes network and memory, and can break downstream code when someone adds or reorders a column. In production I list the columns I need.
 **Explain simply:**
-- **Running (cumulative) total** = sales so far: day 1, day 1+2, day 1+2+3...
-- Self join: every row `a` is paired with all rows `b` up to its date; `SUM(b.amount)` gives the total.
-- Correlated subquery: for each row, a small query sums the earlier rows.
-- Both re-read many rows: cost grows roughly with the square of the row count, so on millions of rows use `SUM() OVER (ORDER BY ...)`.
-**Example:** Cumulative payroll cost through the year, or cumulative hires: 1,200 → 2,000 → 2,450...
-**Sample data:**
+- **More data moved:** wide columns (notes, documents) travel to the app even if unused.
+- **Index-only reads blocked:** if the query asks only for columns inside an index, the database can answer from the index alone (a **covering index**, Q38). `SELECT *` rules that out.
+- **Fragile code:** inserting with `SELECT *` or relying on column position breaks when the table changes.
+- **Readability:** the reader sees exactly which fields matter. (Fine for quick exploration.)
+**Example:** A payroll screen needs name and salary, but `SELECT *` also pulls bank details: wasteful and a privacy risk.
+**Sample data:** the 20,000-row `employees` table from Q9 with `CREATE INDEX idx_dept_sal ON employees(dept, salary)`; and a small `hr_emp` / `hr_emp_archive` pair.
+**SQL:**
+```sql
+-- 1. Plans with and without SELECT *
+EXPLAIN QUERY PLAN SELECT * FROM employees WHERE dept = 'IT';
+EXPLAIN QUERY PLAN SELECT dept, salary FROM employees WHERE dept = 'IT';
 
-`daily_sales`
+-- 2. Fragile code: copy to archive using SELECT *
+INSERT INTO hr_emp_archive SELECT * FROM hr_emp;      -- fine today
+ALTER TABLE hr_emp ADD COLUMN salary INTEGER;         -- schema changes later
+INSERT INTO hr_emp_archive SELECT * FROM hr_emp;      -- now fails
+```
+**Output (real run):**
+```text
+SELECT *            -> SEARCH employees USING INDEX idx_dept_sal (dept=?)
+SELECT dept, salary -> SEARCH employees USING COVERING INDEX idx_dept_sal (dept=?)
+Second INSERT ... SELECT * error: table hr_emp_archive has 3 columns but 4 values were supplied
+```
+**Edge cases:** For a table with only the columns you need, `SELECT *` costs little; the real harm grows with wide tables, joins (duplicate column names such as `id`) and views. `SELECT COUNT(*)` is fine: the star there means 'rows', not columns. `EXISTS (SELECT * ...)` is also fine.
+**Likely follow-ups:**
+- Is `SELECT *` ever fine? Ad-hoc exploration and `COUNT(*)`.
+- Does it hurt in columnar warehouses? Usually yes: they bill by columns read (from memory, product-specific).
+**Common mistakes:** Using `SELECT *` in views and ETL jobs, and `INSERT INTO t SELECT *` without naming columns.
 
-| sale_date | amount |
-|---|---|
-| 2025-01-01 | 1200 |
-| 2025-01-02 | 800 |
-| 2025-01-03 | 450 |
-| 2025-01-04 | 950 |
-| 2025-01-05 | 700 |
-| 2025-01-06 | 1100 |
+### Q26 ⭐⭐ 🟡 In a composite (multi-column) index, why does column order matter?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you know the 'leftmost prefix' idea: a multi-column index is sorted by the first column, then the second inside it.
+**Say this in the interview:** A composite index is like a phone book sorted by surname then first name. It helps when you filter on the first column (or first plus second), but not when you filter only on the second. So put the column you always filter by with equals first, and the range column after it.
+**Explain simply:**
+- The index `(dept_id, hire_date)` is sorted by department, and inside each department by hire date. A search for dept 7 and hire date after 2024 jumps straight to one small slice.
+- Searching only by hire date cannot use that order: dates are scattered across all 50 departments. Same for a phone book searched by first name only.
+- Rule of thumb: equality columns first, then the range column; and consider your most common queries. PostgreSQL's documentation says the same: a B-tree is most efficient with constraints on the leftmost columns, and `WHERE minor = 2` alone on an index `(major, minor)` is usually inefficient (https://www.postgresql.org/docs/current/indexes-multicolumn.html). MySQL's manual describes the leftmost-prefix rule (https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html).
+- Every extra index slows down inserts/updates and uses space, so do not index everything.
+**Example:** HR portal: 'employees in department 7 hired after 1 Jan 2024' runs thousands of times a day, so `(dept_id, hire_date)` is the right index.
+**Sample data:** a generated table `emp(emp_id, dept_id, hire_date, salary, name)` with 50,000 random rows (Python `random.seed(7)`, 50 departments, hire dates 2015 to 2025).
 
 **SQL:**
 ```sql
--- self join (SQLite 3.45.1, run here)
-SELECT a.sale_date, a.amount, SUM(b.amount) AS running_total
-FROM daily_sales a
-JOIN daily_sales b ON b.sale_date <= a.sale_date     -- all rows up to this day
-GROUP BY a.sale_date, a.amount
-ORDER BY a.sale_date;
+-- SQLite 3.45.1 (run here); EXPLAIN QUERY PLAN output in the table below
+CREATE INDEX idx_dept_hire ON emp(dept_id, hire_date);       -- test A
+-- (dropped, then) CREATE INDEX idx_hire_dept ON emp(hire_date, dept_id);  -- test B
+EXPLAIN QUERY PLAN SELECT * FROM emp WHERE dept_id = 7 AND hire_date >= '2024-01-01';
+EXPLAIN QUERY PLAN SELECT * FROM emp WHERE dept_id = 7;
+EXPLAIN QUERY PLAN SELECT * FROM emp WHERE hire_date >= '2024-01-01';
+```
 
--- correlated subquery (run, same result)
-SELECT a.sale_date, a.amount,
-       (SELECT SUM(b.amount) FROM daily_sales b WHERE b.sale_date <= a.sale_date) AS running_total
-FROM daily_sales a
-ORDER BY a.sale_date;
+**Output (real plans, before and after):**
 
--- window version for comparison (run, same result)
-SELECT sale_date, amount, SUM(amount) OVER (ORDER BY sale_date) AS running_total FROM daily_sales ORDER BY sale_date;
+| query filter | rows returned | no index | index (dept_id, hire_date) | index (hire_date, dept_id) |
+|---|---|---|---|---|
+| dept_id = 7 AND hire_date >= '2024-01-01' | 136 | SCAN emp | SEARCH emp USING INDEX idx_dept_hire (dept_id=? AND hire_date>?) | SEARCH emp USING INDEX idx_hire_dept (hire_date>?) |
+| dept_id = 7 only | 1018 | SCAN emp | SEARCH emp USING INDEX idx_dept_hire (dept_id=?) | SCAN emp |
+| hire_date >= '2024-01-01' only | 7881 | SCAN emp | SCAN emp | SEARCH emp USING INDEX idx_hire_dept (hire_date>?) |
+
+(SCAN = reads the whole table; SEARCH ... USING INDEX = jumps through the index.) Another database may choose differently from SQLite: this is real SQLite 3.45.1 output only.
+
+**pandas equivalent:** pandas has no indexes of this kind (it filters in memory); this only confirms the row counts.
+```python
+m1 = (dfe["dept_id"] == 7) & (dfe["hire_date"] >= "2024-01-01")
+result = pd.Series({"both": int(m1.sum()), "dept only": int((dfe["dept_id"] == 7).sum()),
+                    "date only": int((dfe["hire_date"] >= "2024-01-01").sum())}).rename("rows").reset_index()
+```
+Result (actual run):
+```text
+    index  rows
+     both   136
+dept only  1018
+date only  7881
+```
+**Edge cases:** If a filter matches most of the table, the optimiser may ignore the index anyway. Low-cardinality leading columns (e.g. only 2 genders) are poor first columns. Skip-scan optimisation (PostgreSQL 18, SQLite after `ANALYZE`) can reduce the penalty (from memory; not tested here).
+**Likely follow-ups:**
+- Does order matter for `ORDER BY`? Yes, an index can also supply sort order if columns match its order.
+- How many columns? PostgreSQL docs advise sparing use; more than 3 rarely helps.
+**Common mistakes:** Putting the range column first, creating one index per column and expecting them to combine, and never checking the plan.
+
+### Q27 ⭐⭐ 🟡 Why is LIKE '%abc' slow while LIKE 'abc%' can use an index?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you understand that an index is a sorted list, so only a known starting point (a prefix) can be searched quickly.
+**Say this in the interview:** An index is sorted from the first letter, like a dictionary. 'abc%' says where to start looking, so the database can jump there. '%abc' could begin with anything, so every entry must be checked.
+**Explain simply:**
+- A **B-tree index** keeps values sorted. Finding 'Abra...' is like opening a dictionary at A-b-r: all matches sit together.
+- `LIKE '%bra%'` has a wildcard first, so matches are spread everywhere: no starting point, so the plan is a full scan (shown below).
+- 'Can use an index' is conditional. In SQLite here, the plain index was **not** used for `LIKE 'Abra%'` because SQLite's `LIKE` ignores upper/lower case by default while a normal index is case-sensitive. It was used with a `COLLATE NOCASE` index, with `GLOB`, or with `PRAGMA case_sensitive_like=ON` (see table). That behaviour is shown by EXPLAIN here only; the optimiser rules are from memory (SQLite docs page was unreachable).
+- PostgreSQL and MySQL also have conditions (PostgreSQL needs a `text_pattern_ops` index or the C collation for non-C locales; MySQL uses a B-tree index for a constant prefix): from memory, not run here. For 'contains' searches use full-text search or trigram indexes (PostgreSQL `pg_trgm`).
+**Example:** HR search box: typing 'Abra' should find employees quickly, but searching for names *containing* 'bra' on 30,000 rows is a full scan.
+**Sample data:** generated table `emp(emp_id, name)` with 30,000 names such as `Abrakamo123` (random syllables, `random.seed(11)`).
+
+**SQL:**
+```sql
+-- SQLite 3.45.1 (run here)
+CREATE INDEX idx_name ON emp(name);
+EXPLAIN QUERY PLAN SELECT * FROM emp WHERE name LIKE 'Abra%';
+EXPLAIN QUERY PLAN SELECT * FROM emp WHERE name LIKE '%bra%';
+CREATE INDEX idx_name_nc ON emp(name COLLATE NOCASE);   -- the variant that makes LIKE indexable in SQLite
+```
+
+**Output (real plans):**
+
+| setup | filter | real EXPLAIN QUERY PLAN |
+|---|---|---|
+| no index | LIKE 'Abra%' | SCAN emp |
+| index on name (default BINARY) | LIKE 'Abra%' | SCAN emp |
+| index on name (default BINARY) | GLOB 'Abra*' | SEARCH emp USING COVERING INDEX idx_name (name>? AND name<?) |
+| index on name (default BINARY) | LIKE '%bra%' | SCAN emp |
+| index on name COLLATE NOCASE | LIKE 'Abra%' | SEARCH emp USING COVERING INDEX idx_name_nc (name>? AND name<?) |
+| index on name COLLATE NOCASE | LIKE '%bra%' | SCAN emp |
+| default index, PRAGMA case_sensitive_like=ON | LIKE 'Abra%' | SEARCH emp USING COVERING INDEX idx_name (name>? AND name<?) |
+
+Rows matching: `LIKE 'Abra%'` 275, `LIKE '%bra%'` 579.
+
+**pandas equivalent:** no index concept; this only confirms the match counts.
+```python
+result = pd.Series({"starts with Abra": int(dfe["name"].str.startswith("Abra").sum()),
+                    "contains bra": int(dfe["name"].str.contains("bra", regex=False).sum())}).rename("rows").reset_index()
+```
+Result (actual run):
+```text
+           index  rows
+starts with Abra   275
+    contains bra   579
+```
+**Edge cases:** Leading wildcard, wildcard in the middle (`'A%c'` uses the prefix `A` only), case-insensitive matching, and `LOWER(name) LIKE ...` (function on the column breaks the index, see Q10). Collation and character set matter in every database.
+**Likely follow-ups:**
+- How to make '%abc' fast? Store the reversed string and search prefix, full-text search, or trigram index.
+- Does `LIKE 'abc%'` always use an index? No: depends on collation and optimiser (shown above).
+**Common mistakes:** Saying 'prefix LIKE always uses the index', and applying functions to the column.
+
+### Q28 ⭐⭐ 🟡 Use a recursive CTE to generate numbers from 1 to 10.
+**Asked at:** commonly asked (no company-specific report found) for recursive CTEs: no company-specific source found (standard SQL curriculum, per research/Book02_Part10_sources.md)
+**What the interviewer is checking:** Whether you understand the two parts of a recursive CTE and the stop condition.
+**Say this in the interview:** A recursive CTE has an anchor row (start at 1) and a recursive step that adds 1 to the previous row, with a WHERE that stops it at 10. The database repeats the step until it returns no new rows.
+**Explain simply:**
+- **CTE** = a named temporary result written with `WITH`. **Recursive** = the CTE refers to itself.
+- Shape: anchor query, `UNION ALL`, recursive query. PostgreSQL's documentation describes it as evaluated step by step: each round feeds only the rows from the previous round into the recursive part, until a round returns zero rows (https://www.postgresql.org/docs/current/queries-with.html).
+- No stop condition means an endless loop. Always include `WHERE n < 10` or similar.
+- Why bother? Number lists and date calendars (Q18, Q29) and org charts (Q30).
+**Example:** Need a 1..12 list to show every month even when no one was hired in some month.
+**SQL:**
+```sql
+-- main query (SQLite 3.45.1, run here)
+WITH RECURSIVE nums(n) AS (
+    SELECT 1                           -- anchor: the starting row
+    UNION ALL
+    SELECT n + 1 FROM nums WHERE n < 10   -- recursive step with a stop condition
+)
+SELECT n FROM nums;
+-- PostgreSQL shortcut: SELECT generate_series(1, 10);                     -- not run here
+-- SQL Server: drop the word RECURSIVE; default limit 100 rows (OPTION (MAXRECURSION n))  -- not run here, from memory
+-- MySQL 8.0+: needs WITH RECURSIVE; limit set by cte_max_recursion_depth (default 1000)  -- not run here, from memory
 ```
 
 **Output:**
 
-| sale_date | amount | running_total |
-|---|---|---|
-| 2025-01-01 | 1200 | 1200 |
-| 2025-01-02 | 800 | 2000 |
-| 2025-01-03 | 450 | 2450 |
-| 2025-01-04 | 950 | 3400 |
-| 2025-01-05 | 700 | 4100 |
-| 2025-01-06 | 1100 | 5200 |
-
-All three returned identical rows.
-
-**pandas equivalent:**
-```python
-result = df.sort_values("sale_date").assign(running_total=lambda d: d["amount"].cumsum()).reset_index(drop=True)
-```
-Result (actual run):
-```text
- sale_date  amount  running_total
-2025-01-01    1200           1200
-2025-01-02     800           2000
-2025-01-03     450           2450
-2025-01-04     950           3400
-2025-01-05     700           4100
-2025-01-06    1100           5200
-```
-**Edge cases:** Ties: if two rows share the same date, `<=` makes both include each other, so they get the same total (the window default behaves the same way); to number rows use a unique key such as `(date, id)`. NULL amounts are skipped by `SUM`. Totals per group (per employee) need an extra `AND b.emp_id = a.emp_id`.
-**Likely follow-ups:**
-- Why is it slow? Quadratic work (each row scans earlier rows); an index on the date column helps but does not remove it.
-- Running total per month? Add the group condition to the join.
-**Common mistakes:** Using `<` instead of `<=` (misses the current row), joining without grouping, and forgetting ties.
-
-### Q31 ⭐⭐ 🟡 Gaps and islands: group consecutive employee IDs into ranges with start and end (e.g., 1-3, 7-9).
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you know the classic "gaps and islands" trick: subtract a row number from the value so every consecutive run gets the same label.
-**Say this in the interview:** I number the IDs 1, 2, 3... in order and subtract that number from each ID. Inside an unbroken run the answer stays constant, and it jumps whenever there is a gap. So I group by that constant and take MIN and MAX as the start and end.
-**Explain simply:**
-- An **island** is a block of consecutive values (1, 2, 3). A **gap** is the hole between two islands.
-- `ROW_NUMBER()` is a **window function**: it hands out 1, 2, 3... down the sorted rows without collapsing them.
-- IDs 1, 2, 3 minus row numbers 1, 2, 3 all give 0. ID 7 minus row number 4 gives 3, a new label, so 7 starts a new island.
-- `GROUP BY` that label, then `MIN`/`MAX` give the range ends.
-**Example:** Employee IDs issued to a department are 1, 2, 3, 7, 8, 9, 12. HR wants to know which ID blocks are in use: 1-3, 7-9 and 12-12.
-**Sample data:**
-
-`employees` (only emp_id matters; name omitted from the print)
-
-| emp_id |
+| n |
 |---|
 | 1 |
 | 2 |
 | 3 |
+| 4 |
+| 5 |
+| 6 |
 | 7 |
 | 8 |
 | 9 |
-| 12 |
+| 10 |
+
+**pandas equivalent:**
+```python
+result = pd.DataFrame({"n": range(1, 11)})
+```
+Result (actual run):
+```text
+ n
+ 1
+ 2
+ 3
+ 4
+ 5
+ 6
+ 7
+ 8
+ 9
+10
+```
+**Edge cases:** Use `UNION ALL` (cheaper, keeps all rows); `UNION` removes duplicates each round and is only needed for cycle-prone data. If the stop condition is wrong the query may run forever (or hit the engine's recursion limit).
+**Likely follow-ups:**
+- What if I forget the stop? Infinite loop or a recursion-limit error depending on the database.
+- Dates instead of numbers? Replace `n + 1` by `date(d, '+1 day')` in SQLite (see Q29).
+**Common mistakes:** Missing stop condition, using `UNION` unnecessarily, and writing `n < 10` but expecting the 11th row (the check happens before adding).
+
+### Q29 ⭐⭐ 🟡 Use a recursive CTE to generate a calendar of dates and find the dates with no sales.
+**Asked at:** commonly asked (no company-specific report found) for recursive CTEs: no company-specific source found
+**What the interviewer is checking:** Whether you know that missing dates must come from a generated calendar, since a sales table cannot show days with no rows.
+**Say this in the interview:** I generate every date in the period with a recursive CTE, left join the sales table, and keep the dates where no sale was found.
+**Explain simply:**
+- The `sales` table only has rows for days when something sold, so zero-sale days do not exist in it. Build the **calendar** first.
+- `date(d, '+1 day')` adds a day in SQLite. PostgreSQL: `generate_series(date '2025-01-01', date '2025-01-10', interval '1 day')`; SQL Server: `DATEADD(day, 1, d)`; MySQL: `DATE_ADD(d, INTERVAL 1 DAY)` (not run here, from memory).
+- `LEFT JOIN ... WHERE s.sale_id IS NULL` keeps calendar days with no match. Two sales on 2 January make two joined rows but that day is filtered out anyway.
+- In real work the start/end dates come from parameters or a permanent date table.
+**Example:** Store sales for 1-10 January: nothing sold on the 3rd, 6th, 7th and 10th: are these holidays, stock-outs or data load failures?
+**Sample data:**
+
+`sales`
+
+| sale_id | sale_date | amount |
+|---|---|---|
+| 1 | 2025-01-01 | 1200 |
+| 2 | 2025-01-02 | 800 |
+| 3 | 2025-01-02 | 450 |
+| 4 | 2025-01-04 | 950 |
+| 5 | 2025-01-05 | 700 |
+| 6 | 2025-01-08 | 1100 |
+| 7 | 2025-01-09 | 300 |
 
 **SQL:**
 ```sql
-WITH g AS (
-  SELECT emp_id,
-         emp_id - ROW_NUMBER() OVER (ORDER BY emp_id) AS grp   -- same grp = same island
-  FROM employees
+-- SQLite 3.45.1 (run here)
+WITH RECURSIVE calendar(d) AS (
+    SELECT '2025-01-01'
+    UNION ALL
+    SELECT date(d, '+1 day') FROM calendar WHERE d < '2025-01-10'
 )
-SELECT MIN(emp_id) AS start_id, MAX(emp_id) AS end_id, COUNT(*) AS ids_in_range,
-       MIN(emp_id) || '-' || MAX(emp_id) AS range_text
-FROM g
-GROUP BY grp
-ORDER BY start_id;
+SELECT c.d AS date_without_sales
+FROM calendar c
+LEFT JOIN sales s ON s.sale_date = c.d
+WHERE s.sale_id IS NULL
+ORDER BY c.d;
 ```
 
 **Output:**
 
-| start_id | end_id | ids_in_range | range_text |
-|---|---|---|---|
-| 1 | 3 | 3 | 1-3 |
-| 7 | 9 | 3 | 7-9 |
-| 12 | 12 | 1 | 12-12 |
+| date_without_sales |
+|---|
+| 2025-01-03 |
+| 2025-01-06 |
+| 2025-01-07 |
+| 2025-01-10 |
 
 **pandas equivalent:**
 ```python
-e = employees.sort_values("emp_id").reset_index(drop=True)
-e["grp"] = e["emp_id"] - (e.index + 1)          # same trick: id minus row number
-result = (e.groupby("grp")["emp_id"].agg(start_id="min", end_id="max", ids_in_range="count")
-            .reset_index(drop=True))
-result["range_text"] = result["start_id"].astype(str) + "-" + result["end_id"].astype(str)
+cal = pd.date_range("2025-01-01", "2025-01-10")
+sold = pd.to_datetime(df["sale_date"])
+result = pd.DataFrame({"date_without_sales": cal[~cal.isin(sold)]})
 ```
 Result (actual run):
 ```text
- start_id  end_id  ids_in_range range_text
-        1       3             3        1-3
-        7       9             3        7-9
-       12      12             1      12-12
+date_without_sales
+        2025-01-03
+        2025-01-06
+        2025-01-07
+        2025-01-10
 ```
-**Edge cases:** The trick needs unique values: if an ID can repeat, use `SELECT DISTINCT` first or `DENSE_RANK()` instead of `ROW_NUMBER()`, or the labels drift. A single ID (12) becomes a range 12-12. NULL IDs should be filtered out. An empty table returns no rows. `||` joins text in SQLite/PostgreSQL; MySQL uses `CONCAT()`, SQL Server `CONCAT()` or `+` (not run here).
+**Edge cases:** Dates stored with a time part (`2025-01-03 14:20`) will not match the calendar date: convert with `date(sale_date)`. Sales dates outside the calendar range are ignored. If the range is long, set a recursion limit appropriate for your database.
 **Likely follow-ups:**
-- *Same problem with dates?* Subtract the row number in days: `date - ROW_NUMBER()` (PostgreSQL `sale_date - rn * INTERVAL '1 day'`, not run here).
-- *Do the gaps instead?* See {{Q42}}: use `LEAD` and compare to the next value.
-**Common mistakes:** Using `RANK()` or forgetting `DISTINCT` (labels break with duplicates); ordering the window differently from the final `ORDER BY`; trying a self join when one window function does it.
+- Show 0 instead of missing? `LEFT JOIN` and `COALESCE(SUM(amount), 0) ... GROUP BY c.d`.
+- List the gaps as ranges? See Q41.
+**Common mistakes:** Trying to find missing dates directly from the sales table, and joining the wrong way round (INNER JOIN drops the empty days).
 
-### Q32 ⭐⭐ 🔴 Use a recursive CTE to build the full reporting chain as text (CEO > VP > Manager > Employee) for every employee.
+### Q30 ⭐⭐ 🟡 Use a recursive CTE to show the level (depth) of each employee in the org chart (CEO = level 1).
+**Asked at:** commonly asked (no company-specific report found) for recursive CTEs: no company-specific source found
+**What the interviewer is checking:** Whether you can walk a manager-employee hierarchy and carry a counter down each step.
+**Say this in the interview:** I start with the top person (no manager) at level 1, then repeatedly join employees whose manager is someone already found, adding 1 to the level each time.
+**Explain simply:**
+- The table stores each person's **manager_id**, pointing at another row of the same table (a **self-referencing** hierarchy).
+- Anchor: the CEO, `manager_id IS NULL`, level 1. Recursive part: find people whose boss is already in the result, level = boss's level + 1.
+- It stops by itself when no one reports to the last group found (no new rows).
+- Level 1 = CEO, level 2 = direct reports of the CEO, and so on.
+**Example:** Anita is CEO (1). Rahul and Sneha report to her (2). Vikram, Pooja, Arjun are level 3, and Divya and Karan under Vikram are level 4.
+**Sample data:**
+
+`employees`
+
+| emp_id | name | manager_id |
+|---|---|---|
+| 1 | Anita | NULL |
+| 2 | Rahul | 1 |
+| 3 | Sneha | 1 |
+| 4 | Vikram | 2 |
+| 5 | Pooja | 2 |
+| 6 | Arjun | 3 |
+| 7 | Divya | 4 |
+| 8 | Karan | 4 |
+
+**SQL:**
+```sql
+-- SQLite 3.45.1 (run here). SQL Server: omit the word RECURSIVE (not run here).
+WITH RECURSIVE org(emp_id, name, manager_id, level) AS (
+    SELECT emp_id, name, manager_id, 1          -- anchor: the CEO has no manager
+    FROM employees
+    WHERE manager_id IS NULL
+    UNION ALL
+    SELECT e.emp_id, e.name, e.manager_id, o.level + 1   -- each step goes one level down
+    FROM employees e
+    JOIN org o ON e.manager_id = o.emp_id
+)
+SELECT emp_id, name, manager_id, level
+FROM org
+ORDER BY level, emp_id;
+```
+
+**Output:**
+
+| emp_id | name | manager_id | level |
+|---|---|---|---|
+| 1 | Anita | NULL | 1 |
+| 2 | Rahul | 1 | 2 |
+| 3 | Sneha | 1 | 2 |
+| 4 | Vikram | 2 | 3 |
+| 5 | Pooja | 2 | 3 |
+| 6 | Arjun | 3 | 3 |
+| 7 | Divya | 4 | 4 |
+| 8 | Karan | 4 | 4 |
+
+**pandas equivalent:**
+```python
+lvl = {}
+cur = df[df["manager_id"].isna()]["emp_id"].tolist()
+d = 1
+while cur:
+    for e in cur:
+        lvl[e] = d
+    cur = df[df["manager_id"].isin(cur)]["emp_id"].tolist()
+    d += 1
+result = df.assign(level=df["emp_id"].map(lvl)).sort_values(["level", "emp_id"]).reset_index(drop=True)
+result["manager_id"] = result["manager_id"].astype("Int64")
+```
+Result (actual run):
+```text
+ emp_id   name  manager_id  level
+      1  Anita        <NA>      1
+      2  Rahul           1      2
+      3  Sneha           1      2
+      4 Vikram           2      3
+      5  Pooja           2      3
+      6  Arjun           3      3
+      7  Divya           4      4
+      8  Karan           4      4
+```
+**Edge cases:** More than one top person (several NULL managers) all get level 1. An employee whose `manager_id` points to a missing row never appears (orphan). A cycle (A manages B manages A) loops forever: see Q32. The `Int64` cast in pandas only keeps the manager id as a whole number with a missing value.
+**Likely follow-ups:**
+- Show the chain as text? Q31.
+- Count people per level? `GROUP BY level` on the CTE.
+**Common mistakes:** Anchoring on the wrong row, joining on the wrong direction (`e.emp_id = o.manager_id` goes UP the tree), and no stop for cycles.
+
+### Q31 ⭐⭐ 🔴 Use a recursive CTE to build the full reporting chain as text (CEO > VP > Manager > Employee) for every employee.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you can carry a growing text value through each step of a recursive CTE.
 **Say this in the interview:** I start with the CEO, whose chain is just their name. Each recursive step joins employees whose manager is already in the result and appends their name to the manager's chain with a separator.
@@ -2089,13 +2014,13 @@ Result (actual run):
       7 Divya      4 Meera > Arjun > Rahul > Divya
       8  Sana      4  Meera > Nisha > Priya > Sana
 ```
-**Edge cases:** Several roots (more than one NULL manager) give several chains, all fine. An employee whose manager_id points to a missing row never appears (the join finds no parent). A cycle makes the query loop: see {{Q33}}. `WITH RECURSIVE` is required in PostgreSQL and MySQL 8 (optional in SQLite); SQL Server omits the word `RECURSIVE`; text join is `CONCAT()` in MySQL/SQL Server (not run here).
+**Edge cases:** Several roots (more than one NULL manager) give several chains, all fine. An employee whose manager_id points to a missing row never appears (the join finds no parent). A cycle makes the query loop: see Q32. `WITH RECURSIVE` is required in PostgreSQL and MySQL 8 (optional in SQLite); SQL Server omits the word `RECURSIVE`; text join is `CONCAT()` in MySQL/SQL Server (not run here).
 **Likely follow-ups:**
 - *Show only Karan's chain?* Filter the final SELECT: `WHERE name = 'Karan'`.
 - *Order the output as a tree?* PostgreSQL has `SEARCH DEPTH FIRST` (docs, not run here); otherwise sort by the chain text.
 **Common mistakes:** Forgetting the anchor row; using the child's name in the wrong order (`e.name || c.chain` reverses the chain); joining on `e.emp_id = c.manager_id` (reversed direction, which walks upward instead of downward).
 
-### Q33 ⭐⭐ 🔴 How do you stop a recursive CTE from looping forever when the hierarchy has a cycle?
+### Q32 ⭐⭐ 🔴 How do you stop a recursive CTE from looping forever when the hierarchy has a cycle?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you know a recursive CTE can run forever on bad data and how to guard it.
 **Say this in the interview:** I carry a path of IDs already visited, as text or an array, and in the recursive step I skip any row whose ID is already in that path. PostgreSQL 14+ also has a built-in `CYCLE` clause that does this for you.
@@ -2203,7 +2128,7 @@ SELECT * FROM team WHERE NOT is_cycle;
 - *Prevent it at the source?* A constraint cannot easily forbid cycles; use a validation query or a trigger (from memory, not run here).
 **Common mistakes:** Believing `UNION` always prevents loops; relying only on a depth cap and shipping repeated rows; matching ID substrings without delimiters.
 
-### Q34 ⭐⭐ 🔴 Merge overlapping date ranges (e.g., overlapping leave or booking periods) into single continuous periods.
+### Q33 ⭐⭐ 🔴 Merge overlapping date ranges (e.g., overlapping leave or booking periods) into single continuous periods.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** A harder gaps-and-islands: can you detect "this period starts after everything before it has ended" and number the blocks.
 **Say this in the interview:** I sort each employee's periods by start date and look at the latest end date seen so far. If a period starts after that, there is a break and a new block begins; otherwise it overlaps and joins the current block. A running sum of those break flags numbers the blocks, then MIN start and MAX end give each merged period.
@@ -2290,132 +2215,159 @@ Result (actual run):
 - *Can it be done without window functions?* Yes, with a self join, but it is longer and slower; I would use windows.
 **Common mistakes:** Comparing to only the previous row's end (breaks on nested ranges); forgetting to sort by start date; using `>=` and `>` inconsistently with how the business counts touching days.
 
-### Q35 ⭐ 🟢 Why do duplicates appear in HR or sales data in the first place, and how can constraints prevent them?
+### Q34 ⭐⭐ 🟡 Compute a running total without window functions (self join or correlated subquery).
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you understand duplicates as a data-pipeline and design problem, not just a query problem.
-**Say this in the interview:** Duplicates come from re-run loads, manual re-entry, merging two systems, and tables with no unique key. I prevent them at the source with a PRIMARY KEY or UNIQUE constraint, and use UPSERT so a re-run updates instead of inserting twice.
+**What the interviewer is checking:** Whether you can build a running total from first principles: 'add up everything up to and including this row'.
+**Say this in the interview:** For each row I add up all rows whose date is less than or equal to that row's date, either with a self join and GROUP BY or with a correlated subquery. The window function is shorter and faster, but this works on any database.
 **Explain simply:**
-- **Common causes:** a file loaded twice, a form submitted twice, the same employee entered in two HR systems with slightly different spellings, or a join that multiplies rows.
-- A **constraint** is a rule the database enforces. `PRIMARY KEY` means each row has a unique, non-NULL ID. `UNIQUE` means no two rows may share the value (for example email).
-- An **UPSERT** ("update or insert") handles a repeat key gracefully: `INSERT ... ON CONFLICT DO UPDATE` (PostgreSQL, SQLite), `ON DUPLICATE KEY UPDATE` (MySQL), `MERGE` (SQL Server); the non-SQLite forms are not run here.
-- Constraints only catch **exact** matches. `asha@corp.com` and `ASHA@corp.com` can slip through unless you normalise case, or use a case-insensitive column.
-- Constraints on a table already full of duplicates cannot be added until you clean it first (see {{Q5}}, {{Q36}}).
-**Example:** HR loads the January joiners file twice. With no constraint the payroll table has 2 rows per person and salaries are paid double; with `UNIQUE(emp_id, month)` the second load is rejected.
-**Sample data / SQL (ran in SQLite):**
+- **Running (cumulative) total** = sales so far: day 1, day 1+2, day 1+2+3...
+- Self join: every row `a` is paired with all rows `b` up to its date; `SUM(b.amount)` gives the total.
+- Correlated subquery: for each row, a small query sums the earlier rows.
+- Both re-read many rows: cost grows roughly with the square of the row count, so on millions of rows use `SUM() OVER (ORDER BY ...)`.
+**Example:** Cumulative payroll cost through the year, or cumulative hires: 1,200 → 2,000 → 2,450...
+**Sample data:**
+
+`daily_sales`
+
+| sale_date | amount |
+|---|---|
+| 2025-01-01 | 1200 |
+| 2025-01-02 | 800 |
+| 2025-01-03 | 450 |
+| 2025-01-04 | 950 |
+| 2025-01-05 | 700 |
+| 2025-01-06 | 1100 |
+
+**SQL:**
 ```sql
-CREATE TABLE emp(emp_id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT);
-INSERT INTO emp VALUES (1, 'asha@corp.com', 'Asha');
--- then each attempt below, one at a time:
-INSERT INTO emp VALUES (2, 'asha@corp.com', 'Asha K');
-INSERT INTO emp VALUES (3, 'ASHA@corp.com', 'Asha K');
-INSERT INTO emp VALUES (4, NULL, 'Ravi');
-INSERT INTO emp VALUES (5, NULL, 'Meena');
--- case-insensitive version
-CREATE TABLE emp2(emp_id INTEGER PRIMARY KEY, email TEXT COLLATE NOCASE UNIQUE);
-INSERT INTO emp2 VALUES (1, 'asha@corp.com');
-INSERT INTO emp2 VALUES (2, 'ASHA@corp.com');
--- upsert so a re-run does not fail
-INSERT INTO emp VALUES (1, 'asha@corp.com', 'Asha Nair')
-ON CONFLICT(emp_id) DO UPDATE SET name = excluded.name;
+-- self join (SQLite 3.45.1, run here)
+SELECT a.sale_date, a.amount, SUM(b.amount) AS running_total
+FROM daily_sales a
+JOIN daily_sales b ON b.sale_date <= a.sale_date     -- all rows up to this day
+GROUP BY a.sale_date, a.amount
+ORDER BY a.sale_date;
+
+-- correlated subquery (run, same result)
+SELECT a.sale_date, a.amount,
+       (SELECT SUM(b.amount) FROM daily_sales b WHERE b.sale_date <= a.sale_date) AS running_total
+FROM daily_sales a
+ORDER BY a.sale_date;
+
+-- window version for comparison (run, same result)
+SELECT sale_date, amount, SUM(amount) OVER (ORDER BY sale_date) AS running_total FROM daily_sales ORDER BY sale_date;
 ```
+
 **Output:**
 
-| attempt | result |
-|---|---|
-| insert same email again | REJECTED: UNIQUE constraint failed: emp.email |
-| insert same email, different case | accepted |
-| insert NULL email | accepted |
-| insert another NULL email | accepted |
-| NOCASE column: same email, different case | REJECTED: UNIQUE constraint failed: emp2.email |
+| sale_date | amount | running_total |
+|---|---|---|
+| 2025-01-01 | 1200 | 1200 |
+| 2025-01-02 | 800 | 2000 |
+| 2025-01-03 | 450 | 2450 |
+| 2025-01-04 | 950 | 3400 |
+| 2025-01-05 | 700 | 4100 |
+| 2025-01-06 | 1100 | 5200 |
 
-Plain-word reading: the exact repeat is blocked, the upper-case variant slips through in a normal column, NULLs are allowed more than once (SQLite, PostgreSQL and MySQL allow several NULLs under UNIQUE; SQL Server allows only one, from memory, not run here), and a NOCASE column blocks the case variant.
-**Edge cases:** Composite keys (`UNIQUE(emp_id, month)`) catch duplicates that only exist as a pair. Near-duplicates (typos, extra spaces) need cleaning, not constraints. In a data warehouse, constraints are sometimes not enforced for speed, so dedupe in the load step.
+All three returned identical rows.
+
+**pandas equivalent:**
+```python
+result = df.sort_values("sale_date").assign(running_total=lambda d: d["amount"].cumsum()).reset_index(drop=True)
+```
+Result (actual run):
+```text
+ sale_date  amount  running_total
+2025-01-01    1200           1200
+2025-01-02     800           2000
+2025-01-03     450           2450
+2025-01-04     950           3400
+2025-01-05     700           4100
+2025-01-06    1100           5200
+```
+**Edge cases:** Ties: if two rows share the same date, `<=` makes both include each other, so they get the same total (the window default behaves the same way); to number rows use a unique key such as `(date, id)`. NULL amounts are skipped by `SUM`. Totals per group (per employee) need an extra `AND b.emp_id = a.emp_id`.
 **Likely follow-ups:**
-- *PRIMARY KEY vs UNIQUE?* One primary key per table, never NULL; many UNIQUE constraints allowed.
-- *What if the source keeps sending duplicates?* Dedupe in staging with ROW_NUMBER, then load the clean rows ({{Q5}}).
-**Common mistakes:** Assuming a UNIQUE column also blocks case/space variants; adding a constraint without cleaning old duplicates first; relying on `SELECT DISTINCT` in every report instead of fixing the table.
+- Why is it slow? Quadratic work (each row scans earlier rows); an index on the date column helps but does not remove it.
+- Running total per month? Add the group condition to the join.
+**Common mistakes:** Using `<` instead of `<=` (misses the current row), joining without grouping, and forgetting ties.
 
-### Q36 ⭐ 🟡 How would you safely delete duplicates from a table with hundreds of millions of rows (batches, staging table, transaction, backup)?
+### Q35 ⭐ 🔴 Rewrite a slow correlated subquery as a JOIN or window function and prove the improvement using EXPLAIN ANALYZE.
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Production thinking: safety, locking, rollback and cost on huge tables, not just the `DELETE` syntax.
-**Say this in the interview:** I would not run one giant DELETE. I take a backup, build a de-duplicated copy in a staging table, verify the counts, then swap the tables inside a transaction and add a UNIQUE constraint. If an in-place delete is unavoidable, I delete in small batches so locks and the transaction log stay small.
+**What the interviewer is checking:** Whether you can rewrite a per-row subquery as a set-based query and prove it with a plan and timing instead of guessing.
+**Say this in the interview:** A correlated subquery may re-run once per outer row. I rewrite it as a join to a pre-aggregated subquery, or as a window function, which computes the averages once. Then I compare plans and actual timings with EXPLAIN ANALYZE. Always check the results are identical.
 **Explain simply:**
-- A **transaction** is a group of steps that either all succeed or all undo (`ROLLBACK`). A huge single DELETE holds locks for a long time and can bloat the log.
-- **Staging table:** write the clean rows to a new table instead of deleting from the old one. Copying 100M good rows is often cheaper and safer than deleting 20M bad ones, and the old table stays as your backup.
-- **Batches:** delete e.g. 100,000 rows at a time in a loop so other users are not blocked for hours.
-- **Verify** with counts (`rows_after = distinct keys`) before swapping, and keep the old table until the business signs off.
-- Add a UNIQUE index afterwards so duplicates cannot come back ({{Q35}}).
-**Example:** A 300-million-row attendance table has repeated swipes. Create `attendance_clean`, compare the number of distinct (emp_id, swipe_time) pairs with the row count, swap during a quiet window, and keep `attendance_old` for a week.
-**Sample data:** `emp_raw` (7 rows, 4 distinct emails)
+- A **correlated subquery** refers to a column of the outer query (`e.dept_id`), so conceptually it runs again for each outer row: 4,000 employees means 4,000 average calculations.
+- The **join** version calculates each department's average once (`GROUP BY dept_id`), then matches rows to it.
+- The **window** version (`AVG() OVER (PARTITION BY dept_id)`) does the same in a single pass without collapsing rows.
+- Modern optimisers can sometimes rewrite a correlated subquery themselves, so never assume: measure.
+**Example:** "Employees paid above their own department's average": the classic HR query.
+**Sample data:**
 
-| id | email | updated |
-|---|---|---|
-| 1 | asha@corp.com | 2025-01-01 |
-| 2 | ravi@corp.com | 2025-01-02 |
-| 3 | asha@corp.com | 2025-03-01 |
-| 4 | meena@corp.com | 2025-02-01 |
-| 5 | ravi@corp.com | 2025-02-15 |
-| 6 | asha@corp.com | 2025-04-01 |
-| 7 | karan@corp.com | 2025-01-20 |
+`employees`
 
-**SQL:** (ran in SQLite; the swap uses `ALTER TABLE ... RENAME`)
-```sql
--- 1. Backup / snapshot first (here: a copy of the table)
-CREATE TABLE emp_backup AS SELECT * FROM emp_raw;
-
--- 2. Build a clean copy in a staging table: keep the latest row per email
-CREATE TABLE emp_clean AS
-SELECT id, email, updated FROM (
-  SELECT *, ROW_NUMBER() OVER (PARTITION BY email ORDER BY updated DESC, id DESC) AS rn
-  FROM emp_raw
-) WHERE rn = 1;
-
--- 3. Verify before swapping
-SELECT (SELECT COUNT(*) FROM emp_raw)                   AS rows_before,
-       (SELECT COUNT(DISTINCT email) FROM emp_raw)      AS distinct_emails,
-       (SELECT COUNT(*) FROM emp_clean)                 AS rows_after,
-       (SELECT COUNT(*) - COUNT(DISTINCT email) FROM emp_clean) AS dupes_left;
-
--- 4. Swap inside one transaction, then lock the door
-BEGIN;
-ALTER TABLE emp_raw RENAME TO emp_old;
-ALTER TABLE emp_clean RENAME TO emp_raw;
-COMMIT;
-CREATE UNIQUE INDEX ux_emp_email ON emp_raw(email);
-```
-**Output** of the verification query (step 3), then the table after the swap:
-
-| rows_before | distinct_emails | rows_after | dupes_left |
+| emp_id | name | dept_id | salary |
 |---|---|---|---|
-| 7 | 4 | 4 | 0 |
+| 1 | Asha | 10 | 60000 |
+| 2 | Ravi | 10 | 40000 |
+| 3 | Meena | 10 | 80000 |
+| 4 | Karan | 20 | 50000 |
+| 5 | Divya | 20 | 70000 |
+| 6 | Sana | 30 | 90000 |
 
-| id | email | updated |
-|---|---|---|
-| 4 | meena@corp.com | 2025-02-01 |
-| 5 | ravi@corp.com | 2025-02-15 |
-| 6 | asha@corp.com | 2025-04-01 |
-| 7 | karan@corp.com | 2025-01-20 |
-
-**Batch version** (the loop is driven from Python; in production use a stored procedure or a script). Each pass deletes at most 2 duplicates here (use 100,000 on the real table); the loop stops when a pass deletes 0:
+**SQL:** (all three ran; the original, then two rewrites)
 ```sql
-DELETE FROM b WHERE id IN (
-  SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY email ORDER BY updated DESC, id DESC) AS rn FROM b)
-  WHERE rn > 1 LIMIT 2);
+-- 1. Correlated subquery (original)
+SELECT e.emp_id, e.dept_id, e.salary
+FROM employees e
+WHERE e.salary > (SELECT AVG(e2.salary) FROM employees e2 WHERE e2.dept_id = e.dept_id)
+ORDER BY e.emp_id;
+-- 2. JOIN to a pre-aggregated subquery
+SELECT e.emp_id, e.dept_id, e.salary
+FROM employees e
+JOIN (SELECT dept_id, AVG(salary) AS avg_sal FROM employees GROUP BY dept_id) d
+  ON d.dept_id = e.dept_id
+WHERE e.salary > d.avg_sal
+ORDER BY e.emp_id;
+-- 3. Window function
+SELECT emp_id, dept_id, salary
+FROM (SELECT *, AVG(salary) OVER (PARTITION BY dept_id) AS avg_sal FROM employees)
+WHERE salary > avg_sal
+ORDER BY emp_id;
 ```
-| pass | rows_deleted | rows_left |
+**Output** (identical for all three, checked by the script):
+
+| emp_id | dept_id | salary |
 |---|---|---|
-| 1 | 2 | 5 |
-| 2 | 1 | 4 |
-| 3 | 0 | 4 |
+| 3 | 10 | 80000 |
+| 5 | 20 | 70000 |
 
-PostgreSQL has no `DELETE ... LIMIT`, so the `id IN (subquery LIMIT n)` form above is used; MySQL allows `DELETE ... LIMIT n` directly; SQL Server uses `DELETE TOP (n)` (not run here). On a billion-row table, the ROW_NUMBER subquery must be cheap: index the partition key.
-**Edge cases:** Decide the survivor rule first (latest `updated`, lowest id, most complete row). Rows in other tables may reference the ids you delete (foreign keys): re-point them or keep the lowest id. NULL emails would all fall into one group: handle separately. Disk space: a staging copy needs room for the whole clean table. Tables being written to while you copy need a catch-up step or a maintenance window.
+**pandas equivalent:**
+```python
+avg_sal = employees.groupby("dept_id")["salary"].transform("mean")   # window-style average per row
+result = employees[employees["salary"] > avg_sal][["emp_id", "dept_id", "salary"]].sort_values("emp_id")
+```
+Result (actual run):
+```text
+ emp_id  dept_id  salary
+      3       10   80000
+      5       20   70000
+```
+**Proof.** PostgreSQL's `EXPLAIN ANALYZE` (executes the query and reports `actual time`, real `rows` and `loops`; wrap INSERT/UPDATE/DELETE in `BEGIN ... ROLLBACK`; from the docs https://www.postgresql.org/docs/current/using-explain.html) is not available here, and SQLite has **no EXPLAIN ANALYZE**. So the premise changes slightly: I used SQLite's `EXPLAIN QUERY PLAN` plus wall-clock timing on a generated 4,000-employee, 40-department table (best of 3, milliseconds, machine-dependent):
+
+| version | time_ms | rows_returned | plan (SQLite) |
+|---|---|---|---|
+| correlated subquery, no index | 604.0 | 1969 | SCAN e; CORRELATED SCALAR SUBQUERY 1; SCAN e2 |
+| correlated subquery, index on (dept_id, salary) | 23.1 | 1969 | SCAN e; CORRELATED SCALAR SUBQUERY 1; SEARCH e2 USING COVERING INDEX ix_d (dept_id=?) |
+| join to pre-aggregated subquery | 2.9 | 1969 | CO-ROUTINE d; SCAN employees; USE TEMP B-TREE FOR GROUP BY; SCAN e; BLOOM FILTER ON d (dept_id=?); SEARCH d USING AUTOMATIC COVERING INDEX (dept_id=?) |
+| window function | 4.2 | 1969 | CO-ROUTINE (subquery-1); CO-ROUTINE (subquery-3); SCAN employees; USE TEMP B-TREE FOR ORDER BY; SCAN (subquery-3); SCAN (subquery-1); USE TEMP B-TREE FOR ORDER BY |
+
+In PostgreSQL I would look for: the subquery node with a large `loops=` number (re-executed per row), `actual time` totals, `Rows Removed by Filter`, and an estimate-vs-actual row mismatch (stale statistics; run `ANALYZE`). PostgreSQL syntax: `EXPLAIN (ANALYZE, BUFFERS) <query>;` (not run here).
+**Edge cases:** Ties and NULLs: `AVG` ignores NULL salaries; an employee with NULL salary never passes `salary > avg`. A department with one employee never exceeds its own average. If the subquery can return several rows or use `COUNT`, a join rewrite can change results (e.g. missing groups need a LEFT JOIN with COALESCE): always diff the outputs. A good index can make the correlated form fast too (see the second row).
 **Likely follow-ups:**
-- *Why not just `DELETE`?* Long locks, huge log, slow rollback if it fails halfway.
-- *How do you verify success?* Row counts, `COUNT(*) = COUNT(DISTINCT key)`, spot-check a few keys, compare totals (e.g. sum of salary) with the backup.
-**Common mistakes:** No backup; deleting without a deterministic survivor rule (`ORDER BY` missing, so a different row is kept each run); one giant transaction; not adding the unique constraint afterwards.
+- *Join or window, which wins?* Often similar; the window avoids a second pass over the table in some engines; test on your data.
+- *Why does an index help the original?* It lets each per-row lookup avoid scanning the whole table.
+**Common mistakes:** Claiming a speed-up without comparing results; timing once on a cold cache; comparing plans from different data volumes; using `EXPLAIN ANALYZE` on a DELETE without a transaction (it really deletes).
 
-### Q37 ⭐ 🟡 Find the median salary without a MEDIAN function.
+### Q36 ⭐ 🟡 Find the median salary without a MEDIAN function.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you can build a statistic from first principles with row numbers, and handle odd vs even counts.
 **Say this in the interview:** I sort the salaries, number them, count how many there are, and pick the middle row. If the count is odd that is one row; if even, I average the two middle rows. The trick `rn IN ((n+1)/2, (n+2)/2)` picks one or two rows automatically.
@@ -2480,7 +2432,95 @@ dept  median_salary
 - *Any percentile?* Use `NTILE` or `PERCENTILE_CONT` where available.
 **Common mistakes:** Averaging the wrong two rows for even counts; counting NULL salaries in `COUNT(*)`; using `AVG` and calling it a median; forgetting integer division behaves differently across databases.
 
-### Q38 ⭐ 🟡 Why is OFFSET pagination slow on large tables, and what is keyset pagination?
+### Q37 ⭐ 🟢 Why do duplicates appear in HR or sales data in the first place, and how can constraints prevent them?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you understand duplicates as a data-pipeline and design problem, not just a query problem.
+**Say this in the interview:** Duplicates come from re-run loads, manual re-entry, merging two systems, and tables with no unique key. I prevent them at the source with a PRIMARY KEY or UNIQUE constraint, and use UPSERT so a re-run updates instead of inserting twice.
+**Explain simply:**
+- **Common causes:** a file loaded twice, a form submitted twice, the same employee entered in two HR systems with slightly different spellings, or a join that multiplies rows.
+- A **constraint** is a rule the database enforces. `PRIMARY KEY` means each row has a unique, non-NULL ID. `UNIQUE` means no two rows may share the value (for example email).
+- An **UPSERT** ("update or insert") handles a repeat key gracefully: `INSERT ... ON CONFLICT DO UPDATE` (PostgreSQL, SQLite), `ON DUPLICATE KEY UPDATE` (MySQL), `MERGE` (SQL Server); the non-SQLite forms are not run here.
+- Constraints only catch **exact** matches. `asha@corp.com` and `ASHA@corp.com` can slip through unless you normalise case, or use a case-insensitive column.
+- Constraints on a table already full of duplicates cannot be added until you clean it first (see Q5, Q42).
+**Example:** HR loads the January joiners file twice. With no constraint the payroll table has 2 rows per person and salaries are paid double; with `UNIQUE(emp_id, month)` the second load is rejected.
+**Sample data / SQL (ran in SQLite):**
+```sql
+CREATE TABLE emp(emp_id INTEGER PRIMARY KEY, email TEXT UNIQUE, name TEXT);
+INSERT INTO emp VALUES (1, 'asha@corp.com', 'Asha');
+-- then each attempt below, one at a time:
+INSERT INTO emp VALUES (2, 'asha@corp.com', 'Asha K');
+INSERT INTO emp VALUES (3, 'ASHA@corp.com', 'Asha K');
+INSERT INTO emp VALUES (4, NULL, 'Ravi');
+INSERT INTO emp VALUES (5, NULL, 'Meena');
+-- case-insensitive version
+CREATE TABLE emp2(emp_id INTEGER PRIMARY KEY, email TEXT COLLATE NOCASE UNIQUE);
+INSERT INTO emp2 VALUES (1, 'asha@corp.com');
+INSERT INTO emp2 VALUES (2, 'ASHA@corp.com');
+-- upsert so a re-run does not fail
+INSERT INTO emp VALUES (1, 'asha@corp.com', 'Asha Nair')
+ON CONFLICT(emp_id) DO UPDATE SET name = excluded.name;
+```
+**Output:**
+
+| attempt | result |
+|---|---|
+| insert same email again | REJECTED: UNIQUE constraint failed: emp.email |
+| insert same email, different case | accepted |
+| insert NULL email | accepted |
+| insert another NULL email | accepted |
+| NOCASE column: same email, different case | REJECTED: UNIQUE constraint failed: emp2.email |
+
+Plain-word reading: the exact repeat is blocked, the upper-case variant slips through in a normal column, NULLs are allowed more than once (SQLite, PostgreSQL and MySQL allow several NULLs under UNIQUE; SQL Server allows only one, from memory, not run here), and a NOCASE column blocks the case variant.
+**Edge cases:** Composite keys (`UNIQUE(emp_id, month)`) catch duplicates that only exist as a pair. Near-duplicates (typos, extra spaces) need cleaning, not constraints. In a data warehouse, constraints are sometimes not enforced for speed, so dedupe in the load step.
+**Likely follow-ups:**
+- *PRIMARY KEY vs UNIQUE?* One primary key per table, never NULL; many UNIQUE constraints allowed.
+- *What if the source keeps sending duplicates?* Dedupe in staging with ROW_NUMBER, then load the clean rows (Q5).
+**Common mistakes:** Assuming a UNIQUE column also blocks case/space variants; adding a constraint without cleaning old duplicates first; relying on `SELECT DISTINCT` in every report instead of fixing the table.
+
+### Q38 ⭐ 🟡 What is a covering index and an index-only scan?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you know an index can answer a query completely, so the database never visits the table.
+**Say this in the interview:** A covering index contains every column the query needs, so the database answers from the index alone. That is called an index-only scan. It skips the extra trip to the table, which is the expensive part.
+**Explain simply:**
+- An **index** is a sorted shortcut list, like the index at the back of a book: it maps a value to the row location.
+- Normally the database finds the row in the index, then **jumps to the table** to fetch other columns. That jump is the cost.
+- A **covering index** includes the filter columns *and* the selected columns, e.g. `(dept, salary)` for `SELECT dept, salary ... WHERE dept = ...`. No jump needed.
+- Ask for one extra column (`name`) that is not in the index and it is no longer covering.
+- The cost: bigger indexes and slower inserts/updates, so cover only your hot queries.
+**Example:** A dashboard repeatedly runs "salaries above 1 lakh by department". An index on `(dept, salary)` answers it from the index; the wide table (names, addresses) is never touched.
+**Sample data:** `employees(emp_id, dept, salary, name, address)`, 5,000 generated rows (5 departments).
+**SQL:** (ran in SQLite 3.45 using `EXPLAIN QUERY PLAN`)
+```sql
+-- query
+SELECT dept, salary FROM employees WHERE dept = 'Sales' AND salary > 100000;
+CREATE INDEX ix_dept ON employees(dept);               -- plain index
+CREATE INDEX ix_dept_sal ON employees(dept, salary);   -- covering for this query
+EXPLAIN QUERY PLAN SELECT dept, salary FROM employees WHERE dept = 'Sales' AND salary > 100000;
+```
+**Output** (the plan SQLite chose each time):
+
+| setup | plan |
+|---|---|
+| no index | SCAN employees |
+| index on (dept) | SEARCH employees USING INDEX ix_dept (dept=?) |
+| index on (dept, salary) | SEARCH employees USING COVERING INDEX ix_dept_sal (dept=? AND salary>?) |
+| same index, but query also asks for name | SEARCH employees USING INDEX ix_dept_sal (dept=? AND salary>?) |
+
+SQLite says `COVERING INDEX` in its plan when it never reads the table. Other databases (PostgreSQL docs, https://www.postgresql.org/docs/current/indexes-index-only-scans.html; MySQL docs, https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html):
+```sql
+-- PostgreSQL 11+ (not run here): extra columns carried in the index leaf only
+CREATE INDEX ix_dept_cover ON employees (dept) INCLUDE (salary);
+-- Plan then shows "Index Only Scan"
+-- MySQL: covering index shows "Using index" in the Extra column of EXPLAIN (from the docs' covering-index description; not run here)
+-- SQL Server: CREATE INDEX ... INCLUDE (salary)   (from memory, not run here)
+```
+**Edge cases:** PostgreSQL index-only scans still visit the table for pages not marked "all-visible" (the visibility map; `VACUUM` keeps it fresh), so the benefit shrinks on heavily updated tables. `INCLUDE` columns make the index bigger: the docs say to be conservative. Tiny tables or queries that read most rows can be faster with a plain scan.
+**Likely follow-ups:**
+- *Composite vs INCLUDE?* Key columns can be searched/sorted; INCLUDE columns are only stored for covering.
+- *How do you check it worked?* Read the plan for "Index Only Scan" / "COVERING INDEX" / "Using index".
+**Common mistakes:** Adding `SELECT *` to a covered query (it stops being covered, see Q25); indexing every column "just in case"; assuming an index-only scan never touches the table in PostgreSQL.
+
+### Q39 ⭐ 🟡 Why is OFFSET pagination slow on large tables, and what is keyset pagination?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you understand that `OFFSET n` still reads and throws away n rows, and know the keyset ("seek") alternative.
 **Say this in the interview:** With OFFSET the database must walk past all the skipped rows every time, so page 10,000 is far slower than page 1, and rows can be skipped or repeated if data changes between pages. Keyset pagination remembers the last ID seen and asks for rows after it, so the database jumps straight there using the index.
@@ -2561,102 +2601,7 @@ Result (actual run):
 - *Can OFFSET be made fast?* Not fundamentally; the "deferred join" trick helps but still scans the skipped index entries (from memory, not run here).
 **Common mistakes:** Paginating without `ORDER BY` (order is then not guaranteed); keyset on a non-unique column without a tie-breaker (rows silently dropped); using OFFSET for deep pages in a large table.
 
-### Q39 ⭐ 🟡 What is a covering index and an index-only scan?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you know an index can answer a query completely, so the database never visits the table.
-**Say this in the interview:** A covering index contains every column the query needs, so the database answers from the index alone. That is called an index-only scan. It skips the extra trip to the table, which is the expensive part.
-**Explain simply:**
-- An **index** is a sorted shortcut list, like the index at the back of a book: it maps a value to the row location.
-- Normally the database finds the row in the index, then **jumps to the table** to fetch other columns. That jump is the cost.
-- A **covering index** includes the filter columns *and* the selected columns, e.g. `(dept, salary)` for `SELECT dept, salary ... WHERE dept = ...`. No jump needed.
-- Ask for one extra column (`name`) that is not in the index and it is no longer covering.
-- The cost: bigger indexes and slower inserts/updates, so cover only your hot queries.
-**Example:** A dashboard repeatedly runs "salaries above 1 lakh by department". An index on `(dept, salary)` answers it from the index; the wide table (names, addresses) is never touched.
-**Sample data:** `employees(emp_id, dept, salary, name, address)`, 5,000 generated rows (5 departments).
-**SQL:** (ran in SQLite 3.45 using `EXPLAIN QUERY PLAN`)
-```sql
--- query
-SELECT dept, salary FROM employees WHERE dept = 'Sales' AND salary > 100000;
-CREATE INDEX ix_dept ON employees(dept);               -- plain index
-CREATE INDEX ix_dept_sal ON employees(dept, salary);   -- covering for this query
-EXPLAIN QUERY PLAN SELECT dept, salary FROM employees WHERE dept = 'Sales' AND salary > 100000;
-```
-**Output** (the plan SQLite chose each time):
-
-| setup | plan |
-|---|---|
-| no index | SCAN employees |
-| index on (dept) | SEARCH employees USING INDEX ix_dept (dept=?) |
-| index on (dept, salary) | SEARCH employees USING COVERING INDEX ix_dept_sal (dept=? AND salary>?) |
-| same index, but query also asks for name | SEARCH employees USING INDEX ix_dept_sal (dept=? AND salary>?) |
-
-SQLite says `COVERING INDEX` in its plan when it never reads the table. Other databases (PostgreSQL docs, https://www.postgresql.org/docs/current/indexes-index-only-scans.html; MySQL docs, https://dev.mysql.com/doc/refman/8.4/en/mysql-indexes.html):
-```sql
--- PostgreSQL 11+ (not run here): extra columns carried in the index leaf only
-CREATE INDEX ix_dept_cover ON employees (dept) INCLUDE (salary);
--- Plan then shows "Index Only Scan"
--- MySQL: covering index shows "Using index" in the Extra column of EXPLAIN (from the docs' covering-index description; not run here)
--- SQL Server: CREATE INDEX ... INCLUDE (salary)   (from memory, not run here)
-```
-**Edge cases:** PostgreSQL index-only scans still visit the table for pages not marked "all-visible" (the visibility map; `VACUUM` keeps it fresh), so the benefit shrinks on heavily updated tables. `INCLUDE` columns make the index bigger: the docs say to be conservative. Tiny tables or queries that read most rows can be faster with a plain scan.
-**Likely follow-ups:**
-- *Composite vs INCLUDE?* Key columns can be searched/sorted; INCLUDE columns are only stored for covering.
-- *How do you check it worked?* Read the plan for "Index Only Scan" / "COVERING INDEX" / "Using index".
-**Common mistakes:** Adding `SELECT *` to a covered query (it stops being covered, see {{Q15}}); indexing every column "just in case"; assuming an index-only scan never touches the table in PostgreSQL.
-
-### Q40 ⭐ 🟡 When would you partition a large table, and how does partition pruning speed up queries?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you know why and when to split a huge table, and what pruning means.
-**Say this in the interview:** I partition a very large table, usually by date, so each month sits in its own physical chunk. A query for one month then reads only that chunk. The database skipping the other chunks is called partition pruning. It also makes dropping old data instant.
-**Explain simply:**
-- A **partitioned table** looks like one table but is stored as several smaller pieces, split by a **partition key** (e.g. `work_date`) using range, list or hash rules.
-- **Partition pruning:** if the WHERE clause filters on the partition key, the optimiser ignores partitions that cannot contain matches.
-- **When to use:** tables so large they will not fit comfortably in memory, with queries that mostly filter on the key (monthly reports), or where old data must be archived or purged (the PostgreSQL docs: dropping/detaching a partition is much faster than a bulk DELETE).
-- **When not to:** small tables (overhead for no gain), or queries that do not filter on the partition key (all partitions are still read).
-**Example:** A 2-billion-row swipe-log table partitioned by month. "February attendance" reads one partition; deleting 2022 data drops 12 partitions in seconds instead of deleting billions of rows.
-**Demo:** SQLite has no declarative partitioning, so I imitated it with one table per month plus a UNION ALL view. Querying the right monthly table by hand is what pruning does automatically; querying the view shows what happens without pruning. 15 rows per month, 45 in total. Both queries count February rows:
-
-`SELECT COUNT(*) FROM attendance_2025_02` returns:
-
-| COUNT(*) |
-|---|
-| 15 |
-
-`SELECT COUNT(*) FROM attendance WHERE work_date >= '2025-02-01' AND work_date < '2025-03-01'` returns:
-
-| COUNT(*) |
-|---|
-| 15 |
-
-**SQL (ran in SQLite 3.45; plans from `EXPLAIN QUERY PLAN`):**
-```sql
-CREATE TABLE attendance_2025_01 (emp_id INT, work_date TEXT, hours REAL);  -- same for _02, _03
-CREATE VIEW attendance AS
-  SELECT * FROM attendance_2025_01 UNION ALL SELECT * FROM attendance_2025_02 UNION ALL SELECT * FROM attendance_2025_03;
-```
-**Plan, one monthly table:** `SCAN attendance_2025_02`
-**Plan, via the view (no pruning here):** `CO-ROUTINE attendance; COMPOUND QUERY; LEFT-MOST SUBQUERY; SCAN attendance_2025_01; UNION ALL; SCAN attendance_2025_02; UNION ALL; SCAN attendance_2025_03; SCAN attendance`
-
-The view's plan touches all three months; a pruned plan would touch one.
-**Real partitioning in PostgreSQL (from the docs https://www.postgresql.org/docs/current/ddl-partitioning.html; not run here):**
-```sql
-CREATE TABLE attendance (emp_id INT, work_date DATE, hours NUMERIC)
-  PARTITION BY RANGE (work_date);
-CREATE TABLE attendance_2025_02 PARTITION OF attendance
-  FOR VALUES FROM ('2025-02-01') TO ('2025-03-01');
--- Pruning shows up in EXPLAIN: only attendance_2025_02 is scanned
-EXPLAIN SELECT * FROM attendance WHERE work_date = '2025-02-10';
--- Retire old data fast:
-ALTER TABLE attendance DETACH PARTITION attendance_2025_01;
-```
-MySQL: `PARTITION BY RANGE (...)` in `CREATE TABLE`; SQL Server: partition function + scheme (from memory, not run here).
-**Edge cases:** Pruning only works when the filter uses the partition key in a way the optimiser can evaluate; wrapping it in a function (`MONTH(work_date) = 2`) can defeat it (same non-sargable idea as {{Q10}}). Rows that match no partition are rejected unless a default partition exists. Too many tiny partitions slow planning. In PostgreSQL, a primary key or unique index on a partitioned table must include the partition key.
-**Likely follow-ups:**
-- *Partitioning vs indexing?* Indexes speed lookups of a few rows; partitioning helps scans of a slice and data lifecycle. They are used together.
-- *Range vs list vs hash?* Range: dates; list: region codes; hash: spread evenly when there is no natural range.
-**Common mistakes:** Partitioning a small table; choosing a key the queries never filter on; thinking partitioning replaces indexes.
-
-### Q41 ⭐ 🔴 For every manager, compute total team headcount (direct plus indirect) using a recursive CTE.
+### Q40 ⭐ 🔴 For every manager, compute total team headcount (direct plus indirect) using a recursive CTE.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you can aggregate over a recursive result, not just list it.
 **Say this in the interview:** I use a recursive CTE to build every (manager, person under them) pair, direct and indirect, then COUNT per manager. A LEFT JOIN from the employee table keeps people with no team at zero.
@@ -2738,13 +2683,13 @@ Result (actual run):
           7 Divya               0
           8  Sana               0
 ```
-**Edge cases:** Employees with no reports get 0 thanks to the LEFT JOIN plus `COUNT(u.emp_id)` (not `COUNT(*)`, which would give 1). A cycle in the data would loop (use the path guard from {{Q33}}). On a deep, wide company the pairs table can be large: it grows with the sum of every person's depth. In SQL Server drop the word `RECURSIVE`.
+**Edge cases:** Employees with no reports get 0 thanks to the LEFT JOIN plus `COUNT(u.emp_id)` (not `COUNT(*)`, which would give 1). A cycle in the data would loop (use the path guard from Q32). On a deep, wide company the pairs table can be large: it grows with the sum of every person's depth. In SQL Server drop the word `RECURSIVE`.
 **Likely follow-ups:**
 - *Include the manager in the count?* Add 1.
 - *Count only people who manage others?* Use an inner join instead of the LEFT JOIN.
 **Common mistakes:** Counting only direct reports (a plain `GROUP BY manager_id`); using `COUNT(*)` after a LEFT JOIN, which returns 1 for leaf employees; joining the pairs the wrong way round and producing "number of bosses" instead.
 
-### Q42 ⭐ 🔴 Gaps report: list missing date ranges (start and end of each gap) in a daily sales table.
+### Q41 ⭐ 🔴 Gaps report: list missing date ranges (start and end of each gap) in a daily sales table.
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Gaps (not islands): can you report the holes themselves, with start and end, using LEAD.
 **Say this in the interview:** For each sales date I look at the next sales date with LEAD. If the next date is more than one day away, the days in between are missing: the gap starts the day after the current date and ends the day before the next one.
@@ -2810,86 +2755,140 @@ Result (actual run):
 2025-06-09 2025-06-11             3
 2025-06-13 2025-06-14             2
 ```
-**Edge cases:** Gaps before the first or after the last sale are invisible to this query; to include them, compare with a calendar table ({{Q23}}) or add the reporting period's start and end as extra anchor rows. Several rows per day are collapsed with `DISTINCT`. NULL dates must be filtered out first. Dialects (not run here): PostgreSQL `next_date - sale_date > 1` and `sale_date + 1`; MySQL `DATEDIFF(next_date, sale_date) > 1` and `DATE_ADD(sale_date, INTERVAL 1 DAY)`; SQL Server `DATEDIFF(day, sale_date, next_date)` and `DATEADD(day, 1, sale_date)`.
+**Edge cases:** Gaps before the first or after the last sale are invisible to this query; to include them, compare with a calendar table (Q29) or add the reporting period's start and end as extra anchor rows. Several rows per day are collapsed with `DISTINCT`. NULL dates must be filtered out first. Dialects (not run here): PostgreSQL `next_date - sale_date > 1` and `sale_date + 1`; MySQL `DATEDIFF(next_date, sale_date) > 1` and `DATE_ADD(sale_date, INTERVAL 1 DAY)`; SQL Server `DATEDIFF(day, sale_date, next_date)` and `DATEADD(day, 1, sale_date)`.
 **Likely follow-ups:**
-- *Which days were missing, one per row?* Join a generated calendar ({{Q23}}) and keep dates with no sales.
+- *Which days were missing, one per row?* Join a generated calendar (Q29) and keep dates with no sales.
 - *Weekends should not count as gaps?* Add a business-day calendar table and compare against that.
 **Common mistakes:** Reporting the existing dates around the gap instead of the missing dates (off by one); forgetting `DISTINCT` when there are multiple sales per day; expecting to see gaps at the edges of the period.
 
-### Q43 ⭐ 🔴 Rewrite a slow correlated subquery as a JOIN or window function and prove the improvement using EXPLAIN ANALYZE.
+### Q42 ⭐ 🟡 How would you safely delete duplicates from a table with hundreds of millions of rows (batches, staging table, transaction, backup)?
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you can rewrite a per-row subquery as a set-based query and prove it with a plan and timing instead of guessing.
-**Say this in the interview:** A correlated subquery may re-run once per outer row. I rewrite it as a join to a pre-aggregated subquery, or as a window function, which computes the averages once. Then I compare plans and actual timings with EXPLAIN ANALYZE. Always check the results are identical.
+**What the interviewer is checking:** Production thinking: safety, locking, rollback and cost on huge tables, not just the `DELETE` syntax.
+**Say this in the interview:** I would not run one giant DELETE. I take a backup, build a de-duplicated copy in a staging table, verify the counts, then swap the tables inside a transaction and add a UNIQUE constraint. If an in-place delete is unavoidable, I delete in small batches so locks and the transaction log stay small.
 **Explain simply:**
-- A **correlated subquery** refers to a column of the outer query (`e.dept_id`), so conceptually it runs again for each outer row: 4,000 employees means 4,000 average calculations.
-- The **join** version calculates each department's average once (`GROUP BY dept_id`), then matches rows to it.
-- The **window** version (`AVG() OVER (PARTITION BY dept_id)`) does the same in a single pass without collapsing rows.
-- Modern optimisers can sometimes rewrite a correlated subquery themselves, so never assume: measure.
-**Example:** "Employees paid above their own department's average": the classic HR query.
-**Sample data:**
+- A **transaction** is a group of steps that either all succeed or all undo (`ROLLBACK`). A huge single DELETE holds locks for a long time and can bloat the log.
+- **Staging table:** write the clean rows to a new table instead of deleting from the old one. Copying 100M good rows is often cheaper and safer than deleting 20M bad ones, and the old table stays as your backup.
+- **Batches:** delete e.g. 100,000 rows at a time in a loop so other users are not blocked for hours.
+- **Verify** with counts (`rows_after = distinct keys`) before swapping, and keep the old table until the business signs off.
+- Add a UNIQUE index afterwards so duplicates cannot come back (Q37).
+**Example:** A 300-million-row attendance table has repeated swipes. Create `attendance_clean`, compare the number of distinct (emp_id, swipe_time) pairs with the row count, swap during a quiet window, and keep `attendance_old` for a week.
+**Sample data:** `emp_raw` (7 rows, 4 distinct emails)
 
-`employees`
-
-| emp_id | name | dept_id | salary |
-|---|---|---|---|
-| 1 | Asha | 10 | 60000 |
-| 2 | Ravi | 10 | 40000 |
-| 3 | Meena | 10 | 80000 |
-| 4 | Karan | 20 | 50000 |
-| 5 | Divya | 20 | 70000 |
-| 6 | Sana | 30 | 90000 |
-
-**SQL:** (all three ran; the original, then two rewrites)
-```sql
--- 1. Correlated subquery (original)
-SELECT e.emp_id, e.dept_id, e.salary
-FROM employees e
-WHERE e.salary > (SELECT AVG(e2.salary) FROM employees e2 WHERE e2.dept_id = e.dept_id)
-ORDER BY e.emp_id;
--- 2. JOIN to a pre-aggregated subquery
-SELECT e.emp_id, e.dept_id, e.salary
-FROM employees e
-JOIN (SELECT dept_id, AVG(salary) AS avg_sal FROM employees GROUP BY dept_id) d
-  ON d.dept_id = e.dept_id
-WHERE e.salary > d.avg_sal
-ORDER BY e.emp_id;
--- 3. Window function
-SELECT emp_id, dept_id, salary
-FROM (SELECT *, AVG(salary) OVER (PARTITION BY dept_id) AS avg_sal FROM employees)
-WHERE salary > avg_sal
-ORDER BY emp_id;
-```
-**Output** (identical for all three, checked by the script):
-
-| emp_id | dept_id | salary |
+| id | email | updated |
 |---|---|---|
-| 3 | 10 | 80000 |
-| 5 | 20 | 70000 |
+| 1 | asha@corp.com | 2025-01-01 |
+| 2 | ravi@corp.com | 2025-01-02 |
+| 3 | asha@corp.com | 2025-03-01 |
+| 4 | meena@corp.com | 2025-02-01 |
+| 5 | ravi@corp.com | 2025-02-15 |
+| 6 | asha@corp.com | 2025-04-01 |
+| 7 | karan@corp.com | 2025-01-20 |
 
-**pandas equivalent:**
-```python
-avg_sal = employees.groupby("dept_id")["salary"].transform("mean")   # window-style average per row
-result = employees[employees["salary"] > avg_sal][["emp_id", "dept_id", "salary"]].sort_values("emp_id")
-```
-Result (actual run):
-```text
- emp_id  dept_id  salary
-      3       10   80000
-      5       20   70000
-```
-**Proof.** PostgreSQL's `EXPLAIN ANALYZE` (executes the query and reports `actual time`, real `rows` and `loops`; wrap INSERT/UPDATE/DELETE in `BEGIN ... ROLLBACK`; from the docs https://www.postgresql.org/docs/current/using-explain.html) is not available here, and SQLite has **no EXPLAIN ANALYZE**. So the premise changes slightly: I used SQLite's `EXPLAIN QUERY PLAN` plus wall-clock timing on a generated 4,000-employee, 40-department table (best of 3, milliseconds, machine-dependent):
+**SQL:** (ran in SQLite; the swap uses `ALTER TABLE ... RENAME`)
+```sql
+-- 1. Backup / snapshot first (here: a copy of the table)
+CREATE TABLE emp_backup AS SELECT * FROM emp_raw;
 
-| version | time_ms | rows_returned | plan (SQLite) |
+-- 2. Build a clean copy in a staging table: keep the latest row per email
+CREATE TABLE emp_clean AS
+SELECT id, email, updated FROM (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY email ORDER BY updated DESC, id DESC) AS rn
+  FROM emp_raw
+) WHERE rn = 1;
+
+-- 3. Verify before swapping
+SELECT (SELECT COUNT(*) FROM emp_raw)                   AS rows_before,
+       (SELECT COUNT(DISTINCT email) FROM emp_raw)      AS distinct_emails,
+       (SELECT COUNT(*) FROM emp_clean)                 AS rows_after,
+       (SELECT COUNT(*) - COUNT(DISTINCT email) FROM emp_clean) AS dupes_left;
+
+-- 4. Swap inside one transaction, then lock the door
+BEGIN;
+ALTER TABLE emp_raw RENAME TO emp_old;
+ALTER TABLE emp_clean RENAME TO emp_raw;
+COMMIT;
+CREATE UNIQUE INDEX ux_emp_email ON emp_raw(email);
+```
+**Output** of the verification query (step 3), then the table after the swap:
+
+| rows_before | distinct_emails | rows_after | dupes_left |
 |---|---|---|---|
-| correlated subquery, no index | 604.0 | 1969 | SCAN e; CORRELATED SCALAR SUBQUERY 1; SCAN e2 |
-| correlated subquery, index on (dept_id, salary) | 23.1 | 1969 | SCAN e; CORRELATED SCALAR SUBQUERY 1; SEARCH e2 USING COVERING INDEX ix_d (dept_id=?) |
-| join to pre-aggregated subquery | 2.9 | 1969 | CO-ROUTINE d; SCAN employees; USE TEMP B-TREE FOR GROUP BY; SCAN e; BLOOM FILTER ON d (dept_id=?); SEARCH d USING AUTOMATIC COVERING INDEX (dept_id=?) |
-| window function | 4.2 | 1969 | CO-ROUTINE (subquery-1); CO-ROUTINE (subquery-3); SCAN employees; USE TEMP B-TREE FOR ORDER BY; SCAN (subquery-3); SCAN (subquery-1); USE TEMP B-TREE FOR ORDER BY |
+| 7 | 4 | 4 | 0 |
 
-In PostgreSQL I would look for: the subquery node with a large `loops=` number (re-executed per row), `actual time` totals, `Rows Removed by Filter`, and an estimate-vs-actual row mismatch (stale statistics; run `ANALYZE`). PostgreSQL syntax: `EXPLAIN (ANALYZE, BUFFERS) <query>;` (not run here).
-**Edge cases:** Ties and NULLs: `AVG` ignores NULL salaries; an employee with NULL salary never passes `salary > avg`. A department with one employee never exceeds its own average. If the subquery can return several rows or use `COUNT`, a join rewrite can change results (e.g. missing groups need a LEFT JOIN with COALESCE): always diff the outputs. A good index can make the correlated form fast too (see the second row).
+| id | email | updated |
+|---|---|---|
+| 4 | meena@corp.com | 2025-02-01 |
+| 5 | ravi@corp.com | 2025-02-15 |
+| 6 | asha@corp.com | 2025-04-01 |
+| 7 | karan@corp.com | 2025-01-20 |
+
+**Batch version** (the loop is driven from Python; in production use a stored procedure or a script). Each pass deletes at most 2 duplicates here (use 100,000 on the real table); the loop stops when a pass deletes 0:
+```sql
+DELETE FROM b WHERE id IN (
+  SELECT id FROM (SELECT id, ROW_NUMBER() OVER (PARTITION BY email ORDER BY updated DESC, id DESC) AS rn FROM b)
+  WHERE rn > 1 LIMIT 2);
+```
+| pass | rows_deleted | rows_left |
+|---|---|---|
+| 1 | 2 | 5 |
+| 2 | 1 | 4 |
+| 3 | 0 | 4 |
+
+PostgreSQL has no `DELETE ... LIMIT`, so the `id IN (subquery LIMIT n)` form above is used; MySQL allows `DELETE ... LIMIT n` directly; SQL Server uses `DELETE TOP (n)` (not run here). On a billion-row table, the ROW_NUMBER subquery must be cheap: index the partition key.
+**Edge cases:** Decide the survivor rule first (latest `updated`, lowest id, most complete row). Rows in other tables may reference the ids you delete (foreign keys): re-point them or keep the lowest id. NULL emails would all fall into one group: handle separately. Disk space: a staging copy needs room for the whole clean table. Tables being written to while you copy need a catch-up step or a maintenance window.
 **Likely follow-ups:**
-- *Join or window, which wins?* Often similar; the window avoids a second pass over the table in some engines; test on your data.
-- *Why does an index help the original?* It lets each per-row lookup avoid scanning the whole table.
-**Common mistakes:** Claiming a speed-up without comparing results; timing once on a cold cache; comparing plans from different data volumes; using `EXPLAIN ANALYZE` on a DELETE without a transaction (it really deletes).
+- *Why not just `DELETE`?* Long locks, huge log, slow rollback if it fails halfway.
+- *How do you verify success?* Row counts, `COUNT(*) = COUNT(DISTINCT key)`, spot-check a few keys, compare totals (e.g. sum of salary) with the backup.
+**Common mistakes:** No backup; deleting without a deterministic survivor rule (`ORDER BY` missing, so a different row is kept each run); one giant transaction; not adding the unique constraint afterwards.
 
+### Q43 ⭐ 🟡 When would you partition a large table, and how does partition pruning speed up queries?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you know why and when to split a huge table, and what pruning means.
+**Say this in the interview:** I partition a very large table, usually by date, so each month sits in its own physical chunk. A query for one month then reads only that chunk. The database skipping the other chunks is called partition pruning. It also makes dropping old data instant.
+**Explain simply:**
+- A **partitioned table** looks like one table but is stored as several smaller pieces, split by a **partition key** (e.g. `work_date`) using range, list or hash rules.
+- **Partition pruning:** if the WHERE clause filters on the partition key, the optimiser ignores partitions that cannot contain matches.
+- **When to use:** tables so large they will not fit comfortably in memory, with queries that mostly filter on the key (monthly reports), or where old data must be archived or purged (the PostgreSQL docs: dropping/detaching a partition is much faster than a bulk DELETE).
+- **When not to:** small tables (overhead for no gain), or queries that do not filter on the partition key (all partitions are still read).
+**Example:** A 2-billion-row swipe-log table partitioned by month. "February attendance" reads one partition; deleting 2022 data drops 12 partitions in seconds instead of deleting billions of rows.
+**Demo:** SQLite has no declarative partitioning, so I imitated it with one table per month plus a UNION ALL view. Querying the right monthly table by hand is what pruning does automatically; querying the view shows what happens without pruning. 15 rows per month, 45 in total. Both queries count February rows:
+
+`SELECT COUNT(*) FROM attendance_2025_02` returns:
+
+| COUNT(*) |
+|---|
+| 15 |
+
+`SELECT COUNT(*) FROM attendance WHERE work_date >= '2025-02-01' AND work_date < '2025-03-01'` returns:
+
+| COUNT(*) |
+|---|
+| 15 |
+
+**SQL (ran in SQLite 3.45; plans from `EXPLAIN QUERY PLAN`):**
+```sql
+CREATE TABLE attendance_2025_01 (emp_id INT, work_date TEXT, hours REAL);  -- same for _02, _03
+CREATE VIEW attendance AS
+  SELECT * FROM attendance_2025_01 UNION ALL SELECT * FROM attendance_2025_02 UNION ALL SELECT * FROM attendance_2025_03;
+```
+**Plan, one monthly table:** `SCAN attendance_2025_02`
+**Plan, via the view (no pruning here):** `CO-ROUTINE attendance; COMPOUND QUERY; LEFT-MOST SUBQUERY; SCAN attendance_2025_01; UNION ALL; SCAN attendance_2025_02; UNION ALL; SCAN attendance_2025_03; SCAN attendance`
+
+The view's plan touches all three months; a pruned plan would touch one.
+**Real partitioning in PostgreSQL (from the docs https://www.postgresql.org/docs/current/ddl-partitioning.html; not run here):**
+```sql
+CREATE TABLE attendance (emp_id INT, work_date DATE, hours NUMERIC)
+  PARTITION BY RANGE (work_date);
+CREATE TABLE attendance_2025_02 PARTITION OF attendance
+  FOR VALUES FROM ('2025-02-01') TO ('2025-03-01');
+-- Pruning shows up in EXPLAIN: only attendance_2025_02 is scanned
+EXPLAIN SELECT * FROM attendance WHERE work_date = '2025-02-10';
+-- Retire old data fast:
+ALTER TABLE attendance DETACH PARTITION attendance_2025_01;
+```
+MySQL: `PARTITION BY RANGE (...)` in `CREATE TABLE`; SQL Server: partition function + scheme (from memory, not run here).
+**Edge cases:** Pruning only works when the filter uses the partition key in a way the optimiser can evaluate; wrapping it in a function (`MONTH(work_date) = 2`) can defeat it (same non-sargable idea as Q10). Rows that match no partition are rejected unless a default partition exists. Too many tiny partitions slow planning. In PostgreSQL, a primary key or unique index on a partitioned table must include the partition key.
+**Likely follow-ups:**
+- *Partitioning vs indexing?* Indexes speed lookups of a few rows; partitioning helps scans of a slice and data lifecycle. They are used together.
+- *Range vs list vs hash?* Range: dates; list: region codes; hash: spread evenly when there is no natural range.
+**Common mistakes:** Partitioning a small table; choosing a key the queries never filter on; thinking partitioning replaces indexes.

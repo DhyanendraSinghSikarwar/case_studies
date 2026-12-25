@@ -3,45 +3,7 @@
 **Target:** 40 questions | **Actual:** 43 questions
 **Scope:** skill-development playbooks for communication, storytelling, business acumen, structured thinking, presentation, written emails and confidence, as interview or coaching questions: self-assessment, daily practice, 30-day plans, free resources, mini-projects, self-check tests and how to show the skill.
 
-### Q1 ⭐⭐ 🟢 How would you rate your communication skills out of 10, and what evidence supports that score?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Honest self-awareness: a believable number with proof.
-**Say this in the interview:** Give a number (6 to 8 is a believable range, my suggestion) only if your evidence supports it, name proof, and name one thing you are improving.
-
-**Weak answer (what not to say):** "10 out of 10, I am an excellent communicator." Or: "Maybe 5, I am not sure."
-**Why it is weak:** Neither number has evidence.
-**Strong answer (template, speak it in your own words):** "I would say [7] out of 10. The evidence: in [my HR role] I [explained a report or policy change to a group of about X people], and [a named person or result showed it landed, for example fewer follow-up questions]. Where I am not a 9 yet is [one gap, for example keeping answers short when I am nervous]. For that I currently [one specific action, for example recording a two-minute answer each day]."
-**Illustrative example, replace with your own true story:** "I would say 7 out of 10. In an HR operations role I wrote a one-page monthly attendance summary for 12 team leads, and after I cut it from three pages to one, the number of clarification emails dropped from about 10 a month to about 3 (invented numbers). My gap is that under pressure I add too much detail, so I practise two-minute recordings."
-**STAR breakdown:** Situation: where you communicated. Task: what the audience needed. Action: what you did. Result: a sign it worked. Then add the honest gap.
-**Say this only if it is true for you. If you have no direct example, use the no-experience version below.**
-**If you have no direct experience:** Use any true evidence: a class presentation, a mock interview a friend rated. Say "I rate myself [6] because I have [mock-interview feedback from X]; here is how I plan to reach 8."
-
-**Likely follow-ups:**
-- *Why not higher?* One real gap, one fix.
-- *Who gave you that feedback?* A real person or situation; never invent one.
-
-**Common mistakes:** Giving 9 or 10; no evidence; a gap with no action.
-
-### Q2 ⭐⭐⭐ 🟢 What is your biggest weakness in communication, and what are you doing about it right now?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Self-awareness and whether you actively improve.
-**Say this in the interview:** Pick a real, fixable weakness (not a disguised strength), say how it showed up, and describe the practice you are doing this month.
-
-**Weak answer (what not to say):** "I am a perfectionist and I work too hard." Or: "I have no weakness."
-**Why it is weak:** It dodges the question and sounds rehearsed.
-**Strong answer (template, speak it in your own words):** "My biggest weakness is [for example giving too much detail before the main point]. I noticed it when [a true moment, for example a manager said 'what is the bottom line?']. Right now I am working on it by [specific action: stating the answer in one sentence first, then one reason], and I [record or practise X times a week]. It is better than it was: [one small true sign of progress]."
-**Illustrative example, replace with your own true story:** "I tend to start with background. After a manager once asked me for the bottom line in a payroll meeting, I began writing my answer in two sentences first. For three weeks I have recorded a one-minute update each morning and checked whether the first sentence is the answer."
-**STAR breakdown:** Situation: when it showed up. Task: what was needed. Action: your practice. Result: small visible improvement.
-**Say this only if it is true for you. If you have no direct example, use the no-experience version below.**
-**If you have no direct experience:** Choose a weakness you can truthfully see in mock answers, for example "my answers run long", and describe how you timed and shortened them.
-
-**Likely follow-ups:**
-- *How do you know it is improving?* Timing, a checklist score, or feedback from one person.
-- *Does it affect your work?* Be honest: it affected [X] mildly, and here is the fix.
-
-**Common mistakes:** Fake weaknesses; a weakness that is critical to the role (for example "I avoid talking to stakeholders") with no plan.
-
-### Q3 ⭐⭐⭐ 🟢 Which soft skills matter most for a data analyst, and how have you been developing them?
+### Q1 ⭐⭐⭐ 🟢 Which soft skills matter most for a data analyst, and how have you been developing them?
 **Asked at:** commonly asked (no company-specific report found). Our internal JD sample (n = 40, low to medium confidence) mentions communication in about 73% of postings and stakeholder management in about 44%.
 **What the interviewer is checking:** Whether you understand what the job needs beyond tools, and whether you act on it.
 **Say this in the interview:** Name three skills (communication, structured thinking, business understanding), and for each say one true thing you do to build it.
@@ -60,7 +22,7 @@
 
 **Common mistakes:** Long lists; claiming leadership you have not shown; no examples.
 
-### Q4 ⭐⭐⭐ 🟡 You come from HR and have never worked as an analyst. How have you built your data storytelling skill?
+### Q2 ⭐⭐⭐ 🟡 You come from HR and have never worked as an analyst. How have you built your data storytelling skill?
 **Asked at:** commonly asked (no company-specific report found). Storytelling questions appear in data-storytelling question banks (unverified prep sites).
 **What the interviewer is checking:** Whether you can turn numbers into a point a business person acts on, and whether you practised outside a job.
 **Say this in the interview:** Be open about the switch, then show real practice: a project, a rewritten report, spoken walkthroughs.
@@ -79,7 +41,7 @@
 
 **Common mistakes:** Hiding the switch; claiming analyst experience you do not have; describing courses instead of output.
 
-### Q5 ⭐⭐⭐ 🟡 How do you structure a spoken data story so a busy manager remembers the main point?
+### Q3 ⭐⭐⭐ 🟡 How do you structure a spoken data story so a busy manager remembers the main point?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Answer-first thinking and the ability to be brief.
 **Say this in the interview:** "The headline first, then one number, then what I recommend."
@@ -103,7 +65,7 @@
 
 **Common mistakes:** Starting with method; reading every number; ending with "so that is it" and no action.
 
-### Q6 ⭐⭐⭐ 🟡 How do you show in an interview, and not just claim, that you are a strong communicator?
+### Q4 ⭐⭐⭐ 🟡 How do you show in an interview, and not just claim, that you are a strong communicator?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether your answers demonstrate the skill.
 **Say this in the interview:** Do not announce the skill; let a short, answer-first reply with one example show it.
@@ -127,185 +89,73 @@
 
 **Common mistakes:** Saying "I am a great communicator" then rambling; speeding up when nervous; not stopping after the answer.
 
-### Q7 ⭐ 🟡 Design a 30-day plan to improve your communication for analyst interviews if you can give one hour on weekdays and three hours on weekends. What do you do each week?
+### Q5 ⭐⭐⭐ 🟢 What is your biggest weakness in communication, and what are you doing about it right now?
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether your plan is realistic, specific and measurable.
-**Say this in the interview:** "Four weeks: baseline, structure, data stories, pressure; I record and score every week."
-**Explain simply:**
-- Time budget: 5 weekday hours plus 6 weekend hours (reading "three hours on weekends" as 3 on each weekend day) is 11 hours a week, 44 over four weeks. If you meant 3 in total, it is 8 a week, 32 over four weeks.
-- Practice aloud beats reading about communication.
-- Record, review, repeat.
-**Plan / steps:**
-1. Week 1, baseline: record a 2-minute "tell me about yourself" and a 2-minute project explanation; score them on a checklist (answer first, under time, plain words, clear end). Weekdays: 20 min recording and review, 40 min reading on structure. Weekend: write your 90-second project story.
-2. Week 2, structure: practise answer-first with 5 common questions daily (10 min each day). Weekend: do one mock interview with a friend and get written feedback.
-3. Week 3, data stories: take a public HR dataset, write a one-page memo and say it aloud in 90 seconds. Weekend: build a 5-slide version.
-4. Week 4, pressure: do impromptu drills and two full mocks. Re-record the week 1 answers and compare scores.
-5. Each Sunday: write what improved and what is the single next fix.
-**Worked example or script:** Scorecard: out of 10 points (answer first, time, clarity, examples, ending), week 1 might be 4, week 4 target 7 (invented targets; your own scores matter, not these).
+**What the interviewer is checking:** Self-awareness and whether you actively improve.
+**Say this in the interview:** Pick a real, fixable weakness (not a disguised strength), say how it showed up, and describe the practice you are doing this month.
 
-**Likely follow-ups:**
-- *What if you miss days?* Do a shorter 15-minute version rather than skipping.
-- *How will you know it worked?* Compare week 1 and week 4 recordings.
-
-**Common mistakes:** Plans that are all reading; no recording; no review day.
-
-### Q8 ⭐⭐ 🟡 You have no analyst job experience. How do you build real confidence before interviews, and not just pretend to be confident?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether your confidence comes from preparation and evidence.
-**Say this in the interview:** Confidence comes from reps: projects completed, answers rehearsed aloud, mocks done, and being honest about gaps.
-
-**Weak answer (what not to say):** "I am very confident, I can do anything."
-**Why it is weak:** It is a claim with no support, and it sounds like pretending.
-**Strong answer (template, speak it in your own words):** "I do not have analyst job experience, so I built evidence. I completed [a project] using [tools], I can explain every step, and I have done [number] mock interviews. I know my gaps, for example [one gap], and I am closing them with [plan]. That is where my confidence comes from: preparation I can show, not acting."
-**Illustrative example, replace with your own true story:** "I did an attrition analysis on a public dataset, practised the story 10 times aloud, and did 3 mocks with friends. Because I know exactly what I can and cannot explain, I stopped fearing surprise questions."
-**STAR breakdown:** Situation: no experience. Task: build real confidence. Action: projects, rehearsal, mocks, gap list. Result: calmer, more honest answers.
+**Weak answer (what not to say):** "I am a perfectionist and I work too hard." Or: "I have no weakness."
+**Why it is weak:** It dodges the question and sounds rehearsed.
+**Strong answer (template, speak it in your own words):** "My biggest weakness is [for example giving too much detail before the main point]. I noticed it when [a true moment, for example a manager said 'what is the bottom line?']. Right now I am working on it by [specific action: stating the answer in one sentence first, then one reason], and I [record or practise X times a week]. It is better than it was: [one small true sign of progress]."
+**Illustrative example, replace with your own true story:** "I tend to start with background. After a manager once asked me for the bottom line in a payroll meeting, I began writing my answer in two sentences first. For three weeks I have recorded a one-minute update each morning and checked whether the first sentence is the answer."
+**STAR breakdown:** Situation: when it showed up. Task: what was needed. Action: your practice. Result: small visible improvement.
 **Say this only if it is true for you. If you have no direct example, use the no-experience version below.**
-**If you have no direct experience:** Start now: finish one small project, do your first mock, and list what you can and cannot explain. Say "I am building this" rather than claiming more.
+**If you have no direct experience:** Choose a weakness you can truthfully see in mock answers, for example "my answers run long", and describe how you timed and shortened them.
 
 **Likely follow-ups:**
-- *What if you do not know the answer?* Say what you do know, then how you would find out.
-- *What if you panic?* Pause, breathe, ask for a moment.
+- *How do you know it is improving?* Timing, a checklist score, or feedback from one person.
+- *Does it affect your work?* Be honest: it affected [X] mildly, and here is the fix.
 
-**Common mistakes:** Faking certainty; avoiding mocks; practising only silently.
+**Common mistakes:** Fake weaknesses; a weakness that is critical to the role (for example "I avoid talking to stakeholders") with no plan.
 
-### Q9 ⭐⭐ 🟡 What does a good two-minute spoken explanation of an insight sound like, and how do you practise it every day?
+### Q6 ⭐⭐ 🟡 Here is a finding: employees with under one year of tenure left at 32 percent a year, against 11 percent for everyone else. Give me the 60-second spoken version for the HR head, with the headline, one piece of evidence and one recommended action.
+**Inline data:** 480 employees total, 150 with under one year of tenure; 48 of the 150 left; 36 of the remaining 330 left. Check the rates before you speak.
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Clear, structured, short explanation of a finding.
-**Say this in the interview:** "Headline, evidence, meaning, action, in about two minutes."
+**What the interviewer is checking:** Rate checking and a crisp answer-first message.
+**Say this in the interview:** "I checked the rates first, then headline, one comparison, one action."
 **Explain simply:**
-- Two minutes is about 250 to 300 spoken words at a calm pace (rough rule of thumb, not measured).
-- Order: headline, evidence, meaning, action.
-- Plain words; no tool talk.
+- Check rates first: 48/150 = 32.0 percent; 36/330 = 10.9 percent, which rounds to 11 percent. The question's numbers check out.
+- Overall: 84/480 = 17.5 percent.
+- Early leavers are 48 of 84 exits, about 57 percent, from 31 percent of staff (150/480).
+- 32 is about 2.9 times 10.9; that is about 21 percentage points higher.
 **Plan / steps:**
-1. Pick one chart or finding a day (from a dataset or news).
-2. Write the headline in one sentence.
-3. Set a 2-minute timer and speak it aloud, recording.
-4. Listen once: was the headline first? Any filler? Over time?
-5. Re-record once, fixing one thing only.
-6. Log the date, time taken and one fix.
-**Worked example or script:** "Early attrition is the issue. Of 150 people with under one year of tenure, 48 left (32 percent), compared with 36 of 330 others (about 11 percent). That is nearly three times higher, which points at onboarding rather than pay. I would test a structured first-90-day check-in with two teams. That is the one thing I would start with." (exercise numbers)
+1. Headline: new joiners leave much more.
+2. Evidence: 32 percent versus 11 percent.
+3. Action: test a structured first-90-day programme.
+4. Note the caveat: one period only, no cause shown yet.
+**Worked example or script:** "Our biggest attrition risk is the first year. Of 150 people with under a year of tenure, 48 left, which is 32 percent; for the other 330, 36 left, about 11 percent. That is nearly three times higher, and these new joiners make up 57 percent of all exits from 31 percent of staff. I recommend a structured 30-60-90 day check-in pilot, and exit-interview coding for first-year leavers, to confirm the cause. Can we start with two teams?" (about 80 words, roughly 35 seconds at a calm pace)
 
 **Likely follow-ups:**
-- *What if you run over?* Cut the second piece of evidence first.
-- *How do you handle questions?* Short answer, then point back to the headline.
+- *Is this causal?* No; it shows where to look, so I would check exit reasons and team-wise splits.
+- *Sample size?* 150 is workable but I would check by team before acting.
 
-**Common mistakes:** Opening with background; reading numbers out; no action.
+**Common mistakes:** Quoting 11 and 32 without checking; claiming a cause; no action.
 
-### Q10 ⭐⭐ 🟢 How do you honestly assess your own storytelling and presentation skills, and what scoring checklist do you use?
+### Q7 ⭐⭐ 🟡 Rewrite this email so it is clear and professional.
+**Inline data:** "Hi, as discussed kindly find attached the file. Please revert at the earliest. Some numbers may look off, do the needful."
 **Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you can measure yourself objectively.
-**Say this in the interview:** "I score a recording against a checklist and ask a friend to score it too."
+**What the interviewer is checking:** Clear ask, deadline, honesty about data quality.
+**Say this in the interview:** "I name the file, the ask, the deadline and exactly which numbers to check."
 **Explain simply:**
-- Self-assessment needs a recording and a checklist, not a feeling.
-- Score each item 0, 1 or 2 so progress is visible.
-- Ask one other person to score the same recording.
+- Problems: no named file, no deadline ("at the earliest"), "revert" and "do the needful" are vague, and "numbers may look off" gives no specifics.
+- Fix: say what the file is, what you need, by when, and exactly which numbers to check.
 **Plan / steps:**
-1. Record a 3-minute talk.
-2. Score: headline first; one clear message; one piece of evidence; plain words; pace and pauses; eye line or camera look; ending with action; finished on time.
-3. Eight items at up to 2 points is a maximum of 16; note your total.
-4. Ask a friend to score blind; compare differences.
-5. Pick the lowest-scoring item as your one focus.
-6. Re-score after a week.
-**Worked example or script:** Your scores: 1,1,2,1,0,1,0,2 = 8 of 16 (invented). Focus: "ending with action" and "pace and pauses". Next week target: 11 of 16.
+1. Write a specific subject.
+2. State the ask and deadline.
+3. Name the doubtful numbers.
+4. Offer a next step.
+**Worked example or script:**
+"Subject: Please review attrition file by Thursday 5 pm
+Hi [Name], attached is the [monthly attrition file] we discussed. Could you review it and reply by Thursday 5 pm? Two figures look unusual: [the March exits count] and [the Team A headcount]. Please confirm or correct them. If I do not hear back, I will keep the current values and flag them in the report. Thanks, [Name]"
+(Placeholders are for you to fill; the original did not give them.)
 
 **Likely follow-ups:**
-- *Is the checklist reliable?* It is a practice tool, not a measure of how an interviewer will score you.
-- *What if the friend scores lower?* Trust the gap and examine it.
+- *Is "kindly revert" wrong?* Often used in Indian business English (my observation), but ambiguous; "please reply" is clearer.
+- *Why name the numbers?* So the reader knows where to look.
 
-**Common mistakes:** Scoring from memory; fixing five things at once; not re-scoring.
+**Common mistakes:** Rewriting longer; keeping vague phrases; not stating a deadline.
 
-### Q11 ⭐⭐ 🟢 Which free resources would you use to improve your spoken communication, presentation and writing, and why those?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you choose resources deliberately and practise.
-**Say this in the interview:** "One resource per skill, and every one ends with something I made."
-**Explain simply:**
-- Fewer resources, used daily, beat many saved links.
-- Match one resource to each skill: speaking, presenting, writing.
-- The names below are from memory, unverified, check the link and whether they are still free.
-**Plan / steps:**
-1. Speaking: free spoken-English practice such as the British Council India speaking tips page and Great Learning's free spoken English course (from memory, unverified, check the link).
-2. Presenting: watch a few free recorded talks and note their structure; record your own.
-3. Writing: the British Council "5 Cs of email writing" blog (from memory, unverified, check the link) and the University of Waterloo writing-centre email page (from memory, unverified, check the link).
-4. Practice partner: a friend or study group; a free recorder on your phone.
-5. Rule: after each resource, produce one output (a recording, an email, a memo).
-**Worked example or script:** "I use one speaking resource and one writing resource. After reading the email guide I rewrote three old emails, then asked a friend to rate them. The resources teach; the rewrites are the practice."
-
-**Likely follow-ups:**
-- *What if you cannot afford courses?* Free resources plus a recording habit are enough to start.
-- *How do you pick?* One per skill, with an output each week.
-
-**Common mistakes:** Collecting 20 links; consuming without producing; trusting vendor claims about results.
-
-### Q12 ⭐⭐ 🟢 What 15-minute daily habit would you set to improve how you communicate, and how will you keep it going for 30 days?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Realistic habit design and follow-through.
-**Say this in the interview:** "Fifteen minutes a day, same time, recorded, with a short version on busy days."
-**Explain simply:**
-- Small, same-time, tied to an existing habit.
-- Visible tracking keeps you going.
-- A missed day gets a 5-minute version, never zero.
-**Plan / steps:**
-1. Minutes 0-3: pick a question or chart.
-2. Minutes 3-8: speak the answer aloud and record it.
-3. Minutes 8-12: listen, note one thing to fix.
-4. Minutes 12-15: re-record the fixed version.
-5. Keep a simple calendar and tick each day.
-6. Fixed anchor: right after morning tea, say.
-7. Weekly reward and a Sunday review.
-**Worked example or script:** 15 minutes a day over 30 days is 450 minutes, or 7.5 hours (computed). "If I miss a day, I do the 5-minute version so the streak stays alive."
-
-**Likely follow-ups:**
-- *What if it gets boring?* Change the question set weekly.
-- *How do you know it works?* Compare day 1 and day 30 recordings.
-
-**Common mistakes:** Making it 60 minutes; skipping the review; no tracking.
-
-### Q13 ⭐⭐ 🟢 What is business acumen, and how would you show it as a junior analyst with no analyst experience?
-**Asked at:** commonly asked (no company-specific report found). Business-case prompts in prep articles test clarifying questions and linking metrics to goals (unverified prep sites).
-**What the interviewer is checking:** Whether you understand what the business cares about and link data to decisions.
-**Say this in the interview:** "Before any analysis I ask what decision it will support."
-**Explain simply:**
-- Business acumen is understanding how the business makes money, spends it and decides.
-- For an analyst it means asking "what decision will this support?"
-- You can show it from HR: you know cost, headcount, attrition and hiring drivers.
-**Plan / steps:**
-1. Learn the basics of the company or industry you are applying to.
-2. For each metric, ask: who uses it, what decision, what threshold.
-3. In answers, ask a clarifying question about the goal first.
-4. Tie your project to a cost or time impact.
-5. Read news daily (10 min) and note one business lesson.
-**Worked example or script:** "If asked to look at attrition, I would first ask what the business wants to protect: critical roles, cost, or a specific team. Then I would size the cost, for example [X] exits at [Y] replacement cost, before suggesting any fix."
-
-**Likely follow-ups:**
-- *How would you show it in a project?* Frame the project around a decision.
-- *Example of a business metric?* Cost per hire, time to hire, attrition rate.
-
-**Common mistakes:** Treating it as MBA knowledge; skipping the "so what"; naming metrics with no decision.
-
-### Q14 ⭐⭐ 🟢 How do you practise structured thinking in everyday life, and not only in interviews?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether structure is a habit, not a performance.
-**Say this in the interview:** "I give the answer and three reasons for everyday choices, so it is automatic in interviews."
-**Explain simply:**
-- Structure means: say the point, group the reasons, order them.
-- Everyday decisions are free practice.
-- Grouping and ordering are the two core muscles.
-**Plan / steps:**
-1. When you decide something (a purchase, a trip), write the answer plus three reasons.
-2. Group reasons: cost, time, risk.
-3. When you read news, summarise it in one sentence.
-4. When you explain something to family, answer first.
-5. Draw a tiny issue tree for one daily problem each week.
-6. Notice when you ramble and restart with the point.
-**Worked example or script:** "Should I take the bus or auto? My answer: bus. Reasons: cheaper by about [X], similar time, and no traffic stress. Risk: crowding, so I leave 10 minutes earlier." That is structure in 15 seconds.
-
-**Likely follow-ups:**
-- *Does it get natural?* With repetition it tends to; keep reps small.
-- *Example in HR work?* Structure a policy question into rules, impact and exceptions.
-
-**Common mistakes:** Practising only in mocks; building trees with overlapping branches; over-structuring simple chats.
-
-### Q15 ⭐⭐ 🟢 How do you structure a professional email so that a busy stakeholder reads it and replies?
+### Q8 ⭐⭐ 🟢 How do you structure a professional email so that a busy stakeholder reads it and replies?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Clear writing and consideration for the reader.
 **Say this in the interview:** "The ask goes in line one, with a deadline, and one email carries one request."
@@ -330,7 +180,182 @@ Hi Meera, could you confirm that the attached headcount (480) matches your recor
 
 **Common mistakes:** Vague subject; hiding the ask at the end; stock phrases like "do the needful".
 
-### Q16 ⭐⭐ 🟢 As a career switcher you may feel like an impostor next to people with years of analytics experience. How do you manage that feeling?
+### Q9 ⭐⭐ 🟢 How would you rate your communication skills out of 10, and what evidence supports that score?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Honest self-awareness: a believable number with proof.
+**Say this in the interview:** Give a number (6 to 8 is a believable range, my suggestion) only if your evidence supports it, name proof, and name one thing you are improving.
+
+**Weak answer (what not to say):** "10 out of 10, I am an excellent communicator." Or: "Maybe 5, I am not sure."
+**Why it is weak:** Neither number has evidence.
+**Strong answer (template, speak it in your own words):** "I would say [7] out of 10. The evidence: in [my HR role] I [explained a report or policy change to a group of about X people], and [a named person or result showed it landed, for example fewer follow-up questions]. Where I am not a 9 yet is [one gap, for example keeping answers short when I am nervous]. For that I currently [one specific action, for example recording a two-minute answer each day]."
+**Illustrative example, replace with your own true story:** "I would say 7 out of 10. In an HR operations role I wrote a one-page monthly attendance summary for 12 team leads, and after I cut it from three pages to one, the number of clarification emails dropped from about 10 a month to about 3 (invented numbers). My gap is that under pressure I add too much detail, so I practise two-minute recordings."
+**STAR breakdown:** Situation: where you communicated. Task: what the audience needed. Action: what you did. Result: a sign it worked. Then add the honest gap.
+**Say this only if it is true for you. If you have no direct example, use the no-experience version below.**
+**If you have no direct experience:** Use any true evidence: a class presentation, a mock interview a friend rated. Say "I rate myself [6] because I have [mock-interview feedback from X]; here is how I plan to reach 8."
+
+**Likely follow-ups:**
+- *Why not higher?* One real gap, one fix.
+- *Who gave you that feedback?* A real person or situation; never invent one.
+
+**Common mistakes:** Giving 9 or 10; no evidence; a gap with no action.
+
+### Q10 ⭐⭐ 🟡 What does a good two-minute spoken explanation of an insight sound like, and how do you practise it every day?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Clear, structured, short explanation of a finding.
+**Say this in the interview:** "Headline, evidence, meaning, action, in about two minutes."
+**Explain simply:**
+- Two minutes is about 250 to 300 spoken words at a calm pace (rough rule of thumb, not measured).
+- Order: headline, evidence, meaning, action.
+- Plain words; no tool talk.
+**Plan / steps:**
+1. Pick one chart or finding a day (from a dataset or news).
+2. Write the headline in one sentence.
+3. Set a 2-minute timer and speak it aloud, recording.
+4. Listen once: was the headline first? Any filler? Over time?
+5. Re-record once, fixing one thing only.
+6. Log the date, time taken and one fix.
+**Worked example or script:** "Early attrition is the issue. Of 150 people with under one year of tenure, 48 left (32 percent), compared with 36 of 330 others (about 11 percent). That is nearly three times higher, which points at onboarding rather than pay. I would test a structured first-90-day check-in with two teams. That is the one thing I would start with." (exercise numbers)
+
+**Likely follow-ups:**
+- *What if you run over?* Cut the second piece of evidence first.
+- *How do you handle questions?* Short answer, then point back to the headline.
+
+**Common mistakes:** Opening with background; reading numbers out; no action.
+
+### Q11 ⭐⭐ 🟡 You have no analyst job experience. How do you build real confidence before interviews, and not just pretend to be confident?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether your confidence comes from preparation and evidence.
+**Say this in the interview:** Confidence comes from reps: projects completed, answers rehearsed aloud, mocks done, and being honest about gaps.
+
+**Weak answer (what not to say):** "I am very confident, I can do anything."
+**Why it is weak:** It is a claim with no support, and it sounds like pretending.
+**Strong answer (template, speak it in your own words):** "I do not have analyst job experience, so I built evidence. I completed [a project] using [tools], I can explain every step, and I have done [number] mock interviews. I know my gaps, for example [one gap], and I am closing them with [plan]. That is where my confidence comes from: preparation I can show, not acting."
+**Illustrative example, replace with your own true story:** "I did an attrition analysis on a public dataset, practised the story 10 times aloud, and did 3 mocks with friends. Because I know exactly what I can and cannot explain, I stopped fearing surprise questions."
+**STAR breakdown:** Situation: no experience. Task: build real confidence. Action: projects, rehearsal, mocks, gap list. Result: calmer, more honest answers.
+**Say this only if it is true for you. If you have no direct example, use the no-experience version below.**
+**If you have no direct experience:** Start now: finish one small project, do your first mock, and list what you can and cannot explain. Say "I am building this" rather than claiming more.
+
+**Likely follow-ups:**
+- *What if you do not know the answer?* Say what you do know, then how you would find out.
+- *What if you panic?* Pause, breathe, ask for a moment.
+
+**Common mistakes:** Faking certainty; avoiding mocks; practising only silently.
+
+### Q12 ⭐⭐ 🟢 How do you honestly assess your own storytelling and presentation skills, and what scoring checklist do you use?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you can measure yourself objectively.
+**Say this in the interview:** "I score a recording against a checklist and ask a friend to score it too."
+**Explain simply:**
+- Self-assessment needs a recording and a checklist, not a feeling.
+- Score each item 0, 1 or 2 so progress is visible.
+- Ask one other person to score the same recording.
+**Plan / steps:**
+1. Record a 3-minute talk.
+2. Score: headline first; one clear message; one piece of evidence; plain words; pace and pauses; eye line or camera look; ending with action; finished on time.
+3. Eight items at up to 2 points is a maximum of 16; note your total.
+4. Ask a friend to score blind; compare differences.
+5. Pick the lowest-scoring item as your one focus.
+6. Re-score after a week.
+**Worked example or script:** Your scores: 1,1,2,1,0,1,0,2 = 8 of 16 (invented). Focus: "ending with action" and "pace and pauses". Next week target: 11 of 16.
+
+**Likely follow-ups:**
+- *Is the checklist reliable?* It is a practice tool, not a measure of how an interviewer will score you.
+- *What if the friend scores lower?* Trust the gap and examine it.
+
+**Common mistakes:** Scoring from memory; fixing five things at once; not re-scoring.
+
+### Q13 ⭐⭐ 🟢 Which free resources would you use to improve your spoken communication, presentation and writing, and why those?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you choose resources deliberately and practise.
+**Say this in the interview:** "One resource per skill, and every one ends with something I made."
+**Explain simply:**
+- Fewer resources, used daily, beat many saved links.
+- Match one resource to each skill: speaking, presenting, writing.
+- The names below are from memory, unverified, check the link and whether they are still free.
+**Plan / steps:**
+1. Speaking: free spoken-English practice such as the British Council India speaking tips page and Great Learning's free spoken English course (from memory, unverified, check the link).
+2. Presenting: watch a few free recorded talks and note their structure; record your own.
+3. Writing: the British Council "5 Cs of email writing" blog (from memory, unverified, check the link) and the University of Waterloo writing-centre email page (from memory, unverified, check the link).
+4. Practice partner: a friend or study group; a free recorder on your phone.
+5. Rule: after each resource, produce one output (a recording, an email, a memo).
+**Worked example or script:** "I use one speaking resource and one writing resource. After reading the email guide I rewrote three old emails, then asked a friend to rate them. The resources teach; the rewrites are the practice."
+
+**Likely follow-ups:**
+- *What if you cannot afford courses?* Free resources plus a recording habit are enough to start.
+- *How do you pick?* One per skill, with an output each week.
+
+**Common mistakes:** Collecting 20 links; consuming without producing; trusting vendor claims about results.
+
+### Q14 ⭐⭐ 🟢 What 15-minute daily habit would you set to improve how you communicate, and how will you keep it going for 30 days?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Realistic habit design and follow-through.
+**Say this in the interview:** "Fifteen minutes a day, same time, recorded, with a short version on busy days."
+**Explain simply:**
+- Small, same-time, tied to an existing habit.
+- Visible tracking keeps you going.
+- A missed day gets a 5-minute version, never zero.
+**Plan / steps:**
+1. Minutes 0-3: pick a question or chart.
+2. Minutes 3-8: speak the answer aloud and record it.
+3. Minutes 8-12: listen, note one thing to fix.
+4. Minutes 12-15: re-record the fixed version.
+5. Keep a simple calendar and tick each day.
+6. Fixed anchor: right after morning tea, say.
+7. Weekly reward and a Sunday review.
+**Worked example or script:** 15 minutes a day over 30 days is 450 minutes, or 7.5 hours (computed). "If I miss a day, I do the 5-minute version so the streak stays alive."
+
+**Likely follow-ups:**
+- *What if it gets boring?* Change the question set weekly.
+- *How do you know it works?* Compare day 1 and day 30 recordings.
+
+**Common mistakes:** Making it 60 minutes; skipping the review; no tracking.
+
+### Q15 ⭐⭐ 🟢 What is business acumen, and how would you show it as a junior analyst with no analyst experience?
+**Asked at:** commonly asked (no company-specific report found). Business-case prompts in prep articles test clarifying questions and linking metrics to goals (unverified prep sites).
+**What the interviewer is checking:** Whether you understand what the business cares about and link data to decisions.
+**Say this in the interview:** "Before any analysis I ask what decision it will support."
+**Explain simply:**
+- Business acumen is understanding how the business makes money, spends it and decides.
+- For an analyst it means asking "what decision will this support?"
+- You can show it from HR: you know cost, headcount, attrition and hiring drivers.
+**Plan / steps:**
+1. Learn the basics of the company or industry you are applying to.
+2. For each metric, ask: who uses it, what decision, what threshold.
+3. In answers, ask a clarifying question about the goal first.
+4. Tie your project to a cost or time impact.
+5. Read news daily (10 min) and note one business lesson.
+**Worked example or script:** "If asked to look at attrition, I would first ask what the business wants to protect: critical roles, cost, or a specific team. Then I would size the cost, for example [X] exits at [Y] replacement cost, before suggesting any fix."
+
+**Likely follow-ups:**
+- *How would you show it in a project?* Frame the project around a decision.
+- *Example of a business metric?* Cost per hire, time to hire, attrition rate.
+
+**Common mistakes:** Treating it as MBA knowledge; skipping the "so what"; naming metrics with no decision.
+
+### Q16 ⭐⭐ 🟢 How do you practise structured thinking in everyday life, and not only in interviews?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether structure is a habit, not a performance.
+**Say this in the interview:** "I give the answer and three reasons for everyday choices, so it is automatic in interviews."
+**Explain simply:**
+- Structure means: say the point, group the reasons, order them.
+- Everyday decisions are free practice.
+- Grouping and ordering are the two core muscles.
+**Plan / steps:**
+1. When you decide something (a purchase, a trip), write the answer plus three reasons.
+2. Group reasons: cost, time, risk.
+3. When you read news, summarise it in one sentence.
+4. When you explain something to family, answer first.
+5. Draw a tiny issue tree for one daily problem each week.
+6. Notice when you ramble and restart with the point.
+**Worked example or script:** "Should I take the bus or auto? My answer: bus. Reasons: cheaper by about [X], similar time, and no traffic stress. Risk: crowding, so I leave 10 minutes earlier." That is structure in 15 seconds.
+
+**Likely follow-ups:**
+- *Does it get natural?* With repetition it tends to; keep reps small.
+- *Example in HR work?* Structure a policy question into rules, impact and exceptions.
+
+**Common mistakes:** Practising only in mocks; building trees with overlapping branches; over-structuring simple chats.
+
+### Q17 ⭐⭐ 🟢 As a career switcher you may feel like an impostor next to people with years of analytics experience. How do you manage that feeling?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Resilience and honest self-perception.
 **Say this in the interview:** Acknowledge the feeling, say what you do about it, and point to your own strengths.
@@ -349,54 +374,7 @@ Hi Meera, could you confirm that the attached headcount (480) matches your recor
 
 **Common mistakes:** Denying it; over-sharing anxiety; apologising for the background.
 
-### Q17 ⭐⭐ 🟡 Here is a finding: employees with under one year of tenure left at 32 percent a year, against 11 percent for everyone else. Give me the 60-second spoken version for the HR head, with the headline, one piece of evidence and one recommended action.
-**Inline data:** 480 employees total, 150 with under one year of tenure; 48 of the 150 left; 36 of the remaining 330 left. Check the rates before you speak.
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Rate checking and a crisp answer-first message.
-**Say this in the interview:** "I checked the rates first, then headline, one comparison, one action."
-**Explain simply:**
-- Check rates first: 48/150 = 32.0 percent; 36/330 = 10.9 percent, which rounds to 11 percent. The question's numbers check out.
-- Overall: 84/480 = 17.5 percent.
-- Early leavers are 48 of 84 exits, about 57 percent, from 31 percent of staff (150/480).
-- 32 is about 2.9 times 10.9; that is about 21 percentage points higher.
-**Plan / steps:**
-1. Headline: new joiners leave much more.
-2. Evidence: 32 percent versus 11 percent.
-3. Action: test a structured first-90-day programme.
-4. Note the caveat: one period only, no cause shown yet.
-**Worked example or script:** "Our biggest attrition risk is the first year. Of 150 people with under a year of tenure, 48 left, which is 32 percent; for the other 330, 36 left, about 11 percent. That is nearly three times higher, and these new joiners make up 57 percent of all exits from 31 percent of staff. I recommend a structured 30-60-90 day check-in pilot, and exit-interview coding for first-year leavers, to confirm the cause. Can we start with two teams?" (about 80 words, roughly 35 seconds at a calm pace)
-
-**Likely follow-ups:**
-- *Is this causal?* No; it shows where to look, so I would check exit reasons and team-wise splits.
-- *Sample size?* 150 is workable but I would check by team before acting.
-
-**Common mistakes:** Quoting 11 and 32 without checking; claiming a cause; no action.
-
-### Q18 ⭐⭐ 🟡 Rewrite this email so it is clear and professional.
-**Inline data:** "Hi, as discussed kindly find attached the file. Please revert at the earliest. Some numbers may look off, do the needful."
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Clear ask, deadline, honesty about data quality.
-**Say this in the interview:** "I name the file, the ask, the deadline and exactly which numbers to check."
-**Explain simply:**
-- Problems: no named file, no deadline ("at the earliest"), "revert" and "do the needful" are vague, and "numbers may look off" gives no specifics.
-- Fix: say what the file is, what you need, by when, and exactly which numbers to check.
-**Plan / steps:**
-1. Write a specific subject.
-2. State the ask and deadline.
-3. Name the doubtful numbers.
-4. Offer a next step.
-**Worked example or script:**
-"Subject: Please review attrition file by Thursday 5 pm
-Hi [Name], attached is the [monthly attrition file] we discussed. Could you review it and reply by Thursday 5 pm? Two figures look unusual: [the March exits count] and [the Team A headcount]. Please confirm or correct them. If I do not hear back, I will keep the current values and flag them in the report. Thanks, [Name]"
-(Placeholders are for you to fill; the original did not give them.)
-
-**Likely follow-ups:**
-- *Is "kindly revert" wrong?* Often used in Indian business English (my observation), but ambiguous; "please reply" is clearer.
-- *Why name the numbers?* So the reader knows where to look.
-
-**Common mistakes:** Rewriting longer; keeping vague phrases; not stating a deadline.
-
-### Q19 ⭐⭐ 🟡 What is MECE, and how would you use it to break down the problem "hiring is taking too long"?
+### Q18 ⭐⭐ 🟡 What is MECE, and how would you use it to break down the problem "hiring is taking too long"?
 **Asked at:** commonly asked (no company-specific report found). MECE is a consulting-prep idea (origin dates vary by source, unverified).
 **What the interviewer is checking:** Organised, non-overlapping thinking.
 **Say this in the interview:** "MECE means no overlap and nothing missing; I split by stages of the process."
@@ -418,7 +396,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 
 **Common mistakes:** Overlapping branches; ten branches; no priority at the end.
 
-### Q20 ⭐⭐ 🟡 What is answer-first communication (often called the pyramid principle), and how do you use it in an interview answer or a manager update?
+### Q19 ⭐⭐ 🟡 What is answer-first communication (often called the pyramid principle), and how do you use it in an interview answer or a manager update?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Whether you lead with the conclusion.
 **Say this in the interview:** "I state the conclusion first, then up to three reasons."
@@ -440,7 +418,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 
 **Common mistakes:** Building suspense; starting with background; too many reasons.
 
-### Q21 ⭐⭐ 🟡 How do you practise a five-minute presentation of your project, and how do you rehearse so you stay on time?
+### Q20 ⭐⭐ 🟡 How do you practise a five-minute presentation of your project, and how do you rehearse so you stay on time?
 **Asked at:** commonly asked (no company-specific report found). Prep guides mention presenting to a cross-functional audience and time limits (unverified).
 **What the interviewer is checking:** Ability to present within time and adapt.
 **Say this in the interview:** "I plan the timing first, rehearse aloud with a timer and keep an appendix."
@@ -463,7 +441,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 
 **Common mistakes:** Not timing aloud; too many slides; no cut plan.
 
-### Q22 ⭐⭐ 🟡 How do you record yourself, review the recording and decide what to fix first?
+### Q21 ⭐⭐ 🟡 How do you record yourself, review the recording and decide what to fix first?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** A concrete self-improvement loop.
 **Say this in the interview:** "I record, score against a checklist, fix one thing and re-record."
@@ -486,7 +464,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 
 **Common mistakes:** Fixing filler words first; recording once; not re-recording.
 
-### Q23 ⭐⭐ 🟡 How do you ask a mentor or colleague for useful feedback on your communication, and what do you do with it?
+### Q22 ⭐⭐ 🟡 How do you ask a mentor or colleague for useful feedback on your communication, and what do you do with it?
 **Asked at:** commonly asked (no company-specific report found); a coaching-style question (unverified).
 **What the interviewer is checking:** Whether you seek feedback on purpose, take it without ego, and turn it into a change.
 **Say this in the interview:** "I ask for one specific thing, not 'how was I?'. Then I thank them, pick one fix, and show them the improvement later."
@@ -506,7 +484,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 **Likely follow-ups:** 1) *What if the feedback is harsh?* Say "Thank you, can you give one example?" and decide later. 2) *What if two people disagree?* Test both changes on the same piece and keep what feels clearer.
 **Common mistakes:** Asking only friends who will say "great"; arguing back; collecting feedback and changing nothing; asking for "overall thoughts".
 
-### Q24 ⭐⭐ 🟡 Cost per hire rose from 18,000 to 24,000 rupees. Before you open any data, which business questions do you ask yourself, and how do you organise them?
+### Q23 ⭐⭐ 🟡 Cost per hire rose from 18,000 to 24,000 rupees. Before you open any data, which business questions do you ask yourself, and how do you organise them?
 **Inline data:** a rise from 18,000 to 24,000 rupees is 6,000 rupees, or 33 percent.
 **Asked at:** commonly asked (no company-specific report found); business-case style prompts appear in prep guides (unverified).
 **What the interviewer is checking:** Business acumen: do you think before you query, and is your thinking organised?
@@ -525,7 +503,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 **Likely follow-ups:** 1) *Which one question first?* "Did the definition or the mix of roles change?" because it can make the problem disappear. 2) *Is a rise always bad?* No; senior hiring costs more, so compare like with like.
 **Common mistakes:** Jumping into SQL; a long unordered list of questions; skipping the "so what"; blaming the recruiters first.
 
-### Q25 ⭐⭐ 🟡 How do you build the habit of linking every number you report to a business decision?
+### Q24 ⭐⭐ 🟡 How do you build the habit of linking every number you report to a business decision?
 **Asked at:** commonly asked (no company-specific report found); results-focus is a theme in storytelling question banks (unverified).
 **What the interviewer is checking:** Whether you report numbers that lead to action instead of just describing them.
 **Say this in the interview:** "For every number I ask 'so what, and who will do what differently?' before it goes into a report."
@@ -543,7 +521,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 **Likely follow-ups:** 1) *What if there is no obvious decision?* Say "I would flag it as a watch metric and ask the owner what trigger would make them act." 2) *Do you always recommend?* Recommend, but show the evidence and what is uncertain.
 **Common mistakes:** Ending a report on the number; recommending something the data does not support; vague actions like "monitor closely".
 
-### Q26 ⭐⭐ 🟡 Your English is not as fluent as some other candidates. How do you plan to work on it, and how do you handle the interview meanwhile?
+### Q25 ⭐⭐ 🟡 Your English is not as fluent as some other candidates. How do you plan to work on it, and how do you handle the interview meanwhile?
 **Asked at:** commonly asked (no company-specific report found); free spoken-English resources exist (British Council India, Great Learning free course pages; names from sources, check each link).
 **What the interviewer is checking:** Honesty, a practical plan, and whether you can still be clear and structured.
 **Say this in the interview:** "I am working on it daily, and I keep my sentences short and structured so the meaning is always clear."
@@ -562,7 +540,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 **Likely follow-ups:** 1) *Will it block the job?* "A large part of analyst work is written and numbers-based; I check my emails twice and ask for feedback." 2) *Do you hide the weakness?* No; name it briefly and show the plan.
 **Common mistakes:** Memorised long scripts; copying difficult words; over-apologising; speaking too fast to hide it.
 
-### Q27 ⭐⭐ 🟡 How do you use AI tools to improve your emails and storytelling without losing your own voice or sounding generic?
+### Q26 ⭐⭐ 🟡 How do you use AI tools to improve your emails and storytelling without losing your own voice or sounding generic?
 **Asked at:** commonly asked (no company-specific report found); a modern prep-style question (unverified).
 **What the interviewer is checking:** Whether you use AI as an editor with judgement, not a replacement for your thinking.
 **Say this in the interview:** "I write first, then ask AI to point out unclear parts. I accept edits that fit my voice and I never paste facts or numbers I have not checked."
@@ -581,43 +559,7 @@ Hi [Name], attached is the [monthly attrition file] we discussed. Could you revi
 **Likely follow-ups:** 1) *Would you use it in an interview?* Only where allowed; never to feed live answers. 2) *Does it replace practice?* No; speaking has to come from you.
 **Common mistakes:** Pasting AI text unread; sharing private data; replacing every sentence; sounding the same as everyone else.
 
-### Q28 ⭐ 🟡 Design a 30-day plan to improve your written emails and short reports. What do you write and review each week?
-**Asked at:** commonly asked (no company-specific report found); email-writing training pages (British Council India, Harappa and similar) exist, vendor-heavy and unverified.
-**What the interviewer is checking:** Whether you can run a realistic, measurable self-improvement plan.
-**Say this in the interview:** "Four weeks: learn the structure, write daily, get feedback, then build a small portfolio of emails and one-page reports."
-**Explain simply:**
-- Good business writing: answer first, short sentences, one ask, a clear deadline.
-- Practice means drafting and rewriting, not reading tips.
-- Measure with a checklist, not a feeling.
-**Plan / steps:**
-1. Week 1, structure: write 5 emails (one a day) in the shape Subject, Main point, Evidence, Ask, Deadline. Rewrite each to half its length.
-2. Week 2, clarity: take 5 real or practice emails you find messy and rewrite them; cut jargon such as "do the needful".
-3. Week 3, reports: write two one-page insight memos from a public HR dataset (headline, 3 bullets of evidence, one action).
-4. Week 4, feedback: send your best 3 emails and 1 memo to a mentor; fix their top issue; make your final set.
-Daily: 20 minutes; weekend: one 90-minute review.
-**Worked example or script (checklist, score 0-5):** Main point in first two lines? One clear ask? Deadline stated? Under 150 words? No filler phrases? Week 1 average 2.4, week 4 average 4.2 would show real progress (invented numbers, use your own).
-**Likely follow-ups:** 1) *Where do you find practice material?* Make your own scenarios (leave request, report delay, data request). 2) *How do you know it worked?* Checklist scores plus fewer reply-clarification messages from a reader.
-**Common mistakes:** Reading about emails but never writing; long background before the ask; no deadline; skipping the re-read.
-
-### Q29 ⭐ 🟡 Design a 30-day plan to improve your presentation skills, ending with a recorded five-minute project presentation.
-**Asked at:** commonly asked (no company-specific report found); presenting a project to a cross-functional audience is described in prep guides (Exponent, Coursera, unverified).
-**What the interviewer is checking:** Planning, discipline and whether you rehearse on a clock.
-**Say this in the interview:** "I build the story first, then rehearse aloud with a timer, and I record and review each week."
-**Explain simply:**
-- A 5-minute talk is short: one message, three points, one action.
-- Slides come after the story, not before.
-- Recording is the honest mirror.
-**Plan / steps:**
-1. Week 1, story: write the one-sentence takeaway; outline problem, finding, evidence, action. Make 5 slides at most.
-2. Week 2, delivery: rehearse aloud 3 times; record once; watch it with the sound on and note pace and filler words.
-3. Week 3, polish: cut to 5 minutes (about 1 minute per slide); practise the opening and closing until smooth; prepare 3 likely questions.
-4. Week 4, test: present live to one friend; fix their top point; record the final 5-minute take on the last weekend.
-Time: 1 hour on weekdays, 3 hours on each weekend day, about 11 hours a week (adjust to your life).
-**Worked example or script (opening, illustrative):** "In 5 minutes I will show you one finding: employees in their first year leave at three times the rate of others, and one action that could help." Use your own project, not an invented one, in the real talk.
-**Likely follow-ups:** 1) *What if you run over?* Cut a slide, not your pace. 2) *Where does the recording go?* Keep it private, or share with a mentor.
-**Common mistakes:** Too many slides; reading from them; skipping the timer; recording once and not reviewing.
-
-### Q30 ⭐⭐ 🟡 How would you build a small communication portfolio, such as a one-page insight memo, a five-slide deck and a short spoken walkthrough, from a public HR dataset?
+### Q27 ⭐⭐ 🟡 How would you build a small communication portfolio, such as a one-page insight memo, a five-slide deck and a short spoken walkthrough, from a public HR dataset?
 **Asked at:** commonly asked (no company-specific report found); portfolios are recommended for career switchers in prep and vendor blogs (unverified).
 **What the interviewer is checking:** Proof of ability, not just a claim; can you turn data into a business message?
 **Say this in the interview:** "I took a public HR dataset and wrote the same finding three ways: a one-page memo, five slides and a three-minute video."
@@ -636,7 +578,7 @@ Time: 1 hour on weekdays, 3 hours on each weekend day, about 11 hours a week (ad
 **Likely follow-ups:** 1) *Is it valid experience?* It is practice evidence, label it so. 2) *Where do you host?* A public page or PDF folder; keep it simple.
 **Common mistakes:** Claiming real results; charts without a message; 20 slides; no caveat.
 
-### Q31 ⭐⭐ 🟡 What self-check test tells you that your communication and presentation skills are ready for analyst interviews?
+### Q28 ⭐⭐ 🟡 What self-check test tells you that your communication and presentation skills are ready for analyst interviews?
 **Asked at:** commonly asked (no company-specific report found); a coaching-style question (unverified).
 **What the interviewer is checking:** Self-awareness: do you have an honest standard, not just a feeling?
 **Say this in the interview:** "I use a checklist I can score on tape: clear main point, structure, time, evidence and calm delivery."
@@ -654,7 +596,7 @@ Time: 1 hour on weekdays, 3 hours on each weekend day, about 11 hours a week (ad
 **Likely follow-ups:** 1) *What if you plateau?* Fix the lowest-scoring item only. 2) *Is a perfect score needed?* No; calm and clear matters more.
 **Common mistakes:** Testing on rehearsed answers only; scoring yourself generously; changing the checklist each time.
 
-### Q32 ⭐⭐ 🟡 How do you measure whether your soft skills are actually improving week by week?
+### Q29 ⭐⭐ 🟡 How do you measure whether your soft skills are actually improving week by week?
 **Asked at:** commonly asked (no company-specific report found); a coaching-style question (unverified).
 **What the interviewer is checking:** Whether you track progress with evidence.
 **Say this in the interview:** "Every Sunday I score one recording and one email with the same checklist and compare with last week."
@@ -672,7 +614,7 @@ Time: 1 hour on weekdays, 3 hours on each weekend day, about 11 hours a week (ad
 **Likely follow-ups:** 1) *What if numbers worsen?* Check you were trying harder material; compare on the same prompt. 2) *Is the sheet overkill?* Five minutes a week.
 **Common mistakes:** Measuring too many things; moving the goalposts; ignoring feedback; relying on mood.
 
-### Q33 ⭐⭐ 🟡 How do you turn a mini-project you built into a 90-second story that an interviewer will remember?
+### Q30 ⭐⭐ 🟡 How do you turn a mini-project you built into a 90-second story that an interviewer will remember?
 **Asked at:** commonly asked (no company-specific report found); presenting a project is a staple in prep guides (unverified).
 **What the interviewer is checking:** Can you compress a project into problem, action, result and learning?
 **Say this in the interview:** "I tell it in four beats: the question, what I did, what I found, and what I would do next."
@@ -690,6 +632,64 @@ Time: 1 hour on weekdays, 3 hours on each weekend day, about 11 hours a week (ad
 **Worked example or script (illustrative, replace with your own):** "I wanted to know why new joiners were leaving early, using a public HR sample. I cleaned the data, compared tenure groups and found that people with under a year of tenure left at 32 percent against 11 percent for others. I suggested a stronger first-90-day check-in. The data was a sample, so I would validate it first with real figures. The biggest thing I learned: the number only mattered once I tied it to an action."
 **Likely follow-ups:** 1) *What if they ask for detail?* Go deeper on one step. 2) *What if the project was a class project?* Say so; honesty builds trust.
 **Common mistakes:** Listing tools; no result; claiming business impact that did not happen; running to three minutes.
+
+### Q31 ⭐ 🟡 Design a 30-day plan to improve your communication for analyst interviews if you can give one hour on weekdays and three hours on weekends. What do you do each week?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether your plan is realistic, specific and measurable.
+**Say this in the interview:** "Four weeks: baseline, structure, data stories, pressure; I record and score every week."
+**Explain simply:**
+- Time budget: 5 weekday hours plus 6 weekend hours (reading "three hours on weekends" as 3 on each weekend day) is 11 hours a week, 44 over four weeks. If you meant 3 in total, it is 8 a week, 32 over four weeks.
+- Practice aloud beats reading about communication.
+- Record, review, repeat.
+**Plan / steps:**
+1. Week 1, baseline: record a 2-minute "tell me about yourself" and a 2-minute project explanation; score them on a checklist (answer first, under time, plain words, clear end). Weekdays: 20 min recording and review, 40 min reading on structure. Weekend: write your 90-second project story.
+2. Week 2, structure: practise answer-first with 5 common questions daily (10 min each day). Weekend: do one mock interview with a friend and get written feedback.
+3. Week 3, data stories: take a public HR dataset, write a one-page memo and say it aloud in 90 seconds. Weekend: build a 5-slide version.
+4. Week 4, pressure: do impromptu drills and two full mocks. Re-record the week 1 answers and compare scores.
+5. Each Sunday: write what improved and what is the single next fix.
+**Worked example or script:** Scorecard: out of 10 points (answer first, time, clarity, examples, ending), week 1 might be 4, week 4 target 7 (invented targets; your own scores matter, not these).
+
+**Likely follow-ups:**
+- *What if you miss days?* Do a shorter 15-minute version rather than skipping.
+- *How will you know it worked?* Compare week 1 and week 4 recordings.
+
+**Common mistakes:** Plans that are all reading; no recording; no review day.
+
+### Q32 ⭐ 🟡 Design a 30-day plan to improve your written emails and short reports. What do you write and review each week?
+**Asked at:** commonly asked (no company-specific report found); email-writing training pages (British Council India, Harappa and similar) exist, vendor-heavy and unverified.
+**What the interviewer is checking:** Whether you can run a realistic, measurable self-improvement plan.
+**Say this in the interview:** "Four weeks: learn the structure, write daily, get feedback, then build a small portfolio of emails and one-page reports."
+**Explain simply:**
+- Good business writing: answer first, short sentences, one ask, a clear deadline.
+- Practice means drafting and rewriting, not reading tips.
+- Measure with a checklist, not a feeling.
+**Plan / steps:**
+1. Week 1, structure: write 5 emails (one a day) in the shape Subject, Main point, Evidence, Ask, Deadline. Rewrite each to half its length.
+2. Week 2, clarity: take 5 real or practice emails you find messy and rewrite them; cut jargon such as "do the needful".
+3. Week 3, reports: write two one-page insight memos from a public HR dataset (headline, 3 bullets of evidence, one action).
+4. Week 4, feedback: send your best 3 emails and 1 memo to a mentor; fix their top issue; make your final set.
+Daily: 20 minutes; weekend: one 90-minute review.
+**Worked example or script (checklist, score 0-5):** Main point in first two lines? One clear ask? Deadline stated? Under 150 words? No filler phrases? Week 1 average 2.4, week 4 average 4.2 would show real progress (invented numbers, use your own).
+**Likely follow-ups:** 1) *Where do you find practice material?* Make your own scenarios (leave request, report delay, data request). 2) *How do you know it worked?* Checklist scores plus fewer reply-clarification messages from a reader.
+**Common mistakes:** Reading about emails but never writing; long background before the ask; no deadline; skipping the re-read.
+
+### Q33 ⭐ 🟡 Design a 30-day plan to improve your presentation skills, ending with a recorded five-minute project presentation.
+**Asked at:** commonly asked (no company-specific report found); presenting a project to a cross-functional audience is described in prep guides (Exponent, Coursera, unverified).
+**What the interviewer is checking:** Planning, discipline and whether you rehearse on a clock.
+**Say this in the interview:** "I build the story first, then rehearse aloud with a timer, and I record and review each week."
+**Explain simply:**
+- A 5-minute talk is short: one message, three points, one action.
+- Slides come after the story, not before.
+- Recording is the honest mirror.
+**Plan / steps:**
+1. Week 1, story: write the one-sentence takeaway; outline problem, finding, evidence, action. Make 5 slides at most.
+2. Week 2, delivery: rehearse aloud 3 times; record once; watch it with the sound on and note pace and filler words.
+3. Week 3, polish: cut to 5 minutes (about 1 minute per slide); practise the opening and closing until smooth; prepare 3 likely questions.
+4. Week 4, test: present live to one friend; fix their top point; record the final 5-minute take on the last weekend.
+Time: 1 hour on weekdays, 3 hours on each weekend day, about 11 hours a week (adjust to your life).
+**Worked example or script (opening, illustrative):** "In 5 minutes I will show you one finding: employees in their first year leave at three times the rate of others, and one action that could help." Use your own project, not an invented one, in the real talk.
+**Likely follow-ups:** 1) *What if you run over?* Cut a slide, not your pace. 2) *Where does the recording go?* Keep it private, or share with a mentor.
+**Common mistakes:** Too many slides; reading from them; skipping the timer; recording once and not reviewing.
 
 ### Q34 ⭐ 🟢 Which books, podcasts or courses would you use for storytelling and business acumen, and how would you avoid just collecting resources without practising?
 **Asked at:** commonly asked (no company-specific report found); the resource names below are from memory, unverified, check each link.
@@ -851,4 +851,3 @@ Time: 1 hour on weekdays, 3 hours on each weekend day, about 11 hours a week (ad
 **Worked example or script:** A typical week of 7 hours: Monday to Friday 1 hour each (20 minutes speaking drill, 20 minutes reading or writing, 20 minutes review of last recording), plus 2 hours on one weekend day for project work or a mock. 5 + 2 = 7.
 **Likely follow-ups:** 1) *What if you miss a week?* Do not double up; resume and extend the plan. 2) *Can you do it in fewer hours?* Yes; reduce evenly and keep the recordings.
 **Common mistakes:** Equal time on everything; no measurement; learning without producing; quitting after a bad week.
-

@@ -3,7 +3,52 @@
 **Target:** 50 questions | **Actual:** 54 questions
 **Scope:** new-variant quantitative-logic puzzles with exact, checkable answers: weighing and measuring, ages, set counting and pigeonhole, combinatorial counting, cognitive-reflex traps and bounding/order-of-magnitude estimation, plus a few method questions on how to attack puzzles.
 
-### Q1 ⭐⭐ 🟢 A balance scale has three possible outcomes (left heavier, right heavier, balanced). Using this, what is the minimum number of weighings needed to find the one heavier coin among 30 identical-looking coins, and why can fewer weighings never be enough?
+### Q1 ⭐⭐ 🟢 You are given a puzzle you have never seen in an interview. What steps do you follow in the first two minutes, and what should you say out loud, so that the interviewer can follow your reasoning even if you do not reach the final answer?
+**Asked at:** commonly asked (no company-specific report found); reports about Mu Sigma say answers must be justified aloud (FACE Prep, prep-site claim, unverified).
+**What the interviewer is checking:** Your thinking process: clarifying, structuring, testing, and communicating, not just the final number.
+**Say this in the interview:** "Let me restate the problem and check my assumptions. I will try a small case first, then look for a pattern, and I will tell you each step as I go."
+**Answer:** **Restate, clarify, simplify, plan, then think aloud while solving and checking.** This is our suggestion, not a research finding.
+**A two-minute routine (our suggestion):**
+1. *0:00 to 0:20, restate:* repeat the puzzle in your own words. Name what is given and what is asked.
+2. *0:20 to 0:40, clarify:* ask short questions: "Is the heavy coin always heavier? Are the ropes identical? May I use paper?" State any assumption aloud.
+3. *0:40 to 1:20, simplify:* try a tiny version (2 coins, 3 people, 1 step). Look for the limiting idea: counting outcomes, a fixed difference, symmetry or parity.
+4. *1:20 to 1:40, plan:* name the method before using it ("I will count possibilities", "I will work backwards").
+5. *1:40 onward, solve and verify:* compute, then test the answer on an extreme case and on the original conditions.
+**What to say out loud (examples):**
+- "Here is what I know... here is what I need."
+- "My first idea is X; let me test it on a small case."
+- "That did not work because... so I will try Y."
+- If stuck: "I have shown that fewer than k steps cannot work because of the counting argument; I am looking for a way to reach k." A partial result with a reason earns credit.
+**Worked mini-example:** For the coin puzzle in Q3 you would say: "Each weighing has 3 outcomes, so 2 weighings tell 9 coins apart and 3 tell 27; 30 needs 4." That is a clear argument even before you describe the weighings.
+**Explain simply:**
+- Interviewers often care how you think more than whether you reach the answer, because on the job you will meet unfamiliar problems.
+- Silence looks like being stuck; narration shows structure.
+**Likely follow-ups:** 1) *You are stuck after 2 minutes: what now?* Say so, restate what you tried, and try a smaller case or work backwards from the answer. 2) *Do you ask for hints?* Yes, once you have shown your attempt; ask a specific question, not "what is the answer?".
+**Common mistakes / traps:** Silently calculating, guessing a famous answer without checking, and not stating your assumptions.
+
+### Q2 ⭐⭐ 🟢 What is a good routine for sanity-checking the answer to a puzzle or estimate before you say it aloud (for example extreme cases, small numbers, units, order of magnitude)? Show how it catches the error in the claim "if 3 people paint 3 walls in 3 hours, 6 people paint 6 walls in 6 hours".
+**Asked at:** commonly asked (no company-specific report found); estimation guides say interviewers score structure and sanity checks, not just the number (datainterview.com, prep-site claim, unverified).
+**What the interviewer is checking:** Whether you test your own answer before committing to it.
+**Say this in the interview:** "I check four things: units, extreme cases, small numbers, and size. Here, one person paints one wall in 3 hours, so 6 people painting 6 walls take 3 hours, not 6."
+**Answer:** **The claim is wrong: 6 people paint 6 walls in 3 hours.** The routine below catches it.
+**Worked example (numbers):**
+1. *Rate first (small numbers):* 3 people paint 3 walls in 3 hours, so 1 person paints 1 wall in 3 hours.
+2. *Apply to the claim:* 6 people each paint their own wall at that speed, so 6 walls take 3 hours.
+3. *Extreme case:* if "6 walls in 6 hours" were true, then in 6 hours 6 people would paint 6 walls, which is 1 wall per person in 6 hours, twice as slow as before. People did not slow down, so it fails.
+4. *Units:* walls per person-hour: the original speed is 3 walls / (3 people x 3 hours) = 1/3 wall per person-hour. The claim gives 6 / (6 x 6) = 1/6. The rates differ, so it is wrong. (Computed by hand.)
+**The routine (our suggestion):**
+- **Units:** does the answer come out in the unit asked (hours, rupees, km/h)?
+- **Rate per unit:** reduce to "one person, one wall" before scaling.
+- **Extreme or simple cases:** try 1, 0 or a huge number; does the pattern still make sense?
+- **Order of magnitude:** is the answer roughly the right size (a cup of coffee at ₹5,000 fails)?
+- **Reverse substitution:** plug the answer back into the question.
+**Explain simply:**
+- Matching numbers (3, 3, 3 becomes 6, 6, 6) is a pattern, not a calculation.
+- A 10-second check on small numbers saves a wrong answer in a live interview.
+**Likely follow-ups:** 1) *How long for 1 person to paint 6 walls?* 18 hours (6 walls x 3 hours each). 2) *How many people paint 6 walls in 1 hour?* 18 (hand-checked).
+**Common mistakes / traps:** Scaling every number by the same factor without checking whether time depends on the number of people.
+
+### Q3 ⭐⭐ 🟢 A balance scale has three possible outcomes (left heavier, right heavier, balanced). Using this, what is the minimum number of weighings needed to find the one heavier coin among 30 identical-looking coins, and why can fewer weighings never be enough?
 **Asked at:** commonly asked (no company-specific report found); weighing puzzles are the classic analyst-puzzle genre (Analytics Vidhya puzzle lists, prep-site claim, unverified).
 **What the interviewer is checking:** Whether you see a weighing as a 3-way information source and can turn that into a counting (information) argument.
 **Say this in the interview:** "Each weighing has 3 outcomes, so k weighings can tell apart at most 3^k coins. 3^3 = 27 is less than 30 and 3^4 = 81 is enough, so the answer is 4."
@@ -29,40 +74,6 @@
 **Likely follow-ups:** 1) *What if there were 27 coins?* Exactly 3 weighings (9 v 9, then 3 v 3, then 1 v 1; verified by script). 2) *What if the balance only showed heavier or lighter, never level?* Then the idea changes and counting is by 2^k; not needed here.
 **Common mistakes / traps:** Answering with log base 2 (5 weighings) by thinking of a yes/no test; or saying 3 because 30 is "about 27".
 
-### Q2 ⭐⭐ 🟢 A pen and a notebook together cost ₹110, and the notebook costs ₹100 more than the pen. What does the pen cost?
-**Asked at:** commonly asked (no company-specific report found); a cognitive-reflex classic.
-**What the interviewer is checking:** Whether you resist the instant answer (₹10) and set up the equations.
-**Say this in the interview:** "The gut answer is ₹10, but then the notebook would be ₹110 and the total ₹120. Let the pen be p: p + (p + 100) = 110, so p = 5."
-**Answer:** **₹5** (pen ₹5, notebook ₹105).
-**Step-by-step reasoning:**
-1. Let the pen cost p rupees. The notebook costs p + 100.
-2. Total: p + p + 100 = 110, so 2p = 10 and p = 5.
-3. Notebook = 105. Total 5 + 105 = 110, and 105 - 5 = 100. Both facts hold.
-**Fast method (30 seconds):** Remove the extra ₹100 from the total: 110 - 100 = 10 is what is left for two equal "pen-sized" amounts, so one is 5.
-**Check:** Verified by script (searched every amount in rupees and in paise: only ₹5 works).
-**Explain simply:**
-- "₹100 more than" is a difference, not a split of the total.
-- The tempting answer ₹10 gives a notebook that is ₹100 more than ₹10, which is ₹110, not the stated total.
-**Likely follow-ups:** 1) *Total ₹130, notebook ₹100 more?* 2p + 100 = 130, so pen ₹15 (hand-checked). 2) *Notebook costs 100 times the pen?* Not the same wording; ask which is meant.
-**Common mistakes / traps:** Subtracting 100 from 110 and stopping at 10.
-
-### Q3 ⭐⭐ 🟢 If 5 printers take 5 minutes to print 5 payslip batches, how long do 100 printers take to print 100 batches (each printer works at the same constant speed on its own batch)?
-**Asked at:** commonly asked (no company-specific report found); a cognitive-reflex classic.
-**What the interviewer is checking:** Working out the rate of one machine before scaling.
-**Say this in the interview:** "One printer makes one batch in 5 minutes. With 100 printers and 100 batches, each prints one batch at the same time, so 5 minutes, not 100."
-**Answer:** **5 minutes.**
-**Step-by-step reasoning:**
-1. 5 printers print 5 batches in 5 minutes, so each printer prints 1 batch in 5 minutes.
-2. With 100 printers and 100 batches, give each printer its own batch.
-3. All work in parallel, so everything finishes in the time one batch takes: 5 minutes.
-**Fast method (30 seconds):** Ask "how long does one machine need for one job?" That time stays the same whenever machines and jobs grow together.
-**Check:** Machine-minutes: 5 printers x 5 min = 25 printer-minutes for 5 batches, which is 5 printer-minutes per batch. 100 batches need 500 printer-minutes; spread over 100 printers is 5 minutes. Hand-checked.
-**Explain simply:**
-- A "rate" is work done per unit time by one worker. Total work = rate x workers x time.
-- Machines and jobs scale together, so the time per job does not change.
-**Likely follow-ups:** 1) *How long for 10 printers to print 100 batches?* 500 printer-minutes / 10 = 50 minutes (hand-checked). 2) *What if the batch cannot be split between printers and there are only 3 printers for 5 batches?* Two rounds, so 10 minutes.
-**Common mistakes / traps:** Answering 100 minutes by matching the numbers 5-5-5 to 100-100-100 mechanically.
-
 ### Q4 ⭐⭐ 🟢 The number of duplicate records in a data-entry sheet doubles every day. It reached 1,024 on day 20. On which day was it 256?
 **Asked at:** commonly asked (no company-specific report found); a cognitive-reflex classic.
 **What the interviewer is checking:** Thinking backwards in an exponential process instead of dividing by a linear amount.
@@ -80,7 +91,24 @@
 **Likely follow-ups:** 1) *On which day did it reach half of 1,024?* Day 19. 2) *If it tripled each day and was 729 on day 6, when was it 81?* 729 / 81 = 9 = 3^2, so day 4.
 **Common mistakes / traps:** Treating it as linear (1,024 to 256 is "3/4 less" so "many days back"), or answering day 16 by subtracting 4.
 
-### Q5 ⭐⭐ 🟢 A courier rides from the office to a branch at 40 km/h and returns by the same road at 60 km/h. A candidate says the average speed is 50 km/h. Why is that wrong, and what is the correct average speed for the whole trip?
+### Q5 ⭐⭐ 🟢 If 5 printers take 5 minutes to print 5 payslip batches, how long do 100 printers take to print 100 batches (each printer works at the same constant speed on its own batch)?
+**Asked at:** commonly asked (no company-specific report found); a cognitive-reflex classic.
+**What the interviewer is checking:** Working out the rate of one machine before scaling.
+**Say this in the interview:** "One printer makes one batch in 5 minutes. With 100 printers and 100 batches, each prints one batch at the same time, so 5 minutes, not 100."
+**Answer:** **5 minutes.**
+**Step-by-step reasoning:**
+1. 5 printers print 5 batches in 5 minutes, so each printer prints 1 batch in 5 minutes.
+2. With 100 printers and 100 batches, give each printer its own batch.
+3. All work in parallel, so everything finishes in the time one batch takes: 5 minutes.
+**Fast method (30 seconds):** Ask "how long does one machine need for one job?" That time stays the same whenever machines and jobs grow together.
+**Check:** Machine-minutes: 5 printers x 5 min = 25 printer-minutes for 5 batches, which is 5 printer-minutes per batch. 100 batches need 500 printer-minutes; spread over 100 printers is 5 minutes. Hand-checked.
+**Explain simply:**
+- A "rate" is work done per unit time by one worker. Total work = rate x workers x time.
+- Machines and jobs scale together, so the time per job does not change.
+**Likely follow-ups:** 1) *How long for 10 printers to print 100 batches?* 500 printer-minutes / 10 = 50 minutes (hand-checked). 2) *What if the batch cannot be split between printers and there are only 3 printers for 5 batches?* Two rounds, so 10 minutes.
+**Common mistakes / traps:** Answering 100 minutes by matching the numbers 5-5-5 to 100-100-100 mechanically.
+
+### Q6 ⭐⭐ 🟢 A courier rides from the office to a branch at 40 km/h and returns by the same road at 60 km/h. A candidate says the average speed is 50 km/h. Why is that wrong, and what is the correct average speed for the whole trip?
 **Asked at:** commonly asked (no company-specific report found); a standard average-speed trap.
 **What the interviewer is checking:** Knowing that average speed is total distance over total time, and that unequal times make a plain average wrong.
 **Say this in the interview:** "Average speed is total distance divided by total time. He spends longer at the slow speed, so the answer is below 50. For a distance D each way: 2D / (D/40 + D/60) = 48 km/h."
@@ -98,7 +126,24 @@
 **Likely follow-ups:** 1) *What if he spent equal time (not distance) at 40 and 60?* Then the average really is 50. 2) *Speeds 30 and 60 for equal distances?* 2 x 30 x 60 / 90 = 40 km/h (hand-checked).
 **Common mistakes / traps:** Adding and halving the speeds; or using a different distance for each leg.
 
-### Q6 ⭐⭐ 🟢 An employee ID is a number between 1 and 1000, and you may ask only yes/no questions. What is the minimum number of questions that guarantees you find it, and what should each question be?
+### Q7 ⭐⭐ 🟢 A pen and a notebook together cost ₹110, and the notebook costs ₹100 more than the pen. What does the pen cost?
+**Asked at:** commonly asked (no company-specific report found); a cognitive-reflex classic.
+**What the interviewer is checking:** Whether you resist the instant answer (₹10) and set up the equations.
+**Say this in the interview:** "The gut answer is ₹10, but then the notebook would be ₹110 and the total ₹120. Let the pen be p: p + (p + 100) = 110, so p = 5."
+**Answer:** **₹5** (pen ₹5, notebook ₹105).
+**Step-by-step reasoning:**
+1. Let the pen cost p rupees. The notebook costs p + 100.
+2. Total: p + p + 100 = 110, so 2p = 10 and p = 5.
+3. Notebook = 105. Total 5 + 105 = 110, and 105 - 5 = 100. Both facts hold.
+**Fast method (30 seconds):** Remove the extra ₹100 from the total: 110 - 100 = 10 is what is left for two equal "pen-sized" amounts, so one is 5.
+**Check:** Verified by script (searched every amount in rupees and in paise: only ₹5 works).
+**Explain simply:**
+- "₹100 more than" is a difference, not a split of the total.
+- The tempting answer ₹10 gives a notebook that is ₹100 more than ₹10, which is ₹110, not the stated total.
+**Likely follow-ups:** 1) *Total ₹130, notebook ₹100 more?* 2p + 100 = 130, so pen ₹15 (hand-checked). 2) *Notebook costs 100 times the pen?* Not the same wording; ask which is meant.
+**Common mistakes / traps:** Subtracting 100 from 110 and stopping at 10.
+
+### Q8 ⭐⭐ 🟢 An employee ID is a number between 1 and 1000, and you may ask only yes/no questions. What is the minimum number of questions that guarantees you find it, and what should each question be?
 **Asked at:** commonly asked (no company-specific report found); the "binary search" idea is a standard brain-teaser.
 **What the interviewer is checking:** Seeing that each yes/no answer can at best halve the possibilities.
 **Say this in the interview:** "Each question can at best halve the candidates. 2^10 = 1,024 is at least 1,000 and 2^9 = 512 is not, so 10 questions, each one 'is it in the lower half of what is left?'"
@@ -116,7 +161,7 @@
 **Likely follow-ups:** 1) *How many for 1 to 1,000,000?* 2^20 = 1,048,576 >= 1,000,000 > 2^19, so 20 (hand-checked). 2) *What if the person may lie once?* Needs more questions; not covered here.
 **Common mistakes / traps:** Asking "Is it 1? Is it 2?" (up to 999 questions); or answering 9 because 1000/2 = 500 "about 9 halvings".
 
-### Q7 ⭐⭐ 🟢 A mother is 30 years older than her daughter. In 6 years the mother will be 4 times as old as the daughter. How old is the daughter now?
+### Q9 ⭐⭐ 🟢 A mother is 30 years older than her daughter. In 6 years the mother will be 4 times as old as the daughter. How old is the daughter now?
 **Asked at:** commonly asked (no company-specific report found); ratio-based age items are listed in prep-site aptitude pages (prep-site claim, unverified).
 **What the interviewer is checking:** Setting up one equation from "difference stays fixed, ratio changes".
 **Say this in the interview:** "The age gap never changes, 30 years. In 6 years the mother is 4 times the daughter, so the gap equals 3 times the daughter's age then: 3d = 30, daughter will be 10, so she is 4 now."
@@ -133,51 +178,6 @@
 - "Times as old" means a ratio; turn it into an equation using the fixed gap.
 **Likely follow-ups:** 1) *What if the mother is 3 times the daughter in 6 years?* The gap 30 equals 2 times the daughter's age then, so she will be 15 in 6 years and is 9 now (mother 39; in 6 years 15 and 45, and 45 = 3 x 15; hand-checked). 2) *When was the mother 10 times as old?* 9d = 30 does not give a whole number of years (3.33 years old), so never at a whole age.
 **Common mistakes / traps:** Forgetting to add 6 to both ages, or answering 10 (the daughter's age in 6 years).
-
-### Q8 ⭐⭐ 🟢 What is a good routine for sanity-checking the answer to a puzzle or estimate before you say it aloud (for example extreme cases, small numbers, units, order of magnitude)? Show how it catches the error in the claim "if 3 people paint 3 walls in 3 hours, 6 people paint 6 walls in 6 hours".
-**Asked at:** commonly asked (no company-specific report found); estimation guides say interviewers score structure and sanity checks, not just the number (datainterview.com, prep-site claim, unverified).
-**What the interviewer is checking:** Whether you test your own answer before committing to it.
-**Say this in the interview:** "I check four things: units, extreme cases, small numbers, and size. Here, one person paints one wall in 3 hours, so 6 people painting 6 walls take 3 hours, not 6."
-**Answer:** **The claim is wrong: 6 people paint 6 walls in 3 hours.** The routine below catches it.
-**Worked example (numbers):**
-1. *Rate first (small numbers):* 3 people paint 3 walls in 3 hours, so 1 person paints 1 wall in 3 hours.
-2. *Apply to the claim:* 6 people each paint their own wall at that speed, so 6 walls take 3 hours.
-3. *Extreme case:* if "6 walls in 6 hours" were true, then in 6 hours 6 people would paint 6 walls, which is 1 wall per person in 6 hours, twice as slow as before. People did not slow down, so it fails.
-4. *Units:* walls per person-hour: the original speed is 3 walls / (3 people x 3 hours) = 1/3 wall per person-hour. The claim gives 6 / (6 x 6) = 1/6. The rates differ, so it is wrong. (Computed by hand.)
-**The routine (our suggestion):**
-- **Units:** does the answer come out in the unit asked (hours, rupees, km/h)?
-- **Rate per unit:** reduce to "one person, one wall" before scaling.
-- **Extreme or simple cases:** try 1, 0 or a huge number; does the pattern still make sense?
-- **Order of magnitude:** is the answer roughly the right size (a cup of coffee at ₹5,000 fails)?
-- **Reverse substitution:** plug the answer back into the question.
-**Explain simply:**
-- Matching numbers (3, 3, 3 becomes 6, 6, 6) is a pattern, not a calculation.
-- A 10-second check on small numbers saves a wrong answer in a live interview.
-**Likely follow-ups:** 1) *How long for 1 person to paint 6 walls?* 18 hours (6 walls x 3 hours each). 2) *How many people paint 6 walls in 1 hour?* 18 (hand-checked).
-**Common mistakes / traps:** Scaling every number by the same factor without checking whether time depends on the number of people.
-
-### Q9 ⭐⭐ 🟢 You are given a puzzle you have never seen in an interview. What steps do you follow in the first two minutes, and what should you say out loud, so that the interviewer can follow your reasoning even if you do not reach the final answer?
-**Asked at:** commonly asked (no company-specific report found); reports about Mu Sigma say answers must be justified aloud (FACE Prep, prep-site claim, unverified).
-**What the interviewer is checking:** Your thinking process: clarifying, structuring, testing, and communicating, not just the final number.
-**Say this in the interview:** "Let me restate the problem and check my assumptions. I will try a small case first, then look for a pattern, and I will tell you each step as I go."
-**Answer:** **Restate, clarify, simplify, plan, then think aloud while solving and checking.** This is our suggestion, not a research finding.
-**A two-minute routine (our suggestion):**
-1. *0:00 to 0:20, restate:* repeat the puzzle in your own words. Name what is given and what is asked.
-2. *0:20 to 0:40, clarify:* ask short questions: "Is the heavy coin always heavier? Are the ropes identical? May I use paper?" State any assumption aloud.
-3. *0:40 to 1:20, simplify:* try a tiny version (2 coins, 3 people, 1 step). Look for the limiting idea: counting outcomes, a fixed difference, symmetry or parity.
-4. *1:20 to 1:40, plan:* name the method before using it ("I will count possibilities", "I will work backwards").
-5. *1:40 onward, solve and verify:* compute, then test the answer on an extreme case and on the original conditions.
-**What to say out loud (examples):**
-- "Here is what I know... here is what I need."
-- "My first idea is X; let me test it on a small case."
-- "That did not work because... so I will try Y."
-- If stuck: "I have shown that fewer than k steps cannot work because of the counting argument; I am looking for a way to reach k." A partial result with a reason earns credit.
-**Worked mini-example:** For the coin puzzle in {{Q1}} you would say: "Each weighing has 3 outcomes, so 2 weighings tell 9 coins apart and 3 tell 27; 30 needs 4." That is a clear argument even before you describe the weighings.
-**Explain simply:**
-- Interviewers often care how you think more than whether you reach the answer, because on the job you will meet unfamiliar problems.
-- Silence looks like being stuck; narration shows structure.
-**Likely follow-ups:** 1) *You are stuck after 2 minutes: what now?* Say so, restate what you tried, and try a smaller case or work backwards from the answer. 2) *Do you ask for hints?* Yes, once you have shown your attempt; ask a specific question, not "what is the answer?".
-**Common mistakes / traps:** Silently calculating, guessing a famous answer without checking, and not stating your assumptions.
 
 ### Q10 ⭐⭐ 🟢 A drawer contains 10 black, 8 blue and 6 white socks, and you pick in the dark. What is the minimum number of socks you must pick to be sure of two of the same colour?
 **Asked at:** commonly asked (no company-specific report found); a pigeonhole classic.
@@ -196,49 +196,7 @@
 **Likely follow-ups:** 1) *How many to be sure of two of the same colour if there were 5 colours?* 6. 2) *How many to be sure of three of the same colour?* Worst case 2 of each colour = 6, so 7 (hand-checked).
 **Common mistakes / traps:** Adding up the counts (answering 25 or 11), or answering 2 by assuming luck.
 
-### Q11 ⭐⭐ 🟢 An HR database has 5 crore rows and each row takes about 200 bytes. Taking 1 GB as 10^9 bytes and 1 crore as 10^7, roughly how many GB does the table take?
-**Asked at:** commonly asked (no company-specific report found); sizing and order-of-magnitude estimates are common in analytics rounds (datainterview.com, prep-site claim, unverified).
-**What the interviewer is checking:** Clean unit conversion with powers of ten.
-**Say this in the interview:** "5 crore is 5 x 10^7 rows. Times 200 bytes is 10^10 bytes, which is 10 GB."
-**Answer:** **About 10 GB.**
-**Step-by-step reasoning:**
-1. Rows: 5 crore = 5 x 10^7.
-2. Bytes: 5 x 10^7 x 200 = 5 x 10^7 x 2 x 10^2 = 10 x 10^9 = 10^10 bytes.
-3. GB: 10^10 / 10^9 = 10 GB.
-**Fast method (30 seconds):** 5 x 2 = 10 and 10^7 x 10^2 = 10^9, so the table is 10 x 10^9 bytes. 10^9 bytes is 1 GB, so the answer is 10 GB.
-**Check:** Verified by script (5e7 x 200 / 1e9 = 10.0).
-**Explain simply:**
-- A crore is 10 million (10^7), a common Indian unit.
-- This is raw size only; real databases add indexes and overhead, so the real size is usually larger (our note, not run here).
-**Likely follow-ups:** 1) *If each row grew to 1 KB (1,000 bytes)?* 5 x 10^7 x 10^3 = 5 x 10^10 bytes = 50 GB. 2) *How many rows fit in 1 GB at 200 bytes?* 10^9 / 200 = 5 million.
-**Common mistakes / traps:** Mixing lakh (10^5) and crore (10^7), or confusing bytes with bits.
-
-### Q12 ⭐⭐ 🟡 Three colleagues have present ages summing to 90 years. Six years ago their ages were in the ratio 3 : 4 : 5. What is the present age of the eldest?
-**Asked at:** commonly asked (no company-specific report found); ratio-based age examples are common on prep-site aptitude pages (unverified).
-**What the interviewer is checking:** Adjusting for the time shift before applying the ratio.
-**Say this in the interview:** "Six years ago the sum was 90 - 18 = 72. The ratio parts 3 + 4 + 5 = 12, so one part is 6: ages were 18, 24, 30. Add 6 to each: the eldest is 36."
-**Answer:** **36 years** (present ages 24, 30 and 36).
-**Step-by-step reasoning:**
-1. Six years ago each person was 6 years younger, so the sum was 90 - 3 x 6 = 72.
-2. Ratio 3 : 4 : 5 has 12 parts. One part = 72 / 12 = 6.
-3. Ages then: 18, 24, 30.
-4. Present ages: add 6: 24, 30, 36. Eldest = 36.
-
-| Person | 6 years ago | Now |
-|---|---|---|
-| Youngest | 18 | 24 |
-| Middle | 24 | 30 |
-| Eldest | 30 | 36 |
-
-**Fast method (30 seconds):** Subtract 18 from the total (3 people x 6 years), divide by 12 to get a part of 6, multiply 5 by 6 = 30, add 6.
-**Check:** Present sum 24 + 30 + 36 = 90; six years ago 18 : 24 : 30 = 3 : 4 : 5. Verified by script (the only positive solution).
-**Explain simply:**
-- A ratio holds at one moment only. Shift everyone's age to that moment first.
-- Each of the three people changed by the same 6 years, so the total changes by 3 x 6 = 18.
-**Likely follow-ups:** 1) *If the ratio had been given for now and the sum was 90?* Parts 12, part = 7.5, ages 22.5, 30, 37.5 (hand-checked), a hint the question must be about the past. 2) *What was the eldest's age 6 years ago?* 30.
-**Common mistakes / traps:** Splitting 90 in the ratio 3 : 4 : 5 directly (giving 37.5 for the eldest) or subtracting 6 only once instead of 18.
-
-### Q13 ⭐⭐ 🟡 In a team, 80 know Excel, 70 know SQL and 50 know Power BI. 30 know both Excel and SQL, 20 know both SQL and Power BI, 25 know both Excel and Power BI, and 10 know all three. How many people know exactly one of the three tools?
+### Q11 ⭐⭐ 🟡 In a team, 80 know Excel, 70 know SQL and 50 know Power BI. 30 know both Excel and SQL, 20 know both SQL and Power BI, 25 know both Excel and Power BI, and 10 know all three. How many people know exactly one of the three tools?
 **Asked at:** commonly asked (no company-specific report found); three-set Venn items appear in service-company aptitude tests (PrepInsta topic list, prep-site claim, unverified).
 **What the interviewer is checking:** Handling overlaps carefully: "both" counts include the all-three people.
 **Say this in the interview:** "The 'both' numbers include the 10 who know all three. Excel-only is 80 - 30 - 25 + 10 = 35, SQL-only is 70 - 30 - 20 + 10 = 30, Power BI-only is 50 - 20 - 25 + 10 = 15. Total 80."
@@ -270,6 +228,41 @@ Total in the team who know at least one tool: 135.
 **Likely follow-ups:** 1) *How many know exactly two tools?* 20 + 10 + 15 = 45. 2) *How many know none if the team has 150 people?* 150 - 135 = 15.
 **Common mistakes / traps:** Subtracting the full pair counts without adding back the all-three group, or counting Excel-only as 80 - 30 - 25 = 25.
 
+### Q12 ⭐⭐ 🟢 An HR database has 5 crore rows and each row takes about 200 bytes. Taking 1 GB as 10^9 bytes and 1 crore as 10^7, roughly how many GB does the table take?
+**Asked at:** commonly asked (no company-specific report found); sizing and order-of-magnitude estimates are common in analytics rounds (datainterview.com, prep-site claim, unverified).
+**What the interviewer is checking:** Clean unit conversion with powers of ten.
+**Say this in the interview:** "5 crore is 5 x 10^7 rows. Times 200 bytes is 10^10 bytes, which is 10 GB."
+**Answer:** **About 10 GB.**
+**Step-by-step reasoning:**
+1. Rows: 5 crore = 5 x 10^7.
+2. Bytes: 5 x 10^7 x 200 = 5 x 10^7 x 2 x 10^2 = 10 x 10^9 = 10^10 bytes.
+3. GB: 10^10 / 10^9 = 10 GB.
+**Fast method (30 seconds):** 5 x 2 = 10 and 10^7 x 10^2 = 10^9, so the table is 10 x 10^9 bytes. 10^9 bytes is 1 GB, so the answer is 10 GB.
+**Check:** Verified by script (5e7 x 200 / 1e9 = 10.0).
+**Explain simply:**
+- A crore is 10 million (10^7), a common Indian unit.
+- This is raw size only; real databases add indexes and overhead, so the real size is usually larger (our note, not run here).
+**Likely follow-ups:** 1) *If each row grew to 1 KB (1,000 bytes)?* 5 x 10^7 x 10^3 = 5 x 10^10 bytes = 50 GB. 2) *How many rows fit in 1 GB at 200 bytes?* 10^9 / 200 = 5 million.
+**Common mistakes / traps:** Mixing lakh (10^5) and crore (10^7), or confusing bytes with bits.
+
+### Q13 ⭐⭐ 🟡 How many integers from 1 to 500 are divisible by exactly one of 3 and 5 (that is, by 3 or 5 but not by both)?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Inclusion-exclusion with the "exactly one" twist (the overlap must be removed twice).
+**Say this in the interview:** "166 multiples of 3, 100 of 5, 33 of both. Exactly one means 166 - 33 plus 100 - 33, which is 200."
+**Answer:** **200 integers.**
+**Step-by-step reasoning:**
+1. Multiples of 3 up to 500: floor(500/3) = 166. Multiples of 5: floor(500/5) = 100.
+2. Divisible by both means divisible by 15 (3 and 5 share no factor): floor(500/15) = 33.
+3. Only 3: 166-33 = 133. Only 5: 100-33 = 67.
+4. Exactly one = 133 + 67 = 200.
+**Fast method (30 seconds):** Exactly one = (A + B) - 2 x (both) = 266 - 66 = 200. "Or" (at least one) would subtract the overlap only once: 266 - 33 = 233.
+**Check:** Counted by brute force over 1 to 500: 200.
+**Explain simply:**
+- "Divisible by" means the division leaves no remainder; floor means drop the decimal part.
+- Numbers divisible by both are counted in both lists, so for "exactly one" they must be removed from both.
+**Likely follow-ups:** 1) *How many are divisible by neither?* 500-233 = 267. 2) *Exactly one of 4 and 6 up to 500?* floor(500/4)=125, floor(500/6)=83, both means multiples of 12: 41; 125+83-82 = 126 (verified by the same counting rule; note the "both" number uses 12, the lcm, not 24).
+**Common mistakes / traps:** Answering 233 (that is "3 or 5"), or subtracting the overlap only once. Using 3 x 5 = 15 is fine here, but for 4 and 6 you need the lcm 12, not the product.
+
 ### Q14 ⭐⭐ 🟡 Among 100 candidates, 70 know Python, 80 know SQL and 90 know Excel. What is the minimum number of candidates who must know all three?
 **Asked at:** commonly asked (no company-specific report found); a classic "at least" overlap question.
 **What the interviewer is checking:** Counting the people who lack a skill and bounding the overlap from below.
@@ -289,43 +282,32 @@ Total in the team who know at least one tool: 135.
 **Likely follow-ups:** 1) *What is the maximum who could know all three?* 70 (everyone who knows Python also knows SQL and Excel; hand-checked). 2) *If the totals were 60, 70, 80 out of 100?* Missing 40 + 30 + 20 = 90, so at least 10 know all three.
 **Common mistakes / traps:** Subtracting only one overlap (70 + 80 + 90 - 100 = 140) or answering 70 (the smallest total).
 
-### Q15 ⭐⭐ 🟡 In a survey, 70% of employees have a graduate degree, 75% own a two-wheeler, 80% have a credit card and 85% have a mobile broadband plan. At least what percentage must have all four?
-**Asked at:** commonly asked (no company-specific report found); Venn/set-counting items appear in service-MNC aptitude sections per prep sites (reported, unverified).
-**What the interviewer is checking:** Whether you flip to the "missing" side and add the gaps (the union-bound idea).
-**Say this in the interview:** "I count who is missing each item: 30, 25, 20 and 15 percent. Even if those groups never overlap, at most 90% miss something, so at least 10% have all four."
-**Answer:** **At least 10%.**
+### Q15 ⭐⭐ 🟡 Three colleagues have present ages summing to 90 years. Six years ago their ages were in the ratio 3 : 4 : 5. What is the present age of the eldest?
+**Asked at:** commonly asked (no company-specific report found); ratio-based age examples are common on prep-site aptitude pages (unverified).
+**What the interviewer is checking:** Adjusting for the time shift before applying the ratio.
+**Say this in the interview:** "Six years ago the sum was 90 - 18 = 72. The ratio parts 3 + 4 + 5 = 12, so one part is 6: ages were 18, 24, 30. Add 6 to each: the eldest is 36."
+**Answer:** **36 years** (present ages 24, 30 and 36).
 **Step-by-step reasoning:**
-1. Work with the people who lack each item: 100-70 = 30%, 100-75 = 25%, 100-80 = 20%, 100-85 = 15%.
-2. The number of people lacking at least one item is largest when these four groups do not overlap at all, so it is at most 30+25+20+15 = 90%.
-3. Everyone else has all four, so the all-four group is at least 100-90 = 10%.
-4. It can really be 10%: put 30, 25, 20 and 15 people in four separate "missing" groups (90 people) and the other 10 have everything; the totals come out to exactly 70, 75, 80, 85.
-**Fast method (30 seconds):** Minimum with all = 100 - (sum of the "missing" percentages), floored at 0. Equivalent form: (sum of the four percentages) - 300.
-**Check:** Verified by script: the 100-person construction above gives 70/75/80/85 with 10 holding all four. The bound is also forced by the argument, so 10% is the exact minimum.
-**Explain simply:**
-- The smallest overlap happens when the "gaps" are spread so they hit different people.
-- Adding gaps can overcount when groups overlap, which is why this gives a floor, not an exact value.
-**Likely follow-ups:** 1) *What is the maximum with all four?* 70%, the smallest group, when everyone with a degree has the other three. 2) *Change the figures to 60, 65, 70, 75.* Gaps 40+35+30+25 = 130 is over 100, so the minimum is 0.
-**Common mistakes / traps:** Multiplying percentages (0.7 x 0.75 x ... which assumes independence), or averaging them. Also forgetting to floor at 0 when the gaps add to more than 100.
+1. Six years ago each person was 6 years younger, so the sum was 90 - 3 x 6 = 72.
+2. Ratio 3 : 4 : 5 has 12 parts. One part = 72 / 12 = 6.
+3. Ages then: 18, 24, 30.
+4. Present ages: add 6: 24, 30, 36. Eldest = 36.
 
-### Q16 ⭐⭐ 🟡 How many integers from 1 to 500 are divisible by exactly one of 3 and 5 (that is, by 3 or 5 but not by both)?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Inclusion-exclusion with the "exactly one" twist (the overlap must be removed twice).
-**Say this in the interview:** "166 multiples of 3, 100 of 5, 33 of both. Exactly one means 166 - 33 plus 100 - 33, which is 200."
-**Answer:** **200 integers.**
-**Step-by-step reasoning:**
-1. Multiples of 3 up to 500: floor(500/3) = 166. Multiples of 5: floor(500/5) = 100.
-2. Divisible by both means divisible by 15 (3 and 5 share no factor): floor(500/15) = 33.
-3. Only 3: 166-33 = 133. Only 5: 100-33 = 67.
-4. Exactly one = 133 + 67 = 200.
-**Fast method (30 seconds):** Exactly one = (A + B) - 2 x (both) = 266 - 66 = 200. "Or" (at least one) would subtract the overlap only once: 266 - 33 = 233.
-**Check:** Counted by brute force over 1 to 500: 200.
-**Explain simply:**
-- "Divisible by" means the division leaves no remainder; floor means drop the decimal part.
-- Numbers divisible by both are counted in both lists, so for "exactly one" they must be removed from both.
-**Likely follow-ups:** 1) *How many are divisible by neither?* 500-233 = 267. 2) *Exactly one of 4 and 6 up to 500?* floor(500/4)=125, floor(500/6)=83, both means multiples of 12: 41; 125+83-82 = 126 (verified by the same counting rule; note the "both" number uses 12, the lcm, not 24).
-**Common mistakes / traps:** Answering 233 (that is "3 or 5"), or subtracting the overlap only once. Using 3 x 5 = 15 is fine here, but for 4 and 6 you need the lcm 12, not the product.
+| Person | 6 years ago | Now |
+|---|---|---|
+| Youngest | 18 | 24 |
+| Middle | 24 | 30 |
+| Eldest | 30 | 36 |
 
-### Q17 ⭐⭐ 🟡 A drawer contains 10 black, 8 blue and 6 white socks, and you pick in the dark. What is the minimum number of socks you must pick to be sure of at least two blue socks?
+**Fast method (30 seconds):** Subtract 18 from the total (3 people x 6 years), divide by 12 to get a part of 6, multiply 5 by 6 = 30, add 6.
+**Check:** Present sum 24 + 30 + 36 = 90; six years ago 18 : 24 : 30 = 3 : 4 : 5. Verified by script (the only positive solution).
+**Explain simply:**
+- A ratio holds at one moment only. Shift everyone's age to that moment first.
+- Each of the three people changed by the same 6 years, so the total changes by 3 x 6 = 18.
+**Likely follow-ups:** 1) *If the ratio had been given for now and the sum was 90?* Parts 12, part = 7.5, ages 22.5, 30, 37.5 (hand-checked), a hint the question must be about the past. 2) *What was the eldest's age 6 years ago?* 30.
+**Common mistakes / traps:** Splitting 90 in the ratio 3 : 4 : 5 directly (giving 37.5 for the eldest) or subtracting 6 only once instead of 18.
+
+### Q16 ⭐⭐ 🟡 A drawer contains 10 black, 8 blue and 6 white socks, and you pick in the dark. What is the minimum number of socks you must pick to be sure of at least two blue socks?
 **Asked at:** commonly asked (no company-specific report found); sock-drawer pigeonhole is a classic puzzle genre.
 **What the interviewer is checking:** Worst-case thinking: assume the most unlucky draw.
 **Say this in the interview:** "Worst case I pull all 10 black and all 6 white first, then 1 blue, that is 17 socks with only one blue. The 18th must be blue, so 18."
@@ -342,6 +324,24 @@ Total in the team who know at least one tool: 135.
 - This is the pigeonhole principle: when the unlucky options run out, the next pick is forced.
 **Likely follow-ups:** 1) *How many to be sure of a matching pair of any colour?* 4 (three colours, so the 4th repeats a colour). 2) *How many to be sure of two white?* 10 + 8 + 1 + 1 = 20.
 **Common mistakes / traps:** Answering 10 + 2 = 12 or 2 x 3 = 6 (average-case thinking), or 17 (forgetting the last forced pick).
+
+### Q17 ⭐⭐ 🟡 In a survey, 70% of employees have a graduate degree, 75% own a two-wheeler, 80% have a credit card and 85% have a mobile broadband plan. At least what percentage must have all four?
+**Asked at:** commonly asked (no company-specific report found); Venn/set-counting items appear in service-MNC aptitude sections per prep sites (reported, unverified).
+**What the interviewer is checking:** Whether you flip to the "missing" side and add the gaps (the union-bound idea).
+**Say this in the interview:** "I count who is missing each item: 30, 25, 20 and 15 percent. Even if those groups never overlap, at most 90% miss something, so at least 10% have all four."
+**Answer:** **At least 10%.**
+**Step-by-step reasoning:**
+1. Work with the people who lack each item: 100-70 = 30%, 100-75 = 25%, 100-80 = 20%, 100-85 = 15%.
+2. The number of people lacking at least one item is largest when these four groups do not overlap at all, so it is at most 30+25+20+15 = 90%.
+3. Everyone else has all four, so the all-four group is at least 100-90 = 10%.
+4. It can really be 10%: put 30, 25, 20 and 15 people in four separate "missing" groups (90 people) and the other 10 have everything; the totals come out to exactly 70, 75, 80, 85.
+**Fast method (30 seconds):** Minimum with all = 100 - (sum of the "missing" percentages), floored at 0. Equivalent form: (sum of the four percentages) - 300.
+**Check:** Verified by script: the 100-person construction above gives 70/75/80/85 with 10 holding all four. The bound is also forced by the argument, so 10% is the exact minimum.
+**Explain simply:**
+- The smallest overlap happens when the "gaps" are spread so they hit different people.
+- Adding gaps can overcount when groups overlap, which is why this gives a floor, not an exact value.
+**Likely follow-ups:** 1) *What is the maximum with all four?* 70%, the smallest group, when everyone with a degree has the other three. 2) *Change the figures to 60, 65, 70, 75.* Gaps 40+35+30+25 = 130 is over 100, so the minimum is 0.
+**Common mistakes / traps:** Multiplying percentages (0.7 x 0.75 x ... which assumes independence), or averaging them. Also forgetting to floor at 0 when the gaps add to more than 100.
 
 ### Q18 ⭐⭐ 🟡 Among 85 employees, what is the largest number of them that you can be sure share the same birth month?
 **Asked at:** commonly asked (no company-specific report found).
@@ -710,7 +710,7 @@ Total in the team who know at least one tool: 135.
 **Explain simply:**
 - A weight on the object's own pan counts as negative.
 - Balanced ternary is base 3 with digits -1, 0, +1 instead of 0, 1, 2.
-**Likely follow-ups:** Up to 121? 5 weights (1, 3, 9, 27, 81). Weights on one pan only ({{Q26}}) needs 1, 2, 4, 8, ...: for 40 that is 6 weights.
+**Likely follow-ups:** Up to 121? 5 weights (1, 3, 9, 27, 81). Weights on one pan only (Q26) needs 1, 2, 4, 8, ...: for 40 that is 6 weights.
 **Common mistakes / traps:** Using 1, 2, 4, 8, 16, 32 (6 weights) because you forget weights may go on the object's pan.
 
 ### Q38 ⭐ 🟡 There are 10 bags with 10 coins each. One bag has all counterfeit coins, each weighing 9 g, while genuine coins weigh 10 g. You have a digital scale and may weigh once. You take 1 coin from bag 1, 2 from bag 2, up to 10 from bag 10 and the scale reads 545 g. Which bag is counterfeit?

@@ -52,25 +52,7 @@
 **Likely follow-ups:** *Y, W, T, P, K, ?* Gaps -2 to -5 then -6: 11 - 6 = 5, E (hand-checked).
 **Common mistakes / traps:** Adding 6 instead of subtracting, or answering G (gap of 5 again).
 
-### Q4 ⭐⭐⭐ 🟢 Letter series: A, Z, C, X, E, V, ?, ? What are the next two letters?
-**Asked at:** commonly asked (no company-specific report found); two-track letter series appear in prep-site material (unverified).
-**What the interviewer is checking:** Recognising two interleaved series.
-**Say this in the interview:** "Odd places are A, C, E going up by 2; even places are Z, X, V going down by 2. So the next two are G and T."
-**Answer:** **G, T**
-**Step-by-step reasoning:**
-1. Split into places 1, 3, 5: A, C, E (1, 3, 5), gap +2.
-2. Places 2, 4, 6: Z, X, V (26, 24, 22), gap -2.
-3. Place 7 continues the first track: 5 + 2 = 7, G.
-4. Place 8 continues the second: 22 - 2 = 20, T.
-**Fast method (30 seconds):** If the neighbour-to-neighbour gaps jump around (here -25, +27, -25...), stop and split into odd and even places; each track is then simple.
-**Check:** Verified by script; tracks A, C, E, G and Z, X, V, T fit all six given letters.
-**Explain simply:**
-- An "interleaved" series is two separate series woven together, one on odd places and one on even places.
-- A first and last letter moving toward each other is a classic version.
-**Likely follow-ups:** *Continue to the 10th term.* I (odd track) and R (even track): terms 9 and 10 are I, R.
-**Common mistakes / traps:** Reading it as one series and chasing the big jumps; giving T, G in the wrong order.
-
-### Q5 ⭐⭐⭐ 🟢 Complete the series: AD, FI, KN, ?, UX.
+### Q4 ⭐⭐⭐ 🟢 Complete the series: AD, FI, KN, ?, UX.
 **Asked at:** commonly asked (no company-specific report found); letter-group series appear in TCS NQT style guides (prep-site claim, unverified).
 **What the interviewer is checking:** Applying a rule to each position of a letter pair.
 **Say this in the interview:** "First letters A, F, K go up by 5, so the next is P. Second letters D, I, N go up by 5, so S. The missing term is PS, and UX after it confirms it."
@@ -87,37 +69,42 @@
 **Likely follow-ups:** *What comes after UX?* Next first letter 26 = Z, second 29 wraps to 3 = C, so ZC (hand-checked).
 **Common mistakes / traps:** Moving the pair by +1 as a block; forgetting that wrap-around occurs after Z.
 
-### Q6 ⭐⭐⭐ 🟢 Complete the series: AAB, BBC, CCD, ?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Seeing that every position moves by one step.
-**Say this in the interview:** "The first two letters repeat and step A, B, C, so next is D, D. The last letter is one ahead: B, C, D, so E. The answer is DDE."
-**Answer:** **DDE**
+### Q5 ⭐⭐⭐ 🟡 Complete the letter-group series: ABD, EFH, IJL, ?
+**Asked at:** commonly asked (no company-specific report found); letter-group series appear in TCS NQT style prep material (prep-site claim, unverified).
+**What the interviewer is checking:** Whether you convert letters to numbers and spot a repeating shape inside each group.
+**Say this in the interview:** "I turn ABD into 1, 2, 4. EFH is 5, 6, 8 and IJL is 9, 10, 12. Each group starts 4 higher, so the next is 13, 14, 16."
+**Answer:** **MNP**
 **Step-by-step reasoning:**
-1. Letters 1 and 2: A, B, C, so D, D.
-2. Letter 3: B, C, D, so E.
-3. Combined: DDE.
-**Fast method (30 seconds):** Every position moves +1; just move the whole word one step along the alphabet and keep the pattern "double letter then next letter".
-**Check:** Verified by script; AAB, BBC, CCD, DDE each follow "X, X, next of X".
+1. Convert to positions (A=1, B=2, and so on up to Z=26): ABD = 1, 2, 4; EFH = 5, 6, 8; IJL = 9, 10, 12.
+2. Inside every group the shape is the same: first, first+1, first+3.
+3. The first letters go 1, 5, 9, so they rise by 4 each time. The next first letter is 13 = M.
+4. Apply the shape: 13, 14, 16 = M, N, P.
+**Fast method (30 seconds):** Notice the groups are just the alphabet read in blocks of 4 with the 3rd letter of each block skipped (ABCD without C, EFGH without G, IJKL without K). Next block MNOP without O = MNP. It works because the rule is "same gap pattern, block start moves 4".
+**Check:** Verified by script: adding 4 to each position of ABD, repeatedly, gives ABD, EFH, IJL, MNP.
 **Explain simply:**
-- Each term has the form (letter, same letter, next letter).
-- Only one simple rule fits, so the answer is firm.
-**Likely follow-ups:** *What is the term after YYZ?* ZZA, because the letter after Z wraps to A (hand-checked).
-**Common mistakes / traps:** Writing DDD or CCE by changing only one position.
+- Position value means the letter's place in the alphabet.
+- When groups look alike, compare group to group (the first letters) and also inside one group (the gaps).
+**Likely follow-ups:** 1) *What comes after MNP?* Add 4 again: 17, 18, 20 = QRT. 2) *What if the groups were ABD, FGI, KLN?* The start moves 5, so the next is PQS (checked by script).
+**Common mistakes / traps:** Continuing the alphabet straight on (MNO) instead of applying the skip inside the group.
 
-### Q7 ⭐⭐⭐ 🟢 What are the common relationship types in analogy questions (part and whole, tool and use, measure and quantity, opposites, and so on), and how does the "make a sentence" method help you choose between options?
-**Asked at:** commonly asked (no company-specific report found); analogy is listed among TCS NQT reasoning topics in prep guides (unverified).
-**What the interviewer is checking:** Whether you name the link before looking at options.
-**Say this in the interview:** "I put the first pair into one precise sentence, like 'a page is a part of a book', and then test each option in that same sentence. The option where the sentence stays true in the same direction wins."
-**Answer:** **Common types: part and whole, tool and use, measure and quantity, opposites (antonyms), synonyms, cause and effect, category and example, worker and workplace, and degree (warm, hot). Make one precise sentence from the first pair, then fill it with each option.**
+### Q6 ⭐⭐⭐ 🟡 Alphanumeric series: B2, D6, F12, H20, ? What is the next term?
+**Asked at:** commonly asked (no company-specific report found); alphanumeric series are a reported prep-site topic (unverified).
+**What the interviewer is checking:** Splitting into a letter track and a number track.
+**Say this in the interview:** "Letters B, D, F, H go up by 2, so next is J. Numbers 2, 6, 12, 20 have gaps 4, 6, 8, so next gap is 10 and the number is 30. The term is J30."
+**Answer:** **J30**
+**Step-by-step reasoning:**
+1. Letter track: B, D, F, H (2, 4, 6, 8), +2 each time, so J (10).
+2. Number track: 2, 6, 12, 20; differences 4, 6, 8, so next difference 10, giving 30.
+3. Link between the tracks: the number equals n times (n + 1) for term n (1x2, 2x3, 3x4, 4x5), so term 5 is 5x6 = 30. This also confirms the gap pattern.
+**Fast method (30 seconds):** Do the letters first (they are easy), then the numbers; if the tracks seem unrelated, look at term position n for the number rule.
+**Check:** Verified by script; J30 fits both tracks and the n(n+1) rule.
 **Explain simply:**
-- An analogy "A is to B as C is to D" means the relationship between A and B is the same as between C and D.
-- Examples: Page : Book (part and whole); Knife : Cut (tool and use); Metre : Length (unit and what it measures); Hot : Cold (opposites); Rain : Flood (cause and effect).
-- Make the sentence precise: "a knife is used to cut" beats "a knife and cut go together", because vague sentences let wrong options through.
-- Keep the direction: "part of a whole" is not the same as "whole made of parts". If the first pair is part-to-whole, the second must be too.
-**Likely follow-ups:** 1) *Two options both fit the sentence?* Tighten the sentence (add size, order, or purpose) until only one stays true. 2) *Which type is commonly tested in data contexts?* Tool and use (formula and task) and part and whole (row and table).
-**Common mistakes / traps:** Choosing an option that is merely related to the word (word association) instead of matching the relationship; flipping the direction.
+- Two tracks means two separate mini series in one term.
+- n(n+1) numbers (2, 6, 12, 20, 30) are called "pronic" or "product of consecutive numbers".
+**Likely follow-ups:** *What is the 6th term?* L and 6x7 = 42, so L42 (hand-checked).
+**Common mistakes / traps:** Giving J28 by guessing a gap of 8 again; treating the letter and number as one block.
 
-### Q8 ⭐⭐⭐ 🟢 Find the odd one out: KMO, EGI, PRT, BDG, WYA.
+### Q7 ⭐⭐⭐ 🟢 Find the odd one out: KMO, EGI, PRT, BDG, WYA.
 **Asked at:** commonly asked (no company-specific report found); odd-one-out letter clusters with a +2 rule appear in TCS NQT style prep guides (prep-site claim, unverified).
 **What the interviewer is checking:** Testing a rule on every cluster, including a wrap-around one.
 **Say this in the interview:** "In KMO, EGI, PRT and WYA each letter is 2 ahead of the last. BDG goes B to D (+2) but D to G (+3), so BDG is the odd one."
@@ -134,6 +121,19 @@
 - Wrap-around: after Z comes A again, so A counts as 27.
 **Likely follow-ups:** *Change BDG to BDF?* Then all five fit and there is no odd one out (the question would be invalid).
 **Common mistakes / traps:** Calling WYA odd because it ends in A (it does not break the rule once you wrap).
+
+### Q8 ⭐⭐⭐ 🟢 What are the common relationship types in analogy questions (part and whole, tool and use, measure and quantity, opposites, and so on), and how does the "make a sentence" method help you choose between options?
+**Asked at:** commonly asked (no company-specific report found); analogy is listed among TCS NQT reasoning topics in prep guides (unverified).
+**What the interviewer is checking:** Whether you name the link before looking at options.
+**Say this in the interview:** "I put the first pair into one precise sentence, like 'a page is a part of a book', and then test each option in that same sentence. The option where the sentence stays true in the same direction wins."
+**Answer:** **Common types: part and whole, tool and use, measure and quantity, opposites (antonyms), synonyms, cause and effect, category and example, worker and workplace, and degree (warm, hot). Make one precise sentence from the first pair, then fill it with each option.**
+**Explain simply:**
+- An analogy "A is to B as C is to D" means the relationship between A and B is the same as between C and D.
+- Examples: Page : Book (part and whole); Knife : Cut (tool and use); Metre : Length (unit and what it measures); Hot : Cold (opposites); Rain : Flood (cause and effect).
+- Make the sentence precise: "a knife is used to cut" beats "a knife and cut go together", because vague sentences let wrong options through.
+- Keep the direction: "part of a whole" is not the same as "whole made of parts". If the first pair is part-to-whole, the second must be too.
+**Likely follow-ups:** 1) *Two options both fit the sentence?* Tighten the sentence (add size, order, or purpose) until only one stays true. 2) *Which type is commonly tested in data contexts?* Tool and use (formula and task) and part and whole (row and table).
+**Common mistakes / traps:** Choosing an option that is merely related to the word (word association) instead of matching the relationship; flipping the direction.
 
 ### Q9 ⭐⭐⭐ 🟢 Page is to Book as Row is to what? (a) Table (b) Column (c) Cell (d) Query
 **Asked at:** commonly asked (no company-specific report found); data-flavoured analogy written for this book.
@@ -169,22 +169,23 @@
 **Likely follow-ups:** *Replace VLOOKUP with COUNTA?* Then COUNTA (no condition) would be odd (hand-checked).
 **Common mistakes / traps:** Picking COUNTIF because it counts, or SUMIFS because it has more conditions.
 
-### Q11 ⭐⭐⭐ 🟢 Complete the day series: Monday, Thursday, Sunday, Wednesday, ?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Treating days as numbers on a cycle of 7.
-**Say this in the interview:** "Each day is 3 days after the last: Monday to Thursday, Thursday to Sunday, Sunday to Wednesday. The next is Wednesday plus 3, which is Saturday."
-**Answer:** **Saturday**
+### Q11 ⭐⭐⭐ 🟢 Letter series: A, Z, C, X, E, V, ?, ? What are the next two letters?
+**Asked at:** commonly asked (no company-specific report found); two-track letter series appear in prep-site material (unverified).
+**What the interviewer is checking:** Recognising two interleaved series.
+**Say this in the interview:** "Odd places are A, C, E going up by 2; even places are Z, X, V going down by 2. So the next two are G and T."
+**Answer:** **G, T**
 **Step-by-step reasoning:**
-1. Number the days Monday=1 ... Sunday=7.
-2. Sequence: 1, 4, 7, 3 (the 10th day wraps to 3), so every step is +3 with wrap at 7.
-3. Next: 3 + 3 = 6, which is Saturday.
-**Fast method (30 seconds):** Count forward on your fingers from Monday: Tue, Wed, Thu is 3 steps. Repeat from each term.
-**Check:** Verified by script; steps of +3 mod 7 give Mon, Thu, Sun, Wed, Sat. Only this constant-step rule was found.
+1. Split into places 1, 3, 5: A, C, E (1, 3, 5), gap +2.
+2. Places 2, 4, 6: Z, X, V (26, 24, 22), gap -2.
+3. Place 7 continues the first track: 5 + 2 = 7, G.
+4. Place 8 continues the second: 22 - 2 = 20, T.
+**Fast method (30 seconds):** If the neighbour-to-neighbour gaps jump around (here -25, +27, -25...), stop and split into odd and even places; each track is then simple.
+**Check:** Verified by script; tracks A, C, E, G and Z, X, V, T fit all six given letters.
 **Explain simply:**
-- A week repeats every 7 days, so counting past Sunday wraps to Monday (like Z to A).
-- "Mod 7" just means keep the remainder after dividing by 7.
-**Likely follow-ups:** *Next after Saturday?* 6 + 3 = 9, wraps to 2, Tuesday (hand-checked).
-**Common mistakes / traps:** Saying Friday (adding 2) or forgetting to wrap after Sunday.
+- An "interleaved" series is two separate series woven together, one on odd places and one on even places.
+- A first and last letter moving toward each other is a classic version.
+**Likely follow-ups:** *Continue to the 10th term.* I (odd track) and R (even track): terms 9 and 10 are I, R.
+**Common mistakes / traps:** Reading it as one series and chasing the big jumps; giving T, G in the wrong order.
 
 ### Q12 ⭐⭐⭐ 🟡 Letter series with wrap-around: T, V, Y, C, H, ? What is the next letter?
 **Asked at:** commonly asked (no company-specific report found).
@@ -204,55 +205,41 @@
 **Likely follow-ups:** *U, W, Z, D, I, ?* Same gaps from 21: 21, 23, 26, 30 (D), 35 (I), then +6 gives 41, minus 26 is 15, O (hand-checked).
 **Common mistakes / traps:** Reading C as a drop of 22 and abandoning the pattern; answering M or O from a gap slip.
 
-### Q13 ⭐⭐⭐ 🟡 Alphanumeric series: B2, D6, F12, H20, ? What is the next term?
-**Asked at:** commonly asked (no company-specific report found); alphanumeric series are a reported prep-site topic (unverified).
-**What the interviewer is checking:** Splitting into a letter track and a number track.
-**Say this in the interview:** "Letters B, D, F, H go up by 2, so next is J. Numbers 2, 6, 12, 20 have gaps 4, 6, 8, so next gap is 10 and the number is 30. The term is J30."
-**Answer:** **J30**
+### Q13 ⭐⭐⭐ 🟢 Complete the series: AAB, BBC, CCD, ?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Seeing that every position moves by one step.
+**Say this in the interview:** "The first two letters repeat and step A, B, C, so next is D, D. The last letter is one ahead: B, C, D, so E. The answer is DDE."
+**Answer:** **DDE**
 **Step-by-step reasoning:**
-1. Letter track: B, D, F, H (2, 4, 6, 8), +2 each time, so J (10).
-2. Number track: 2, 6, 12, 20; differences 4, 6, 8, so next difference 10, giving 30.
-3. Link between the tracks: the number equals n times (n + 1) for term n (1x2, 2x3, 3x4, 4x5), so term 5 is 5x6 = 30. This also confirms the gap pattern.
-**Fast method (30 seconds):** Do the letters first (they are easy), then the numbers; if the tracks seem unrelated, look at term position n for the number rule.
-**Check:** Verified by script; J30 fits both tracks and the n(n+1) rule.
+1. Letters 1 and 2: A, B, C, so D, D.
+2. Letter 3: B, C, D, so E.
+3. Combined: DDE.
+**Fast method (30 seconds):** Every position moves +1; just move the whole word one step along the alphabet and keep the pattern "double letter then next letter".
+**Check:** Verified by script; AAB, BBC, CCD, DDE each follow "X, X, next of X".
 **Explain simply:**
-- Two tracks means two separate mini series in one term.
-- n(n+1) numbers (2, 6, 12, 20, 30) are called "pronic" or "product of consecutive numbers".
-**Likely follow-ups:** *What is the 6th term?* L and 6x7 = 42, so L42 (hand-checked).
-**Common mistakes / traps:** Giving J28 by guessing a gap of 8 again; treating the letter and number as one block.
+- Each term has the form (letter, same letter, next letter).
+- Only one simple rule fits, so the answer is firm.
+**Likely follow-ups:** *What is the term after YYZ?* ZZA, because the letter after Z wraps to A (hand-checked).
+**Common mistakes / traps:** Writing DDD or CCE by changing only one position.
 
-### Q14 ⭐⭐⭐ 🟡 Complete the letter-group series: ABD, EFH, IJL, ?
-**Asked at:** commonly asked (no company-specific report found); letter-group series appear in TCS NQT style prep material (prep-site claim, unverified).
-**What the interviewer is checking:** Whether you convert letters to numbers and spot a repeating shape inside each group.
-**Say this in the interview:** "I turn ABD into 1, 2, 4. EFH is 5, 6, 8 and IJL is 9, 10, 12. Each group starts 4 higher, so the next is 13, 14, 16."
-**Answer:** **MNP**
+### Q14 ⭐⭐⭐ 🟢 Complete the day series: Monday, Thursday, Sunday, Wednesday, ?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Treating days as numbers on a cycle of 7.
+**Say this in the interview:** "Each day is 3 days after the last: Monday to Thursday, Thursday to Sunday, Sunday to Wednesday. The next is Wednesday plus 3, which is Saturday."
+**Answer:** **Saturday**
 **Step-by-step reasoning:**
-1. Convert to positions (A=1, B=2, and so on up to Z=26): ABD = 1, 2, 4; EFH = 5, 6, 8; IJL = 9, 10, 12.
-2. Inside every group the shape is the same: first, first+1, first+3.
-3. The first letters go 1, 5, 9, so they rise by 4 each time. The next first letter is 13 = M.
-4. Apply the shape: 13, 14, 16 = M, N, P.
-**Fast method (30 seconds):** Notice the groups are just the alphabet read in blocks of 4 with the 3rd letter of each block skipped (ABCD without C, EFGH without G, IJKL without K). Next block MNOP without O = MNP. It works because the rule is "same gap pattern, block start moves 4".
-**Check:** Verified by script: adding 4 to each position of ABD, repeatedly, gives ABD, EFH, IJL, MNP.
+1. Number the days Monday=1 ... Sunday=7.
+2. Sequence: 1, 4, 7, 3 (the 10th day wraps to 3), so every step is +3 with wrap at 7.
+3. Next: 3 + 3 = 6, which is Saturday.
+**Fast method (30 seconds):** Count forward on your fingers from Monday: Tue, Wed, Thu is 3 steps. Repeat from each term.
+**Check:** Verified by script; steps of +3 mod 7 give Mon, Thu, Sun, Wed, Sat. Only this constant-step rule was found.
 **Explain simply:**
-- Position value means the letter's place in the alphabet.
-- When groups look alike, compare group to group (the first letters) and also inside one group (the gaps).
-**Likely follow-ups:** 1) *What comes after MNP?* Add 4 again: 17, 18, 20 = QRT. 2) *What if the groups were ABD, FGI, KLN?* The start moves 5, so the next is PQS (checked by script).
-**Common mistakes / traps:** Continuing the alphabet straight on (MNO) instead of applying the skip inside the group.
+- A week repeats every 7 days, so counting past Sunday wraps to Monday (like Z to A).
+- "Mod 7" just means keep the remainder after dividing by 7.
+**Likely follow-ups:** *Next after Saturday?* 6 + 3 = 9, wraps to 2, Tuesday (hand-checked).
+**Common mistakes / traps:** Saying Friday (adding 2) or forgetting to wrap after Sunday.
 
-### Q15 ⭐⭐⭐ 🟡 How do you attack an alphanumeric series: why do you split it into a letter track and a number track, and what do you check if the two tracks seem unrelated?
-**Asked at:** commonly asked (no company-specific report found); the letter-track and number-track method is described in prep sites such as CCBP (prep-site claim, unverified).
-**What the interviewer is checking:** Whether you break a mixed problem into two simpler ones instead of staring at the whole.
-**Say this in the interview:** "I split it into a letter row and a number row, find a rule for each, and then check whether one drives the other, for example the number equals the letter's position times something."
-**Answer:** **Solve each track separately; if they look unrelated, test (a) a link between the two, (b) that the two tracks alternate in one series, and (c) wrap-around or a changing step.**
-**Explain simply:**
-- Letter track: convert letters to positions (A=1 to Z=26) and look at the gaps. Number track: look at differences, ratios, squares and cubes.
-- Why split: one rule in two small parts is far easier than one big rule, and a mistake in one part cannot hide behind the other.
-- If they seem unrelated, check these in order: does the number equal the letter's position, or a function of it (B2, D4 ...)? Does the number equal the term's place (1st, 2nd, 3rd) times something? Do letters and numbers actually alternate as one series (A 1 B 4 C 9 reads as two interleaved lists)? Does a letter wrap past Z back to A?
-- Worked mini-example: B2, D6, F12, H20 (the series in {{Q13}}). Letters B, D, F, H are 2, 4, 6, 8 (step 2). Numbers 2, 6, 12, 20 have differences 4, 6, 8, so the next is 30. Here the number is also the product of neighbouring even numbers (1x2, 2x3, 3x4, 4x5), so the tracks are linked: letter position 2k with number k(k+1).
-**Likely follow-ups:** 1) *What if only one track is regular?* Answer from that track, and say the other looks like noise or a distractor. 2) *How long do you spend?* Our suggestion: about 40 to 60 seconds, then guess and move on.
-**Common mistakes / traps:** Forcing one rule over the whole term; forgetting that the number track may count the term number, not the letter value.
-
-### Q16 ⭐⭐⭐ 🟡 A hospital rota repeats in a fixed cycle: Morning, Morning, Evening, Night, then starts again. Day 1 is a Morning shift. What shift falls on Day 30?
+### Q15 ⭐⭐⭐ 🟡 A hospital rota repeats in a fixed cycle: Morning, Morning, Evening, Night, then starts again. Day 1 is a Morning shift. What shift falls on Day 30?
 **Asked at:** commonly asked (no company-specific report found); repeating-cycle questions are a standard pattern-recognition item (prep-site claim, unverified).
 **What the interviewer is checking:** Whether you use the remainder after dividing by the cycle length instead of listing 30 days.
 **Say this in the interview:** "The cycle has 4 days. 30 divided by 4 leaves remainder 2, so Day 30 sits in position 2 of the cycle, which is Morning."
@@ -270,6 +257,19 @@
 **Likely follow-ups:** 1) *What shift is Day 100?* 100 divided by 4 leaves 0, so position 4, Night. 2) *What if the cycle were 5 days?* Divide by 5 instead and read the position.
 **Common mistakes / traps:** Treating remainder 0 as position 0 (there is none; it is the last position), or starting the count from Day 0.
 
+### Q16 ⭐⭐⭐ 🟡 How do you attack an alphanumeric series: why do you split it into a letter track and a number track, and what do you check if the two tracks seem unrelated?
+**Asked at:** commonly asked (no company-specific report found); the letter-track and number-track method is described in prep sites such as CCBP (prep-site claim, unverified).
+**What the interviewer is checking:** Whether you break a mixed problem into two simpler ones instead of staring at the whole.
+**Say this in the interview:** "I split it into a letter row and a number row, find a rule for each, and then check whether one drives the other, for example the number equals the letter's position times something."
+**Answer:** **Solve each track separately; if they look unrelated, test (a) a link between the two, (b) that the two tracks alternate in one series, and (c) wrap-around or a changing step.**
+**Explain simply:**
+- Letter track: convert letters to positions (A=1 to Z=26) and look at the gaps. Number track: look at differences, ratios, squares and cubes.
+- Why split: one rule in two small parts is far easier than one big rule, and a mistake in one part cannot hide behind the other.
+- If they seem unrelated, check these in order: does the number equal the letter's position, or a function of it (B2, D4 ...)? Does the number equal the term's place (1st, 2nd, 3rd) times something? Do letters and numbers actually alternate as one series (A 1 B 4 C 9 reads as two interleaved lists)? Does a letter wrap past Z back to A?
+- Worked mini-example: B2, D6, F12, H20 (the series in Q6). Letters B, D, F, H are 2, 4, 6, 8 (step 2). Numbers 2, 6, 12, 20 have differences 4, 6, 8, so the next is 30. Here the number is also the product of neighbouring even numbers (1x2, 2x3, 3x4, 4x5), so the tracks are linked: letter position 2k with number k(k+1).
+**Likely follow-ups:** 1) *What if only one track is regular?* Answer from that track, and say the other looks like noise or a distractor. 2) *How long do you spend?* Our suggestion: about 40 to 60 seconds, then guess and move on.
+**Common mistakes / traps:** Forcing one rule over the whole term; forgetting that the number track may count the term number, not the letter value.
+
 ### Q17 ⭐⭐ 🟢 What position-value facts help you solve letter questions fast (A=1 to Z=26, the opposite-letter rule, the letters E J O T Y)?
 **Asked at:** commonly asked (no company-specific report found); position mapping A=1 to Z=26 is listed in letter-series prep material (prep-site claim, unverified).
 **What the interviewer is checking:** Whether you have the alphabet numbers memorised well enough to work without counting on your fingers.
@@ -284,25 +284,7 @@
 **Likely follow-ups:** 1) *Opposite of H?* 27 - 8 = 19 = S. 2) *What is the 10th letter from the right?* 27 - 10 = 17 = Q (the 17th from the left).
 **Common mistakes / traps:** Using 26 instead of 27 for the opposite rule (that gives off-by-one errors); counting from 0.
 
-### Q18 ⭐⭐ 🟢 Which letter is exactly midway between G and S in the English alphabet?
-**Asked at:** commonly asked (no company-specific report found); alphabet-test position questions appear in prep-site lists (unverified).
-**What the interviewer is checking:** Whether you find a midpoint by averaging positions.
-**Say this in the interview:** "G is 7 and S is 19. The middle of 7 and 19 is (7+19)/2 = 13, which is M."
-**Answer:** **M**
-**Step-by-step reasoning:**
-1. G = 7, S = 19.
-2. Midway means the average: (7 + 19) / 2 = 13.
-3. 13 = M.
-4. Because 19 - 7 = 12 is even, there is exactly one middle letter (if the gap were odd there would be none).
-**Fast method (30 seconds):** Add the two positions, halve. Or count from G: the 6th letter after G is M, and 6 more reaches S.
-**Check:** Verified by script: the letters strictly between G and S are H to R (11 letters) and the 6th of them, M, is the middle; 5 letters on each side.
-**Explain simply:**
-- "Exactly midway" is the same as the average of two numbers.
-- It only exists as a real letter when the sum of positions is even.
-**Likely follow-ups:** 1) *Midway between G and R?* (7+18)/2 = 12.5, so no single letter; L and M share the middle. 2) *Midway between B and N?* (2+14)/2 = 8 = H.
-**Common mistakes / traps:** Counting G or S themselves when counting letters between; answering L or N from a miscount.
-
-### Q19 ⭐⭐ 🟢 CAT is to ECV as DOG is to what?
+### Q18 ⭐⭐ 🟢 CAT is to ECV as DOG is to what?
 **Asked at:** commonly asked (no company-specific report found); letter-shift analogies are in TCS NQT style prep material (prep-site claim, unverified).
 **What the interviewer is checking:** Whether you find the letter-by-letter shift rule and apply it to a new word.
 **Say this in the interview:** "C to E, A to C, T to V: each letter moves 2 forward. So D, O, G become F, Q, I."
@@ -320,7 +302,7 @@
 **Likely follow-ups:** 1) *What would XYZ become with the same rule?* ZAB (wrap-around). 2) *What if CAT became DBU?* Then it is +1 each, and DOG would be EPH.
 **Common mistakes / traps:** Reversing the word, or shifting only the first letter.
 
-### Q20 ⭐⭐ 🟢 Expand is to Contract as Inflate is to what?
+### Q19 ⭐⭐ 🟢 Expand is to Contract as Inflate is to what?
 **Asked at:** commonly asked (no company-specific report found); opposites analogies appear in TCS NQT style prep material (prep-site claim, unverified).
 **What the interviewer is checking:** Whether you name the relationship (antonym, meaning opposite) and apply it.
 **Say this in the interview:** "Expand and contract are opposites. The opposite of inflate (fill with air) is deflate."
@@ -338,7 +320,7 @@
 **Likely follow-ups:** 1) *What if the first pair were Expand and Enlarge?* Then it is synonyms and the answer would be a synonym of inflate, such as swell. 2) *Opposite of Increase?* Decrease.
 **Common mistakes / traps:** Choosing "burst" (a result of inflating too much, not the opposite action) or "empty".
 
-### Q21 ⭐⭐ 🟢 Find the odd one out: CF, GJ, KN, PR, TW.
+### Q20 ⭐⭐ 🟢 Find the odd one out: CF, GJ, KN, PR, TW.
 **Asked at:** commonly asked (no company-specific report found); odd-one-out letter clusters are described in TCS NQT guides (prep-site claim, unverified).
 **What the interviewer is checking:** Whether you measure the gap inside each pair and spot the one that breaks the pattern.
 **Say this in the interview:** "I convert each pair to numbers and check the gap. CF is 3 to 6, GJ 7 to 10, KN 11 to 14, TW 20 to 23: all gap 3. PR is 16 to 18, a gap of 2. So PR is odd."
@@ -356,110 +338,7 @@
 **Likely follow-ups:** 1) *If PR were OR, would it fit?* O is 15, R is 18, gap 3 and the starts C, G, K, O, T go 4, 4, 4, 5 (the last would be S). So the gap rule fits but the start rule does not. 2) *What if the intruder shows two rules?* Say the primary rule and mention the second.
 **Common mistakes / traps:** Counting letters in between instead of the difference (gap 3 means 2 letters between); picking TW because it follows the odd step in the starts.
 
-### Q22 ⭐⭐ 🟢 Find the odd one out among these SQL keywords: INNER JOIN, LEFT JOIN, FULL JOIN, CROSS JOIN, UNION.
-**Asked at:** commonly asked (no company-specific report found); SQL-themed classification is our own data-analyst flavour of the standard odd-one-out item.
-**What the interviewer is checking:** Whether you know the difference between joining tables and stacking result sets.
-**Say this in the interview:** "Four of these are joins that combine columns from two tables side by side. UNION is different: it stacks rows from two queries on top of each other. UNION is the odd one."
-**Answer:** **UNION**
-**Step-by-step reasoning:**
-1. INNER JOIN, LEFT JOIN, FULL JOIN and CROSS JOIN are all join types: they place columns of two tables side by side, matching rows.
-2. UNION is a set operator: it appends the rows of one query under another and removes duplicates; it needs matching column counts, not matching keys.
-3. A second rule exists: CROSS JOIN is the only join with no ON condition (it pairs every row with every row). That would make CROSS JOIN odd. But UNION is preferred because it is not a join at all, which is the more basic difference.
-**Fast method (30 seconds):** Ask "is the word JOIN in the name?" and then "what does it do to the data, widen or lengthen?" UNION lengthens; joins widen.
-**Check:** Hand-checked against standard SQL definitions (not run here).
-**Explain simply:**
-- Join: combine two tables column-wise using a matching key.
-- Set operator (UNION, INTERSECT, EXCEPT): combine query results row-wise.
-- UNION removes duplicates; UNION ALL keeps them.
-**Likely follow-ups:** 1) *Which of the five has no ON clause?* CROSS JOIN. 2) *Odd one among INNER, LEFT, FULL, UNION ALL, INTERSECT?* Then the joins are the INNER, LEFT, FULL group and the other two are set operators, so the grouping changes.
-**Common mistakes / traps:** Picking CROSS JOIN because of the ON clause; the item asks for the biggest category split.
-
-### Q23 ⭐⭐ 🟢 Find the odd one out in a salary structure: Basic pay, HRA, Special allowance, Provident fund deduction, Conveyance allowance.
-**Asked at:** commonly asked (no company-specific report found); an HR-flavoured classification item written for this book's reader.
-**What the interviewer is checking:** Whether you separate earnings from deductions, a distinction every HR professional already knows.
-**Say this in the interview:** "Basic, HRA, special allowance and conveyance allowance are earnings that add to gross salary. Provident fund deduction is taken out of pay. So the deduction is the odd one."
-**Answer:** **Provident fund deduction**
-**Step-by-step reasoning:**
-1. Earnings (components added to gross pay): basic pay, HRA (house rent allowance), special allowance, conveyance allowance.
-2. Provident fund deduction is the employee's contribution subtracted from gross to reach net pay.
-3. So four items are earnings and one is a deduction.
-4. A second grouping exists: HRA, special and conveyance are all "allowances", and basic pay is not. That would make Basic pay odd. We prefer the earnings versus deduction split because the item names a "deduction" explicitly and the salary-structure frame invites it.
-**Fast method (30 seconds):** Look for words that signal direction: "deduction" subtracts, everything else adds.
-**Check:** Hand-checked; no calculation involved.
-**Explain simply:**
-- Gross pay: total earnings before deductions. Net pay: take-home after deductions.
-- Allowance: an extra amount paid on top of basic for a stated purpose.
-**Likely follow-ups:** 1) *Where does the employer's PF share go?* It is usually shown in the cost to company (CTC) but not as a deduction from the employee's pay; this varies by company, so check the structure. 2) *Add "Professional tax" to the list: which group?* A deduction.
-**Common mistakes / traps:** Choosing Basic pay because it is not called an allowance, when the clearer split is earnings versus deductions.
-
-### Q24 ⭐⭐ 🟢 Find the odd one out: February, April, June, September, November.
-**Asked at:** commonly asked (no company-specific report found); calendar-based odd-one-out is a standard classification item (prep-site claim, unverified).
-**What the interviewer is checking:** Whether you use a factual property (days in the month) rather than a surface feature like spelling.
-**Say this in the interview:** "April, June, September and November all have 30 days. February has 28 or 29. February is the odd one out."
-**Answer:** **February**
-**Step-by-step reasoning:**
-1. Days: February 28 (29 in a leap year), April 30, June 30, September 30, November 30.
-2. Four months share 30 days; February does not.
-3. Spelling-based rules do not separate one month cleanly (letter counts are 8, 5, 4, 9, 8), so the days rule is the only defensible one.
-**Fast method (30 seconds):** Use the knuckle rhyme: "30 days has September, April, June and November."
-**Check:** Hand-checked against the calendar.
-**Explain simply:**
-- Leap year: a year with an extra day in February, roughly every 4 years.
-- Prefer facts that split the set 4 to 1 over cute wordplay.
-**Likely follow-ups:** 1) *Add July to the list?* It has 31 days, so then two groups appear and the item is no longer a clean odd-one-out. 2) *Which months have 31 days?* January, March, May, July, August, October, December.
-**Common mistakes / traps:** Choosing September because it is the longest word.
-
-### Q25 ⭐⭐ 🟢 ACE is to 9 as BDF is to what? (Use the same rule for both.)
-**Asked at:** commonly asked (no company-specific report found); letter-to-number analogies appear in TCS NQT style prep material (prep-site claim, unverified).
-**What the interviewer is checking:** Whether you test a rule on the first pair, then apply the same rule to the second.
-**Say this in the interview:** "ACE is 1 + 3 + 5 = 9, so the rule is the sum of letter positions. BDF is 2 + 4 + 6 = 12."
-**Answer:** **12**
-**Step-by-step reasoning:**
-1. Convert ACE: A = 1, C = 3, E = 5.
-2. The sum is 1 + 3 + 5 = 9, which matches the given number.
-3. Apply the same rule to BDF: B = 2, D = 4, F = 6; sum = 12.
-4. The product rule fails (1 x 3 x 5 = 15, not 9), and a "number of letters" rule would give 3 for both, so the sum is the only simple rule that fits.
-**Fast method (30 seconds):** Convert to numbers, then try sum first, because it is the most common rule. BDF is ACE with every letter 1 higher, so the sum rises by 3: 9 + 3 = 12.
-**Check:** Verified by script: sums are 9 and 12; products 15 and 48 (the product does not give 9).
-**Explain simply:**
-- Letter-to-number analogy: letters stand for their alphabet positions.
-- Test one rule on the known pair. If it matches, use it on the new one.
-**Likely follow-ups:** 1) *CEG would be?* 3 + 5 + 7 = 15. 2) *What if ACE were 15?* Then the rule would be the product, and BDF would be 48.
-**Common mistakes / traps:** Answering 9 again because the letters "look similar", or using the first letter only.
-
-### Q26 ⭐⭐ 🟢 7 is to 343 as 5 is to what?
-**Asked at:** commonly asked (no company-specific report found); number-pair analogies are a standard item (prep-site claim, unverified).
-**What the interviewer is checking:** Whether you recognise the power relationship between the numbers.
-**Say this in the interview:** "7 x 7 x 7 is 343, so the rule is the cube. The cube of 5 is 125."
-**Answer:** **125**
-**Step-by-step reasoning:**
-1. Test squares first: 7 squared is 49, not 343.
-2. Test cubes: 7 x 7 x 7 = 343. It matches.
-3. Apply to 5: 5 x 5 x 5 = 125.
-4. Other rules like "multiply by 49" would give 245, but 49 appears nowhere in the pair, so the cube is the one defensible rule.
-**Fast method (30 seconds):** Know the cubes of 1 to 10: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000. Seeing 343 you know it is 7 cubed at once.
-**Check:** Verified by script: 7 cubed is 343 and 5 cubed is 125.
-**Explain simply:**
-- Cube of a number: the number multiplied by itself three times.
-- When the output is much bigger than the input, test squares and cubes before anything else.
-**Likely follow-ups:** 1) *6 is to what, by the same rule?* 216. 2) *What if 7 is to 49 as 5 is to what?* The square, 25.
-**Common mistakes / traps:** Squaring (25) or tripling (15).
-
-### Q27 ⭐⭐ 🟢 Why can the same short series, such as 2, 4, 8, ?, have more than one defensible next term, and how should you choose the answer in a timed test?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Whether you know a few terms never prove a rule, and whether you choose the simplest rule that fits all terms.
-**Say this in the interview:** "Three terms fit several rules. Doubling gives 16; adding 2, 4, 6 gives 14. In a test I pick the simplest rule that fits every term and, if the options allow, the one that appears there."
-**Answer:** **Several rules fit 2, 4, 8; the default pick is 16 (multiply by 2), the main rival is 14 (differences 2, 4, 6).** Choose by simplicity plus the answer options.
-**Explain simply:**
-- A "rule" is just a recipe that produces the terms. With only three terms, more than one recipe can produce them. Rule A: multiply by 2 gives 2, 4, 8, 16. Rule B: add 2, then 4, then 6 (the added amount grows by 2 each time) gives 2, 4, 8, 14.
-- In fact any fourth number can be forced by some formula (a polynomial, i.e. a formula made of powers of n, can be drawn through any set of points), so "fits" alone is not enough. You need the simplest rule.
-- Simplest means fewest steps and no strange constants. Doubling is one step; rule B needs two layers.
-- Tie-breakers: (1) check the answer options, because often only one of the rival values is offered (our suggestion, not a guarantee); (2) a longer given series removes the ambiguity, so more terms mean less doubt; (3) if still tied, take the simplest rule and move on.
-**Worked mini-example:** 2, 4, 8, 16, 32 (doubling) and 2, 4, 8, 14, 22 (differences 2, 4, 6, 8) agree on three terms and split on the fourth. Shown by script.
-**Likely follow-ups:** If the options are 14, 16 and 18, which? Both 14 and 16 fit, so look for the setter's intent: doubling is the simplest, so 16; say you assumed the simplest rule. If the series is 2, 4, 8, 14, ? then doubling no longer fits and rule B does, so the next term is 22.
-**Common mistakes / traps:** Spending two minutes proving the rule is the only one. Also picking a clever, complicated rule when a plain one fits.
-
-### Q28 ⭐⭐ 🟢 A test gives 20 series, analogy and classification questions in 15 minutes. How many seconds can you spend per question, and what is your rule for skipping?
+### Q21 ⭐⭐ 🟢 A test gives 20 series, analogy and classification questions in 15 minutes. How many seconds can you spend per question, and what is your rule for skipping?
 **Asked at:** commonly asked (no company-specific report found); the timing here is arithmetic only, and test formats reported by prep sites are unverified
 **What the interviewer is checking:** Time budgeting under pressure and discipline to skip.
 **Say this in the interview:** "Fifteen minutes is 900 seconds, divided by 20 is 45 seconds each. If I have no rule after about 30 to 40 seconds I mark it and move on, and come back if time remains."
@@ -477,61 +356,7 @@
 **Likely follow-ups:** What if there are 25 questions in 15 minutes? 900 / 25 = 36 seconds each, so skip even sooner (around 25 seconds).
 **Common mistakes / traps:** Stubbornly staying on one series; leaving blanks when there is no penalty; forgetting to leave about a minute at the end to fill guesses.
 
-### Q29 ⭐⭐ 🟢 Pivot table is to summarising as filter is to what? (a) Selecting (b) Sorting (c) Deleting (d) Joining
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Tool and purpose analogy: matching a spreadsheet feature to its main job.
-**Say this in the interview:** "A pivot table's job is to summarise data; a filter's job is to select the rows you want to see. So (a) Selecting."
-**Answer:** **(a) Selecting**
-**Step-by-step reasoning:**
-1. Make a sentence: "A pivot table is used for summarising, and a filter is used for ___."
-2. A filter shows only the rows that meet a condition, which is selecting.
-3. Check each option: Sorting only reorders rows, and every row stays visible. Deleting removes data, while a filter only hides rows and does not erase them. Joining combines two tables, which a filter does not do.
-**Fast method (30 seconds):** Use "tool and its main purpose" and write the sentence. Eliminate options that describe a different tool (sort, join).
-**Check:** Hand-checked. Rule used: tool to purpose. No second defensible rule exists; "sorting" fails because sorting keeps all rows.
-**Explain simply:**
-- A filter hides the rows you do not want and keeps the rows you do. That keeping is "selecting".
-- A pivot table turns many rows into a short summary (totals, counts).
-**Likely follow-ups:** Chart is to visualising as sort is to what? Ordering (arranging rows in a sequence).
-**Common mistakes / traps:** Choosing "Deleting" because filtered-out rows disappear from view; they are only hidden.
-
-### Q30 ⭐⭐ 🟡 Complete the series: A1Z, B4Y, C9X, D16W, ?
-**Asked at:** commonly asked (no company-specific report found); the split-into-tracks method is described by prep sites (unverified)
-**What the interviewer is checking:** Three tracks at once: forward letters, square numbers, backward letters.
-**Say this in the interview:** "First letters go A, B, C, D, E; the numbers are 1, 4, 9, 16, so 25; the last letters go backward Z, Y, X, W, so V. Answer E25V."
-**Answer:** **E25V**
-**Step-by-step reasoning:**
-1. Split each term into three parts: first letter, number, last letter.
-2. First letters: A, B, C, D go forward by 1, so next is E.
-3. Numbers: 1, 4, 9, 16 are 1x1, 2x2, 3x3, 4x4 (squares), so next is 5x5 = 25.
-4. Last letters: Z, Y, X, W go backward by 1 (26, 25, 24, 23), so next is V (22).
-5. Join: E25V.
-**Fast method (30 seconds):** Treat each part as its own mini-series. Positions also help: first letter at position n, last letter at position 27 minus n, and the number is n squared.
-**Check:** Verified by script: term n = (letter n, n squared, letter 27 minus n) reproduces A1Z, B4Y, C9X, D16W and gives E25V.
-**Explain simply:**
-- A square number is a number multiplied by itself (4 = 2x2).
-- Mirror letters: the pair of letters at positions n and 27 minus n are opposite ends of the alphabet.
-**Likely follow-ups:** What is the 6th term? F36U.
-**Common mistakes / traps:** Reading 1, 4, 9, 16 as +3, +5, +7 (this also gives 25, but squares tell you why). Forgetting the last letter runs backward.
-
-### Q31 ⭐⭐ 🟡 Complete the series: ZYX, VUT, RQP, ?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Group series where letters inside a group and between groups both move backward.
-**Say this in the interview:** "Each group is three letters going backward, and each group starts 4 letters before the last one started: Z, V, R, so N. The group is NML."
-**Answer:** **NML**
-**Step-by-step reasoning:**
-1. Convert to numbers: ZYX = 26, 25, 24; VUT = 22, 21, 20; RQP = 18, 17, 16.
-2. Inside each group the letters step down by 1.
-3. The first letters 26, 22, 18 drop by 4 each time, so the next first letter is 14 = N.
-4. Group: 14, 13, 12 = N, M, L.
-**Fast method (30 seconds):** Look only at the first letters of each group, find their step (-4), then write the rest of the group by the inside rule.
-**Check:** Verified by script (groups generated from start 26 - 4g with step -1 reproduce all three given groups).
-**Explain simply:**
-- Two-level pattern: one rule inside a group, another rule from group to group.
-- Between groups: X (24) to V (22) is a step of 2, so one letter (W) is skipped. That is why first letters drop by 4: 3 letters are used and 1 is skipped.
-**Likely follow-ups:** The group after NML? JIH (10, 9, 8).
-**Common mistakes / traps:** Continuing alphabetically from the last letter (X, W, V, ...) and getting WVU.
-
-### Q32 ⭐⭐ 🟡 In the series B, E, H, K, N, Q, S, W, one term is wrong. Which term is it, and what should it be?
+### Q22 ⭐⭐ 🟡 In the series B, E, H, K, N, Q, S, W, one term is wrong. Which term is it, and what should it be?
 **Asked at:** commonly asked (no company-specific report found)
 **What the interviewer is checking:** Spotting the wrong term (an anomaly) by finding the dominant rule first.
 **Say this in the interview:** "The rule is plus 3. B, E, H, K, N, Q, then T, W. The S is wrong and should be T."
@@ -549,42 +374,7 @@
 **Likely follow-ups:** In B, E, H, L, N, Q, T which is wrong? L (12) should be K (11).
 **Common mistakes / traps:** Blaming W because it is the last term, or saying two terms are wrong.
 
-### Q33 ⭐⭐ 🟡 Letter series with wrap-around: A, B, D, H, P, ? What is the next letter?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Doubling rule plus wrap-around past Z.
-**Say this in the interview:** "Positions are 1, 2, 4, 8, 16, doubling. Next is 32, which is past 26, so subtract 26 to get 6, which is F."
-**Answer:** **F**
-**Step-by-step reasoning:**
-1. A=1, B=2, D=4, H=8, P=16.
-2. Each is double the one before.
-3. Next is 32. The alphabet has only 26 letters, so wrap around: 32 - 26 = 6.
-4. Position 6 is F.
-**Fast method (30 seconds):** Convert to numbers; when the number passes 26, subtract 26 (the alphabet restarts after Z, so 27 is A again).
-**Check:** Verified by script: powers of 2 mapped to letters give A, B, D, H, P, then 32 maps to F.
-**Explain simply:**
-- Wrap-around means after Z you go back to A, like a clock after 12.
-- A second reading: differences 1, 2, 4, 8, 16 (also doubling) lead to the same value, 16 + 16 = 32.
-**Likely follow-ups:** The term after F? Double 32 gives 64; 64 - 52 = 12, which is L.
-**Common mistakes / traps:** Stopping at 32 and saying "no such letter"; or subtracting 26 only when the result is above 52.
-
-### Q34 ⭐⭐ 🟡 Complete the mixed series: Z, 1, Y, 4, X, 9, W, ?
-**Asked at:** commonly asked (no company-specific report found)
-**What the interviewer is checking:** Two interleaved series (alternate terms) that follow separate rules.
-**Say this in the interview:** "Odd positions are letters going backward: Z, Y, X, W. Even positions are squares: 1, 4, 9, so next is 16."
-**Answer:** **16**
-**Step-by-step reasoning:**
-1. Pull out the terms in odd positions: Z, Y, X, W (backward by 1).
-2. Pull out even positions: 1, 4, 9, ? (squares 1x1, 2x2, 3x3).
-3. The missing term is in position 8 (even), so it is 4x4 = 16.
-**Fast method (30 seconds):** When letters and numbers alternate, split them into two series. Then ask which track the question mark sits on.
-**Check:** Verified by script (squares 1, 4, 9, 16 and the letters Z, Y, X, W fit every given term).
-**Explain simply:**
-- Interleaved means two series woven together, term by term.
-- Differences 3, 5, 7 between the squares confirm the pattern.
-**Likely follow-ups:** What comes after 16? The letter V.
-**Common mistakes / traps:** Looking for one rule across all terms; or answering a letter (V) when the missing position is a number.
-
-### Q35 ⭐⭐ 🟡 In the table below, each row follows the same rule. Find the missing number.
+### Q23 ⭐⭐ 🟡 In the table below, each row follows the same rule. Find the missing number.
 
 | Row | Col 1 | Col 2 | Col 3 |
 |---|---|---|---|
@@ -606,6 +396,216 @@
 - Product means multiplication.
 **Likely follow-ups:** If row 4 is 8, 9, ? it is 72.
 **Common mistakes / traps:** Stopping after one row; a rule like "Col 2 squared minus 3" fits row 1 (9 - 3 = 6) but fails row 2 (25 - 3 = 22).
+
+### Q24 ⭐⭐ 🟢 Why can the same short series, such as 2, 4, 8, ?, have more than one defensible next term, and how should you choose the answer in a timed test?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Whether you know a few terms never prove a rule, and whether you choose the simplest rule that fits all terms.
+**Say this in the interview:** "Three terms fit several rules. Doubling gives 16; adding 2, 4, 6 gives 14. In a test I pick the simplest rule that fits every term and, if the options allow, the one that appears there."
+**Answer:** **Several rules fit 2, 4, 8; the default pick is 16 (multiply by 2), the main rival is 14 (differences 2, 4, 6).** Choose by simplicity plus the answer options.
+**Explain simply:**
+- A "rule" is just a recipe that produces the terms. With only three terms, more than one recipe can produce them. Rule A: multiply by 2 gives 2, 4, 8, 16. Rule B: add 2, then 4, then 6 (the added amount grows by 2 each time) gives 2, 4, 8, 14.
+- In fact any fourth number can be forced by some formula (a polynomial, i.e. a formula made of powers of n, can be drawn through any set of points), so "fits" alone is not enough. You need the simplest rule.
+- Simplest means fewest steps and no strange constants. Doubling is one step; rule B needs two layers.
+- Tie-breakers: (1) check the answer options, because often only one of the rival values is offered (our suggestion, not a guarantee); (2) a longer given series removes the ambiguity, so more terms mean less doubt; (3) if still tied, take the simplest rule and move on.
+**Worked mini-example:** 2, 4, 8, 16, 32 (doubling) and 2, 4, 8, 14, 22 (differences 2, 4, 6, 8) agree on three terms and split on the fourth. Shown by script.
+**Likely follow-ups:** If the options are 14, 16 and 18, which? Both 14 and 16 fit, so look for the setter's intent: doubling is the simplest, so 16; say you assumed the simplest rule. If the series is 2, 4, 8, 14, ? then doubling no longer fits and rule B does, so the next term is 22.
+**Common mistakes / traps:** Spending two minutes proving the rule is the only one. Also picking a clever, complicated rule when a plain one fits.
+
+### Q25 ⭐⭐ 🟡 Complete the series: A1Z, B4Y, C9X, D16W, ?
+**Asked at:** commonly asked (no company-specific report found); the split-into-tracks method is described by prep sites (unverified)
+**What the interviewer is checking:** Three tracks at once: forward letters, square numbers, backward letters.
+**Say this in the interview:** "First letters go A, B, C, D, E; the numbers are 1, 4, 9, 16, so 25; the last letters go backward Z, Y, X, W, so V. Answer E25V."
+**Answer:** **E25V**
+**Step-by-step reasoning:**
+1. Split each term into three parts: first letter, number, last letter.
+2. First letters: A, B, C, D go forward by 1, so next is E.
+3. Numbers: 1, 4, 9, 16 are 1x1, 2x2, 3x3, 4x4 (squares), so next is 5x5 = 25.
+4. Last letters: Z, Y, X, W go backward by 1 (26, 25, 24, 23), so next is V (22).
+5. Join: E25V.
+**Fast method (30 seconds):** Treat each part as its own mini-series. Positions also help: first letter at position n, last letter at position 27 minus n, and the number is n squared.
+**Check:** Verified by script: term n = (letter n, n squared, letter 27 minus n) reproduces A1Z, B4Y, C9X, D16W and gives E25V.
+**Explain simply:**
+- A square number is a number multiplied by itself (4 = 2x2).
+- Mirror letters: the pair of letters at positions n and 27 minus n are opposite ends of the alphabet.
+**Likely follow-ups:** What is the 6th term? F36U.
+**Common mistakes / traps:** Reading 1, 4, 9, 16 as +3, +5, +7 (this also gives 25, but squares tell you why). Forgetting the last letter runs backward.
+
+### Q26 ⭐⭐ 🟢 Which letter is exactly midway between G and S in the English alphabet?
+**Asked at:** commonly asked (no company-specific report found); alphabet-test position questions appear in prep-site lists (unverified).
+**What the interviewer is checking:** Whether you find a midpoint by averaging positions.
+**Say this in the interview:** "G is 7 and S is 19. The middle of 7 and 19 is (7+19)/2 = 13, which is M."
+**Answer:** **M**
+**Step-by-step reasoning:**
+1. G = 7, S = 19.
+2. Midway means the average: (7 + 19) / 2 = 13.
+3. 13 = M.
+4. Because 19 - 7 = 12 is even, there is exactly one middle letter (if the gap were odd there would be none).
+**Fast method (30 seconds):** Add the two positions, halve. Or count from G: the 6th letter after G is M, and 6 more reaches S.
+**Check:** Verified by script: the letters strictly between G and S are H to R (11 letters) and the 6th of them, M, is the middle; 5 letters on each side.
+**Explain simply:**
+- "Exactly midway" is the same as the average of two numbers.
+- It only exists as a real letter when the sum of positions is even.
+**Likely follow-ups:** 1) *Midway between G and R?* (7+18)/2 = 12.5, so no single letter; L and M share the middle. 2) *Midway between B and N?* (2+14)/2 = 8 = H.
+**Common mistakes / traps:** Counting G or S themselves when counting letters between; answering L or N from a miscount.
+
+### Q27 ⭐⭐ 🟢 Find the odd one out among these SQL keywords: INNER JOIN, LEFT JOIN, FULL JOIN, CROSS JOIN, UNION.
+**Asked at:** commonly asked (no company-specific report found); SQL-themed classification is our own data-analyst flavour of the standard odd-one-out item.
+**What the interviewer is checking:** Whether you know the difference between joining tables and stacking result sets.
+**Say this in the interview:** "Four of these are joins that combine columns from two tables side by side. UNION is different: it stacks rows from two queries on top of each other. UNION is the odd one."
+**Answer:** **UNION**
+**Step-by-step reasoning:**
+1. INNER JOIN, LEFT JOIN, FULL JOIN and CROSS JOIN are all join types: they place columns of two tables side by side, matching rows.
+2. UNION is a set operator: it appends the rows of one query under another and removes duplicates; it needs matching column counts, not matching keys.
+3. A second rule exists: CROSS JOIN is the only join with no ON condition (it pairs every row with every row). That would make CROSS JOIN odd. But UNION is preferred because it is not a join at all, which is the more basic difference.
+**Fast method (30 seconds):** Ask "is the word JOIN in the name?" and then "what does it do to the data, widen or lengthen?" UNION lengthens; joins widen.
+**Check:** Hand-checked against standard SQL definitions (not run here).
+**Explain simply:**
+- Join: combine two tables column-wise using a matching key.
+- Set operator (UNION, INTERSECT, EXCEPT): combine query results row-wise.
+- UNION removes duplicates; UNION ALL keeps them.
+**Likely follow-ups:** 1) *Which of the five has no ON clause?* CROSS JOIN. 2) *Odd one among INNER, LEFT, FULL, UNION ALL, INTERSECT?* Then the joins are the INNER, LEFT, FULL group and the other two are set operators, so the grouping changes.
+**Common mistakes / traps:** Picking CROSS JOIN because of the ON clause; the item asks for the biggest category split.
+
+### Q28 ⭐⭐ 🟢 Find the odd one out in a salary structure: Basic pay, HRA, Special allowance, Provident fund deduction, Conveyance allowance.
+**Asked at:** commonly asked (no company-specific report found); an HR-flavoured classification item written for this book's reader.
+**What the interviewer is checking:** Whether you separate earnings from deductions, a distinction every HR professional already knows.
+**Say this in the interview:** "Basic, HRA, special allowance and conveyance allowance are earnings that add to gross salary. Provident fund deduction is taken out of pay. So the deduction is the odd one."
+**Answer:** **Provident fund deduction**
+**Step-by-step reasoning:**
+1. Earnings (components added to gross pay): basic pay, HRA (house rent allowance), special allowance, conveyance allowance.
+2. Provident fund deduction is the employee's contribution subtracted from gross to reach net pay.
+3. So four items are earnings and one is a deduction.
+4. A second grouping exists: HRA, special and conveyance are all "allowances", and basic pay is not. That would make Basic pay odd. We prefer the earnings versus deduction split because the item names a "deduction" explicitly and the salary-structure frame invites it.
+**Fast method (30 seconds):** Look for words that signal direction: "deduction" subtracts, everything else adds.
+**Check:** Hand-checked; no calculation involved.
+**Explain simply:**
+- Gross pay: total earnings before deductions. Net pay: take-home after deductions.
+- Allowance: an extra amount paid on top of basic for a stated purpose.
+**Likely follow-ups:** 1) *Where does the employer's PF share go?* It is usually shown in the cost to company (CTC) but not as a deduction from the employee's pay; this varies by company, so check the structure. 2) *Add "Professional tax" to the list: which group?* A deduction.
+**Common mistakes / traps:** Choosing Basic pay because it is not called an allowance, when the clearer split is earnings versus deductions.
+
+### Q29 ⭐⭐ 🟢 Find the odd one out: February, April, June, September, November.
+**Asked at:** commonly asked (no company-specific report found); calendar-based odd-one-out is a standard classification item (prep-site claim, unverified).
+**What the interviewer is checking:** Whether you use a factual property (days in the month) rather than a surface feature like spelling.
+**Say this in the interview:** "April, June, September and November all have 30 days. February has 28 or 29. February is the odd one out."
+**Answer:** **February**
+**Step-by-step reasoning:**
+1. Days: February 28 (29 in a leap year), April 30, June 30, September 30, November 30.
+2. Four months share 30 days; February does not.
+3. Spelling-based rules do not separate one month cleanly (letter counts are 8, 5, 4, 9, 8), so the days rule is the only defensible one.
+**Fast method (30 seconds):** Use the knuckle rhyme: "30 days has September, April, June and November."
+**Check:** Hand-checked against the calendar.
+**Explain simply:**
+- Leap year: a year with an extra day in February, roughly every 4 years.
+- Prefer facts that split the set 4 to 1 over cute wordplay.
+**Likely follow-ups:** 1) *Add July to the list?* It has 31 days, so then two groups appear and the item is no longer a clean odd-one-out. 2) *Which months have 31 days?* January, March, May, July, August, October, December.
+**Common mistakes / traps:** Choosing September because it is the longest word.
+
+### Q30 ⭐⭐ 🟢 ACE is to 9 as BDF is to what? (Use the same rule for both.)
+**Asked at:** commonly asked (no company-specific report found); letter-to-number analogies appear in TCS NQT style prep material (prep-site claim, unverified).
+**What the interviewer is checking:** Whether you test a rule on the first pair, then apply the same rule to the second.
+**Say this in the interview:** "ACE is 1 + 3 + 5 = 9, so the rule is the sum of letter positions. BDF is 2 + 4 + 6 = 12."
+**Answer:** **12**
+**Step-by-step reasoning:**
+1. Convert ACE: A = 1, C = 3, E = 5.
+2. The sum is 1 + 3 + 5 = 9, which matches the given number.
+3. Apply the same rule to BDF: B = 2, D = 4, F = 6; sum = 12.
+4. The product rule fails (1 x 3 x 5 = 15, not 9), and a "number of letters" rule would give 3 for both, so the sum is the only simple rule that fits.
+**Fast method (30 seconds):** Convert to numbers, then try sum first, because it is the most common rule. BDF is ACE with every letter 1 higher, so the sum rises by 3: 9 + 3 = 12.
+**Check:** Verified by script: sums are 9 and 12; products 15 and 48 (the product does not give 9).
+**Explain simply:**
+- Letter-to-number analogy: letters stand for their alphabet positions.
+- Test one rule on the known pair. If it matches, use it on the new one.
+**Likely follow-ups:** 1) *CEG would be?* 3 + 5 + 7 = 15. 2) *What if ACE were 15?* Then the rule would be the product, and BDF would be 48.
+**Common mistakes / traps:** Answering 9 again because the letters "look similar", or using the first letter only.
+
+### Q31 ⭐⭐ 🟢 7 is to 343 as 5 is to what?
+**Asked at:** commonly asked (no company-specific report found); number-pair analogies are a standard item (prep-site claim, unverified).
+**What the interviewer is checking:** Whether you recognise the power relationship between the numbers.
+**Say this in the interview:** "7 x 7 x 7 is 343, so the rule is the cube. The cube of 5 is 125."
+**Answer:** **125**
+**Step-by-step reasoning:**
+1. Test squares first: 7 squared is 49, not 343.
+2. Test cubes: 7 x 7 x 7 = 343. It matches.
+3. Apply to 5: 5 x 5 x 5 = 125.
+4. Other rules like "multiply by 49" would give 245, but 49 appears nowhere in the pair, so the cube is the one defensible rule.
+**Fast method (30 seconds):** Know the cubes of 1 to 10: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000. Seeing 343 you know it is 7 cubed at once.
+**Check:** Verified by script: 7 cubed is 343 and 5 cubed is 125.
+**Explain simply:**
+- Cube of a number: the number multiplied by itself three times.
+- When the output is much bigger than the input, test squares and cubes before anything else.
+**Likely follow-ups:** 1) *6 is to what, by the same rule?* 216. 2) *What if 7 is to 49 as 5 is to what?* The square, 25.
+**Common mistakes / traps:** Squaring (25) or tripling (15).
+
+### Q32 ⭐⭐ 🟢 Pivot table is to summarising as filter is to what? (a) Selecting (b) Sorting (c) Deleting (d) Joining
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Tool and purpose analogy: matching a spreadsheet feature to its main job.
+**Say this in the interview:** "A pivot table's job is to summarise data; a filter's job is to select the rows you want to see. So (a) Selecting."
+**Answer:** **(a) Selecting**
+**Step-by-step reasoning:**
+1. Make a sentence: "A pivot table is used for summarising, and a filter is used for ___."
+2. A filter shows only the rows that meet a condition, which is selecting.
+3. Check each option: Sorting only reorders rows, and every row stays visible. Deleting removes data, while a filter only hides rows and does not erase them. Joining combines two tables, which a filter does not do.
+**Fast method (30 seconds):** Use "tool and its main purpose" and write the sentence. Eliminate options that describe a different tool (sort, join).
+**Check:** Hand-checked. Rule used: tool to purpose. No second defensible rule exists; "sorting" fails because sorting keeps all rows.
+**Explain simply:**
+- A filter hides the rows you do not want and keeps the rows you do. That keeping is "selecting".
+- A pivot table turns many rows into a short summary (totals, counts).
+**Likely follow-ups:** Chart is to visualising as sort is to what? Ordering (arranging rows in a sequence).
+**Common mistakes / traps:** Choosing "Deleting" because filtered-out rows disappear from view; they are only hidden.
+
+### Q33 ⭐⭐ 🟡 Complete the series: ZYX, VUT, RQP, ?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Group series where letters inside a group and between groups both move backward.
+**Say this in the interview:** "Each group is three letters going backward, and each group starts 4 letters before the last one started: Z, V, R, so N. The group is NML."
+**Answer:** **NML**
+**Step-by-step reasoning:**
+1. Convert to numbers: ZYX = 26, 25, 24; VUT = 22, 21, 20; RQP = 18, 17, 16.
+2. Inside each group the letters step down by 1.
+3. The first letters 26, 22, 18 drop by 4 each time, so the next first letter is 14 = N.
+4. Group: 14, 13, 12 = N, M, L.
+**Fast method (30 seconds):** Look only at the first letters of each group, find their step (-4), then write the rest of the group by the inside rule.
+**Check:** Verified by script (groups generated from start 26 - 4g with step -1 reproduce all three given groups).
+**Explain simply:**
+- Two-level pattern: one rule inside a group, another rule from group to group.
+- Between groups: X (24) to V (22) is a step of 2, so one letter (W) is skipped. That is why first letters drop by 4: 3 letters are used and 1 is skipped.
+**Likely follow-ups:** The group after NML? JIH (10, 9, 8).
+**Common mistakes / traps:** Continuing alphabetically from the last letter (X, W, V, ...) and getting WVU.
+
+### Q34 ⭐⭐ 🟡 Letter series with wrap-around: A, B, D, H, P, ? What is the next letter?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Doubling rule plus wrap-around past Z.
+**Say this in the interview:** "Positions are 1, 2, 4, 8, 16, doubling. Next is 32, which is past 26, so subtract 26 to get 6, which is F."
+**Answer:** **F**
+**Step-by-step reasoning:**
+1. A=1, B=2, D=4, H=8, P=16.
+2. Each is double the one before.
+3. Next is 32. The alphabet has only 26 letters, so wrap around: 32 - 26 = 6.
+4. Position 6 is F.
+**Fast method (30 seconds):** Convert to numbers; when the number passes 26, subtract 26 (the alphabet restarts after Z, so 27 is A again).
+**Check:** Verified by script: powers of 2 mapped to letters give A, B, D, H, P, then 32 maps to F.
+**Explain simply:**
+- Wrap-around means after Z you go back to A, like a clock after 12.
+- A second reading: differences 1, 2, 4, 8, 16 (also doubling) lead to the same value, 16 + 16 = 32.
+**Likely follow-ups:** The term after F? Double 32 gives 64; 64 - 52 = 12, which is L.
+**Common mistakes / traps:** Stopping at 32 and saying "no such letter"; or subtracting 26 only when the result is above 52.
+
+### Q35 ⭐⭐ 🟡 Complete the mixed series: Z, 1, Y, 4, X, 9, W, ?
+**Asked at:** commonly asked (no company-specific report found)
+**What the interviewer is checking:** Two interleaved series (alternate terms) that follow separate rules.
+**Say this in the interview:** "Odd positions are letters going backward: Z, Y, X, W. Even positions are squares: 1, 4, 9, so next is 16."
+**Answer:** **16**
+**Step-by-step reasoning:**
+1. Pull out the terms in odd positions: Z, Y, X, W (backward by 1).
+2. Pull out even positions: 1, 4, 9, ? (squares 1x1, 2x2, 3x3).
+3. The missing term is in position 8 (even), so it is 4x4 = 16.
+**Fast method (30 seconds):** When letters and numbers alternate, split them into two series. Then ask which track the question mark sits on.
+**Check:** Verified by script (squares 1, 4, 9, 16 and the letters Z, Y, X, W fit every given term).
+**Explain simply:**
+- Interleaved means two series woven together, term by term.
+- Differences 3, 5, 7 between the squares confirm the pattern.
+**Likely follow-ups:** What comes after 16? The letter V.
+**Common mistakes / traps:** Looking for one rule across all terms; or answering a letter (V) when the missing position is a number.
 
 ### Q36 ⭐⭐ 🟡 The letters of the word REPORTING are arranged in alphabetical order (repeated letters kept). Which letter is fourth from the right end?
 **Asked at:** commonly asked (no company-specific report found)
@@ -762,7 +762,7 @@
 **Say this in the interview:** "Both ask what rule produces these values. A series puzzle has one exact rule; real data has trend, repeating seasonality and noise, and I must test a pattern, not just spot it."
 **Answer:** **Series puzzles train the same habits as trend, seasonality and anomaly spotting, but real data is noisy, has no guaranteed single rule, and needs checking before you trust a pattern.**
 **Explain simply:**
-- Trend means a steady drift up or down; seasonality means a pattern that repeats on a calendar cycle (like weekly sales peaks). An anomaly is a point that breaks the pattern, like the wrong term in "B, E, H, K, N, Q, S, W" from {{Q32}} (S should be T).
+- Trend means a steady drift up or down; seasonality means a pattern that repeats on a calendar cycle (like weekly sales peaks). An anomaly is a point that breaks the pattern, like the wrong term in "B, E, H, K, N, Q, S, W" from Q22 (S should be T).
 - Same moves: split into tracks (a letter track and a number track is like separating trend from seasonal part), compare each term with the previous one (differences), and check the rule against every point.
 - Where it breaks down: a puzzle has exactly one intended rule and no errors; data has randomness, missing values and several rules that fit equally well. A fitted pattern can be a coincidence, so we validate on held-back data and ask the business whether a cause exists.
 - An outlier in data may be a real event or a data entry error; the puzzle never makes you decide that.

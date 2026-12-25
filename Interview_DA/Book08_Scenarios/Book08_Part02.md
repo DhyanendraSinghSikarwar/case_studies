@@ -20,24 +20,7 @@
 **Likely follow-ups:** 1) *What if the manager is too busy to answer?* Send the labelled default and let them correct it. 2) *Is asking questions slow?* A two-minute exchange is cheaper than rebuilding a wrong report.
 **Common mistakes / traps:** Sending a big file with no definition; asking ten questions at once; asking nothing and guessing.
 
-### Q2 ⭐⭐⭐ 🟢 What clarifying questions would you ask when a stakeholder asks for "a dashboard on employee performance"?
-**Asked at:** commonly asked (no company-specific report found); dashboard-for-a-vague-ask is a theme on prep blogs (unverified).
-**What the interviewer is checking:** That you tie the dashboard to a decision and think about privacy, since performance data is sensitive.
-**Say this in the interview:** "First I would ask who will use it and what decision it supports. 'Performance' can mean ratings, sales targets or productivity, and I need to know which before building anything."
-**First, clarify / contain:** Ask in this order: (1) Who are the users (HR business partners, line managers, leadership) and what will they decide (promotions, coaching, pay)? (2) What does performance mean: the annual rating, goal achievement, output numbers? (3) Which employees and period are in scope? (4) How often must it refresh? (5) Who may see individual-level data, and who sees only team totals? I do not build until the metric and audience are agreed.
-**What I would check, in order:**
-1. Where the rating or goal data lives and how complete it is.
-2. Whether rating scales changed between cycles (not comparable).
-3. Whether teams have enough people to show without identifying individuals.
-4. Whether HR policy or legal needs to approve who can see it (confirm with HR and legal; not verified here).
-5. A one-page sketch the stakeholder signs off before the real build.
-**If I find...:** Ratings are only yearly: a live dashboard adds little, so propose a cycle report. Individual-level view is requested: raise access and fairness concerns and escalate to the HR head.
-**What I would tell the stakeholder:** "Here is a one-page mock-up with three views: rating distribution by team, goal achievement, and movement versus last cycle. Please confirm the definitions and who gets access. I can have a first version in one week."
-**Prevent it next time:** Keep a metric glossary and a role-based access list.
-**Likely follow-ups:** 1) *Why a mock-up first?* It exposes disagreements cheaply. 2) *Should managers see each other's teams?* Default to no; share only what they need.
-**Common mistakes / traps:** Building charts before agreeing what performance means; ignoring privacy; showing tiny groups.
-
-### Q3 ⭐⭐⭐ 🟢 How do you find out what a stakeholder actually needs when what they ask for (a report) differs from the decision they are trying to make?
+### Q2 ⭐⭐⭐ 🟢 How do you find out what a stakeholder actually needs when what they ask for (a report) differs from the decision they are trying to make?
 **Asked at:** commonly asked (no company-specific report found); "request that will not solve the underlying problem" appears on prep banks (unverified).
 **What the interviewer is checking:** That you look past the requested deliverable to the decision behind it.
 **Say this in the interview:** "I ask 'what will you do differently depending on what the numbers show?' That one question usually reveals the real need."
@@ -54,104 +37,23 @@
 **Likely follow-ups:** 1) *What if they insist on the original report?* Deliver it, and add a short note with the answer to the real question. 2) *How do you stay polite?* Frame it as "so I get it right", not "you are wrong".
 **Common mistakes / traps:** Skipping the decision question; assuming you know their goal; never confirming in writing.
 
-### Q4 ⭐⭐⭐ 🟢 How do you decide whether a request is a one-off ad-hoc pull or something that should become a recurring, automated report?
-**Asked at:** commonly asked (no company-specific report found); intake and ad-hoc load themes appear on prep banks and an analyst blog (unverified).
-**What the interviewer is checking:** That you think about repeat effort and automation value, not just the request in front of you.
-**Say this in the interview:** "I ask how often the question will come back and who needs it. If it comes back more than a couple of times, I automate it; if it is tied to one decision, I do it once."
-**Clarify first:** Is it tied to a single event (a board paper) or an ongoing need (a weekly attrition view)? Who will use it, and how often?
-**Plan:**
-1. Ask the stakeholder how often they will want it.
-2. Check my request log for the same ask earlier.
-3. Estimate effort: one-off pull versus building and maintaining an automated version.
-4. Decide with a simple rule of thumb: a third request for the same thing, or three or more recurring users, means automate.
-5. Agree an owner, a refresh schedule and a definition before automating.
-**Method choice and why:** A light rule of thumb and a log, not a formal model. If the data source is unstable, stay manual until it settles.
-**Pitfalls:** Automating on the first request; automating something nobody reads; building with no owner so it breaks quietly; keeping everything ad-hoc and drowning in repeats.
-**Deliverable:** A decision recorded in the request log: "one-off" or "recurring, owner X, refresh weekly, definition link".
-**Likely follow-ups:** 1) *What if they ask for a dashboard "just in case"?* Ask what decision it informs; start with a manual version for a month. 2) *How do you judge effort?* Hours to build plus hours per month to maintain.
-**Common mistakes / traps:** Treating every request as unique; forgetting maintenance cost.
-
-### Q5 ⭐⭐⭐ 🟢 What should go into the message or email when you hand over a report, besides the file itself?
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** That your handover prevents misreading, and shows you communicate the "so what".
-**Say this in the interview:** "The file is not enough. I lead with the one-line finding, then definitions, caveats and what I need from them."
-**First, clarify / contain:** Decide who the reader is and what they must do with it before writing.
-**What I would check, in order (before sending):**
-1. The totals reconcile to a known figure.
-2. The period and filters are stated correctly.
-3. Any data lag or exclusions are noted.
-4. A second person or a re-run has confirmed the main figure.
-**If I find...:** Anything unresolved: say it in the message, not in a footnote.
-**What I would tell the stakeholder:** Use this structure: (1) headline in one sentence; (2) what is in the file and the period covered; (3) definitions used (for example attrition = leavers in the month divided by average headcount); (4) caveats and data cutoff date; (5) the question or decision it supports; (6) next step and who to contact. Example (illustrative figures): "Attrition for Q2 is 12%, up from 10% in Q1, mostly in support roles. Data is as of 30 June; contractors excluded. Please tell me if you want it split by manager."
-**Prevent it next time:** Save the message as a template and keep a version note in the file.
-**Likely follow-ups:** 1) *How long should it be?* Short enough to read in a minute. 2) *Should I attach methodology?* Link it; do not bury the finding.
-**Common mistakes / traps:** Sending a file with no context; hiding caveats; no date stamp.
-
-### Q6 ⭐⭐⭐ 🟢 How do you confirm that you and the stakeholder share the same definition of a term like "active customer" or "attrition" before you build anything?
-**Asked at:** commonly asked (no company-specific report found); aligning definitions such as "active user" before analysis is a theme on prep blogs (unverified).
-**What the interviewer is checking:** That you treat definitions as the first risk, not an afterthought.
-**Say this in the interview:** "I write the definition down with a tiny worked example and ask them to confirm it. People agree to words and still mean different things."
-**First, clarify / contain:** Ask what counts and what does not, in their words, then restate as a rule with numbers.
+### Q3 ⭐⭐⭐ 🟡 You discover an error in a report you sent yesterday, and leadership has already quoted the number. What exactly do you do, in what order?
+**Asked at:** commonly asked (no company-specific report found); error-before-or-after-presentation prompts appear on prep banks (unverified).
+**What the interviewer is checking:** Integrity, speed and a calm, orderly correction.
+**Say this in the interview:** "Tell my manager and the affected people immediately, fix it, send a clear correction, then find the root cause. I do not wait to be asked."
+**First, clarify / contain:** First 15 minutes: confirm the error is real and size it (how wrong, which numbers, who has used them). Do not quietly fix and resend without telling anyone.
 **What I would check, in order:**
-1. Whether a company glossary or earlier report already defines the term.
-2. The inclusion rules (who is in: contractors, interns, notice-period staff).
-3. The time window (monthly, rolling 12 months, year to date).
-4. The denominator (average headcount, opening headcount, closing headcount).
-5. A small example both of us can check by hand.
-**If I find...:** Two people define it differently: show both numbers side by side and ask the owner to choose, or label them (attrition including versus excluding retirements). No owner: propose one and get written approval.
-**What I would tell the stakeholder:** "By 'attrition' I mean employees who left in the quarter divided by average headcount, voluntary and involuntary separately, excluding contractors. For a team of 100 with 6 leavers that is 6%. Does that match what you have in mind?"
-**Prevent it next time:** A shared glossary with owner and date; definitions printed on every dashboard.
-**Likely follow-ups:** 1) *What if you still disagree?* Escalate to the metric owner, not the loudest voice. 2) *Where do you record it?* Glossary plus a line in the request log.
-**Common mistakes / traps:** Assuming a common word means one thing; agreeing verbally only.
+1. What exactly was wrong (a filter, a join, a wrong period) and which other outputs share it.
+2. The corrected number, verified by a second method.
+3. Who received the report and who has quoted it.
+4. Whether the correction changes the conclusion or only the size.
+**If I find...:** Conclusion unchanged: send a short correction with the new figure. Conclusion changes: speak to the main stakeholder directly first, then send it in writing. Already in a deck or external: tell my manager so the owner can correct it.
+**What I would tell the stakeholder:** "I found an error in yesterday's report: the filter excluded one region, so the figure should be X, not Y. The trend and recommendation are unchanged (or: the recommendation changes as follows). I have fixed the file and will send a revised version in an hour, and I will add a check so it does not happen again."
+**Prevent it next time:** Peer review for numbers leaders will quote; reconciliation checks against totals; a version log.
+**Likely follow-ups:** 1) *What if no one has noticed?* Still correct it; quoted numbers spread. 2) *Do you explain how it happened?* Briefly and without excuses.
+**Common mistakes / traps:** Hiding it; correcting silently; over-apologising and not saying the right figure.
 
-### Q7 ⭐⭐⭐ 🟢 A stakeholder wants the report "by end of day", but you are already committed to two other deadlines. How do you respond?
-**Asked at:** commonly asked (no company-specific report found); prioritisation prompts appear on prep banks (unverified).
-**What the interviewer is checking:** That you negotiate openly instead of silently overcommitting or refusing.
-**Say this in the interview:** "I would say what I can deliver and when, ask what is truly urgent, and offer a smaller version today or a full one tomorrow."
-**First, clarify / contain:** Ask what the deadline is driven by (a meeting, a decision) and what the minimum useful version looks like. Do not say yes automatically and do not say no flatly.
-**What I would check, in order:**
-1. How much effort this really needs (an hour or a day).
-2. The real cost of delay on my two other commitments.
-3. Whether my manager has a priority view.
-4. Whether a partial version (headline number, one cut) would be enough today.
-**If I find...:** It is small: do it and tell the others nothing changes. It is large and truly urgent: ask my manager to decide the priority, then inform the owners of the other two deadlines. It is not time-critical: agree a later date.
-**What I would tell the stakeholder:** "I can give you the headline total by 5 pm today and the full regional split by noon tomorrow. If you need the full version today, one of my other deliverables will slip, so I would like to check priorities with my manager. Which works better?"
-**Prevent it next time:** Share a simple team queue so requesters see load; ask for a day's notice for non-urgent asks.
-**Likely follow-ups:** 1) *What if they escalate?* Let the managers settle the priority. 2) *Do you ever just stay late?* Occasionally, but not as a habit; hiding overload hides the problem.
-**Common mistakes / traps:** Saying yes and missing something else; saying no with no alternative; going silent.
-
-### Q8 ⭐⭐⭐ 🟢 How would you explain a finding to a non-technical senior leader who gives you only two minutes?
-**Asked at:** commonly asked (no company-specific report found); communication appears as a must-have in most analyst job descriptions in the research sample (see market_skills_2026.md).
-**What the interviewer is checking:** Whether you can lead with the answer, keep it simple and ask for a decision.
-**Say this in the interview:** "Answer first, then why it matters, then what I recommend. No method, no jargon, one number and one chart at most."
-**First, clarify / contain:** Before the meeting, write one sentence: "Because X, we should do Y." If I cannot, I am not ready.
-**What I would check, in order:**
-1. The single most important number, verified.
-2. A comparison that gives it meaning (last quarter, target).
-3. One likely question I can answer from the backup.
-4. The decision or action I want from them.
-**If I find...:** The leader interrupts: answer that question first; it is what they care about. Finding is uncertain: say so in one sentence, with what would settle it.
-**What I would tell the stakeholder:** "Exits in support roles rose from 10% to 12% this quarter, almost all within a year of joining. I recommend we look at onboarding for those roles. With your OK, I will bring a plan next week." (Illustrative figures.) Then stop and listen.
-**Prevent it next time:** Keep a one-page summary with the headline on top and detail below, ready for any request.
-**Likely follow-ups:** 1) *How do you handle a hostile question?* Answer plainly, and offer to follow up with data. 2) *What if you need more time?* Ask for ten minutes and bring a short written note.
-**Common mistakes / traps:** Starting with method; showing five charts; ending with "so, any questions?" and no recommendation.
-
-### Q9 ⭐⭐⭐ 🟢 What is the difference between answering the question that was asked and answering the question that should have been asked, and when is each right?
-**Asked at:** commonly asked (no company-specific report found); "decision behind the request" framing appears on prep banks (unverified).
-**What the interviewer is checking:** That you use judgement about when to stay literal and when to dig deeper.
-**Say this in the interview:** "I answer exactly what was asked, and flag the better question when I see one. I never replace their question silently."
-**Explain simply:**
-- **The question asked** is literal: "How many people left last month?" You answer it directly.
-- **The question that should have been asked** is the one behind it: "Is attrition getting worse, and where?"
-- Answer as asked when it is a clear, factual ask, it is time-critical, or the stakeholder already knows the context.
-- Answer the deeper question when the literal answer would mislead (a single month with a holiday spike), or the person is clearly stuck on a decision.
-- Best practice: give the literal answer first, then one line, "this might also be worth looking at", and let them choose.
-**Mini-example:** Asked: "What was last month's headcount?" Literal answer: 1,090 active employee IDs (illustrative; see {{Q24}}). Better question: "Do you mean employees on payroll, or including contractors?" Ask it before answering, since the numbers differ.
-**Practice step:** Take three past requests and write the literal question, the likely real question and your one-line flag.
-**Likely follow-ups:** 1) *What if they get annoyed?* Keep it short and offer the answer first. 2) *Who decides?* The stakeholder; I advise.
-**Common mistakes / traps:** Overriding the ask with your own agenda; never questioning a misleading ask; delivering a long essay when a number was needed.
-
-### Q10 ⭐⭐⭐ 🟡 The HR head says, "Attrition is too high, find out why." You have an HRIS export, exit-interview notes and two days. How do you scope and run this?
+### Q4 ⭐⭐⭐ 🟡 The HR head says, "Attrition is too high, find out why." You have an HRIS export, exit-interview notes and two days. How do you scope and run this?
 **Asked at:** commonly asked (no company-specific report found); attrition analysis is a standard HR-analytics prompt (prep-site level, unverified).
 **What the interviewer is checking:** That you can scope an open question into a doable plan with honest limits.
 **Say this in the interview:** "In two days I cannot prove why. I can show where attrition is concentrated and what leavers say, then recommend what to test next."
@@ -169,39 +71,7 @@
 **Likely follow-ups:** 1) *What if the data is messy?* State the cleaning rules and what is excluded. 2) *Can you say why?* I can say where and what leavers report; "why" needs more.
 **Common mistakes / traps:** Promising the cause; using only the overall rate; ignoring the denominator.
 
-### Q11 ⭐⭐⭐ 🟡 A vice president needs numbers for a board meeting in three hours, but the latest week of data is only about 90% loaded. What do you do and what do you tell them?
-**Asked at:** commonly asked (no company-specific report found); incomplete-data-under-deadline appears on prep banks (unverified).
-**What the interviewer is checking:** Whether you deliver something useful, protect the VP from a wrong number, and are clear about the gap.
-**Say this in the interview:** "I would not present the partial week as final. I would give the last complete period as firm and the latest week as provisional, with a clearly labelled estimate."
-**First, clarify / contain:** Tell the VP now that the latest week is incomplete, so there are no surprises. Ask whether the board needs the exact latest week or the trend.
-**What I would check, in order:**
-1. Which sources are late and when the load will finish (ask data engineering).
-2. Whether the missing 10% is random or concentrated (one region, one system).
-3. Past weeks: how much does a 90%-loaded week typically change once complete?
-4. Whether I can produce a firm number up to the last complete week.
-**If I find...:** Missing part is random: a rough estimate may work (illustrative: 4,500 shown at 90% loaded suggests about 5,000, computed as 4,500 divided by 0.9; label it as an estimate, range stated). Missing part is one region or system: do not scale up; show the gap by region. Load finishes before the meeting: refresh and re-verify.
-**What I would tell the stakeholder:** "The last complete week was 4,200 and is firm (illustrative). The latest week is 90% loaded and shows 4,500; scaling up suggests about 5,000, but I cannot guarantee that. That would be about 19% above the last complete week, so I am also checking that the jump is plausible. I suggest showing last week as final and this week as provisional. I will update you the moment the load completes."
-**Prevent it next time:** Show a "data complete through" date on every report; automate a load-completeness check.
-**Likely follow-ups:** 1) *Why not just scale up by 10%?* It assumes the missing data looks like the rest. 2) *What if the VP insists on a single number?* Give the estimate with the label attached. 3) *What would change your mind about showing the estimate?* If past 90%-loaded weeks had moved a lot once complete, or the missing part sat in one region, I would show no estimate.
-**Common mistakes / traps:** Presenting a partial total as final; silently dropping the week; hiding the gap.
-
-### Q12 ⭐⭐⭐ 🟡 The sales head and the finance head both ask you for "revenue by region", but their definitions differ (booked versus recognised). How do you handle it?
-**Asked at:** commonly asked (no company-specific report found); conflicting metric definitions are a theme on prep banks (unverified).
-**What the interviewer is checking:** That you reconcile definitions openly instead of picking a side or producing two unexplained numbers.
-**Say this in the interview:** "Both are valid but they answer different questions. I would label them clearly, show a bridge between them, and ask for one agreed name for each."
-**First, clarify / contain:** Do not pick one quietly. Ask each head what decision they use the number for. Booked usually measures sales performance; recognised measures what counts in the accounts under accounting rules.
-**What I would check, in order:**
-1. The written definitions each team uses (dates, cancellations, discounts).
-2. Whether the totals differ because of timing (a contract booked in March, recognised over twelve months).
-3. A reconciliation bridge: booked, plus or minus timing, equals recognised.
-4. Whether the regional mapping is also the same in both.
-**If I find...:** Differences are only timing: publish both with a bridge. Region mapping differs: align it first. A real data error: fix and re-issue.
-**What I would tell the stakeholder:** "Sales and finance are both right: sales is looking at booked revenue, finance at recognised revenue. I will send both numbers, labelled, with a one-line bridge showing the difference. Can the two of you confirm which to call 'revenue' in the monthly deck?"
-**Prevent it next time:** A shared metric glossary with distinct names (Booked Revenue, Recognised Revenue) and an owner for each.
-**Likely follow-ups:** 1) *What if they refuse to agree?* Escalate to the CFO or analytics head for a ruling. 2) *Which is the default?* The one the board and finance reports use, but ask.
-**Common mistakes / traps:** Sending one number and angering the other; using the word "revenue" for both.
-
-### Q13 ⭐⭐⭐ 🟡 A stakeholder rejects your analysis because it contradicts what they expected. How do you respond in the meeting and afterwards?
+### Q5 ⭐⭐⭐ 🟡 A stakeholder rejects your analysis because it contradicts what they expected. How do you respond in the meeting and afterwards?
 **Asked at:** commonly asked (no company-specific report found); stakeholder pushback prompts appear on several prep banks (unverified).
 **What the interviewer is checking:** That you stay calm, test your own work honestly, and neither cave in nor get defensive.
 **Say this in the interview:** "I would ask what they expected and why, walk through my method, and re-check anything they can point to. If I am right I hold the position politely; if I am wrong I say so quickly."
@@ -217,39 +87,73 @@
 **Likely follow-ups:** 1) *What if they escalate?* Let a neutral reviewer check the work. 2) *Do you ever change your answer?* Yes, when the evidence changes, not when pressure does.
 **Common mistakes / traps:** Defensiveness; caving without evidence; blaming the stakeholder's intuition.
 
-### Q14 ⭐⭐⭐ 🟡 You discover an error in a report you sent yesterday, and leadership has already quoted the number. What exactly do you do, in what order?
-**Asked at:** commonly asked (no company-specific report found); error-before-or-after-presentation prompts appear on prep banks (unverified).
-**What the interviewer is checking:** Integrity, speed and a calm, orderly correction.
-**Say this in the interview:** "Tell my manager and the affected people immediately, fix it, send a clear correction, then find the root cause. I do not wait to be asked."
-**First, clarify / contain:** First 15 minutes: confirm the error is real and size it (how wrong, which numbers, who has used them). Do not quietly fix and resend without telling anyone.
+### Q6 ⭐⭐⭐ 🟢 What clarifying questions would you ask when a stakeholder asks for "a dashboard on employee performance"?
+**Asked at:** commonly asked (no company-specific report found); dashboard-for-a-vague-ask is a theme on prep blogs (unverified).
+**What the interviewer is checking:** That you tie the dashboard to a decision and think about privacy, since performance data is sensitive.
+**Say this in the interview:** "First I would ask who will use it and what decision it supports. 'Performance' can mean ratings, sales targets or productivity, and I need to know which before building anything."
+**First, clarify / contain:** Ask in this order: (1) Who are the users (HR business partners, line managers, leadership) and what will they decide (promotions, coaching, pay)? (2) What does performance mean: the annual rating, goal achievement, output numbers? (3) Which employees and period are in scope? (4) How often must it refresh? (5) Who may see individual-level data, and who sees only team totals? I do not build until the metric and audience are agreed.
 **What I would check, in order:**
-1. What exactly was wrong (a filter, a join, a wrong period) and which other outputs share it.
-2. The corrected number, verified by a second method.
-3. Who received the report and who has quoted it.
-4. Whether the correction changes the conclusion or only the size.
-**If I find...:** Conclusion unchanged: send a short correction with the new figure. Conclusion changes: speak to the main stakeholder directly first, then send it in writing. Already in a deck or external: tell my manager so the owner can correct it.
-**What I would tell the stakeholder:** "I found an error in yesterday's report: the filter excluded one region, so the figure should be X, not Y. The trend and recommendation are unchanged (or: the recommendation changes as follows). I have fixed the file and will send a revised version in an hour, and I will add a check so it does not happen again."
-**Prevent it next time:** Peer review for numbers leaders will quote; reconciliation checks against totals; a version log.
-**Likely follow-ups:** 1) *What if no one has noticed?* Still correct it; quoted numbers spread. 2) *Do you explain how it happened?* Briefly and without excuses.
-**Common mistakes / traps:** Hiding it; correcting silently; over-apologising and not saying the right figure.
+1. Where the rating or goal data lives and how complete it is.
+2. Whether rating scales changed between cycles (not comparable).
+3. Whether teams have enough people to show without identifying individuals.
+4. Whether HR policy or legal needs to approve who can see it (confirm with HR and legal; not verified here).
+5. A one-page sketch the stakeholder signs off before the real build.
+**If I find...:** Ratings are only yearly: a live dashboard adds little, so propose a cycle report. Individual-level view is requested: raise access and fairness concerns and escalate to the HR head.
+**What I would tell the stakeholder:** "Here is a one-page mock-up with three views: rating distribution by team, goal achievement, and movement versus last cycle. Please confirm the definitions and who gets access. I can have a first version in one week."
+**Prevent it next time:** Keep a metric glossary and a role-based access list.
+**Likely follow-ups:** 1) *Why a mock-up first?* It exposes disagreements cheaply. 2) *Should managers see each other's teams?* Default to no; share only what they need.
+**Common mistakes / traps:** Building charts before agreeing what performance means; ignoring privacy; showing tiny groups.
 
-### Q15 ⭐⭐⭐ 🟡 A stakeholder keeps adding "just one more cut" to a request you have already started. How do you manage the scope?
-**Asked at:** commonly asked (no company-specific report found); scope creep prompts appear on prep banks (unverified).
-**What the interviewer is checking:** That you protect the deadline and quality while staying helpful.
-**Say this in the interview:** "I would write down what was agreed, price each addition in time, and offer to put extras into a second phase."
-**First, clarify / contain:** Pause and restate the original scope in writing: what, which period, due date. Ask whether the new cuts change the decision or are "nice to know".
+### Q7 ⭐⭐⭐ 🟢 How do you confirm that you and the stakeholder share the same definition of a term like "active customer" or "attrition" before you build anything?
+**Asked at:** commonly asked (no company-specific report found); aligning definitions such as "active user" before analysis is a theme on prep blogs (unverified).
+**What the interviewer is checking:** That you treat definitions as the first risk, not an afterthought.
+**Say this in the interview:** "I write the definition down with a tiny worked example and ask them to confirm it. People agree to words and still mean different things."
+**First, clarify / contain:** Ask what counts and what does not, in their words, then restate as a rule with numbers.
 **What I would check, in order:**
-1. Does the new cut change the decision? If not, it can wait.
-2. Is the data available at that level (for example by manager)?
-3. Effort: minutes or a day?
-4. Group-size rules: does the cut produce groups too small to be reliable?
-**If I find...:** Cheap: add it and note it. Expensive: offer Phase 2 with a date. Truly critical: ask which part of the original scope can move, so the deadline holds.
-**What I would tell the stakeholder:** "Happy to add the cut by location. It adds about half a day. I can deliver the agreed version on Thursday as planned, and send the location view on Friday, or move everything to Friday. Which do you prefer?"
-**Prevent it next time:** A short written brief signed off at the start; a rule that new asks after sign-off go in a "v2 list".
-**Likely follow-ups:** 1) *What if it is a senior person?* Same approach; trade-offs are easier to accept when visible. 2) *Do you ever refuse?* Rarely; I defer and make the cost visible.
-**Common mistakes / traps:** Saying yes every time; never writing the scope down; delivering a cluttered report.
+1. Whether a company glossary or earlier report already defines the term.
+2. The inclusion rules (who is in: contractors, interns, notice-period staff).
+3. The time window (monthly, rolling 12 months, year to date).
+4. The denominator (average headcount, opening headcount, closing headcount).
+5. A small example both of us can check by hand.
+**If I find...:** Two people define it differently: show both numbers side by side and ask the owner to choose, or label them (attrition including versus excluding retirements). No owner: propose one and get written approval.
+**What I would tell the stakeholder:** "By 'attrition' I mean employees who left in the quarter divided by average headcount, voluntary and involuntary separately, excluding contractors. For a team of 100 with 6 leavers that is 6%. Does that match what you have in mind?"
+**Prevent it next time:** A shared glossary with owner and date; definitions printed on every dashboard.
+**Likely follow-ups:** 1) *What if you still disagree?* Escalate to the metric owner, not the loudest voice. 2) *Where do you record it?* Glossary plus a line in the request log.
+**Common mistakes / traps:** Assuming a common word means one thing; agreeing verbally only.
 
-### Q16 ⭐⭐⭐ 🟡 The marketing head asks, "Did the campaign work?" What do you ask back, and what do you deliver?
+### Q8 ⭐⭐⭐ 🟡 A vice president needs numbers for a board meeting in three hours, but the latest week of data is only about 90% loaded. What do you do and what do you tell them?
+**Asked at:** commonly asked (no company-specific report found); incomplete-data-under-deadline appears on prep banks (unverified).
+**What the interviewer is checking:** Whether you deliver something useful, protect the VP from a wrong number, and are clear about the gap.
+**Say this in the interview:** "I would not present the partial week as final. I would give the last complete period as firm and the latest week as provisional, with a clearly labelled estimate."
+**First, clarify / contain:** Tell the VP now that the latest week is incomplete, so there are no surprises. Ask whether the board needs the exact latest week or the trend.
+**What I would check, in order:**
+1. Which sources are late and when the load will finish (ask data engineering).
+2. Whether the missing 10% is random or concentrated (one region, one system).
+3. Past weeks: how much does a 90%-loaded week typically change once complete?
+4. Whether I can produce a firm number up to the last complete week.
+**If I find...:** Missing part is random: a rough estimate may work (illustrative: 4,500 shown at 90% loaded suggests about 5,000, computed as 4,500 divided by 0.9; label it as an estimate, range stated). Missing part is one region or system: do not scale up; show the gap by region. Load finishes before the meeting: refresh and re-verify.
+**What I would tell the stakeholder:** "The last complete week was 4,200 and is firm (illustrative). The latest week is 90% loaded and shows 4,500; scaling up suggests about 5,000, but I cannot guarantee that. That would be about 19% above the last complete week, so I am also checking that the jump is plausible. I suggest showing last week as final and this week as provisional. I will update you the moment the load completes."
+**Prevent it next time:** Show a "data complete through" date on every report; automate a load-completeness check.
+**Likely follow-ups:** 1) *Why not just scale up by 10%?* It assumes the missing data looks like the rest. 2) *What if the VP insists on a single number?* Give the estimate with the label attached. 3) *What would change your mind about showing the estimate?* If past 90%-loaded weeks had moved a lot once complete, or the missing part sat in one region, I would show no estimate.
+**Common mistakes / traps:** Presenting a partial total as final; silently dropping the week; hiding the gap.
+
+### Q9 ⭐⭐⭐ 🟡 The sales head and the finance head both ask you for "revenue by region", but their definitions differ (booked versus recognised). How do you handle it?
+**Asked at:** commonly asked (no company-specific report found); conflicting metric definitions are a theme on prep banks (unverified).
+**What the interviewer is checking:** That you reconcile definitions openly instead of picking a side or producing two unexplained numbers.
+**Say this in the interview:** "Both are valid but they answer different questions. I would label them clearly, show a bridge between them, and ask for one agreed name for each."
+**First, clarify / contain:** Do not pick one quietly. Ask each head what decision they use the number for. Booked usually measures sales performance; recognised measures what counts in the accounts under accounting rules.
+**What I would check, in order:**
+1. The written definitions each team uses (dates, cancellations, discounts).
+2. Whether the totals differ because of timing (a contract booked in March, recognised over twelve months).
+3. A reconciliation bridge: booked, plus or minus timing, equals recognised.
+4. Whether the regional mapping is also the same in both.
+**If I find...:** Differences are only timing: publish both with a bridge. Region mapping differs: align it first. A real data error: fix and re-issue.
+**What I would tell the stakeholder:** "Sales and finance are both right: sales is looking at booked revenue, finance at recognised revenue. I will send both numbers, labelled, with a one-line bridge showing the difference. Can the two of you confirm which to call 'revenue' in the monthly deck?"
+**Prevent it next time:** A shared metric glossary with distinct names (Booked Revenue, Recognised Revenue) and an owner for each.
+**Likely follow-ups:** 1) *What if they refuse to agree?* Escalate to the CFO or analytics head for a ruling. 2) *Which is the default?* The one the board and finance reports use, but ask.
+**Common mistakes / traps:** Sending one number and angering the other; using the word "revenue" for both.
+
+### Q10 ⭐⭐⭐ 🟡 The marketing head asks, "Did the campaign work?" What do you ask back, and what do you deliver?
 **Asked at:** commonly asked (no company-specific report found); campaign-impact prompts appear on prep banks (unverified).
 **What the interviewer is checking:** That you define "work", insist on a fair comparison and avoid claiming cause without evidence.
 **Say this in the interview:** "I would ask what success was meant to be, then compare against what would have happened without the campaign, not just before versus after."
@@ -266,55 +170,24 @@
 **Likely follow-ups:** 1) *No control group?* Use last year's pattern and say it is weaker evidence. 2) *Does lift equal profit?* No, include costs and margin.
 **Common mistakes / traps:** Reading the raw increase as the effect; promising causation; ignoring cost.
 
-### Q17 ⭐⭐⭐ 🟡 Three stakeholders each send an "urgent" request at 10 am. How do you decide the order, and how do you tell the two who wait?
-**Asked at:** commonly asked (no company-specific report found); "prioritizing when everything is urgent" appears on prep banks (unverified).
-**What the interviewer is checking:** A clear prioritisation rule and transparent communication.
-**Say this in the interview:** "I would rank by decision impact and the real deadline, then reply to all three quickly with a time, so nobody is left guessing."
-**First, clarify / contain:** Reply to all three within minutes: acknowledge, ask for the actual deadline and what the number is for. Do not start the loudest one by default.
-**What I would check, in order:**
-1. Real deadline (a board meeting at 3 pm, or just "soon").
-2. Impact: money, customers, compliance or a leader's decision.
-3. Effort: a five-minute pull can go first.
-4. Dependencies, for example another team waiting on me.
-5. My manager's view if two are close.
-**If I find...:** A tiny task: do it between larger ones. A genuine tie: ask my manager to decide. One has a hard external deadline: it goes first.
-**What I would tell the stakeholder:** "I have three requests due today. Yours is third in the queue because the meeting is tomorrow; I will send it by 4 pm. If your deadline is earlier than I understood, tell me and I will re-plan."
-**Prevent it next time:** A visible team queue with agreed priority levels (urgent means a hard deadline and a named decision).
-**Likely follow-ups:** 1) *What if all three really are critical?* Escalate to the manager to set priority; do not decide alone. 2) *Do you tell them why?* Yes, one line.
-**Common mistakes / traps:** Doing whoever is most senior or loudest; staying silent; promising all three by 5 pm.
+### Q11 ⭐⭐⭐ 🟡 A stakeholder says, "Sales were 500 before the campaign and 600 after, so the campaign grew sales 20%." The same period last year grew 18% without a campaign. What do you say?
+Before: 500 | After: 600 | Same-period growth last year: 18% (exercise data).
+**Asked at:** commonly asked (no company-specific report found); before-and-after versus baseline is a standard prep-site theme (unverified).
+**What the interviewer is checking:** That you separate the total change from the change caused by the campaign.
+**Say this in the interview:** "The 20% is right as growth, but most of it was likely to happen anyway. Against last year's 18% trend, the campaign explains about 2 percentage points, and I would not call even that proven."
+**What the data shows:** Sales rose from 500 to 600, which is a 20% increase. The same period last year also rose 18% with no campaign, so growth was normal for this time of year.
+**Working:**
+1. Observed growth: (600 minus 500) divided by 500 = 20%.
+2. Expected growth without the campaign, using last year's pattern: 500 x 1.18 = 590.
+3. Extra sales above expectation: 600 minus 590 = 10.
+4. As growth: 10 divided by 500 = 2 percentage points (20% minus 18%). As a share of the expected 590: about 1.7%.
+**Result:** Observed growth 20%; baseline growth 18%; apparent campaign effect about 10 units, or 2 percentage points (not 2%, since 20% minus 18% is a difference in rates). Only one comparison year and one period.
+**Caveats / what else I would check:** One year is a thin baseline; check other years; week-to-week noise (is 10 units inside normal variation?); price changes, stock, festivals; campaign cost; whether the audience was already likely to buy.
+**Next step / recommendation:** Say "the campaign probably added a small amount at most; to know, run a holdout region next time". Compare 10 extra units against spend before judging.
+**Likely follow-ups:** 1) *Is 2 points significant?* Not from this data; need several periods or a control. 2) *Percentage versus percentage point?* 20% to 18% is a 2-point gap, which is about an 11% relative difference.
+**Common mistakes / traps:** Claiming the full 20%; mixing percent and percentage points; ignoring seasonality.
 
-### Q18 ⭐⭐⭐ 🟡 A stakeholder says, "Just give me the number, I do not need the caveats." The number depends on a shaky assumption. How do you respond?
-**Asked at:** commonly asked (no company-specific report found); communicating caveats is a theme on prep banks (unverified).
-**What the interviewer is checking:** That you stay honest and still respect their time.
-**Say this in the interview:** "I will give the number first, then one sentence that says how far to trust it. A figure without that sentence can embarrass them later."
-**First, clarify / contain:** Do not argue about caveats; shorten them. Ask what they will do with the number, since that decides how much the assumption matters.
-**What I would check, in order:**
-1. How sensitive the number is to the assumption (rerun with a low and a high case).
-2. Whether a better assumption can be validated quickly.
-3. What decision hinges on the number: if both cases lead to the same decision, the caveat is minor.
-**If I find...:** Both cases support the same action: give one number, one short caveat line. Range crosses a decision threshold: say so clearly and recommend what to verify first.
-**What I would tell the stakeholder:** "The number is about 120. It rests on the assumption that conversion stays the same; if it drops, it could be as low as 90. Either way, the decision to proceed holds. I will confirm the assumption by Thursday." (Illustrative figures.)
-**Prevent it next time:** Standardise a "number, range, one-line reason" format so caveats become habit.
-**Likely follow-ups:** 1) *What if they delete your caveat in their deck?* Raise it with them directly. 2) *Is a range ever too vague?* Give a best estimate inside it.
-**Common mistakes / traps:** Handing over a bare number; burying them in caveats; sulking if overruled.
-
-### Q19 ⭐⭐⭐ 🟡 A manager asks you to find data that supports a decision they have already made. How do you handle it?
-**Asked at:** commonly asked (no company-specific report found); ethics-in-analysis prompts appear on prep banks (unverified).
-**What the interviewer is checking:** Integrity: you will look for evidence honestly, not cherry-pick.
-**Say this in the interview:** "I would say I will test the decision with the data and report what it shows, supportive or not. That protects them as well as me."
-**First, clarify / contain:** Ask what decision was made and what was the original reason. Do not agree to find only supporting data; do not accuse them of bias either.
-**What I would check, in order:**
-1. The claim being made, stated as a testable question.
-2. Data for and against it, with fair comparison groups.
-3. Whether the evidence is strong, weak or mixed.
-4. What conditions would make the decision go wrong.
-**If I find...:** Data supports: say so, with limits. Data is mixed: report both sides and suggest risk controls. Data contradicts: tell the manager privately first, with evidence, and suggest what to adjust.
-**What I would tell the stakeholder:** "I will review all the evidence on this so the case holds up when challenged. If it supports your decision, great. If it shows some risk, I will raise it early so you can plan for it."
-**Prevent it next time:** Agree the question and success measure before the analysis starts.
-**Likely follow-ups:** 1) *What if they insist?* Present results fairly, and escalate privately if misleading use is likely. 2) *Is supporting evidence ever fine?* Yes, if the full picture is shown.
-**Common mistakes / traps:** Cherry-picking; refusing outright; lecturing about bias.
-
-### Q20 ⭐⭐⭐ 🟡 A senior leader pings you for a "quick insight" from a dataset you have not yet validated. How much checking do you do before replying, and what do you say?
+### Q12 ⭐⭐⭐ 🟡 A senior leader pings you for a "quick insight" from a dataset you have not yet validated. How much checking do you do before replying, and what do you say?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Speed with safety: a proportionate level of checking and honest labelling.
 **Say this in the interview:** "I do a fast sanity check, 10 to 15 minutes, then reply with the insight clearly marked as preliminary. I would not send something I have not even eyeballed."
@@ -331,7 +204,183 @@
 **Likely follow-ups:** 1) *What if they forward it?* The "preliminary" label travels with the message. 2) *Would you ever refuse?* Only if the data is clearly broken; then say what is wrong.
 **Common mistakes / traps:** Replying with no checking; replying with no label; taking two days when two hours was needed.
 
-### Q21 ⭐⭐⭐ 🟡 How do you say no, or "not yet", to a request without damaging the relationship?
+### Q13 ⭐⭐⭐ 🟢 How would you explain a finding to a non-technical senior leader who gives you only two minutes?
+**Asked at:** commonly asked (no company-specific report found); communication appears as a must-have in most analyst job descriptions in the research sample (see market_skills_2026.md).
+**What the interviewer is checking:** Whether you can lead with the answer, keep it simple and ask for a decision.
+**Say this in the interview:** "Answer first, then why it matters, then what I recommend. No method, no jargon, one number and one chart at most."
+**First, clarify / contain:** Before the meeting, write one sentence: "Because X, we should do Y." If I cannot, I am not ready.
+**What I would check, in order:**
+1. The single most important number, verified.
+2. A comparison that gives it meaning (last quarter, target).
+3. One likely question I can answer from the backup.
+4. The decision or action I want from them.
+**If I find...:** The leader interrupts: answer that question first; it is what they care about. Finding is uncertain: say so in one sentence, with what would settle it.
+**What I would tell the stakeholder:** "Exits in support roles rose from 10% to 12% this quarter, almost all within a year of joining. I recommend we look at onboarding for those roles. With your OK, I will bring a plan next week." (Illustrative figures.) Then stop and listen.
+**Prevent it next time:** Keep a one-page summary with the headline on top and detail below, ready for any request.
+**Likely follow-ups:** 1) *How do you handle a hostile question?* Answer plainly, and offer to follow up with data. 2) *What if you need more time?* Ask for ten minutes and bring a short written note.
+**Common mistakes / traps:** Starting with method; showing five charts; ending with "so, any questions?" and no recommendation.
+
+### Q14 ⭐⭐⭐ 🔴 You are asked for a number you cannot produce reliably in the time given. How do you decide between delivering a rough estimate, delivering late, and declining, and how do you phrase each?
+**Asked at:** commonly asked (no company-specific report found); tight-deadline and incomplete-data scenarios appear in prep banks (unverified).
+**What the interviewer is checking:** Whether you can pick an option on purpose, label uncertainty, and keep trust.
+**Say this in the interview:** "I decide by what the number will be used for. If a rough range is enough for the decision, I give it clearly labelled. If a wrong number would cause harm, I deliver late. I decline only when it cannot be produced responsibly at all."
+**First, clarify / contain:** Ask what decision this feeds and when it is made. Do not send a precise-looking number you cannot defend.
+**What I would check, in order:**
+1. Decision and deadline: what error is tolerable?
+2. What data I have, what is missing, and how much that could move the answer.
+3. Can I get a bounded estimate (range, sample, last period scaled)?
+4. How long the reliable version would take.
+**If I find...:** A range will do for the decision: deliver an estimate. The decision is high-stakes or the number is audited (payroll, finance, regulatory): deliver late, with a firm date. The data does not exist or a number would mislead: decline that specific number and offer an alternative.
+**What I would tell the stakeholder:** Estimate: "My best estimate (illustrative) is 1,100 to 1,300, based on last quarter's data; it is not final because two sources are missing. Fine for planning, not for external use." Late: "The reliable figure needs the March file; I can give it by Thursday 5 pm. Is that in time?" Decline: "I cannot give a trustworthy number for this because the data is not tracked; here is what I can give instead."
+**Prevent it next time:** Log data gaps, agree standard turnaround for new metrics.
+**Likely follow-ups:** 1) Can you combine options? Yes: a labelled rough figure today and the final later. 2) What if they ignore the label? Repeat it in writing and mention the range with the number.
+**Common mistakes / traps:** One-point estimates with no range; saying yes then silently being late; declining without an alternative.
+
+### Q15 ⭐⭐⭐ 🟡 A stakeholder says, "Just give me the number, I do not need the caveats." The number depends on a shaky assumption. How do you respond?
+**Asked at:** commonly asked (no company-specific report found); communicating caveats is a theme on prep banks (unverified).
+**What the interviewer is checking:** That you stay honest and still respect their time.
+**Say this in the interview:** "I will give the number first, then one sentence that says how far to trust it. A figure without that sentence can embarrass them later."
+**First, clarify / contain:** Do not argue about caveats; shorten them. Ask what they will do with the number, since that decides how much the assumption matters.
+**What I would check, in order:**
+1. How sensitive the number is to the assumption (rerun with a low and a high case).
+2. Whether a better assumption can be validated quickly.
+3. What decision hinges on the number: if both cases lead to the same decision, the caveat is minor.
+**If I find...:** Both cases support the same action: give one number, one short caveat line. Range crosses a decision threshold: say so clearly and recommend what to verify first.
+**What I would tell the stakeholder:** "The number is about 120. It rests on the assumption that conversion stays the same; if it drops, it could be as low as 90. Either way, the decision to proceed holds. I will confirm the assumption by Thursday." (Illustrative figures.)
+**Prevent it next time:** Standardise a "number, range, one-line reason" format so caveats become habit.
+**Likely follow-ups:** 1) *What if they delete your caveat in their deck?* Raise it with them directly. 2) *Is a range ever too vague?* Give a best estimate inside it.
+**Common mistakes / traps:** Handing over a bare number; burying them in caveats; sulking if overruled.
+
+### Q16 ⭐⭐⭐ 🟡 Three stakeholders each send an "urgent" request at 10 am. How do you decide the order, and how do you tell the two who wait?
+**Asked at:** commonly asked (no company-specific report found); "prioritizing when everything is urgent" appears on prep banks (unverified).
+**What the interviewer is checking:** A clear prioritisation rule and transparent communication.
+**Say this in the interview:** "I would rank by decision impact and the real deadline, then reply to all three quickly with a time, so nobody is left guessing."
+**First, clarify / contain:** Reply to all three within minutes: acknowledge, ask for the actual deadline and what the number is for. Do not start the loudest one by default.
+**What I would check, in order:**
+1. Real deadline (a board meeting at 3 pm, or just "soon").
+2. Impact: money, customers, compliance or a leader's decision.
+3. Effort: a five-minute pull can go first.
+4. Dependencies, for example another team waiting on me.
+5. My manager's view if two are close.
+**If I find...:** A tiny task: do it between larger ones. A genuine tie: ask my manager to decide. One has a hard external deadline: it goes first.
+**What I would tell the stakeholder:** "I have three requests due today. Yours is third in the queue because the meeting is tomorrow; I will send it by 4 pm. If your deadline is earlier than I understood, tell me and I will re-plan."
+**Prevent it next time:** A visible team queue with agreed priority levels (urgent means a hard deadline and a named decision).
+**Likely follow-ups:** 1) *What if all three really are critical?* Escalate to the manager to set priority; do not decide alone. 2) *Do you tell them why?* Yes, one line.
+**Common mistakes / traps:** Doing whoever is most senior or loudest; staying silent; promising all three by 5 pm.
+
+### Q17 ⭐⭐⭐ 🔴 Your manager and a director give you conflicting priorities for the same week, and each says theirs is more important. What do you do?
+**Asked at:** commonly asked (no company-specific report found); conflicting-priority prompts appear in prep banks (unverified).
+**What the interviewer is checking:** Whether you surface the conflict openly and let the right people decide, rather than guessing or quietly picking a side.
+**Say this in the interview:** "I would not choose between them myself. I would put both asks, the effort and the deadlines side by side and ask my manager to agree the order with the director, because that decision is theirs."
+**First, clarify / contain:** Confirm both requests are really in conflict (can I do both with a smaller scope or a later date for one?). Do not start on one in silence, and do not tell either of them the other is less important.
+**What I would check, in order:**
+1. Deadline and what decision each piece of work supports.
+2. Effort of each (hours) and what I can finish in the week.
+3. Whether one can be delivered in a lighter version (a rough number now, the full analysis later).
+4. Who is the owner of my priorities (usually my manager).
+**If I find...:** Both fit with a partial scope: do that and tell both. They truly clash: go to my manager first with the facts and a recommended order; if the director is senior, ask the manager to talk to them, or ask for a short three-way message so the decision is on record. One is urgent and one is not: say so factually.
+**What I would tell the stakeholder:** "I have two requests due this week and I cannot finish both in full. Request A needs about 12 hours and B about 15 (illustrative; my other committed work leaves about 20 hours this week). Could you and the director confirm which goes first? Until I hear, I will start with A, which has the earlier deadline, and I will update you by noon tomorrow."
+**Prevent it next time:** A shared priority list or intake log that managers can see, and a weekly planning note on what is committed.
+**Likely follow-ups:** 1) What if the director insists on it right now? Do it if the manager agrees, and tell the manager what it displaces. 2) What if my manager is unavailable? Message both with the trade-off, work on the earlier deadline, and follow up.
+**Common mistakes / traps:** Silently picking the more senior person; working extra hours and hiding the problem; complaining about the other party; delivering both late.
+
+### Q18 ⭐⭐⭐ 🟡 A manager asks you to find data that supports a decision they have already made. How do you handle it?
+**Asked at:** commonly asked (no company-specific report found); ethics-in-analysis prompts appear on prep banks (unverified).
+**What the interviewer is checking:** Integrity: you will look for evidence honestly, not cherry-pick.
+**Say this in the interview:** "I would say I will test the decision with the data and report what it shows, supportive or not. That protects them as well as me."
+**First, clarify / contain:** Ask what decision was made and what was the original reason. Do not agree to find only supporting data; do not accuse them of bias either.
+**What I would check, in order:**
+1. The claim being made, stated as a testable question.
+2. Data for and against it, with fair comparison groups.
+3. Whether the evidence is strong, weak or mixed.
+4. What conditions would make the decision go wrong.
+**If I find...:** Data supports: say so, with limits. Data is mixed: report both sides and suggest risk controls. Data contradicts: tell the manager privately first, with evidence, and suggest what to adjust.
+**What I would tell the stakeholder:** "I will review all the evidence on this so the case holds up when challenged. If it supports your decision, great. If it shows some risk, I will raise it early so you can plan for it."
+**Prevent it next time:** Agree the question and success measure before the analysis starts.
+**Likely follow-ups:** 1) *What if they insist?* Present results fairly, and escalate privately if misleading use is likely. 2) *Is supporting evidence ever fine?* Yes, if the full picture is shown.
+**Common mistakes / traps:** Cherry-picking; refusing outright; lecturing about bias.
+
+### Q19 ⭐⭐⭐ 🟢 What should go into the message or email when you hand over a report, besides the file itself?
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** That your handover prevents misreading, and shows you communicate the "so what".
+**Say this in the interview:** "The file is not enough. I lead with the one-line finding, then definitions, caveats and what I need from them."
+**First, clarify / contain:** Decide who the reader is and what they must do with it before writing.
+**What I would check, in order (before sending):**
+1. The totals reconcile to a known figure.
+2. The period and filters are stated correctly.
+3. Any data lag or exclusions are noted.
+4. A second person or a re-run has confirmed the main figure.
+**If I find...:** Anything unresolved: say it in the message, not in a footnote.
+**What I would tell the stakeholder:** Use this structure: (1) headline in one sentence; (2) what is in the file and the period covered; (3) definitions used (for example attrition = leavers in the month divided by average headcount); (4) caveats and data cutoff date; (5) the question or decision it supports; (6) next step and who to contact. Example (illustrative figures): "Attrition for Q2 is 12%, up from 10% in Q1, mostly in support roles. Data is as of 30 June; contractors excluded. Please tell me if you want it split by manager."
+**Prevent it next time:** Save the message as a template and keep a version note in the file.
+**Likely follow-ups:** 1) *How long should it be?* Short enough to read in a minute. 2) *Should I attach methodology?* Link it; do not bury the finding.
+**Common mistakes / traps:** Sending a file with no context; hiding caveats; no date stamp.
+
+### Q20 ⭐⭐⭐ 🟢 How do you decide whether a request is a one-off ad-hoc pull or something that should become a recurring, automated report?
+**Asked at:** commonly asked (no company-specific report found); intake and ad-hoc load themes appear on prep banks and an analyst blog (unverified).
+**What the interviewer is checking:** That you think about repeat effort and automation value, not just the request in front of you.
+**Say this in the interview:** "I ask how often the question will come back and who needs it. If it comes back more than a couple of times, I automate it; if it is tied to one decision, I do it once."
+**Clarify first:** Is it tied to a single event (a board paper) or an ongoing need (a weekly attrition view)? Who will use it, and how often?
+**Plan:**
+1. Ask the stakeholder how often they will want it.
+2. Check my request log for the same ask earlier.
+3. Estimate effort: one-off pull versus building and maintaining an automated version.
+4. Decide with a simple rule of thumb: a third request for the same thing, or three or more recurring users, means automate.
+5. Agree an owner, a refresh schedule and a definition before automating.
+**Method choice and why:** A light rule of thumb and a log, not a formal model. If the data source is unstable, stay manual until it settles.
+**Pitfalls:** Automating on the first request; automating something nobody reads; building with no owner so it breaks quietly; keeping everything ad-hoc and drowning in repeats.
+**Deliverable:** A decision recorded in the request log: "one-off" or "recurring, owner X, refresh weekly, definition link".
+**Likely follow-ups:** 1) *What if they ask for a dashboard "just in case"?* Ask what decision it informs; start with a manual version for a month. 2) *How do you judge effort?* Hours to build plus hours per month to maintain.
+**Common mistakes / traps:** Treating every request as unique; forgetting maintenance cost.
+
+### Q21 ⭐⭐⭐ 🟢 A stakeholder wants the report "by end of day", but you are already committed to two other deadlines. How do you respond?
+**Asked at:** commonly asked (no company-specific report found); prioritisation prompts appear on prep banks (unverified).
+**What the interviewer is checking:** That you negotiate openly instead of silently overcommitting or refusing.
+**Say this in the interview:** "I would say what I can deliver and when, ask what is truly urgent, and offer a smaller version today or a full one tomorrow."
+**First, clarify / contain:** Ask what the deadline is driven by (a meeting, a decision) and what the minimum useful version looks like. Do not say yes automatically and do not say no flatly.
+**What I would check, in order:**
+1. How much effort this really needs (an hour or a day).
+2. The real cost of delay on my two other commitments.
+3. Whether my manager has a priority view.
+4. Whether a partial version (headline number, one cut) would be enough today.
+**If I find...:** It is small: do it and tell the others nothing changes. It is large and truly urgent: ask my manager to decide the priority, then inform the owners of the other two deadlines. It is not time-critical: agree a later date.
+**What I would tell the stakeholder:** "I can give you the headline total by 5 pm today and the full regional split by noon tomorrow. If you need the full version today, one of my other deliverables will slip, so I would like to check priorities with my manager. Which works better?"
+**Prevent it next time:** Share a simple team queue so requesters see load; ask for a day's notice for non-urgent asks.
+**Likely follow-ups:** 1) *What if they escalate?* Let the managers settle the priority. 2) *Do you ever just stay late?* Occasionally, but not as a habit; hiding overload hides the problem.
+**Common mistakes / traps:** Saying yes and missing something else; saying no with no alternative; going silent.
+
+### Q22 ⭐⭐⭐ 🟢 What is the difference between answering the question that was asked and answering the question that should have been asked, and when is each right?
+**Asked at:** commonly asked (no company-specific report found); "decision behind the request" framing appears on prep banks (unverified).
+**What the interviewer is checking:** That you use judgement about when to stay literal and when to dig deeper.
+**Say this in the interview:** "I answer exactly what was asked, and flag the better question when I see one. I never replace their question silently."
+**Explain simply:**
+- **The question asked** is literal: "How many people left last month?" You answer it directly.
+- **The question that should have been asked** is the one behind it: "Is attrition getting worse, and where?"
+- Answer as asked when it is a clear, factual ask, it is time-critical, or the stakeholder already knows the context.
+- Answer the deeper question when the literal answer would mislead (a single month with a holiday spike), or the person is clearly stuck on a decision.
+- Best practice: give the literal answer first, then one line, "this might also be worth looking at", and let them choose.
+**Mini-example:** Asked: "What was last month's headcount?" Literal answer: 1,090 active employee IDs (illustrative; see Q27). Better question: "Do you mean employees on payroll, or including contractors?" Ask it before answering, since the numbers differ.
+**Practice step:** Take three past requests and write the literal question, the likely real question and your one-line flag.
+**Likely follow-ups:** 1) *What if they get annoyed?* Keep it short and offer the answer first. 2) *Who decides?* The stakeholder; I advise.
+**Common mistakes / traps:** Overriding the ask with your own agenda; never questioning a misleading ask; delivering a long essay when a number was needed.
+
+### Q23 ⭐⭐⭐ 🟡 A stakeholder keeps adding "just one more cut" to a request you have already started. How do you manage the scope?
+**Asked at:** commonly asked (no company-specific report found); scope creep prompts appear on prep banks (unverified).
+**What the interviewer is checking:** That you protect the deadline and quality while staying helpful.
+**Say this in the interview:** "I would write down what was agreed, price each addition in time, and offer to put extras into a second phase."
+**First, clarify / contain:** Pause and restate the original scope in writing: what, which period, due date. Ask whether the new cuts change the decision or are "nice to know".
+**What I would check, in order:**
+1. Does the new cut change the decision? If not, it can wait.
+2. Is the data available at that level (for example by manager)?
+3. Effort: minutes or a day?
+4. Group-size rules: does the cut produce groups too small to be reliable?
+**If I find...:** Cheap: add it and note it. Expensive: offer Phase 2 with a date. Truly critical: ask which part of the original scope can move, so the deadline holds.
+**What I would tell the stakeholder:** "Happy to add the cut by location. It adds about half a day. I can deliver the agreed version on Thursday as planned, and send the location view on Friday, or move everything to Friday. Which do you prefer?"
+**Prevent it next time:** A short written brief signed off at the start; a rule that new asks after sign-off go in a "v2 list".
+**Likely follow-ups:** 1) *What if it is a senior person?* Same approach; trade-offs are easier to accept when visible. 2) *Do you ever refuse?* Rarely; I defer and make the cost visible.
+**Common mistakes / traps:** Saying yes every time; never writing the scope down; delivering a cluttered report.
+
+### Q24 ⭐⭐⭐ 🟡 How do you say no, or "not yet", to a request without damaging the relationship?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** That you can protect capacity and quality while staying collaborative.
 **Say this in the interview:** "I say what I can do, not only what I cannot, give a date, and explain the trade-off in a sentence."
@@ -347,7 +396,7 @@
 **Likely follow-ups:** 1) *What if it is your boss?* Show the trade-off and let them choose. 2) *How often can you say no?* Rarely; mostly "yes, and here is when".
 **Common mistakes / traps:** A flat "no" with no reason; vague "will try"; apologising excessively.
 
-### Q22 ⭐⭐⭐ 🟡 The recruiting head asks for "time to hire" for the quarter. What do you ask before computing it, and how do you present the result?
+### Q25 ⭐⭐⭐ 🟡 The recruiting head asks for "time to hire" for the quarter. What do you ask before computing it, and how do you present the result?
 **Asked at:** commonly asked (no company-specific report found); HR-metric definition prompt (judgement, not a sourced report).
 **What the interviewer is checking:** That you define start and end points, handle skew and avoid a misleading average.
 **Say this in the interview:** "I would first agree the start and end of the clock, then report the median with the spread, not just the average."
@@ -364,7 +413,7 @@
 **Likely follow-ups:** 1) *Why is "time to fill" different?* Often measured from the requisition approval; confirm the company's usage. 2) *Open roles?* Report the age of open roles separately.
 **Common mistakes / traps:** Not defining the clock; using the mean only; ignoring roles still open.
 
-### Q23 ⭐⭐⭐ 🟡 A stakeholder quotes your chart in a slide deck with a different conclusion from yours. What do you do?
+### Q26 ⭐⭐⭐ 🟡 A stakeholder quotes your chart in a slide deck with a different conclusion from yours. What do you do?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** That you correct misuse of your work firmly, privately and constructively.
 **Say this in the interview:** "I would first make sure I am reading it right, then talk to them directly and offer a corrected slide, not wait for the meeting."
@@ -380,7 +429,7 @@
 **Likely follow-ups:** 1) *What if it is already presented?* Follow up in writing and correct it in the next meeting. 2) *Public or private?* Private first.
 **Common mistakes / traps:** Ignoring it; criticising in front of others; assuming bad intent.
 
-### Q24 ⭐⭐⭐ 🟡 Your manager asks for a figure from an HRIS export you know includes contractors and exited staff. The ask was "how many employees do we have?". How do you answer?
+### Q27 ⭐⭐⭐ 🟡 Your manager asks for a figure from an HRIS export you know includes contractors and exited staff. The ask was "how many employees do we have?". How do you answer?
 Illustrative export: 1,250 rows, 1,180 distinct employee IDs, of which 1,090 have status Active and 90 have status Exited with a past end date.
 (Exercise data only.)
 **Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
@@ -398,24 +447,7 @@ Illustrative export: 1,250 rows, 1,180 distinct employee IDs, of which 1,090 hav
 **Likely follow-ups:** 1) *Why not use the row count?* It double-counts. 2) *What if payroll shows a different number?* Reconcile by status and date.
 **Common mistakes / traps:** Reporting row count; ignoring contractors; counting leavers as current staff.
 
-### Q25 ⭐⭐⭐ 🟡 A stakeholder says, "Sales were 500 before the campaign and 600 after, so the campaign grew sales 20%." The same period last year grew 18% without a campaign. What do you say?
-Before: 500 | After: 600 | Same-period growth last year: 18% (exercise data).
-**Asked at:** commonly asked (no company-specific report found); before-and-after versus baseline is a standard prep-site theme (unverified).
-**What the interviewer is checking:** That you separate the total change from the change caused by the campaign.
-**Say this in the interview:** "The 20% is right as growth, but most of it was likely to happen anyway. Against last year's 18% trend, the campaign explains about 2 percentage points, and I would not call even that proven."
-**What the data shows:** Sales rose from 500 to 600, which is a 20% increase. The same period last year also rose 18% with no campaign, so growth was normal for this time of year.
-**Working:**
-1. Observed growth: (600 minus 500) divided by 500 = 20%.
-2. Expected growth without the campaign, using last year's pattern: 500 x 1.18 = 590.
-3. Extra sales above expectation: 600 minus 590 = 10.
-4. As growth: 10 divided by 500 = 2 percentage points (20% minus 18%). As a share of the expected 590: about 1.7%.
-**Result:** Observed growth 20%; baseline growth 18%; apparent campaign effect about 10 units, or 2 percentage points (not 2%, since 20% minus 18% is a difference in rates). Only one comparison year and one period.
-**Caveats / what else I would check:** One year is a thin baseline; check other years; week-to-week noise (is 10 units inside normal variation?); price changes, stock, festivals; campaign cost; whether the audience was already likely to buy.
-**Next step / recommendation:** Say "the campaign probably added a small amount at most; to know, run a holdout region next time". Compare 10 extra units against spend before judging.
-**Likely follow-ups:** 1) *Is 2 points significant?* Not from this data; need several periods or a control. 2) *Percentage versus percentage point?* 20% to 18% is a 2-point gap, which is about an 11% relative difference.
-**Common mistakes / traps:** Claiming the full 20%; mixing percent and percentage points; ignoring seasonality.
-
-### Q26 ⭐⭐⭐ 🟡 A stakeholder asks for "average ticket resolution time" and you see these five resolution times in hours: 2, 2, 3, 4, 40. Which figure do you report, and what do you tell them?
+### Q28 ⭐⭐⭐ 🟡 A stakeholder asks for "average ticket resolution time" and you see these five resolution times in hours: 2, 2, 3, 4, 40. Which figure do you report, and what do you tell them?
 Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Asked at:** commonly asked (no company-specific report found); mean versus median with outliers is a standard prep-site theme (unverified).
 **What the interviewer is checking:** That you notice skew and choose the figure that tells the truth, while still being transparent.
@@ -433,7 +465,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) *Why not drop the outlier?* It may be a real problem the team needs to know about. 2) *When is the mean right?* For totals, such as workload hours.
 **Common mistakes / traps:** Reporting 10.2 as "typical"; deleting 40 without saying so; no definition of the clock.
 
-### Q27 ⭐⭐⭐ 🟡 Your team receives about 12 ad-hoc requests a week, each taking roughly 90 minutes. Your working week is 40 hours. What share of time do they use, and what would you propose to your manager?
+### Q29 ⭐⭐⭐ 🟡 Your team receives about 12 ad-hoc requests a week, each taking roughly 90 minutes. Your working week is 40 hours. What share of time do they use, and what would you propose to your manager?
 12 requests x 90 minutes; 40-hour week (exercise data).
 **Asked at:** commonly asked (no company-specific report found); reserved ad-hoc capacity and intake triage are common themes in prep banks (unverified).
 **What the interviewer is checking:** Whether you do the arithmetic first, then propose a system instead of just complaining about workload.
@@ -449,23 +481,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) What if the manager says keep taking all of them? Show the cost: 45% now leaves 22 hours, and every extra request displaces planned work; ask them to choose what drops. 2) How do you measure success? Share of ad-hoc time, median turnaround, number of repeat asks converted.
 **Common mistakes / traps:** Quoting 45% as if it were a problem on its own (some ad-hoc work is the job); no proposal; forgetting that estimates of 90 minutes are rough and should be tracked for a few weeks.
 
-### Q28 ⭐⭐⭐ 🔴 Your manager and a director give you conflicting priorities for the same week, and each says theirs is more important. What do you do?
-**Asked at:** commonly asked (no company-specific report found); conflicting-priority prompts appear in prep banks (unverified).
-**What the interviewer is checking:** Whether you surface the conflict openly and let the right people decide, rather than guessing or quietly picking a side.
-**Say this in the interview:** "I would not choose between them myself. I would put both asks, the effort and the deadlines side by side and ask my manager to agree the order with the director, because that decision is theirs."
-**First, clarify / contain:** Confirm both requests are really in conflict (can I do both with a smaller scope or a later date for one?). Do not start on one in silence, and do not tell either of them the other is less important.
-**What I would check, in order:**
-1. Deadline and what decision each piece of work supports.
-2. Effort of each (hours) and what I can finish in the week.
-3. Whether one can be delivered in a lighter version (a rough number now, the full analysis later).
-4. Who is the owner of my priorities (usually my manager).
-**If I find...:** Both fit with a partial scope: do that and tell both. They truly clash: go to my manager first with the facts and a recommended order; if the director is senior, ask the manager to talk to them, or ask for a short three-way message so the decision is on record. One is urgent and one is not: say so factually.
-**What I would tell the stakeholder:** "I have two requests due this week and I cannot finish both in full. Request A needs about 12 hours and B about 15 (illustrative; my other committed work leaves about 20 hours this week). Could you and the director confirm which goes first? Until I hear, I will start with A, which has the earlier deadline, and I will update you by noon tomorrow."
-**Prevent it next time:** A shared priority list or intake log that managers can see, and a weekly planning note on what is committed.
-**Likely follow-ups:** 1) What if the director insists on it right now? Do it if the manager agrees, and tell the manager what it displaces. 2) What if my manager is unavailable? Message both with the trade-off, work on the earlier deadline, and follow up.
-**Common mistakes / traps:** Silently picking the more senior person; working extra hours and hiding the problem; complaining about the other party; delivering both late.
-
-### Q29 ⭐⭐⭐ 🔴 A senior stakeholder insists that a metric you know is misleading goes into the monthly review deck unchanged. How do you handle this?
+### Q30 ⭐⭐⭐ 🔴 A senior stakeholder insists that a metric you know is misleading goes into the monthly review deck unchanged. How do you handle this?
 **Asked at:** commonly asked (no company-specific report found); stakeholder pushback and caveat communication are frequent themes in prep banks (unverified).
 **What the interviewer is checking:** Whether you protect accuracy without being rude or obstructive, and know when to escalate.
 **Say this in the interview:** "I would first show them concretely why it misleads, then offer a fix that still serves their purpose. If they still want it, I would add a clear footnote and tell my manager, but I would not present something I know is wrong as fact."
@@ -481,23 +497,25 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) What if they are the CEO? Same approach, with the one-page evidence and my manager in the loop. 2) Is it ever fine to leave it? If the difference is trivial and labelled, yes.
 **Common mistakes / traps:** Lecturing on statistics; refusing outright; silently changing the number; going over their head first.
 
-### Q30 ⭐⭐⭐ 🔴 You are asked for a number you cannot produce reliably in the time given. How do you decide between delivering a rough estimate, delivering late, and declining, and how do you phrase each?
-**Asked at:** commonly asked (no company-specific report found); tight-deadline and incomplete-data scenarios appear in prep banks (unverified).
-**What the interviewer is checking:** Whether you can pick an option on purpose, label uncertainty, and keep trust.
-**Say this in the interview:** "I decide by what the number will be used for. If a rough range is enough for the decision, I give it clearly labelled. If a wrong number would cause harm, I deliver late. I decline only when it cannot be produced responsibly at all."
-**First, clarify / contain:** Ask what decision this feeds and when it is made. Do not send a precise-looking number you cannot defend.
-**What I would check, in order:**
-1. Decision and deadline: what error is tolerable?
-2. What data I have, what is missing, and how much that could move the answer.
-3. Can I get a bounded estimate (range, sample, last period scaled)?
-4. How long the reliable version would take.
-**If I find...:** A range will do for the decision: deliver an estimate. The decision is high-stakes or the number is audited (payroll, finance, regulatory): deliver late, with a firm date. The data does not exist or a number would mislead: decline that specific number and offer an alternative.
-**What I would tell the stakeholder:** Estimate: "My best estimate (illustrative) is 1,100 to 1,300, based on last quarter's data; it is not final because two sources are missing. Fine for planning, not for external use." Late: "The reliable figure needs the March file; I can give it by Thursday 5 pm. Is that in time?" Decline: "I cannot give a trustworthy number for this because the data is not tracked; here is what I can give instead."
-**Prevent it next time:** Log data gaps, agree standard turnaround for new metrics.
-**Likely follow-ups:** 1) Can you combine options? Yes: a labelled rough figure today and the final later. 2) What if they ignore the label? Repeat it in writing and mention the range with the number.
-**Common mistakes / traps:** One-point estimates with no range; saying yes then silently being late; declining without an alternative.
+### Q31 ⭐⭐ 🟡 You see that your manager has pasted a file with customer names and phone numbers into a public AI chatbot. What do you do?
+**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
+**What the interviewer is checking:** Whether you act quickly, stay respectful and use the proper reporting route instead of staying quiet or playing investigator.
+**Say this in the interview:** "I would speak to my manager privately and straight away, ask them to stop, and get it reported to the privacy or security team the same day. Whether it counts as a breach is their decision, but they can only act if they hear quickly."
 
-### Q31 ⭐⭐ 🟢 What is the difference between an ad-hoc request, a recurring report and a self-service dashboard, and how do you steer stakeholders towards the right one?
+**First, clarify / contain:** Ask which tool and which account it was. A company-approved tool with a data agreement is very different from a personal or free account. Ask them not to paste anything more. Do not copy the file or paste it again to "check" what happened.
+**What I would check, in order:**
+1. Is the tool approved for customer data under company policy?
+2. What went in: which fields, about how many people, when.
+3. The company's incident route and its time limit.
+4. Leave deletion of the chat and any request to the provider to the security team's advice; note what was shared before anything changes.
+**If I find...:** Approved tool and allowed data: no incident, though I would still suggest sharing only the columns needed. Public or personal account with customer details: report it as a possible incident. Manager says "leave it": say politely that I have to report it, then use the security or privacy channel myself.
+**What I would tell the stakeholder:** "I think the customer list went into a tool we have not approved for personal data. We should tell the privacy team today. I can help write down what was shared and when."
+**Prevent it next time:** Give the team an approved tool and a short rule: share column names and made-up rows, never real names, phone numbers, IDs, salaries or passwords. In India, check the DPDP position with the privacy team (see Q54).
+
+**Likely follow-ups:** 1) *It was only names and phone numbers.* Those are still personal data. 2) *They deleted the chat. Is that enough?* No; deleting it on screen does not show what the provider kept, so it is still reported. 3) *How would you get the same help safely?* Describe the columns, use invented sample rows, and run the code on the real file inside company systems (see Part 7 Q5 and Book 9 Part 9 Q26).
+**Common mistakes / traps:** Staying silent to protect the manager; correcting them in front of others; deciding yourself that it is harmless.
+
+### Q32 ⭐⭐ 🟢 What is the difference between an ad-hoc request, a recurring report and a self-service dashboard, and how do you steer stakeholders towards the right one?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you understand the three delivery modes and can match them to the need, not just build whatever is asked.
 **Say this in the interview:** "Ad-hoc is a one-off question, a recurring report is the same answer on a schedule, and a self-service dashboard lets people explore on their own. I steer by how often the question comes back and who needs to ask it."
@@ -511,7 +529,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) When is a dashboard a bad idea? When the question is a one-off or the definitions are still unsettled. 2) How do you get people to adopt it? Involve users, train them, retire the old report.
 **Common mistakes / traps:** Building a dashboard for a one-off; leaving recurring reports manual forever; sending ad-hoc numbers that nobody can reproduce later.
 
-### Q32 ⭐⭐ 🟢 A stakeholder asks for "all the data" on a topic. What do you do?
+### Q33 ⭐⭐ 🟢 A stakeholder asks for "all the data" on a topic. What do you do?
 **Asked at:** commonly asked (no company-specific report found); "all the data" is a standard vague-request prompt in prep question banks (Dataford-style, unverified).
 **What the interviewer is checking:** Whether you find the decision behind the request instead of dumping files.
 **Say this in the interview:** "I would ask what they are trying to decide, then offer a focused dataset or summary. A data dump rarely answers a question and can create privacy and accuracy problems."
@@ -527,7 +545,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) What if they insist? Share a minimal, approved extract with a data dictionary. 2) What if it contains personal data? Check access rules first.
 **Common mistakes / traps:** Sending everything to be safe; refusing without helping; not documenting column meanings.
 
-### Q33 ⭐⭐ 🟢 How do you keep track of incoming requests so nothing is lost, and what information do you log for each?
+### Q34 ⭐⭐ 🟢 How do you keep track of incoming requests so nothing is lost, and what information do you log for each?
 **Asked at:** commonly asked (no company-specific report found); request intake logs appear in prioritisation guides (unverified).
 **What the interviewer is checking:** Whether you work in an organised way and make workload visible.
 **Say this in the interview:** "One place for every request, whichever channel it came in on: a simple tracker or ticket board with a few fixed fields."
@@ -540,7 +558,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) How do you handle urgent asks? Log them first, then triage; urgent does not mean unlogged. 2) What do you do with the log later? Count types and time to find automation candidates.
 **Common mistakes / traps:** Keeping requests in your head or inbox; no deadline or purpose field; never closing items, so the list becomes noise.
 
-### Q34 ⭐⭐ 🟢 How do you set expectations on turnaround time when a request arrives without a deadline?
+### Q35 ⭐⭐ 🟢 How do you set expectations on turnaround time when a request arrives without a deadline?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you handle missing deadlines proactively rather than guessing or ignoring them.
 **Say this in the interview:** "I ask when the decision is made, then give my own estimate in writing, and agree on it. No deadline usually means the urgency is unknown, not that there is none."
@@ -554,7 +572,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) What if they then say it is urgent? Re-triage, and show what it displaces. 2) What if you miss the date? Tell them early with a new date.
 **Common mistakes / traps:** Silently choosing a date; promising "as soon as possible"; forgetting the data-wait time.
 
-### Q35 ⭐⭐ 🟢 What do you do when a stakeholder asks for a chart type that will mislead (for example a truncated bar chart or a 3D pie)?
+### Q36 ⭐⭐ 🟢 What do you do when a stakeholder asks for a chart type that will mislead (for example a truncated bar chart or a 3D pie)?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you know why some charts mislead and can persuade instead of refusing.
 **Say this in the interview:** "I would find out what message they want, show a clearer version beside theirs, and explain in one sentence why. I would not simply refuse or simply comply."
@@ -570,7 +588,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) Is a truncated axis ever fine? On a line chart, if labelled. 2) What if it is for external use? Escalate to my manager.
 **Common mistakes / traps:** Being preachy; saying "pie charts are always bad"; refusing the task.
 
-### Q36 ⭐⭐ 🟢 When should you involve your manager in a stakeholder conflict, and when should you resolve it yourself?
+### Q37 ⭐⭐ 🟢 When should you involve your manager in a stakeholder conflict, and when should you resolve it yourself?
 **Asked at:** commonly asked (no company-specific report found); team-conflict behavioural prompts are common (unverified).
 **What the interviewer is checking:** Judgement on escalation: not hiding problems, not running to the manager over small things.
 **Say this in the interview:** "Small, factual disagreements I resolve directly. If it involves priorities, seniority, data accuracy, ethics, or it has not been resolved after one honest attempt, my manager hears about it early."
@@ -583,7 +601,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) Will escalating look weak? Not if done early and with a proposal. 2) What if the manager is the conflict? Check HR or a skip-level, carefully.
 **Common mistakes / traps:** Escalating everything; escalating only after missing the deadline; criticising the stakeholder instead of describing the issue.
 
-### Q37 ⭐⭐ 🟡 A stakeholder asks for a quick forecast and says, "Just tell me the exact number we will hit." How do you respond?
+### Q38 ⭐⭐ 🟡 A stakeholder asks for a quick forecast and says, "Just tell me the exact number we will hit." How do you respond?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you communicate uncertainty in a useful way instead of faking precision or being unhelpful.
 **Say this in the interview:** "A forecast is a best estimate with a range, not an exact promise. I would give one planning number, a realistic range, and what could move it."
@@ -599,7 +617,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) What if they hold you to the exact figure? Explain that it is a target to manage towards, and the range shows the risk. 2) Which method? Start with a baseline and trend; complexity only if it beats the baseline.
 **Common mistakes / traps:** False precision; a vague "it depends"; hiding assumptions.
 
-### Q38 ⭐⭐ 🟡 How do you handle a stakeholder who sends the same request in three different channels (email, chat, a hallway ask) with slightly different wording each time?
+### Q39 ⭐⭐ 🟡 How do you handle a stakeholder who sends the same request in three different channels (email, chat, a hallway ask) with slightly different wording each time?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you consolidate duplicates and confirm what they really want.
 **Say this in the interview:** "I would treat it as one request, log it once, and send back a single written summary asking them to confirm which version is right."
@@ -614,7 +632,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) What if it is a senior person? Same, just more gently. 2) What if they dislike the process? Offer to log it for them.
 **Common mistakes / traps:** Answering each message separately and giving different numbers; ignoring the duplicates; being sharp about the repetition.
 
-### Q39 ⭐⭐ 🟡 An offshore or client-side stakeholder in another time zone sends vague requirements late on Friday for a Monday morning deliverable. How do you handle it?
+### Q40 ⭐⭐ 🟡 An offshore or client-side stakeholder in another time zone sends vague requirements late on Friday for a Monday morning deliverable. How do you handle it?
 **Asked at:** commonly asked (no company-specific report found); offshore delivery is typical in services firms (unverified).
 **What the interviewer is checking:** Whether you manage ambiguity and time zones calmly, without wasting a weekend or guessing.
 **Say this in the interview:** "I would reply within the hour with a short list of assumptions and questions, start on the parts that are clear, and tell them what I will deliver by Monday if I do not hear back."
@@ -630,7 +648,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) Would you work the weekend? Only if the business need is clear and my manager agrees. 2) What if the client never replies? Deliver on the stated assumptions, labelled.
 **Common mistakes / traps:** Waiting silently until Monday; guessing without saying so; over-promising.
 
-### Q40 ⭐⭐ 🟡 A stakeholder asks you to share an employee-level salary list with their team "for planning". What do you do?
+### Q41 ⭐⭐ 🟡 A stakeholder asks you to share an employee-level salary list with their team "for planning". What do you do?
 **Asked at:** commonly asked (no company-specific report found); privacy and minimum-group-size themes appear in HR-analytics question banks (unverified).
 **What the interviewer is checking:** Whether you protect sensitive HR data and still help the business need.
 **Say this in the interview:** "I would not send named salaries right away. I would ask what the planning needs and check whether they are authorised. Most planning can be done with aggregated or banded data."
@@ -646,7 +664,7 @@ Resolution times (hours): 2, 2, 3, 4, 40 (exercise data).
 **Likely follow-ups:** 1) What if they are very senior? Still confirm authority with the data owner. 2) How do you send aggregated data safely? No small groups, no hidden columns.
 **Common mistakes / traps:** Emailing the file to be helpful; saying only "policy says no"; sending a spreadsheet with hidden columns.
 
-### Q41 ⭐⭐ 🟡 A team lead asks for average salary by department. One department has only two employees. How do you handle the request?
+### Q42 ⭐⭐ 🟡 A team lead asks for average salary by department. One department has only two employees. How do you handle the request?
 Department sizes (exercise data): Finance 38, Support 120, Legal 2.
 **Asked at:** commonly asked (no company-specific report found); small-group suppression is a standard privacy practice in HR analytics (unverified).
 **What the interviewer is checking:** Whether you notice that an average over two people reveals individual pay.
@@ -663,7 +681,7 @@ Department sizes (exercise data): Finance 38, Support 120, Legal 2.
 **Likely follow-ups:** 1) What about reporting the median? Same issue with two people. 2) What about repeated reports that let someone subtract? Watch for differencing; suppress the complement too.
 **Common mistakes / traps:** Reporting the average because "it is only an average"; hiding the group without saying so; forgetting that combining reports can reveal it.
 
-### Q42 ⭐⭐ 🟡 A product manager wants to claim in a leadership update that a feature "caused" a rise in retention, based on a before-and-after comparison. How do you respond?
+### Q43 ⭐⭐ 🟡 A product manager wants to claim in a leadership update that a feature "caused" a rise in retention, based on a before-and-after comparison. How do you respond?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you understand correlation versus causation and can offer a more defensible alternative.
 **Say this in the interview:** "A before-and-after comparison shows retention rose after launch, not that the feature caused it. I would suggest 'is associated with', and show what else changed, ideally with a comparison group."
@@ -679,7 +697,7 @@ Department sizes (exercise data): Finance 38, Support 120, Legal 2.
 **Likely follow-ups:** 1) Is A/B testing always possible? No; consider difference-in-differences or matched groups. 2) What if leadership wants the strong claim? Use the cautious wording and offer the test.
 **Common mistakes / traps:** Accepting "after therefore because of"; lecturing; ignoring seasonality.
 
-### Q43 ⭐⭐ 🟡 A stakeholder reads a survey result and says, "85% of employees are satisfied, so morale is great." What do you check and say?
+### Q44 ⭐⭐ 🟡 A stakeholder reads a survey result and says, "85% of employees are satisfied, so morale is great." What do you check and say?
 Survey sent to 800 employees; 40 responded; 34 of the 40 chose satisfied or very satisfied (exercise data).
 **Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you check response rate, bias and uncertainty before accepting a headline.
@@ -696,7 +714,7 @@ Survey sent to 800 employees; 40 responded; 34 of the 40 chose satisfied or very
 **Likely follow-ups:** 1) What is a good response rate? It depends; ask your survey team for your usual level (not verified here). 2) Could you weight it? Yes, by group, if you have enough responses per group.
 **Common mistakes / traps:** Treating respondents as the whole workforce; quoting the 85% without n; calling it statistically significant.
 
-### Q44 ⭐⭐ 🟡 A manager says attrition in a 40-person team "doubled" this quarter. You see the leavers count. How do you respond and how would you present the change?
+### Q45 ⭐⭐ 🟡 A manager says attrition in a 40-person team "doubled" this quarter. You see the leavers count. How do you respond and how would you present the change?
 Previous quarter: 2 leavers; this quarter: 4 leavers; team size about 40 (exercise data).
 **Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you separate a true statement ("doubled") from a useful one, and avoid overreacting to small counts.
@@ -714,7 +732,7 @@ Previous quarter: 2 leavers; this quarter: 4 leavers; team size about 40 (exerci
 **Likely follow-ups:** 1) Is it significant? Not on two quarters of small counts. 2) What would worry you? A pattern: same manager, same role, regretted exits.
 **Common mistakes / traps:** Agreeing with "doubled" without the base; mixing percent and percentage points; panic over 4 people; ignoring that it is still real people.
 
-### Q45 ⭐⭐ 🟡 A stakeholder wants to know the conversion rate. Sessions were 20,000, unique visitors 16,000 and orders 500. Which denominator do you use, and what do you tell them?
+### Q46 ⭐⭐ 🟡 A stakeholder wants to know the conversion rate. Sessions were 20,000, unique visitors 16,000 and orders 500. Which denominator do you use, and what do you tell them?
 Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you know the denominator changes the answer and you pick one deliberately and label it.
@@ -731,7 +749,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) Which is higher and why? Visitor-based, because the denominator is smaller. 2) Why not divide by page views? It would mix in browsing depth.
 **Common mistakes / traps:** Quoting a rate without saying the denominator; switching denominators between months; mixing sessions from one source and visitors from another.
 
-### Q46 ⭐⭐ 🟡 A stakeholder disputes your number because their own spreadsheet shows a different total. How do you resolve it without turning it into a blame exercise?
+### Q47 ⭐⭐ 🟡 A stakeholder disputes your number because their own spreadsheet shows a different total. How do you resolve it without turning it into a blame exercise?
 **Asked at:** commonly asked (no company-specific report found); conflicting-metric prompts appear in prep banks (unverified).
 **What the interviewer is checking:** Whether you reconcile calmly and systematically instead of defending or conceding.
 **Say this in the interview:** "I would say 'let us work out why they differ', ask for their file, and compare definitions and filters step by step. Often both numbers are right for different definitions."
@@ -748,7 +766,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) What if you are wrong? Own it quickly and fix it. 2) What if they will not agree? Take the definition question to the metric owner or my manager.
 **Common mistakes / traps:** Defending first; saying "your spreadsheet is wrong"; fixing silently without telling others who used the old number.
 
-### Q47 ⭐⭐ 🟡 You are asked to build a weekly report that you suspect nobody will read. How do you check before investing the time?
+### Q48 ⭐⭐ 🟡 You are asked to build a weekly report that you suspect nobody will read. How do you check before investing the time?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you test value before building, and avoid creating shelfware.
 **Say this in the interview:** "I would ask who will use it and for which decision, then start with a small version, track whether it is opened and used, and keep it only if it is."
@@ -765,7 +783,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) What if the senior person says build it anyway? Build the lightest version and agree a review date. 2) How do you measure use? Opens in the BI tool, replies, and asking directly.
 **Common mistakes / traps:** Building a big automated pipeline first; assuming "no feedback" means "liked it"; refusing without trying.
 
-### Q48 ⭐⭐ 🟡 A new stakeholder who has never worked with data asks you to "use AI to tell us what to do". How do you reset the expectation and still help them?
+### Q49 ⭐⭐ 🟡 A new stakeholder who has never worked with data asks you to "use AI to tell us what to do". How do you reset the expectation and still help them?
 **Asked at:** commonly asked (no company-specific report found); a judgement-based scenario.
 **What the interviewer is checking:** Whether you can translate hype into a concrete problem without talking down.
 **Say this in the interview:** "I would not say no and I would not promise magic. I would ask what decision they are trying to make, then show what data and simple methods can do, and where AI could help."
@@ -782,7 +800,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) Can you use AI tools at all? Where company policy and data privacy allow it, for drafting or coding help, not for sensitive data. 2) What if they are disappointed? Show a quick win.
 **Common mistakes / traps:** Jargon; promising a model; dismissing the idea; skipping the basics.
 
-### Q49 ⭐⭐ 🟡 A stakeholder asks you for a number the same afternoon that your data source team says is not available until next week. How do you handle both sides?
+### Q50 ⭐⭐ 🟡 A stakeholder asks you for a number the same afternoon that your data source team says is not available until next week. How do you handle both sides?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you negotiate between both sides with options instead of passing the message along.
 **Say this in the interview:** "I would ask the stakeholder what they need it for and ask the data team what is really blocking, then offer options: a labelled estimate today, or the confirmed number next week."
@@ -799,7 +817,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) What if the estimate is quoted as final? Label it in writing. 2) What if the data team will not move? Escalate with the business impact.
 **Common mistakes / traps:** Blaming the data team in front of the stakeholder; sending a rough number with no label; staying silent until the deadline.
 
-### Q50 ⭐⭐ 🟡 You deliver an analysis and the stakeholder says, "This is not what I asked for." How do you recover, and how do you prevent it next time?
+### Q51 ⭐⭐ 🟡 You deliver an analysis and the stakeholder says, "This is not what I asked for." How do you recover, and how do you prevent it next time?
 **Asked at:** commonly asked (no company-specific report found); scope and expectation mismatch is a common theme (unverified).
 **What the interviewer is checking:** Whether you respond without defensiveness and fix the root cause in the process.
 **Say this in the interview:** "I would listen, ask what they expected to see, and find the gap. Then I would fix it quickly, and next time I would confirm the question in writing before starting."
@@ -815,7 +833,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) Who is at fault? It does not matter; the process is. 2) What if it keeps happening with one person? Use a short request template with them.
 **Common mistakes / traps:** Defending the work; blaming vague requirements; redoing everything from scratch; not confirming the revised ask.
 
-### Q51 ⭐⭐ 🟡 A stakeholder wants to change the definition of a KPI mid-quarter because the current one looks bad. How do you respond?
+### Q52 ⭐⭐ 🟡 A stakeholder wants to change the definition of a KPI mid-quarter because the current one looks bad. How do you respond?
 **Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you protect metric integrity while recognising that some definitions do need fixing.
 **Say this in the interview:** "I would ask why: if the old definition is genuinely flawed, change it openly for the future and show both. If it is only because it looks bad, I would hold the definition and discuss the underlying issue."
@@ -831,7 +849,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) Is it ever fine mid-quarter? If the old one is plainly broken and everyone agrees, with a restated history. 2) What if targets were set on the old one? Re-baseline them.
 **Common mistakes / traps:** Quietly switching; changing only the recent period; assuming bad intent.
 
-### Q52 ⭐⭐ 🟡 A request arrives through a chain: the CEO asked a director, who asked a manager, who asked you. The request makes no sense to you. What do you do?
+### Q53 ⭐⭐ 🟡 A request arrives through a chain: the CEO asked a director, who asked a manager, who asked you. The request makes no sense to you. What do you do?
 **Asked at:** commonly asked (no company-specific report found); a judgement-based scenario.
 **What the interviewer is checking:** Whether you can trace the original need through a chain without being intimidated or guessing.
 **Say this in the interview:** "I would go back to the person who gave it to me and ask for the original question and purpose, because requests change as they pass along. If needed, I would ask to speak to the director."
@@ -847,7 +865,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) What if the manager says "just do it"? Do the best interpretation, state assumptions in writing, and confirm early. 2) What if it is politically sensitive? Keep it factual and involve my manager.
 **Common mistakes / traps:** Guessing silently; assuming the CEO must be right; going over heads; delivering an analysis nobody asked for.
 
-### Q53 ⭐⭐ 🟡 A request from the finance team conflicts with a data-privacy rule your company follows. How do you handle it?
+### Q54 ⭐⭐ 🟡 A request from the finance team conflicts with a data-privacy rule your company follows. How do you handle it?
 **Asked at:** commonly asked (no company-specific report found); privacy and minimum-group-size themes appear in people-analytics prep material (unverified).
 **What the interviewer is checking:** Whether you protect personal data without being unhelpful, and whether you escalate instead of quietly breaking or quietly refusing.
 **Say this in the interview:** "I would not send anything yet. I would find out what finance actually needs, then offer the closest version the rule allows, and ask the data owner or privacy lead to approve anything in the grey zone."
@@ -865,7 +883,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *What if the finance head insists?* Escalate to my manager and the data owner together; I do not override the rule. 2) *What if time is short?* Send the safe aggregated version first.
 **Common mistakes / traps:** Sending the data "just this once"; refusing without offering an alternative; deciding the legal question yourself.
 
-### Q54 ⭐⭐ 🟡 How would you handle a stakeholder who wants a dashboard "with everything on it"?
+### Q55 ⭐⭐ 🟡 How would you handle a stakeholder who wants a dashboard "with everything on it"?
 **Asked at:** commonly asked (no company-specific report found); "all the data" requests appear in prep question banks (unverified, snippet-level).
 **What the interviewer is checking:** Whether you turn a wish into decisions and keep a dashboard focused.
 **Say this in the interview:** "I would ask what decisions the dashboard must support, then build a short first page for those, with detail one click away."
@@ -885,7 +903,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *They insist?* Build the extra pages but keep page 1 clean. 2) *How do you know it worked?* Usage and whether decisions cite it.
 **Common mistakes / traps:** Agreeing to everything to avoid conflict; building before the wireframe is agreed.
 
-### Q55 ⭐⭐ 🟡 How do you present a negative finding (for example, a flagship programme is not working) to the person who owns that programme?
+### Q56 ⭐⭐ 🟡 How do you present a negative finding (for example, a flagship programme is not working) to the person who owns that programme?
 **Asked at:** commonly asked (no company-specific report found); bad-news communication is a standard behavioural theme in prep material (unverified).
 **What the interviewer is checking:** Whether you are honest, fair to the owner, and constructive.
 **Say this in the interview:** "I would meet the owner privately before anyone else sees it, show the evidence calmly, and come with options, not only the bad news."
@@ -903,7 +921,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *They disagree with the data?* Walk through the method together and invite them to point to a flaw. 2) *They ask you to soften it?* I can change tone, never the numbers.
 **Common mistakes / traps:** Surprising the owner in a big meeting; blaming people; hiding the finding in an appendix.
 
-### Q56 ⭐⭐ 🔴 The finance head asks for a daily cost report and the data engineering team says the daily feed is unreliable. You must satisfy both. What do you propose?
+### Q57 ⭐⭐ 🔴 The finance head asks for a daily cost report and the data engineering team says the daily feed is unreliable. You must satisfy both. What do you propose?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you can find a middle path that serves both sides instead of picking one.
 **Say this in the interview:** "I would offer a daily report that is clearly labelled provisional, plus a reliable final version, and agree with data engineering a plan to fix the feed."
@@ -921,7 +939,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *What if finance quotes the provisional number externally?* The label and a footnote say it must not be. 2) *How do you measure improvement?* Share of days passing checks.
 **Common mistakes / traps:** Promising an exact daily number you cannot guarantee; blaming data engineering.
 
-### Q57 ⭐⭐ 🔴 You made an error that changed a hiring or pay decision before it was caught. Describe how you handle the first hour, the first day and the follow-up.
+### Q58 ⭐⭐ 🔴 You made an error that changed a hiring or pay decision before it was caught. Describe how you handle the first hour, the first day and the follow-up.
 **Asked at:** commonly asked (no company-specific report found); "error discovered after delivery" is a common prep theme (unverified).
 **What the interviewer is checking:** Ownership, speed, honest communication, and fixing the cause.
 **Say this in the interview:** "I would stop the harm first, tell my manager immediately, and fix and document it, without hiding or blaming."
@@ -939,7 +957,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *Would you tell your manager before fixing?* Yes, first. 2) *What if no one noticed?* I would still report it; hiding it is worse.
 **Common mistakes / traps:** Silent fix; defensiveness; vague "there was a small issue"; no prevention step.
 
-### Q58 ⭐⭐ 🔴 Two stakeholders disagree about whether a pilot succeeded and each cites a different metric. You are asked to decide. What do you do?
+### Q59 ⭐⭐ 🔴 Two stakeholders disagree about whether a pilot succeeded and each cites a different metric. You are asked to decide. What do you do?
 **Asked at:** commonly asked (no company-specific report found); conflicting-metric scenarios appear in prep banks (unverified).
 **What the interviewer is checking:** Whether you agree success criteria first, rather than choosing a winner to please someone.
 **Say this in the interview:** "I would not pick a side. I would bring both to the original pilot goal and show each metric next to it."
@@ -955,10 +973,10 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Pitfalls:** Choosing the metric after seeing the result; ignoring cost or side effects; small samples; pilot participants that were not typical.
 **Deliverable:** A one-page summary: goal, each metric, the result against the target, confidence, and a recommendation (scale, extend or stop) with the decision owner named. The decision stays with the owner.
 
-**Likely follow-ups:** 1) *No agreed target?* Say so, and propose one with both sides. 2) *Results mixed?* Recommend a longer or larger pilot. *Typical chain in a case-presentation round:* *Why this metric?* It is the one the pilot was approved on. *What if some pilot data arrives late?* Show the result as partial, with its as-of date and the date of the update. *What would change your recommendation?* A longer or bigger pilot in which the gap clearly holds, or disappears. The take-home version is in {{Book 4 Part 8 Q48}}.
+**Likely follow-ups:** 1) *No agreed target?* Say so, and propose one with both sides. 2) *Results mixed?* Recommend a longer or larger pilot. *Typical chain in a case-presentation round:* *Why this metric?* It is the one the pilot was approved on. *What if some pilot data arrives late?* Show the result as partial, with its as-of date and the date of the update. *What would change your recommendation?* A longer or bigger pilot in which the gap clearly holds, or disappears. The take-home version is in Book 4 Part 8 Q10.
 **Common mistakes / traps:** Declaring a winner; hiding the disagreement; mixing relative and absolute change.
 
-### Q59 ⭐⭐ 🔴 A stakeholder asks you for a regional breakdown that you know will look like a performance ranking of specific managers, and some of the groups are tiny. How do you handle it?
+### Q60 ⭐⭐ 🔴 A stakeholder asks you for a regional breakdown that you know will look like a performance ranking of specific managers, and some of the groups are tiny. How do you handle it?
 **Asked at:** commonly asked (no company-specific report found); minimum group size and privacy for HR data are noted in people-analytics guides (unverified).
 **What the interviewer is checking:** Whether you spot fairness, privacy and small-number risks before delivering.
 **Say this in the interview:** "I would clarify the decision, avoid a manager league table, and combine or hide tiny groups, with sign-off from HR."
@@ -976,7 +994,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *They insist?* Escalate to HR and the data owner. 2) *What about showing counts?* Counts of tiny groups can still identify people.
 **Common mistakes / traps:** Delivering rates on groups of 3; ignoring context; being unhelpful instead of offering an alternative.
 
-### Q60 ⭐⭐ 🔴 You are the only analyst and receive a flood of requests after a leadership change. How do you reorganise your intake, priorities and communication within a week?
+### Q61 ⭐⭐ 🔴 You are the only analyst and receive a flood of requests after a leadership change. How do you reorganise your intake, priorities and communication within a week?
 **Asked at:** commonly asked (no company-specific report found); ad-hoc request triage is a common theme (unverified).
 **What the interviewer is checking:** Structure under pressure: one intake route, visible priorities, and honest communication.
 **Say this in the interview:** "I would put every request in one list, ask the new leader to rank the top few, and tell everyone else what will wait and when."
@@ -995,7 +1013,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *Someone senior pushes in?* Show the trade-off and let my manager or the leader decide. 2) *Overtime?* Only as an agreed exception.
 **Common mistakes / traps:** Saying yes to everyone; working silently late; never telling people about delays.
 
-### Q61 ⭐ 🟢 What does "managing up" mean for a junior data analyst, and give two practical habits?
+### Q62 ⭐ 🟢 What does "managing up" mean for a junior data analyst, and give two practical habits?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you understand that your manager's success is part of your job, and that you act without being chased.
 **Say this in the interview:** "Managing up means making my manager's job easier: no surprises, clear information, and a clear ask."
@@ -1010,7 +1028,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *How often do you update?* Weekly by default; same day for risks. 2) *What if your manager is too busy?* Make updates short and put the ask first.
 **Common mistakes / traps:** Saying only "all good"; hiding problems until the deadline; showing up with problems and no options.
 
-### Q62 ⭐ 🟢 How do you ask a stakeholder for feedback on your reports, and what do you do with it?
+### Q63 ⭐ 🟢 How do you ask a stakeholder for feedback on your reports, and what do you do with it?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you seek feedback in a useful way and act on it.
 **Say this in the interview:** "I ask specific questions, soon after delivery, write down the answers, and tell people what changed."
@@ -1026,7 +1044,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *What if feedback conflicts?* Ask who uses it for which decision. 2) *What if the feedback is harsh?* Ask for an example and treat it as information.
 **Common mistakes / traps:** Asking only "is it fine?"; collecting feedback and never acting; taking it personally.
 
-### Q63 ⭐ 🟡 A stakeholder always asks for last-minute changes during their review meeting. How do you reduce the friction over time?
+### Q64 ⭐ 🟡 A stakeholder always asks for last-minute changes during their review meeting. How do you reduce the friction over time?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Process thinking: moving the discussion earlier rather than just absorbing the pain.
 **Say this in the interview:** "I would find out why changes appear in the meeting, and move that thinking earlier with a draft preview and a clear list of what can change on the spot."
@@ -1044,7 +1062,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *What if it still happens?* Time-box live changes and raise the pattern with their manager if it affects delivery. 2) *Is it always bad?* No, it is information about what they need.
 **Common mistakes / traps:** Silent frustration; refusing all changes; making changes live without checking numbers.
 
-### Q64 ⭐ 🟡 How do you document a stakeholder's request so that a colleague can pick it up if you are on leave?
+### Q65 ⭐ 🟡 How do you document a stakeholder's request so that a colleague can pick it up if you are on leave?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you work in a way others can take over.
 **Say this in the interview:** "I keep one page per request: who, why, what, definitions, data source, status and where the files are, so a colleague can continue without calling me."
@@ -1064,7 +1082,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *Where do you keep it?* A shared tracker or wiki, not my own drive. 2) *How detailed?* Enough to repeat the work.
 **Common mistakes / traps:** Notes only in your head or chat; no definitions; files named "final_v3".
 
-### Q65 ⭐ 🟡 A stakeholder asks you to attend a call where they present your numbers. You think they will overstate them. What do you do beforehand, and during the call?
+### Q66 ⭐ 🟡 A stakeholder asks you to attend a call where they present your numbers. You think they will overstate them. What do you do beforehand, and during the call?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Courage to protect accuracy without embarrassing the stakeholder.
 **Say this in the interview:** "I would agree the message beforehand, give them a one-line caveat to say, and during the call, restate the limits politely if needed."
@@ -1082,7 +1100,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *They ignore you?* Correct gently in the call, then follow up in writing. 2) *Should you stay quiet to avoid conflict?* No; the numbers have my name behind them.
 **Common mistakes / traps:** Silence; public correction with a harsh tone; skipping the prep.
 
-### Q66 ⭐ 🟡 How do you build trust with a stakeholder who has been burnt before by bad data from another team?
+### Q67 ⭐ 🟡 How do you build trust with a stakeholder who has been burnt before by bad data from another team?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Patience and practical steps to rebuild confidence.
 **Say this in the interview:** "I would listen to what went wrong, start small, show my checks, and deliver exactly what I promised."
@@ -1100,7 +1118,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *How long does it take?* Several months of consistency; no shortcut. 2) *What if they distrust the other team's data you rely on?* Show the source and reconcile it.
 **Common mistakes / traps:** Defending your team too quickly; overpromising; skipping reconciliation.
 
-### Q67 ⭐ 🟡 A request is clearly valuable but sits outside your team's remit (for example, it needs data engineering time). How do you route it?
+### Q68 ⭐ 🟡 A request is clearly valuable but sits outside your team's remit (for example, it needs data engineering time). How do you route it?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you route and advocate through the right channels instead of saying no or doing it informally.
 **Say this in the interview:** "I would write a short business case, send it to the right team's intake with my manager's support, and give the requester an interim option."
@@ -1118,7 +1136,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *What if the other team refuses?* Escalate through managers with the value case. 2) *Do you do it yourself?* Only if it is safe, supported and documented.
 **Common mistakes / traps:** Quietly building a workaround that breaks; just saying "not my job"; no follow-up.
 
-### Q68 ⭐ 🟡 A stakeholder challenges you: "Why should I trust your numbers over my gut feeling?" How do you answer?
+### Q69 ⭐ 🟡 A stakeholder challenges you: "Why should I trust your numbers over my gut feeling?" How do you answer?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Respect for experience combined with evidence, without arrogance.
 **Say this in the interview:** "Your experience is a great starting point, so let me show where the data agrees and where it does not, and how sure I am."
@@ -1136,7 +1154,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *What if gut is right and data is wrong?* Then I fix the data and learn from it. 2) *Isn't data always better?* No; it is better when it is clean and relevant.
 **Common mistakes / traps:** "The data says so, end of story"; hiding uncertainty; mocking experience.
 
-### Q69 ⭐ 🟡 How do you tailor the same finding for three audiences: an executive, a functional manager and a fellow analyst?
+### Q70 ⭐ 🟡 How do you tailor the same finding for three audiences: an executive, a functional manager and a fellow analyst?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Audience awareness.
 **Say this in the interview:** "Same fact, three depths: the decision for the executive, the actions for the manager, the method for the analyst."
@@ -1151,7 +1169,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *What if an executive asks for detail?* Have a backup slide ready. 2) *Same numbers for all?* Yes; the depth changes, never the facts.
 **Common mistakes / traps:** Sending the analyst's version to the executive; leaving out the "so what".
 
-### Q70 ⭐ 🟡 Role-play: a stakeholder says only, "Revenue looks off." What are your first three replies, in order?
+### Q71 ⭐ 🟡 Role-play: a stakeholder says only, "Revenue looks off." What are your first three replies, in order?
 **Asked at:** commonly asked (no company-specific report found); vague-ask role-plays appear in prep banks (unverified).
 **What the interviewer is checking:** Whether you ask calm, specific questions before touching data.
 **Say this in the interview:** "I would acknowledge, narrow it down, and set a time for an answer. I would not start digging blindly."
@@ -1165,7 +1183,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *What if they will not explain?* Run the quick checks anyway, and report what I found. 2) *And if it is a real change?* Break it down by segment and explain the drivers.
 **Common mistakes / traps:** Replying "I will look" and nothing else; changing numbers before finding the cause; blaming the data team publicly.
 
-### Q71 ⭐ 🟡 What are the warning signs that a stakeholder request is really a political request rather than an analytical one, and how do you respond?
+### Q72 ⭐ 🟡 What are the warning signs that a stakeholder request is really a political request rather than an analytical one, and how do you respond?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Awareness of office politics, handled professionally.
 **Say this in the interview:** "If the conclusion is decided before the question, I stay neutral, document the method, and bring in my manager."
@@ -1183,7 +1201,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *Is politics always bad?* No; context matters, but my method must stay neutral. 2) *What if they insist?* Escalate.
 **Common mistakes / traps:** Assuming bad intent without evidence; going along silently; getting drawn into taking sides.
 
-### Q72 ⭐ 🟡 What are the common mistakes junior analysts make when responding to a vague request, and how would you avoid each?
+### Q73 ⭐ 🟡 What are the common mistakes junior analysts make when responding to a vague request, and how would you avoid each?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Self-awareness about typical junior errors.
 **Say this in the interview:** "The big ones are starting without clarifying, guessing silently, and delivering something nobody checked against the need."
@@ -1202,7 +1220,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *What if they say "just do it"?* State my assumptions in the deliverable. 2) *What if I cannot reach them?* Choose the most likely reading, label it clearly and ask for confirmation.
 **Common mistakes / traps:** Perfecting the wrong output; hiding confusion out of fear of looking junior.
 
-### Q73 ⭐ 🟡 You are asked for a headcount and attrition report for a client under offshore-delivery rules: a fixed template, a fixed turnaround and no direct contact with the end user. How do you protect quality when you cannot ask questions directly?
+### Q74 ⭐ 🟡 You are asked for a headcount and attrition report for a client under offshore-delivery rules: a fixed template, a fixed turnaround and no direct contact with the end user. How do you protect quality when you cannot ask questions directly?
 **Asked at:** commonly asked (no company-specific report found); offshore-delivery constraints are described from general knowledge (unverified).
 **What the interviewer is checking:** Whether you build quality into the process when you cannot clarify directly.
 **Say this in the interview:** "I would write down my assumptions, validate against totals I can check, and ask questions through the proper channel in one consolidated list."
@@ -1223,7 +1241,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *No reply by the deadline?* Deliver using my stated assumption, flagged clearly. 2) *Personal data in the file?* Follow the client's handling rules.
 **Common mistakes / traps:** Guessing silently; skipping reconciliation; changing the template.
 
-### Q74 ⭐ 🔴 A department head asks you to produce an attrition analysis that quietly excludes a recent round of layoffs, "to keep the trend clean". How do you respond?
+### Q75 ⭐ 🔴 A department head asks you to produce an attrition analysis that quietly excludes a recent round of layoffs, "to keep the trend clean". How do you respond?
 **Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Integrity: whether you refuse to hide data but find a legitimate way to meet the real need.
 **Say this in the interview:** "I would not quietly exclude them. I would show the trend with and without layoffs, label both clearly, and let the audience see the difference."
@@ -1241,7 +1259,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *They still say no?* Escalate to my manager and HR leadership; I do not publish a misleading figure. 2) *Is excluding ever fine?* Yes, if it is declared and the full number is available.
 **Common mistakes / traps:** Quietly complying; refusing without offering the voluntary cut; mixing definitions between periods.
 
-### Q75 ⭐ 🔴 You suspect a stakeholder has been cherry-picking your outputs across several decks to build a misleading story. How do you handle it?
+### Q76 ⭐ 🔴 You suspect a stakeholder has been cherry-picking your outputs across several decks to build a misleading story. How do you handle it?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Evidence over suspicion, and a calm, professional way to protect accuracy.
 **Say this in the interview:** "I would first confirm the pattern with evidence, then talk to the stakeholder directly, and make my outputs harder to misuse."
@@ -1259,7 +1277,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *Do you go over their head?* Only after speaking to them and if the misuse continues and matters. 2) *What if you are wrong?* Then the conversation costs little.
 **Common mistakes / traps:** Accusing without evidence; saying nothing; gossiping.
 
-### Q76 ⭐ 🔴 The same stakeholder sends you urgent requests every week and your other work is suffering. How do you address the pattern, not just the single request?
+### Q77 ⭐ 🔴 The same stakeholder sends you urgent requests every week and your other work is suffering. How do you address the pattern, not just the single request?
 **Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Pattern thinking: addressing the root cause rather than just coping.
 **Say this in the interview:** "I would measure the load, show the stakeholder the data, and agree a standing slot or a self-service fix."
@@ -1277,7 +1295,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *They ignore it?* Escalate with the data to my manager. 2) *Is it personal?* No, I treat it as a process.
 **Common mistakes / traps:** Silent resentment; refusing everything; arguing without numbers.
 
-### Q77 ⭐ 🔴 You join a company where nobody can say who owns the main revenue number and each team reports its own. How do you approach your first stakeholder requests?
+### Q78 ⭐ 🔴 You join a company where nobody can say who owns the main revenue number and each team reports its own. How do you approach your first stakeholder requests?
 **Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Whether you reconcile definitions first and do not add a fifth version of the number.
 **Say this in the interview:** "I would not add another number. I would list each team's definition, show where they differ, and propose an owner."
@@ -1295,7 +1313,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *Who should own it?* Usually finance for money numbers, but leadership decides. 2) *What if teams resist?* Show the bridge so no one feels blamed.
 **Common mistakes / traps:** Picking a number quietly; blaming a team; building a new version.
 
-### Q78 ⭐ 🔴 A stakeholder asks you to turn a rough analysis into an executive recommendation overnight, and you are not confident in the numbers. How do you handle the recommendation?
+### Q79 ⭐ 🔴 A stakeholder asks you to turn a rough analysis into an executive recommendation overnight, and you are not confident in the numbers. How do you handle the recommendation?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Whether you refuse to overstate confidence, but still deliver something useful.
 **Say this in the interview:** "I would give a clearly labelled preliminary recommendation with the confidence level and the checks still needed, not a firm one."
@@ -1313,7 +1331,7 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 **Likely follow-ups:** 1) *They want a firm answer?* Offer the options and risks, and let them decide knowingly. 2) *Would you refuse?* I would not refuse; I would label.
 **Common mistakes / traps:** Bluffing; delivering a long hedge with no recommendation; staying up all night to hide the problem.
 
-### Q79 ⭐ 🔴 Design a lightweight intake process (form, triage rules and service levels) for a small analytics team that currently gets requests by chat and email.
+### Q80 ⭐ 🔴 Design a lightweight intake process (form, triage rules and service levels) for a small analytics team that currently gets requests by chat and email.
 **Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
 **What the interviewer is checking:** Practical design: simple enough to be used, firm enough to help.
 **Say this in the interview:** "One short form, a weekly triage, three priority levels with clear response times, and a visible board."
@@ -1332,21 +1350,3 @@ Sessions: 20,000 | Unique visitors: 16,000 | Orders: 500 (exercise data).
 
 **Likely follow-ups:** 1) *Senior people bypass it?* Ask my manager to make the form the standard and log their requests for them. 2) *How to measure success?* Fewer lost requests and shorter time to first response.
 **Common mistakes / traps:** Over-engineering; no service levels; no exceptions policy.
-
-### Q80 ⭐⭐ 🟡 You see that your manager has pasted a file with customer names and phone numbers into a public AI chatbot. What do you do?
-**Asked at:** commonly asked (no company-specific report found); added on judgement, not from a sourced report.
-**What the interviewer is checking:** Whether you act quickly, stay respectful and use the proper reporting route instead of staying quiet or playing investigator.
-**Say this in the interview:** "I would speak to my manager privately and straight away, ask them to stop, and get it reported to the privacy or security team the same day. Whether it counts as a breach is their decision, but they can only act if they hear quickly."
-
-**First, clarify / contain:** Ask which tool and which account it was. A company-approved tool with a data agreement is very different from a personal or free account. Ask them not to paste anything more. Do not copy the file or paste it again to "check" what happened.
-**What I would check, in order:**
-1. Is the tool approved for customer data under company policy?
-2. What went in: which fields, about how many people, when.
-3. The company's incident route and its time limit.
-4. Leave deletion of the chat and any request to the provider to the security team's advice; note what was shared before anything changes.
-**If I find...:** Approved tool and allowed data: no incident, though I would still suggest sharing only the columns needed. Public or personal account with customer details: report it as a possible incident. Manager says "leave it": say politely that I have to report it, then use the security or privacy channel myself.
-**What I would tell the stakeholder:** "I think the customer list went into a tool we have not approved for personal data. We should tell the privacy team today. I can help write down what was shared and when."
-**Prevent it next time:** Give the team an approved tool and a short rule: share column names and made-up rows, never real names, phone numbers, IDs, salaries or passwords. In India, check the DPDP position with the privacy team (see {{Q53}}).
-
-**Likely follow-ups:** 1) *It was only names and phone numbers.* Those are still personal data. 2) *They deleted the chat. Is that enough?* No; deleting it on screen does not show what the provider kept, so it is still reported. 3) *How would you get the same help safely?* Describe the columns, use invented sample rows, and run the code on the real file inside company systems (see {{Part 7 Q43}} and {{Book 9 Part 9 Q28}}).
-**Common mistakes / traps:** Staying silent to protect the manager; correcting them in front of others; deciding yourself that it is harmless.

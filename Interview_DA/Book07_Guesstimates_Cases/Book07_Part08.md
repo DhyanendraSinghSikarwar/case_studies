@@ -35,7 +35,42 @@ Inline data: opening headcount 480; closing headcount 520; leavers in April 13.
 **Likely follow-ups:** 1) *Is 2.6% high?* Depends on industry and role; compare with your own trend and a like-for-like benchmark. 2) *Would you split it?* Yes, voluntary versus involuntary and by tenure band.
 **Common mistakes / traps:** Using only the opening 480; forgetting to state whether 13 includes involuntary exits; calling 31% "the annual attrition" without saying it is an extrapolation.
 
-### Q3 ⭐⭐⭐ 🟢 What is the difference between voluntary and involuntary attrition, and between regretted and non-regretted attrition, and why do HR teams split the number this way?
+### Q3 ⭐⭐⭐ 🟡 Attrition at a 2,000-person IT services company rose from 14% to 21% over a year. Management asks you to find out why. How do you structure the diagnosis?
+Inline data available: HRIS extract (join date, exit date, department, grade, location, manager, CTC, last rating, last promotion date), exit-interview tags, engagement survey scores, and market salary benchmarks.
+**Asked at:** commonly asked (no company-specific report found); attrition diagnosis is the central HR-analytics case in prep banks (unverified).
+**What the interviewer is checking:** A hypothesis tree, data cuts that split signal from noise, and recommendations tied to evidence.
+**Say this in the interview:** "I would first confirm the rise is real and where it sits, then test four buckets: market pull, pay, manager and growth, and workload or hiring mix, and recommend targeted fixes for the biggest pocket."
+**Clarify first:** Same definition in both years (voluntary only? contractors?). Is the 21% on average headcount? Any layoffs, acquisitions or policy changes? Is the rise broad or in specific pockets? Scale: 14% of 2,000 is about 280 leavers; 21% is about 420, so roughly 140 extra exits (at constant headcount).
+**Structure:**
+- Is it real? Definition, denominator, one-off events, batch exits.
+- Where? Tenure, grade, department, location, manager, rating.
+- Why (hypotheses): (1) market: demand surge and competitors paying more; (2) pay: compa-ratio and hikes below market; (3) career: long time since promotion; (4) manager and engagement: team-level scores; (5) workload, bench or project issues; (6) hiring mix: new joiners leaving early.
+**What I would check, in order:** Attrition by tenure band and grade (pivot); regretted versus non-regretted by rating; compa-ratio of leavers versus stayers by grade; months since last promotion; team-level attrition versus engagement scores; exit-interview tags by cluster; top managers by attrition rate (with minimum team size).
+**If the data shows...:** Increase concentrated in under-2-year tenure: onboarding and hiring quality. Concentrated in high performers with low compa-ratio: pay correction. Clustered under few managers: manager coaching. Broad across all with market benchmarks above internal pay: market-wide, adjust pay bands for critical skills. Long time since promotion: career-path review.
+**Numeric work (if data given):** Excess exits about 140 versus last year at constant headcount; if 60% sit in one pocket (illustrative), that pocket is the first target.
+**Recommendation:** Present the pockets and the evidence, propose 2 or 3 pilots (pay correction for critical skills, manager reviews, early-tenure programme), and track monthly attrition by pocket plus regretted exits.
+**Likely follow-ups:** 1) *Correlation or cause?* Pilots and comparison groups test it. 2) *Cost?* Estimate replacement cost per exit to size the budget.
+**Common mistakes / traps:** Jumping to "salary" without cuts; using only exit-interview reasons; ignoring that a hiring spurt changes tenure mix; no success metric.
+
+### Q4 ⭐⭐⭐ 🟡 Offer-to-joining conversion at a company fell from 80% to 60% in two quarters. How do you find out why?
+Inline data available: per-offer records with offered CTC, hike percentage, notice period, source, recruiter, offer-date and joining-date, and reasons captured when a candidate drops out.
+**Asked at:** commonly asked (no company-specific report found); offer drop-out analysis is a typical recruiting case (unverified).
+**What the interviewer is checking:** Segmentation, separation of causes (offer quality, delay, competitor, candidate stage), and a decision-oriented recommendation.
+**Say this in the interview:** "I would see where the 20-point fall is concentrated using the offer records: notice period, hike, source and recruiter, then read the drop-out reasons to see whether it is pay, a counter-offer or a long gap before joining."
+**Clarify first:** Is joining measured on a fixed cut-off (offers made in a quarter and joined within X days)? Are open offers still within notice and wrongly counted as drops? Did the mix of roles, levels or locations change? Any policy change (offer approval time, joining bonus)?
+**Structure:**
+- Measurement: cohort definition, pending offers.
+- Candidate side: long notice period (more time to get a counter-offer), low hike, competing offers.
+- Company side: slow offer approval, weak follow-up between offer and joining, recruiter or manager differences.
+- Mix: new sources, new role types.
+**What I would check, in order:** Conversion by offer-quarter cohort with a fixed time window; by notice period band (0-30, 31-60, 61-90 days); by hike % band; by source; by recruiter; days from final interview to offer; drop-out reasons by category.
+**If the data shows...:** Drop concentrated in 60-90 day notice: shorten with buy-outs or stay-warm engagement. Concentrated in low-hike offers: revisit offer bands. Concentrated in one source or recruiter: process or candidate-quality issue. Late-quarter offers still pending: measurement artefact, not a real fall.
+**Numeric work (if data given):** On 100 offers, 80% means 80 joined; 60% means 60, so 20 more people lost per 100 offers, and each loss repeats the hiring cost. (Illustrative base of 100.)
+**Recommendation:** Fix the biggest segment first (for example engagement programme for long-notice candidates), track conversion by cohort weekly, and report both acceptance rate and joining rate.
+**Likely follow-ups:** 1) *What is a good joining rate?* Depends on notice periods and market; trend and segments matter. 2) *Quick wins?* Faster offers, regular contact between offer and joining.
+**Common mistakes / traps:** Not fixing the cohort window; assuming pay is the reason; ignoring offers still in notice.
+
+### Q5 ⭐⭐⭐ 🟢 What is the difference between voluntary and involuntary attrition, and between regretted and non-regretted attrition, and why do HR teams split the number this way?
 **Asked at:** commonly asked (no company-specific report found); appears in HR-analytics question banks (unverified).
 **What the interviewer is checking:** Whether you know one headline number hides very different stories, and that you can act on the split.
 **Say this in the interview:** "Voluntary means the employee chose to go; involuntary means the company decided. Regretted means we wished we could have kept them. I split because each needs a different fix."
@@ -48,49 +83,7 @@ Inline data: opening headcount 480; closing headcount 520; leavers in April 13.
 **Likely follow-ups:** 1) *Who decides regretted?* Usually the manager plus HR using rating, criticality and replacement difficulty; define the rule in advance so it is not biased after the fact. 2) *Is a high regretted rate always bad?* Yes, it signals a retention problem; a high non-regretted rate may just be healthy pruning.
 **Common mistakes / traps:** Judging "regretted" after the person leaves with hindsight bias; treating all resignations as bad; ignoring involuntary exits that point to hiring-quality problems.
 
-### Q4 ⭐⭐⭐ 🟢 What are time-to-hire and time-to-fill, and how do they differ?
-**Asked at:** commonly asked (no company-specific report found); definitions appear across recruiting-metrics vendor blogs (unverified).
-**What the interviewer is checking:** Whether you know the two clocks start at different points and can say what each is used for.
-**Say this in the interview:** "Time-to-fill runs from the requisition being approved until the offer is accepted. Time-to-hire runs from the candidate entering the pipeline until acceptance. One measures the business's wait, the other the candidate's experience."
-**Explain simply:**
-- Time-to-fill: opening of the job requisition (or posting) to offer acceptance. Includes approval delays and sourcing time. It is the hiring manager's wait.
-- Time-to-hire: when a specific candidate applied or was first contacted to their acceptance. It shows how fast the process moves a candidate.
-- Definitions vary by firm (some end at joining date); always state start and end events.
-- Mini example: a requisition opens 1 March, a candidate applies 20 March, accepts 5 April. Time-to-fill = 35 days (1 March to 5 April); time-to-hire = 16 days (20 March to 5 April). The 19-day difference is the time the role waited for its first applicant.
-- Practice step: pull requisition-open and accept dates for last quarter, compute median for both.
-**Likely follow-ups:** 1) *Mean or median?* Median, a few stuck roles skew the mean. 2) *Which to improve first?* Time-to-hire if candidates drop out; time-to-fill if roles stay vacant and cost output.
-**Common mistakes / traps:** Using the two terms as synonyms; not saying where the clock starts; reporting the mean with a few very old open roles.
-
-### Q5 ⭐⭐⭐ 🟢 A recruiting team extended 40 offers last quarter and 31 candidates accepted. What is the offer acceptance rate, and what would you check if it fell from 85% the quarter before?
-Inline data: offers extended 40; offers accepted 31; previous quarter rate 85%.
-**Asked at:** commonly asked (no company-specific report found); offer acceptance rate is a standard recruiting metric in vendor guides (unverified).
-**What the interviewer is checking:** Correct rate, awareness of small samples, and a structured list of causes.
-**Say this in the interview:** "31 out of 40 is 77.5%, down 7.5 points from 85%. With only 40 offers that is about 3 candidates, so I would first check whether it is noise, then compare by role, offer size and competitor."
-**Definition in plain words:** Offer acceptance rate = offers accepted / offers extended x 100.
-**Worked answer:**
-1. 31 / 40 = 77.5%.
-2. At 85% the team would have had 34 acceptances (40 x 0.85), so 3 fewer people accepted.
-3. Checks, in order: (a) is the drop spread across roles or in one role/location; (b) offered CTC versus market and versus the candidate's current pay (hike %); (c) time from final interview to offer (slow offers lose people); (d) decline reasons and who they joined; (e) recruiter or hiring-manager differences; (f) a change in sourcing mix.
-**Result:** 77.5%, a fall of 7.5 percentage points.
-**Check:** 31 + 9 declined = 40. 9/40 = 22.5% decline, up from 15% (6 of 40).
-**Caveats:** Small base, so a swing of 3 people is not conclusive. Offers still pending at quarter end should be excluded or noted.
-**Likely follow-ups:** 1) *How to tell if it is real?* Compare against several quarters or run a simple test on proportions. 2) *Is accepted the same as joined?* No, see offer-to-joining drop-outs.
-**Common mistakes / traps:** Over-reading a 3-person change; blaming salary without data; counting pending offers as declines.
-
-### Q6 ⭐⭐⭐ 🟢 Total recruitment spend in a year was INR 18 lakh (job-portal fees, agency fees, referral bonuses, recruiter travel) and the company made 45 hires. What is the cost per hire, and what costs might this figure leave out?
-Inline data: total spend INR 18,00,000; hires 45.
-**Asked at:** commonly asked (no company-specific report found); cost per hire appears in recruiting-metrics guides (unverified).
-**What the interviewer is checking:** Simple division, plus knowing the difference between external and internal costs.
-**Say this in the interview:** "INR 18 lakh divided by 45 hires is INR 40,000 per hire, but that covers only the out-of-pocket costs; recruiter salaries, hiring-manager time and onboarding are missing."
-**Definition in plain words:** Cost per hire = total recruiting cost / number of hires. Total cost = external costs (portals, agencies, referral bonuses, travel, ads) plus internal costs (recruiter salaries, tools, interviewer time).
-**Worked answer:** 18,00,000 / 45 = INR 40,000 per hire.
-**Result:** INR 40,000 per hire on the costs given.
-**Check:** 40,000 x 45 = 18,00,000. Correct.
-**Caveats:** Leaves out recruiter and HR team salaries, applicant-tracking software, interviewer time, employer-branding spend, joining bonuses, relocation, onboarding and training, and the cost of vacant seats. An average also hides the mix: an agency hire may cost many times a referral hire, so split by source and by seniority.
-**Likely follow-ups:** 1) *Is the average useful?* Only per source or role level. 2) *Fully loaded cost?* Add internal costs; it could be much higher than INR 40,000.
-**Common mistakes / traps:** Calling INR 40,000 the "total cost of a hire"; dividing by offers or applicants instead of hires; comparing across companies with different cost definitions.
-
-### Q7 ⭐⭐⭐ 🟢 A hiring funnel had 2,000 applications, 400 shortlisted, 120 interviewed, 30 offers and 24 joiners. Compute the stage-wise conversion rates and the overall application-to-joiner rate, and say which stage you would look at first.
+### Q6 ⭐⭐⭐ 🟢 A hiring funnel had 2,000 applications, 400 shortlisted, 120 interviewed, 30 offers and 24 joiners. Compute the stage-wise conversion rates and the overall application-to-joiner rate, and say which stage you would look at first.
 Inline data: applications 2,000; shortlisted 400; interviewed 120; offers 30; joined 24.
 **Asked at:** commonly asked (no company-specific report found); funnel conversion is a core recruiting-analytics theme (unverified).
 **What the interviewer is checking:** Stage-wise percentages, an overall rate, and a reasoned choice of where to dig.
@@ -108,64 +101,7 @@ Inline data: applications 2,000; shortlisted 400; interviewed 120; offers 30; jo
 **Likely follow-ups:** 1) *Why is 80% worrying?* Each lost joiner restarts the process. 2) *How to compare periods?* Same funnel for the previous quarter, by source.
 **Common mistakes / traps:** Computing every rate off the 2,000 base; fixating on the lowest percentage without considering scale and cost; ignoring time lag between stages.
 
-### Q8 ⭐⭐⭐ 🟢 What is the unadjusted gender pay gap, and how is it different from an adjusted (like-for-like) pay gap?
-**Asked at:** commonly asked (no company-specific report found); pay-equity practice prompts cover this distinction (unverified).
-**What the interviewer is checking:** That you know a raw gap is not proof of unequal pay for equal work, and an adjusted gap is not the whole story either.
-**Say this in the interview:** "Unadjusted compares average pay of men and women across the whole company. Adjusted compares like with like, controlling for grade, job, location and tenure. The first shows where women sit in the structure; the second tests equal pay for similar work."
-**Explain simply:**
-- Unadjusted gap = (average men's pay - average women's pay) / average men's pay x 100. (Median can be used too.)
-- Adjusted gap: compare within the same job, grade, location, tenure, usually through a regression of log pay with a female indicator and the controls.
-- Example: if most senior roles are held by men, the unadjusted gap is large even if men and women are paid identically within each grade. The adjusted gap would be near zero, but the representation gap becomes the issue.
-- Caution: controls such as grade may themselves reflect bias (for example, in promotions), so a small adjusted gap does not clear the company.
-- Practice step: take any pay file, compute the raw gap, then compute the gap within each grade and compare.
-**Likely follow-ups:** 1) *Mean or median?* Report both; the median is less affected by a few very high earners. 2) *Which do you show leadership?* Both, with the reasons for the difference.
-**Common mistakes / traps:** Saying an unadjusted gap means unequal pay for equal work; saying an adjusted gap of zero means no bias; ignoring small groups.
-
-### Q9 ⭐⭐⭐ 🟢 What is a compa-ratio? An employee earns INR 9 lakh a year and the midpoint of their pay band is INR 10 lakh. What is the compa-ratio and how would you read it?
-Inline data: salary INR 9,00,000; band midpoint INR 10,00,000.
-**Asked at:** commonly asked (no company-specific report found); compa-ratio appears in pay-equity practice prompts (unverified).
-**What the interviewer is checking:** Formula, reading, and judgement that a low ratio is not automatically unfair.
-**Say this in the interview:** "Compa-ratio is actual pay divided by the band midpoint. 9 / 10 is 0.90, so this person is paid 10% below the midpoint of their band."
-**Definition in plain words:** Compa-ratio = employee's pay / midpoint of the pay range for their grade. 1.00 means paid at the midpoint.
-**Worked answer:** 9,00,000 / 10,00,000 = 0.90 (90%).
-**Result:** 0.90, i.e. 10% below the midpoint.
-**Check:** The midpoint is the reference; a person at 10,00,000 would be 1.00; at 11,00,000, 1.10.
-**Caveats:** Roughly 0.80 to 1.20 is a common working range, but firms differ. A low ratio can be normal for a new joiner or someone recently promoted who is still growing into the role; it is a concern if it persists for strong performers or clusters by gender or group. Read it together with tenure, performance and time in grade.
-**Likely follow-ups:** 1) *What is range penetration?* How far through the band min-to-max the pay sits. 2) *Use in pay equity?* Compare average compa-ratios by gender within a grade.
-**Common mistakes / traps:** Treating the midpoint as a target for everyone; comparing compa-ratios across grades with different band widths without care.
-
-### Q10 ⭐⭐⭐ 🟢 You are asked to analyse why employees are leaving. What data would you ask for, and what first cuts would you make?
-**Asked at:** commonly asked (no company-specific report found); root-cause-of-attrition questions recur in people-analytics prep banks (unverified).
-**What the interviewer is checking:** Structured data request, sensible first cuts, and awareness of confidentiality.
-**Say this in the interview:** "I would define attrition first, then ask for a leaver and active employee file with tenure, role, manager, pay, rating and exit reasons, and cut by tenure, team, manager, pay position and performance."
-**Explain simply:**
-- Data to request: employee master (join date, exit date and type, department, grade, location, manager, age band, gender), pay (CTC, compa-ratio, last hike), performance rating, last promotion date, exit-interview tags, engagement survey scores, and market pay benchmarks. Keep the active population too, otherwise you cannot compute rates.
-- First cuts: attrition rate by tenure band, department, location, manager, grade, pay position, rating, and time since last promotion. Compare against the active population, not only leavers.
-- Look at who is leaving (regretted or not) before why.
-- Triangulate exit-interview reasons with data: stated reasons are often polite ("better opportunity").
-- Mini example: 40 leavers; 25 within 1 year of joining, so look at onboarding and hiring quality before pay.
-- Practice step: build a pivot of leavers and headcount by tenure band and compute the rate in each.
-**Likely follow-ups:** 1) *What if the data are messy?* Fix definitions and dates first. 2) *Cause or correlation?* The cuts show where, not why; follow with interviews and surveys.
-**Common mistakes / traps:** Looking only at leavers' reasons; no denominators; reporting with names; skipping the data-definition conversation.
-
-### Q11 ⭐⭐⭐ 🟡 Attrition at a 2,000-person IT services company rose from 14% to 21% over a year. Management asks you to find out why. How do you structure the diagnosis?
-Inline data available: HRIS extract (join date, exit date, department, grade, location, manager, CTC, last rating, last promotion date), exit-interview tags, engagement survey scores, and market salary benchmarks.
-**Asked at:** commonly asked (no company-specific report found); attrition diagnosis is the central HR-analytics case in prep banks (unverified).
-**What the interviewer is checking:** A hypothesis tree, data cuts that split signal from noise, and recommendations tied to evidence.
-**Say this in the interview:** "I would first confirm the rise is real and where it sits, then test four buckets: market pull, pay, manager and growth, and workload or hiring mix, and recommend targeted fixes for the biggest pocket."
-**Clarify first:** Same definition in both years (voluntary only? contractors?). Is the 21% on average headcount? Any layoffs, acquisitions or policy changes? Is the rise broad or in specific pockets? Scale: 14% of 2,000 is about 280 leavers; 21% is about 420, so roughly 140 extra exits (at constant headcount).
-**Structure:**
-- Is it real? Definition, denominator, one-off events, batch exits.
-- Where? Tenure, grade, department, location, manager, rating.
-- Why (hypotheses): (1) market: demand surge and competitors paying more; (2) pay: compa-ratio and hikes below market; (3) career: long time since promotion; (4) manager and engagement: team-level scores; (5) workload, bench or project issues; (6) hiring mix: new joiners leaving early.
-**What I would check, in order:** Attrition by tenure band and grade (pivot); regretted versus non-regretted by rating; compa-ratio of leavers versus stayers by grade; months since last promotion; team-level attrition versus engagement scores; exit-interview tags by cluster; top managers by attrition rate (with minimum team size).
-**If the data shows...:** Increase concentrated in under-2-year tenure: onboarding and hiring quality. Concentrated in high performers with low compa-ratio: pay correction. Clustered under few managers: manager coaching. Broad across all with market benchmarks above internal pay: market-wide, adjust pay bands for critical skills. Long time since promotion: career-path review.
-**Numeric work (if data given):** Excess exits about 140 versus last year at constant headcount; if 60% sit in one pocket (illustrative), that pocket is the first target.
-**Recommendation:** Present the pockets and the evidence, propose 2 or 3 pilots (pay correction for critical skills, manager reviews, early-tenure programme), and track monthly attrition by pocket plus regretted exits.
-**Likely follow-ups:** 1) *Correlation or cause?* Pilots and comparison groups test it. 2) *Cost?* Estimate replacement cost per exit to size the budget.
-**Common mistakes / traps:** Jumping to "salary" without cuts; using only exit-interview reasons; ignoring that a hiring spurt changes tenure mix; no success metric.
-
-### Q12 ⭐⭐⭐ 🟡 Using the tenure-band data below, compute attrition for each band and the overall figure, and say where you would focus a retention effort.
+### Q7 ⭐⭐⭐ 🟡 Using the tenure-band data below, compute attrition for each band and the overall figure, and say where you would focus a retention effort.
 | Tenure band | Average headcount | Leavers in the year |
 |---|---|---|
 | Under 1 year | 300 | 87 |
@@ -189,65 +125,34 @@ Inline data available: HRIS extract (join date, exit date, department, grade, lo
 **Likely follow-ups:** 1) *Is a 29% rate surprising?* Early exits often point at hiring or onboarding quality. 2) *Next cut?* Source of hire, manager, and whether leavers were campus or lateral.
 **Common mistakes / traps:** Averaging the four percentages; judging only by rate or only by count; ignoring that people change bands.
 
-### Q13 ⭐⭐⭐ 🟡 Offer-to-joining conversion at a company fell from 80% to 60% in two quarters. How do you find out why?
-Inline data available: per-offer records with offered CTC, hike percentage, notice period, source, recruiter, offer-date and joining-date, and reasons captured when a candidate drops out.
-**Asked at:** commonly asked (no company-specific report found); offer drop-out analysis is a typical recruiting case (unverified).
-**What the interviewer is checking:** Segmentation, separation of causes (offer quality, delay, competitor, candidate stage), and a decision-oriented recommendation.
-**Say this in the interview:** "I would see where the 20-point fall is concentrated using the offer records: notice period, hike, source and recruiter, then read the drop-out reasons to see whether it is pay, a counter-offer or a long gap before joining."
-**Clarify first:** Is joining measured on a fixed cut-off (offers made in a quarter and joined within X days)? Are open offers still within notice and wrongly counted as drops? Did the mix of roles, levels or locations change? Any policy change (offer approval time, joining bonus)?
-**Structure:**
-- Measurement: cohort definition, pending offers.
-- Candidate side: long notice period (more time to get a counter-offer), low hike, competing offers.
-- Company side: slow offer approval, weak follow-up between offer and joining, recruiter or manager differences.
-- Mix: new sources, new role types.
-**What I would check, in order:** Conversion by offer-quarter cohort with a fixed time window; by notice period band (0-30, 31-60, 61-90 days); by hike % band; by source; by recruiter; days from final interview to offer; drop-out reasons by category.
-**If the data shows...:** Drop concentrated in 60-90 day notice: shorten with buy-outs or stay-warm engagement. Concentrated in low-hike offers: revisit offer bands. Concentrated in one source or recruiter: process or candidate-quality issue. Late-quarter offers still pending: measurement artefact, not a real fall.
-**Numeric work (if data given):** On 100 offers, 80% means 80 joined; 60% means 60, so 20 more people lost per 100 offers, and each loss repeats the hiring cost. (Illustrative base of 100.)
-**Recommendation:** Fix the biggest segment first (for example engagement programme for long-notice candidates), track conversion by cohort weekly, and report both acceptance rate and joining rate.
-**Likely follow-ups:** 1) *What is a good joining rate?* Depends on notice periods and market; trend and segments matter. 2) *Quick wins?* Faster offers, regular contact between offer and joining.
-**Common mistakes / traps:** Not fixing the cohort window; assuming pay is the reason; ignoring offers still in notice.
+### Q8 ⭐⭐⭐ 🟢 You are asked to analyse why employees are leaving. What data would you ask for, and what first cuts would you make?
+**Asked at:** commonly asked (no company-specific report found); root-cause-of-attrition questions recur in people-analytics prep banks (unverified).
+**What the interviewer is checking:** Structured data request, sensible first cuts, and awareness of confidentiality.
+**Say this in the interview:** "I would define attrition first, then ask for a leaver and active employee file with tenure, role, manager, pay, rating and exit reasons, and cut by tenure, team, manager, pay position and performance."
+**Explain simply:**
+- Data to request: employee master (join date, exit date and type, department, grade, location, manager, age band, gender), pay (CTC, compa-ratio, last hike), performance rating, last promotion date, exit-interview tags, engagement survey scores, and market pay benchmarks. Keep the active population too, otherwise you cannot compute rates.
+- First cuts: attrition rate by tenure band, department, location, manager, grade, pay position, rating, and time since last promotion. Compare against the active population, not only leavers.
+- Look at who is leaving (regretted or not) before why.
+- Triangulate exit-interview reasons with data: stated reasons are often polite ("better opportunity").
+- Mini example: 40 leavers; 25 within 1 year of joining, so look at onboarding and hiring quality before pay.
+- Practice step: build a pivot of leavers and headcount by tenure band and compute the rate in each.
+**Likely follow-ups:** 1) *What if the data are messy?* Fix definitions and dates first. 2) *Cause or correlation?* The cuts show where, not why; follow with interviews and surveys.
+**Common mistakes / traps:** Looking only at leavers' reasons; no denominators; reporting with names; skipping the data-definition conversation.
 
-### Q14 ⭐⭐⭐ 🟡 Average time-to-hire rose from 32 days to 45 days. Using the stage durations below, locate the delay and suggest what to examine next.
-| Stage | Average days, last year | Average days, this year |
-|---|---|---|
-| Application to screening | 4 | 5 |
-| Screening to first interview | 8 | 9 |
-| First interview to final interview | 9 | 14 |
-| Final interview to offer | 5 | 8 |
-| Offer to acceptance | 6 | 9 |
-**Asked at:** commonly asked (no company-specific report found); stage-wise time analysis is a standard recruiting-analytics exercise (unverified).
-**What the interviewer is checking:** That you add the stages, find each stage's contribution to the increase and say what to examine.
-**Say this in the interview:** "The stages sum to 32 and 45 days, so the increase is 13 days. Most of it, 5 days, sits between the first and final interview, then 3 days each at the offer stage and the acceptance stage."
-**Definition in plain words:** Time-to-hire here is the sum of average stage durations; each stage's delay = this year minus last year.
-**Worked answer:**
-1. Last year: 4 + 8 + 9 + 5 + 6 = 32. This year: 5 + 9 + 14 + 8 + 9 = 45.
-2. Changes: 1, 1, 5, 3, 3 = 13 days.
-3. Shares of the increase: first-to-final interview 5/13 = 38%; final to offer 3/13 = 23%; offer to acceptance 3/13 = 23%; the first two stages 2/13 = 15% combined.
-**Result:** Total delay +13 days (+41%); the biggest contributor is first-to-final interview (+5 days, from 9 to 14, a 56% rise).
-**Check:** 1 + 1 + 5 + 3 + 3 = 13 and 45 - 32 = 13.
-**Caveats:** Averages hide outliers; check medians and the spread. Stages are summed from averages, which is valid for means if the same candidates pass every stage. Check mix change (more senior roles take longer).
-**Recommendation:** Examine interview scheduling and panel availability (calendar waits), feedback turnaround after interviews, the approval chain for offers, and the gap between offer and acceptance (negotiation, counter-offers). Cut by role, hiring manager and recruiter.
-**Likely follow-ups:** 1) *Does shorter always mean better?* No, quality and candidate experience matter. 2) *Where is the cheapest gain?* Feedback and scheduling delays.
-**Common mistakes / traps:** Blaming the stage that is longest rather than the one that grew most (look at the change, not only the level); using averages without medians.
+### Q9 ⭐⭐⭐ 🟢 What is the unadjusted gender pay gap, and how is it different from an adjusted (like-for-like) pay gap?
+**Asked at:** commonly asked (no company-specific report found); pay-equity practice prompts cover this distinction (unverified).
+**What the interviewer is checking:** That you know a raw gap is not proof of unequal pay for equal work, and an adjusted gap is not the whole story either.
+**Say this in the interview:** "Unadjusted compares average pay of men and women across the whole company. Adjusted compares like with like, controlling for grade, job, location and tenure. The first shows where women sit in the structure; the second tests equal pay for similar work."
+**Explain simply:**
+- Unadjusted gap = (average men's pay - average women's pay) / average men's pay x 100. (Median can be used too.)
+- Adjusted gap: compare within the same job, grade, location, tenure, usually through a regression of log pay with a female indicator and the controls.
+- Example: if most senior roles are held by men, the unadjusted gap is large even if men and women are paid identically within each grade. The adjusted gap would be near zero, but the representation gap becomes the issue.
+- Caution: controls such as grade may themselves reflect bias (for example, in promotions), so a small adjusted gap does not clear the company.
+- Practice step: take any pay file, compute the raw gap, then compute the gap within each grade and compare.
+**Likely follow-ups:** 1) *Mean or median?* Report both; the median is less affected by a few very high earners. 2) *Which do you show leadership?* Both, with the reasons for the difference.
+**Common mistakes / traps:** Saying an unadjusted gap means unequal pay for equal work; saying an adjusted gap of zero means no bias; ignoring small groups.
 
-### Q15 ⭐⭐⭐ 🟡 The average salary of men is INR 12.0 lakh and of women is INR 10.2 lakh in a 600-person company. What is the unadjusted gap as a percentage of men's pay, and how would you investigate whether it reflects unequal pay for equal work?
-Inline data: average men INR 12.0 lakh; average women INR 10.2 lakh. Available columns: job family, grade, tenure, location, performance rating, prior experience.
-**Asked at:** commonly asked (no company-specific report found); pay-gap investigation prompts appear in pay-equity prep material (unverified).
-**What the interviewer is checking:** Correct percentage with the right base, and a plan separating composition effects from like-for-like gaps.
-**Say this in the interview:** "The unadjusted gap is (12.0 - 10.2) / 12.0 = 15%. To test equal pay for equal work I would compare within job family and grade and then run a regression with those controls."
-**Definition in plain words:** Unadjusted gap % = (men's average - women's average) / men's average x 100.
-**Worked answer:**
-1. Difference = 12.0 - 10.2 = INR 1.8 lakh.
-2. Gap = 1.8 / 12.0 = 15.0%.
-3. Women's average is 10.2 / 12.0 = 85% of men's. (Measured on women's pay the difference is 17.6%; note the base.)
-4. Investigation: (a) count men and women by grade and job family, which shows whether women are concentrated in lower grades; (b) compare average pay within each grade and job family; (c) regress log salary on a female indicator plus grade, job family, tenure, location, performance and experience; (d) check the compa-ratio by gender; (e) look at starting pay and hike history by gender.
-**Result:** Unadjusted gap 15% of men's pay (INR 1.8 lakh).
-**Check:** If the within-grade gaps are about zero, the 15% is composition, a representation issue; if gaps persist within grade, it points to unequal pay.
-**Caveats:** Controls such as grade and rating can themselves be biased. Small cells (for example 3 women in a grade) are unreliable; suppress or pool. Report the median too.
-**Likely follow-ups:** 1) *Next step if adjusted gap exists?* Review individual cases and correct. 2) *Is 15% bad?* It needs the context of structure and trend.
-**Common mistakes / traps:** Dividing by women's pay by accident; concluding discrimination from the raw gap; controlling away the very channels (promotion) where bias may sit.
-
-### Q16 ⭐⭐⭐ 🟡 A regression of log salary on a female indicator plus grade, tenure, location and job family gives a coefficient of -0.04 on the female indicator (statistically significant). How do you interpret it and what would you report to leadership?
+### Q10 ⭐⭐⭐ 🟡 A regression of log salary on a female indicator plus grade, tenure, location and job family gives a coefficient of -0.04 on the female indicator (statistically significant). How do you interpret it and what would you report to leadership?
 **Asked at:** commonly asked (no company-specific report found); log-salary regression for pay gaps appears in pay-equity prep material (unverified).
 **What the interviewer is checking:** Interpretation of a log coefficient, honesty about limits, and a leadership-ready message.
 **Say this in the interview:** "A coefficient of -0.04 on log salary means women earn about 3.9% less than comparable men after those controls, which is statistically significant, so I would report a small but real adjusted gap and recommend reviewing individual cases."
@@ -261,51 +166,7 @@ Inline data: average men INR 12.0 lakh; average women INR 10.2 lakh. Available c
 **Likely follow-ups:** 1) *Why log salary?* Effects are percentages, and pay is skewed. 2) *Would you add performance?* Test both ways, since ratings can be biased.
 **Common mistakes / traps:** Reading -0.04 as INR 0.04 lakh or as exactly 4%; saying significant means large; claiming proof of bias.
 
-### Q17 ⭐⭐⭐ 🟡 Of 100 people hired in January, 88 are still employed at 3 months, 76 at 6 months and 61 at 12 months. Compute the 12-month retention and the share of the remaining people lost in each interval, and say what pattern suggests.
-Inline data: start 100; month 3: 88; month 6: 76; month 12: 61.
-**Asked at:** commonly asked (no company-specific report found); cohort retention is a standard people-analytics exercise (unverified).
-**What the interviewer is checking:** Retention versus interval loss rates, and noticing that the intervals have different lengths.
-**Say this in the interview:** "12-month retention is 61%. Of those still there, 12% were lost in the first 3 months, 13.6% in months 3 to 6, and 19.7% in months 6 to 12, but the last interval is twice as long, so per month it is actually flat or slightly lower."
-**Definition in plain words:** Retention at t = still employed at t / starting number. Interval loss = people lost in the interval / people present at its start.
-**Worked answer:**
-1. 12-month retention = 61 / 100 = 61%.
-2. Months 0-3: 12 lost of 100 = 12.0%.
-3. Months 3-6: 12 lost of 88 = 13.6%.
-4. Months 6-12: 15 lost of 76 = 19.7%.
-5. Per-month equivalent: about 4.2%, 4.8% and 3.6% a month (compounded).
-**Result:** 61% retained; 39 of 100 gone; interval losses 12.0%, 13.6%, 19.7% (monthly about 4.2%, 4.8%, 3.6%).
-**Check:** 100 - 12 - 12 - 15 = 61.
-**Caveats:** Quarter-wise the losses look like they accelerate, but the last interval covers 6 months, so the true monthly pace is highest at months 3 to 6, a point where a probation end or first appraisal or bonus cycle might matter (a hypothesis to check, not a finding). The pattern means steady early churn across the year rather than a single cliff; it suggests onboarding, role expectations and a mid-first-year checkpoint. Also 100 people is a single cohort; compare with other cohorts and source.
-**Likely follow-ups:** 1) *Which method would you use for more cohorts?* Survival curves (Kaplan-Meier). 2) *Action?* Check-ins at months 2 and 5, review hiring fit.
-**Common mistakes / traps:** Dividing every loss by the original 100; comparing 3-month and 6-month intervals as if equal; ignoring cohort size.
-
-### Q18 ⭐⭐⭐ 🟡 A company has 18% annual attrition. How do you decide whether that is high or low?
-**Asked at:** commonly asked (no company-specific report found); benchmarking attrition is a common follow-up in HR-analytics rounds (unverified).
-**What the interviewer is checking:** That you do not answer with a single number and consider benchmark, trend, composition and cost.
-**Say this in the interview:** "18% alone says nothing. I would compare it with its own trend, similar companies in the same industry and role mix, and then look at who is leaving and what it costs."
-**Explain simply:**
-- Compare with: (1) own history (was it 12% or 25% last year); (2) peers, by industry, city and role type, with an assumed, unverified benchmark that you must source; (3) internal pockets: a company-wide 18% could hide 35% in one team and 8% elsewhere.
-- Composition: voluntary versus involuntary, regretted versus not, early tenure versus late. 18% mostly of low performers may be healthy; 18% of top performers is not.
-- Cost: replacement cost (hiring, ramp-up, lost output) per exit times leavers. Mini example: 1,000 people x 18% = 180 exits; at an assumed INR 3 lakh replacement cost each, about INR 5.4 crore.
-- Business goal: a fast-growth or high-skill firm may tolerate more churn than a steady operations team.
-- Practice step: build a one-page view with trend, peer figure, split and cost.
-**Likely follow-ups:** 1) *Is zero attrition the goal?* No; some turnover brings fresh talent. 2) *What if no benchmark exists?* Use internal trend and pockets.
-**Common mistakes / traps:** Quoting an industry average as fact without a source; ignoring composition; treating all exits as equally costly.
-
-### Q19 ⭐⭐⭐ 🟡 How would you measure quality of hire, and what are the limitations of each proxy?
-**Asked at:** commonly asked (no company-specific report found); quality of hire is discussed across recruiting-analytics guides (unverified).
-**What the interviewer is checking:** That you offer several measurable proxies, combine them, and admit that none is perfect.
-**Say this in the interview:** "There is no single measure; I would combine performance rating after 6 to 12 months, retention, manager satisfaction and time-to-productivity into one index, by source, and state each one's limits."
-**Explain simply:**
-- Proxies: (1) first-year performance rating (limit: rater bias and rating inflation, and small teams); (2) retention at 12 months (limit: leaving can reflect the manager or market, and staying is not the same as performing); (3) hiring-manager satisfaction survey (limit: subjective, halo effects, low response); (4) time to full productivity or ramp-up (limit: hard to measure in some roles; depends on role complexity); (5) promotion or internal mobility (limit: long lag, politics); (6) assessment score versus later performance (limit: validates the test only, and data exist only for those hired, which is range restriction).
-- Combine: standardise each as a score, weight it by importance and average by role, then compare by source, recruiter or interviewer.
-- Mini example: source A: retention 90%, average rating 3.8; source B: retention 70%, rating 3.9. A wins on retention, similar on performance.
-- Limits overall: the lag (results come after a year), small samples, and only hired people are observed.
-- Practice step: join hire records with 12-month rating and retention and compare by source.
-**Likely follow-ups:** 1) *Which single proxy would you start with?* 12-month retention plus rating, since both exist in HR data. 2) *How to handle lag?* Use early indicators (30-90 day manager check) alongside.
-**Common mistakes / traps:** Using retention alone; mixing ratings across teams with different rating habits; ignoring survivorship (only those who stayed have ratings).
-
-### Q20 ⭐⭐⭐ 🟡 Which hiring source would you invest more in, based on the data below?
+### Q11 ⭐⭐⭐ 🟡 Which hiring source would you invest more in, based on the data below?
 | Source | Applicants | Hires | Still employed at 12 months | Total cost (INR lakh) |
 |---|---|---|---|---|
 | Employee referral | 150 | 30 | 27 | 6 |
@@ -331,7 +192,30 @@ Hire rate = hires / applicants; retention = still employed / hires; cost per ret
 **Likely follow-ups:** 1) *Referral pool is limited, what then?* Use the portal for volume and improve its screening. 2) *Why not just cost per hire?* It hides the portal's weak retention.
 **Common mistakes / traps:** Picking the source with most hires; ignoring retention; forgetting referral bonuses are part of the cost.
 
-### Q21 ⭐⭐⭐ 🟡 Teams with low engagement-survey scores also show higher attrition. Can you say low engagement causes attrition, and what would you do next?
+### Q12 ⭐⭐⭐ 🟡 Average time-to-hire rose from 32 days to 45 days. Using the stage durations below, locate the delay and suggest what to examine next.
+| Stage | Average days, last year | Average days, this year |
+|---|---|---|
+| Application to screening | 4 | 5 |
+| Screening to first interview | 8 | 9 |
+| First interview to final interview | 9 | 14 |
+| Final interview to offer | 5 | 8 |
+| Offer to acceptance | 6 | 9 |
+**Asked at:** commonly asked (no company-specific report found); stage-wise time analysis is a standard recruiting-analytics exercise (unverified).
+**What the interviewer is checking:** That you add the stages, find each stage's contribution to the increase and say what to examine.
+**Say this in the interview:** "The stages sum to 32 and 45 days, so the increase is 13 days. Most of it, 5 days, sits between the first and final interview, then 3 days each at the offer stage and the acceptance stage."
+**Definition in plain words:** Time-to-hire here is the sum of average stage durations; each stage's delay = this year minus last year.
+**Worked answer:**
+1. Last year: 4 + 8 + 9 + 5 + 6 = 32. This year: 5 + 9 + 14 + 8 + 9 = 45.
+2. Changes: 1, 1, 5, 3, 3 = 13 days.
+3. Shares of the increase: first-to-final interview 5/13 = 38%; final to offer 3/13 = 23%; offer to acceptance 3/13 = 23%; the first two stages 2/13 = 15% combined.
+**Result:** Total delay +13 days (+41%); the biggest contributor is first-to-final interview (+5 days, from 9 to 14, a 56% rise).
+**Check:** 1 + 1 + 5 + 3 + 3 = 13 and 45 - 32 = 13.
+**Caveats:** Averages hide outliers; check medians and the spread. Stages are summed from averages, which is valid for means if the same candidates pass every stage. Check mix change (more senior roles take longer).
+**Recommendation:** Examine interview scheduling and panel availability (calendar waits), feedback turnaround after interviews, the approval chain for offers, and the gap between offer and acceptance (negotiation, counter-offers). Cut by role, hiring manager and recruiter.
+**Likely follow-ups:** 1) *Does shorter always mean better?* No, quality and candidate experience matter. 2) *Where is the cheapest gain?* Feedback and scheduling delays.
+**Common mistakes / traps:** Blaming the stage that is longest rather than the one that grew most (look at the change, not only the level); using averages without medians.
+
+### Q13 ⭐⭐⭐ 🟡 Teams with low engagement-survey scores also show higher attrition. Can you say low engagement causes attrition, and what would you do next?
 Inline data: 40 teams; correlation between team engagement score and next-12-month attrition is -0.45.
 **Asked at:** commonly asked (no company-specific report found); root-cause use of engagement data is a recurring people-analytics theme on prep sites (unverified).
 **What the interviewer is checking:** Correlation versus causation, and a practical next step.
@@ -344,6 +228,122 @@ Inline data: 40 teams; correlation between team engagement score and next-12-mon
 **Recommendation:** Call it an early-warning indicator, not a proven cause. Run an action pilot: improve engagement in some low-score teams, keep similar teams as comparison, and measure attrition after 12 months.
 **Likely follow-ups:** 1) *How to prove cause?* Pilot with a comparison group, or an experiment-like rollout. 2) *Is -0.45 strong?* Moderate.
 **Common mistakes / traps:** Saying "engagement causes attrition"; treating r as a percentage; ignoring that leavers never answer next year's survey.
+
+### Q14 ⭐⭐⭐ 🟡 The average salary of men is INR 12.0 lakh and of women is INR 10.2 lakh in a 600-person company. What is the unadjusted gap as a percentage of men's pay, and how would you investigate whether it reflects unequal pay for equal work?
+Inline data: average men INR 12.0 lakh; average women INR 10.2 lakh. Available columns: job family, grade, tenure, location, performance rating, prior experience.
+**Asked at:** commonly asked (no company-specific report found); pay-gap investigation prompts appear in pay-equity prep material (unverified).
+**What the interviewer is checking:** Correct percentage with the right base, and a plan separating composition effects from like-for-like gaps.
+**Say this in the interview:** "The unadjusted gap is (12.0 - 10.2) / 12.0 = 15%. To test equal pay for equal work I would compare within job family and grade and then run a regression with those controls."
+**Definition in plain words:** Unadjusted gap % = (men's average - women's average) / men's average x 100.
+**Worked answer:**
+1. Difference = 12.0 - 10.2 = INR 1.8 lakh.
+2. Gap = 1.8 / 12.0 = 15.0%.
+3. Women's average is 10.2 / 12.0 = 85% of men's. (Measured on women's pay the difference is 17.6%; note the base.)
+4. Investigation: (a) count men and women by grade and job family, which shows whether women are concentrated in lower grades; (b) compare average pay within each grade and job family; (c) regress log salary on a female indicator plus grade, job family, tenure, location, performance and experience; (d) check the compa-ratio by gender; (e) look at starting pay and hike history by gender.
+**Result:** Unadjusted gap 15% of men's pay (INR 1.8 lakh).
+**Check:** If the within-grade gaps are about zero, the 15% is composition, a representation issue; if gaps persist within grade, it points to unequal pay.
+**Caveats:** Controls such as grade and rating can themselves be biased. Small cells (for example 3 women in a grade) are unreliable; suppress or pool. Report the median too.
+**Likely follow-ups:** 1) *Next step if adjusted gap exists?* Review individual cases and correct. 2) *Is 15% bad?* It needs the context of structure and trend.
+**Common mistakes / traps:** Dividing by women's pay by accident; concluding discrimination from the raw gap; controlling away the very channels (promotion) where bias may sit.
+
+### Q15 ⭐⭐⭐ 🟢 A recruiting team extended 40 offers last quarter and 31 candidates accepted. What is the offer acceptance rate, and what would you check if it fell from 85% the quarter before?
+Inline data: offers extended 40; offers accepted 31; previous quarter rate 85%.
+**Asked at:** commonly asked (no company-specific report found); offer acceptance rate is a standard recruiting metric in vendor guides (unverified).
+**What the interviewer is checking:** Correct rate, awareness of small samples, and a structured list of causes.
+**Say this in the interview:** "31 out of 40 is 77.5%, down 7.5 points from 85%. With only 40 offers that is about 3 candidates, so I would first check whether it is noise, then compare by role, offer size and competitor."
+**Definition in plain words:** Offer acceptance rate = offers accepted / offers extended x 100.
+**Worked answer:**
+1. 31 / 40 = 77.5%.
+2. At 85% the team would have had 34 acceptances (40 x 0.85), so 3 fewer people accepted.
+3. Checks, in order: (a) is the drop spread across roles or in one role/location; (b) offered CTC versus market and versus the candidate's current pay (hike %); (c) time from final interview to offer (slow offers lose people); (d) decline reasons and who they joined; (e) recruiter or hiring-manager differences; (f) a change in sourcing mix.
+**Result:** 77.5%, a fall of 7.5 percentage points.
+**Check:** 31 + 9 declined = 40. 9/40 = 22.5% decline, up from 15% (6 of 40).
+**Caveats:** Small base, so a swing of 3 people is not conclusive. Offers still pending at quarter end should be excluded or noted.
+**Likely follow-ups:** 1) *How to tell if it is real?* Compare against several quarters or run a simple test on proportions. 2) *Is accepted the same as joined?* No, see offer-to-joining drop-outs.
+**Common mistakes / traps:** Over-reading a 3-person change; blaming salary without data; counting pending offers as declines.
+
+### Q16 ⭐⭐⭐ 🟢 What are time-to-hire and time-to-fill, and how do they differ?
+**Asked at:** commonly asked (no company-specific report found); definitions appear across recruiting-metrics vendor blogs (unverified).
+**What the interviewer is checking:** Whether you know the two clocks start at different points and can say what each is used for.
+**Say this in the interview:** "Time-to-fill runs from the requisition being approved until the offer is accepted. Time-to-hire runs from the candidate entering the pipeline until acceptance. One measures the business's wait, the other the candidate's experience."
+**Explain simply:**
+- Time-to-fill: opening of the job requisition (or posting) to offer acceptance. Includes approval delays and sourcing time. It is the hiring manager's wait.
+- Time-to-hire: when a specific candidate applied or was first contacted to their acceptance. It shows how fast the process moves a candidate.
+- Definitions vary by firm (some end at joining date); always state start and end events.
+- Mini example: a requisition opens 1 March, a candidate applies 20 March, accepts 5 April. Time-to-fill = 35 days (1 March to 5 April); time-to-hire = 16 days (20 March to 5 April). The 19-day difference is the time the role waited for its first applicant.
+- Practice step: pull requisition-open and accept dates for last quarter, compute median for both.
+**Likely follow-ups:** 1) *Mean or median?* Median, a few stuck roles skew the mean. 2) *Which to improve first?* Time-to-hire if candidates drop out; time-to-fill if roles stay vacant and cost output.
+**Common mistakes / traps:** Using the two terms as synonyms; not saying where the clock starts; reporting the mean with a few very old open roles.
+
+### Q17 ⭐⭐⭐ 🟢 Total recruitment spend in a year was INR 18 lakh (job-portal fees, agency fees, referral bonuses, recruiter travel) and the company made 45 hires. What is the cost per hire, and what costs might this figure leave out?
+Inline data: total spend INR 18,00,000; hires 45.
+**Asked at:** commonly asked (no company-specific report found); cost per hire appears in recruiting-metrics guides (unverified).
+**What the interviewer is checking:** Simple division, plus knowing the difference between external and internal costs.
+**Say this in the interview:** "INR 18 lakh divided by 45 hires is INR 40,000 per hire, but that covers only the out-of-pocket costs; recruiter salaries, hiring-manager time and onboarding are missing."
+**Definition in plain words:** Cost per hire = total recruiting cost / number of hires. Total cost = external costs (portals, agencies, referral bonuses, travel, ads) plus internal costs (recruiter salaries, tools, interviewer time).
+**Worked answer:** 18,00,000 / 45 = INR 40,000 per hire.
+**Result:** INR 40,000 per hire on the costs given.
+**Check:** 40,000 x 45 = 18,00,000. Correct.
+**Caveats:** Leaves out recruiter and HR team salaries, applicant-tracking software, interviewer time, employer-branding spend, joining bonuses, relocation, onboarding and training, and the cost of vacant seats. An average also hides the mix: an agency hire may cost many times a referral hire, so split by source and by seniority.
+**Likely follow-ups:** 1) *Is the average useful?* Only per source or role level. 2) *Fully loaded cost?* Add internal costs; it could be much higher than INR 40,000.
+**Common mistakes / traps:** Calling INR 40,000 the "total cost of a hire"; dividing by offers or applicants instead of hires; comparing across companies with different cost definitions.
+
+### Q18 ⭐⭐⭐ 🟡 A company has 18% annual attrition. How do you decide whether that is high or low?
+**Asked at:** commonly asked (no company-specific report found); benchmarking attrition is a common follow-up in HR-analytics rounds (unverified).
+**What the interviewer is checking:** That you do not answer with a single number and consider benchmark, trend, composition and cost.
+**Say this in the interview:** "18% alone says nothing. I would compare it with its own trend, similar companies in the same industry and role mix, and then look at who is leaving and what it costs."
+**Explain simply:**
+- Compare with: (1) own history (was it 12% or 25% last year); (2) peers, by industry, city and role type, with an assumed, unverified benchmark that you must source; (3) internal pockets: a company-wide 18% could hide 35% in one team and 8% elsewhere.
+- Composition: voluntary versus involuntary, regretted versus not, early tenure versus late. 18% mostly of low performers may be healthy; 18% of top performers is not.
+- Cost: replacement cost (hiring, ramp-up, lost output) per exit times leavers. Mini example: 1,000 people x 18% = 180 exits; at an assumed INR 3 lakh replacement cost each, about INR 5.4 crore.
+- Business goal: a fast-growth or high-skill firm may tolerate more churn than a steady operations team.
+- Practice step: build a one-page view with trend, peer figure, split and cost.
+**Likely follow-ups:** 1) *Is zero attrition the goal?* No; some turnover brings fresh talent. 2) *What if no benchmark exists?* Use internal trend and pockets.
+**Common mistakes / traps:** Quoting an industry average as fact without a source; ignoring composition; treating all exits as equally costly.
+
+### Q19 ⭐⭐⭐ 🟡 Of 100 people hired in January, 88 are still employed at 3 months, 76 at 6 months and 61 at 12 months. Compute the 12-month retention and the share of the remaining people lost in each interval, and say what pattern suggests.
+Inline data: start 100; month 3: 88; month 6: 76; month 12: 61.
+**Asked at:** commonly asked (no company-specific report found); cohort retention is a standard people-analytics exercise (unverified).
+**What the interviewer is checking:** Retention versus interval loss rates, and noticing that the intervals have different lengths.
+**Say this in the interview:** "12-month retention is 61%. Of those still there, 12% were lost in the first 3 months, 13.6% in months 3 to 6, and 19.7% in months 6 to 12, but the last interval is twice as long, so per month it is actually flat or slightly lower."
+**Definition in plain words:** Retention at t = still employed at t / starting number. Interval loss = people lost in the interval / people present at its start.
+**Worked answer:**
+1. 12-month retention = 61 / 100 = 61%.
+2. Months 0-3: 12 lost of 100 = 12.0%.
+3. Months 3-6: 12 lost of 88 = 13.6%.
+4. Months 6-12: 15 lost of 76 = 19.7%.
+5. Per-month equivalent: about 4.2%, 4.8% and 3.6% a month (compounded).
+**Result:** 61% retained; 39 of 100 gone; interval losses 12.0%, 13.6%, 19.7% (monthly about 4.2%, 4.8%, 3.6%).
+**Check:** 100 - 12 - 12 - 15 = 61.
+**Caveats:** Quarter-wise the losses look like they accelerate, but the last interval covers 6 months, so the true monthly pace is highest at months 3 to 6, a point where a probation end or first appraisal or bonus cycle might matter (a hypothesis to check, not a finding). The pattern means steady early churn across the year rather than a single cliff; it suggests onboarding, role expectations and a mid-first-year checkpoint. Also 100 people is a single cohort; compare with other cohorts and source.
+**Likely follow-ups:** 1) *Which method would you use for more cohorts?* Survival curves (Kaplan-Meier). 2) *Action?* Check-ins at months 2 and 5, review hiring fit.
+**Common mistakes / traps:** Dividing every loss by the original 100; comparing 3-month and 6-month intervals as if equal; ignoring cohort size.
+
+### Q20 ⭐⭐⭐ 🟢 What is a compa-ratio? An employee earns INR 9 lakh a year and the midpoint of their pay band is INR 10 lakh. What is the compa-ratio and how would you read it?
+Inline data: salary INR 9,00,000; band midpoint INR 10,00,000.
+**Asked at:** commonly asked (no company-specific report found); compa-ratio appears in pay-equity practice prompts (unverified).
+**What the interviewer is checking:** Formula, reading, and judgement that a low ratio is not automatically unfair.
+**Say this in the interview:** "Compa-ratio is actual pay divided by the band midpoint. 9 / 10 is 0.90, so this person is paid 10% below the midpoint of their band."
+**Definition in plain words:** Compa-ratio = employee's pay / midpoint of the pay range for their grade. 1.00 means paid at the midpoint.
+**Worked answer:** 9,00,000 / 10,00,000 = 0.90 (90%).
+**Result:** 0.90, i.e. 10% below the midpoint.
+**Check:** The midpoint is the reference; a person at 10,00,000 would be 1.00; at 11,00,000, 1.10.
+**Caveats:** Roughly 0.80 to 1.20 is a common working range, but firms differ. A low ratio can be normal for a new joiner or someone recently promoted who is still growing into the role; it is a concern if it persists for strong performers or clusters by gender or group. Read it together with tenure, performance and time in grade.
+**Likely follow-ups:** 1) *What is range penetration?* How far through the band min-to-max the pay sits. 2) *Use in pay equity?* Compare average compa-ratios by gender within a grade.
+**Common mistakes / traps:** Treating the midpoint as a target for everyone; comparing compa-ratios across grades with different band widths without care.
+
+### Q21 ⭐⭐⭐ 🟡 How would you measure quality of hire, and what are the limitations of each proxy?
+**Asked at:** commonly asked (no company-specific report found); quality of hire is discussed across recruiting-analytics guides (unverified).
+**What the interviewer is checking:** That you offer several measurable proxies, combine them, and admit that none is perfect.
+**Say this in the interview:** "There is no single measure; I would combine performance rating after 6 to 12 months, retention, manager satisfaction and time-to-productivity into one index, by source, and state each one's limits."
+**Explain simply:**
+- Proxies: (1) first-year performance rating (limit: rater bias and rating inflation, and small teams); (2) retention at 12 months (limit: leaving can reflect the manager or market, and staying is not the same as performing); (3) hiring-manager satisfaction survey (limit: subjective, halo effects, low response); (4) time to full productivity or ramp-up (limit: hard to measure in some roles; depends on role complexity); (5) promotion or internal mobility (limit: long lag, politics); (6) assessment score versus later performance (limit: validates the test only, and data exist only for those hired, which is range restriction).
+- Combine: standardise each as a score, weight it by importance and average by role, then compare by source, recruiter or interviewer.
+- Mini example: source A: retention 90%, average rating 3.8; source B: retention 70%, rating 3.9. A wins on retention, similar on performance.
+- Limits overall: the lag (results come after a year), small samples, and only hired people are observed.
+- Practice step: join hire records with 12-month rating and retention and compare by source.
+**Likely follow-ups:** 1) *Which single proxy would you start with?* 12-month retention plus rating, since both exist in HR data. 2) *How to handle lag?* Use early indicators (30-90 day manager check) alongside.
+**Common mistakes / traps:** Using retention alone; mixing ratings across teams with different rating habits; ignoring survivorship (only those who stayed have ratings).
 
 ### Q22 ⭐⭐⭐ 🟡 A 250-person plant works 22 days a month and recorded 440 absent person-days last month. What is the absenteeism rate, and what cuts would you apply to understand it?
 Inline data: employees 250; working days 22; absent person-days 440.
@@ -391,102 +391,51 @@ Inline data: sourced to screen-pass 5%; screen-pass to interview-pass 25%; inter
 **Likely follow-ups:** 1) *Why round up?* You cannot hire 0.3 of a recruiter. 2) *How to cut the load?* Improve the top-of-funnel quality (better targeting, referrals).
 **Common mistakes / traps:** Multiplying instead of dividing; stopping at offers; rounding recruiters down.
 
-### Q25 ⭐⭐ 🟢 What is the difference between headcount and FTE, and how do you compute FTE for 30 full-time employees and 10 part-timers working 20 hours a week against a 40-hour full-time week?
-Inline data: full-time employees 30; part-timers 10 at 20 hours per week; full-time week 40 hours.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** That you know headcount counts people and FTE counts workload.
-**Say this in the interview:** "Headcount is 40 people; FTE is 35, because ten half-time staff equal five full-time workers."
-**Definition in plain words:** Headcount = number of people on the payroll. FTE (full-time equivalent) = total hours worked / hours of one full-time employee.
-**Worked answer:** Full-time FTE = 30 x 1.0 = 30. Part-time FTE each = 20 / 40 = 0.5, so 10 x 0.5 = 5. Total FTE = 30 + 5 = 35. Headcount = 30 + 10 = 40.
-**Result:** Headcount 40; FTE 35.
-**Check:** Hours: (30 x 40) + (10 x 20) = 1,400 hours; 1,400 / 40 = 35.
-**Caveats:** Use FTE for capacity and cost planning (cost per FTE), headcount for benefits, licences and people counts. Attrition per headcount and per FTE can differ. Define the full-time week (40 or 45 hours) once in the metrics dictionary.
-**Likely follow-ups:** 1) *Do contractors count?* Decide and document; often counted in FTE but not in employee headcount. 2) *Which for productivity?* FTE.
-**Common mistakes / traps:** Reporting 40 as FTE; counting each part-timer as 1; mixing definitions across reports.
+### Q25 ⭐⭐ 🟡 How would you build a model to predict which employees will resign in the next six months? Cover the target, features, leakage, evaluation and how HR should use the output.
+**Asked at:** commonly asked (no company-specific report found); predicting turnover is a named theme in people-analytics interview banks (startup.jobs, unverified).
+**What the interviewer is checking:** A full modelling workflow with sensible HR judgement, including ethics.
+**Say this in the interview:** "I would define the target carefully, build features that were known at the prediction date, avoid leakage, evaluate on a later time period, and use the scores to prioritise conversations, not to judge people."
+**Clarify first:** What is the use (retention conversations)? Voluntary exits only? Who is in scope? How much history is there (at least two years)?
+**Structure:**
+- **Target:** snapshot each employee on a date (monthly); label 1 if they resign voluntarily within the next six months, else 0. Exclude layoffs and retirements, or model them separately.
+- **Features (known at snapshot date):** tenure, grade, time since last promotion or raise, compa-ratio, manager and span, recent rating, engagement score, leave and absence pattern, commute or location, team attrition, market conditions.
+- **Leakage:** anything created after the decision: notice-period flags, exit-interview data, "handover started", a post-resignation rating change. Also a random split that lets the same person appear in train and test.
+- **Evaluation:** train on earlier snapshots, test on later ones; check precision, recall and lift (how many times more likely the top-scored group is to leave than an average employee) at the top 10% of scores, not accuracy (leavers are a minority). Check calibration (do people scored 30% risk really leave about 30% of the time).
+- **Fairness:** compare error rates across gender, age, and so on; avoid using protected traits and proxies.
+**What I would check, in order:** Baseline (a simple rule such as short tenure and no raise); logistic regression first, then gradient boosting; compare lift.
+**Recommendation:** HR uses scores to rank who gets a stay conversation; managers see themes, not scores; track whether the interventions reduce attrition against a comparison group. Do not use scores for performance or promotion decisions.
+**Likely follow-ups:** 1) *Why not accuracy?* With 10% leavers, "nobody leaves" is 90% accurate. 2) *Explainability?* Share main drivers per group, not individual predictions.
+**Common mistakes / traps:** Leakage; random split; reporting accuracy; acting on scores without a plan or privacy care.
 
-### Q26 ⭐⭐ 🟢 How does staff turnover differ from attrition, and does the difference matter for reporting?
-**Asked at:** commonly asked (no company-specific report found); the two terms are used loosely in prep material (unverified).
-**What the interviewer is checking:** That you know the terms are often confused and insist on a written definition.
-**Say this in the interview:** "Definitions vary by company. Commonly, turnover counts every exit and replacement flow, while attrition counts leavers who are not replaced or only certain exits. So I would confirm the definition before comparing numbers."
+### Q26 ⭐⭐ 🟡 An attrition model flags 200 of 2,000 employees as high risk. Over the next six months 150 employees actually leave, of whom 60 were in the flagged group. Compute precision and recall, and say whether the model is useful.
+Inline data: employees 2,000; flagged 200; actual leavers 150; leavers among flagged 60.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Correct precision and recall, and judgement on usefulness against the base rate.
+**Say this in the interview:** "Precision is 30% and recall is 40%. The base rate is only 7.5%, so the flagged group is four times as likely to leave as a random employee: useful for prioritising, but it still misses 60% of leavers."
+**Definition in plain words:** Precision = of those flagged, the share who left = true positives / flagged. Recall = of those who left, the share we flagged = true positives / actual leavers.
+**Worked answer:** Precision = 60 / 200 = 30%. Recall = 60 / 150 = 40%. Base rate = 150 / 2,000 = 7.5%. Lift = 30% / 7.5% = 4.0. Flagged non-leavers = 140; unflagged leavers = 90 out of 1,800 unflagged (5.0%).
+**Result:** Precision 30%, recall 40%, lift 4x.
+**Check:** 60 + 90 = 150 leavers; 60 + 140 = 200 flagged.
+**Caveats:** Usefulness depends on the cost of action: if a stay conversation is cheap, 70% false alarms is tolerable; if each action is a costly bonus, it is not. Compare with a simple rule (tenure under 2 years) to see if the model adds anything. Some leavers (relocation, health) are unpredictable, so recall will never be near 100%. Also check fairness across groups.
+**Likely follow-ups:** 1) *Increase recall?* Flag more people; precision usually falls. 2) *F1?* Combines both: 2 x 0.3 x 0.4 / 0.7 = 0.343.
+**Common mistakes / traps:** Swapping precision and recall; ignoring the base rate; judging by accuracy (1,770 of 2,000 correct, 88.5%, sounds great, but it is mostly non-leavers).
+
+### Q27 ⭐⭐ 🟡 The average gap between men's and women's pay is 15% company-wide, but within each job grade the gap is 2%. How can both be true, and what does each tell you?
+Inline data: company-wide gap 15%; gap within each grade 2%; men are concentrated in senior grades.
+**Asked at:** commonly asked (no company-specific report found); unadjusted versus adjusted pay-gap questions appear in pay-equity prep content (unverified).
+**What the interviewer is checking:** Whether you understand composition effects (more men in senior, better-paid grades) and what each gap measures.
+**Say this in the interview:** "Both can be true because the 15% is mostly about WHO is in senior grades, while the 2% is about pay for the same grade. The first points to a representation and promotion problem, the second to a small direct pay gap."
 **Explain simply:**
-- **Turnover** (common usage): all employees leaving (resignations, dismissals, retirements, end of contract) as a share of average headcount, sometimes including the new hires who replace them.
-- **Attrition** (common usage): exits as a natural shrinkage, sometimes only voluntary exits, sometimes counting positions that are not refilled. Some firms use the two words as the same thing.
-- Worked mini-example: average headcount 1,000; 150 exits (100 resignations, 30 retirements and terminations, 20 contract ends). All exits: 15%. Resignations only: 10%. Both could be called "attrition" by different teams.
-- It matters: leadership may compare 10% with a 15% benchmark and draw the wrong conclusion. Also decide whether internal transfers and contract ends count as exits.
-**Practice step:** Write your company's one-line definition of attrition (numerator, denominator, period) and share it with every report.
-**Likely follow-ups:** 1) *Which do you report?* Both: total exits and voluntary exits, labelled. 2) *Denominator?* Average headcount for the period.
-**Common mistakes / traps:** Comparing numbers built on different definitions; assuming a textbook meaning is universal.
+- Unadjusted (company-wide) gap: average men's pay versus average women's pay, regardless of job.
+- Adjusted (within-grade) gap: compares like with like.
+- If men sit in senior, higher-paid grades, the company-wide average is pulled up for men even if each grade pays equally.
+**Worked mini-example (illustrative numbers):** Junior grade pays men 10 lakh, women 9.8 lakh; senior pays men 30 lakh, women 29.4 lakh (2% lower in each). Suppose 30% of men but 19% of women are senior. Men's average = 10 + 0.30 x 20 = 16 lakh. Women's = 9.8 + 0.19 x 19.6 = 13.52 lakh. Gap = (16 - 13.52) / 16 = 15.5%, though each grade shows only 2%.
+**What each tells you:** The 2% asks "equal pay for equal work?", a fairness and legal question; the 15% asks "equal access to well-paid roles?", a hiring, promotion and retention question.
+**Practice step:** Rebuild the example in Excel with grade shares as inputs and watch the gap move.
+**Likely follow-ups:** 1) *Is 2% fine?* Still check it is not larger in specific grades or roles. 2) *How to cut the 15%?* Promotion and hiring pipeline, not pay adjustments.
+**Common mistakes / traps:** Saying "no gender pay problem because within-grade is 2%"; treating grade as neutral when promotions may be biased (see Q50).
 
-### Q27 ⭐⭐ 🟢 In a survey of 100 employees, 60 are promoters, 25 are passives and 15 are detractors on the 0-10 recommend question. What is the employee Net Promoter Score (eNPS)?
-Inline data: promoters 60; passives 25; detractors 15.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Correct formula and sensible reading.
-**Say this in the interview:** "eNPS is percent promoters minus percent detractors: 60% minus 15% is +45."
-**Definition in plain words:** Employees are asked "how likely are you to recommend this company as a place to work?" (0-10). Promoters score 9-10, passives 7-8, detractors 0-6. eNPS = %promoters - %detractors, on a scale of -100 to +100.
-**Worked answer:** Promoters 60/100 = 60%; detractors 15/100 = 15%; passives (25%) are ignored. eNPS = 60 - 15 = +45.
-**Result:** +45 (a number, not a percentage).
-**Check:** 60 + 25 + 15 = 100. Range check: all promoters gives +100, all detractors gives -100.
-**Caveats:** Judge it against your own past scores and across teams, not against outside "good" scores. Check response rate and anonymity; a small team of 10 swings wildly. Passives still matter: a team with 0 promoters and 0 detractors scores 0 but is lukewarm.
-**Likely follow-ups:** 1) *Is +45 good?* It is positive and well above zero; trend and comparison decide. 2) *Why ignore passives?* They are neutral by design.
-**Common mistakes / traps:** Writing 45%; including passives; comparing small teams on tiny differences.
-
-### Q28 ⭐⭐ 🟢 What is billable utilisation in a services company, and what is it for a consultant with 1,320 billable hours out of 1,800 available hours?
-Inline data: billable hours 1,320; available hours 1,800.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Definition, denominator choice and what the number implies for pricing and staffing.
-**Say this in the interview:** "Utilisation is billable hours divided by available hours: 1,320 over 1,800 is 73.3%."
-**Definition in plain words:** The share of a person's available time that is charged to clients. Utilisation = billable hours / available hours x 100.
-**Worked answer:** 1,320 / 1,800 = 0.7333, so 73.3%. Non-billable time = 480 hours (26.7%): training, bench time, internal work, pre-sales.
-**Result:** 73.3%.
-**Check:** 73.3% of 1,800 = 1,320.
-**Caveats:** "Available" must be defined: net of leave and holidays or gross? Different denominators give different rates. Higher is not always better: very high utilisation leaves no time to train or rest and may raise attrition. Targets vary by grade (juniors usually higher), so compare within grade. For HR, utilisation links to hiring plans, bench cost and burnout.
-**Likely follow-ups:** 1) *Target?* Set by the firm and level; I would not quote one without data. 2) *Link to attrition?* Very high or very low utilisation can both push exits.
-**Common mistakes / traps:** Using 2,080 total hours instead of available hours; calling bench time billable; pushing utilisation to 100%.
-
-### Q29 ⭐⭐ 🟢 What is a yield ratio in recruiting, and what is the yield from interview to offer if 120 interviews produced 30 offers?
-Inline data: interviews 120; offers 30.
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** That you can define stage conversion and read it.
-**Say this in the interview:** "A yield ratio is the percentage of candidates who pass from one stage to the next. Here 30 offers from 120 interviews is 25%, or one offer per four interviews."
-**Definition in plain words:** Yield = candidates who move to the next stage / candidates who entered this stage x 100.
-**Worked answer:** 30 / 120 = 0.25 = 25%. Equivalent: 120 / 30 = 4 interviews per offer.
-**Result:** 25% interview-to-offer yield.
-**Check:** 25% of 120 = 30.
-**Caveats:** Define whether the base is candidates interviewed or interview rounds; a candidate with three rounds is counted once. Compare yield by role and interviewer; a very high yield suggests the earlier screen is strong, a very low one suggests it is weak or the bar is unclear. Use yield to plan: for 10 offers you need about 40 interviews.
-**Likely follow-ups:** 1) *Is 25% good?* Compare with your own history by role. 2) *Overall yield?* Multiply stage yields.
-**Common mistakes / traps:** Counting interview rounds instead of candidates; comparing yields from different roles.
-
-### Q30 ⭐⭐ 🟢 How do you protect employee privacy when sharing attrition or pay analysis, and when do you suppress small groups?
-**Asked at:** commonly asked (no company-specific report found); data confidentiality is a named theme in people-analytics question banks (unverified, startup.jobs snippet).
-**What the interviewer is checking:** That you treat employee data as sensitive and know practical safeguards.
-**Say this in the interview:** "I share only the detail needed, use aggregates, hide groups that are too small to be anonymous, and limit who can see the raw file."
-**Explain simply:**
-- **Minimise:** drop names, employee IDs, exact dates of birth and other identifiers; share groups, not individuals.
-- **Suppress small cells:** a cut with, say, fewer than 5 to 10 people (a threshold your policy sets) is hidden or merged, because anyone could guess who it is. Example: "attrition in the Pune finance team: 1 of 4" is effectively naming a person.
-- **Watch the subtraction trap:** if the total and every other group are shown, a hidden cell can be worked out. Hide a second cell or combine groups.
-- **Round or band:** show pay in bands, ages in ranges.
-- **Control access:** role-based access, password-protected files, no personal email, share dashboards rather than extracts.
-- **Follow the rules and purpose:** use data only for the stated purpose, in line with company policy and the applicable law (India's data protection rules); check with legal.
-**Mini-example:** A 3-woman engineering team's average pay shown by gender reveals each woman's pay range. Combine with neighbouring teams instead.
-**Likely follow-ups:** 1) *What threshold?* Set by policy; common practice is a minimum group of a handful of people. 2) *Exit-interview comments?* Anonymise or summarise themes. 3) *Does the law matter?* Yes. In India the Digital Personal Data Protection (DPDP) Act and its 2025 Rules are relevant; most duties are reported to apply from about May 2027, and a proposal to bring that forward was discussed in 2026 (search snippets; confirm current dates with legal).
-**Common mistakes / traps:** Emailing raw files; reporting tiny cells; forgetting that combining filters can re-identify people.
-
-### Q31 ⭐⭐ 🟢 Why do offer-to-joining drop-outs ('renege' rate) matter more in India than in many markets, and how would you measure them?
-**Asked at:** commonly asked (no company-specific report found); the reasoning below is judgement, not a verified statistic.
-**What the interviewer is checking:** Context awareness of the Indian hiring market and a clear metric.
-**Say this in the interview:** "The gap between offer and joining can be long, and candidates often hold several offers, so a share of accepted offers never turns into joiners. I measure it as joiners over accepted offers and cut it by notice period and source."
-**Explain simply:**
-- Why it can matter more (reasoning, unverified): notice periods in India are often long (commonly one to three months for lateral hires), campus offers can wait many months before joining, and candidates can hold several offers or receive counter-offers from their current employer. A long wait is more time for something to change.
-- A drop-out wastes sourcing and interview cost, delays projects, and forces restarts.
-- **Measure:** Renege rate = (offers accepted but not joined) / offers accepted x 100. Also track offer-to-join conversion = joiners / offers extended.
-- Worked mini-example: 100 offers, 80 accepted, 68 joined. Offer acceptance = 80%; renege rate = 12 / 80 = 15%; offer-to-join = 68%.
-- **Cuts:** notice-period length, source, role, salary hike offered, candidate's current company, recruiter and time-to-offer, and the contact frequency during the notice period.
-- **Levers to test:** regular engagement during notice period, early joining bonus, faster offer-to-onboard process, backup candidates.
-**Practice step:** Compute the renege rate by notice-period band from last year's offers.
-**Likely follow-ups:** 1) *How to cut it?* Test engagement and joining bonuses on random groups. 2) *Different from acceptance rate?* Acceptance is at the offer stage; renege is after acceptance.
-**Common mistakes / traps:** Using offers extended instead of accepted as the base without labelling; counting only joiners.
-
-### Q32 ⭐⭐ 🟡 The marketing department's attrition fell from 20% to 18% and the engineering department's fell from 12% to 10%, yet company-wide attrition rose. Is that possible, and how would you show it from the data below?
+### Q28 ⭐⭐ 🟡 The marketing department's attrition fell from 20% to 18% and the engineering department's fell from 12% to 10%, yet company-wide attrition rose. Is that possible, and how would you show it from the data below?
 | Department | Year 1 headcount | Year 1 leavers | Year 2 headcount | Year 2 leavers |
 |---|---|---|---|---|
 | Marketing | 500 | 100 | 800 | 144 |
@@ -504,36 +453,69 @@ Inline data: interviews 120; offers 30.
 **Likely follow-ups:** 1) *Which number goes to the board?* Both, with the mix explained. 2) *Name of this effect?* Simpson-type or composition effect.
 **Common mistakes / traps:** Calling the data wrong; averaging the two department rates without weights.
 
-### Q33 ⭐⭐ 🟡 How would you build a model to predict which employees will resign in the next six months? Cover the target, features, leakage, evaluation and how HR should use the output.
-**Asked at:** commonly asked (no company-specific report found); predicting turnover is a named theme in people-analytics interview banks (startup.jobs, unverified).
-**What the interviewer is checking:** A full modelling workflow with sensible HR judgement, including ethics.
-**Say this in the interview:** "I would define the target carefully, build features that were known at the prediction date, avoid leakage, evaluate on a later time period, and use the scores to prioritise conversations, not to judge people."
-**Clarify first:** What is the use (retention conversations)? Voluntary exits only? Who is in scope? How much history is there (at least two years)?
-**Structure:**
-- **Target:** snapshot each employee on a date (monthly); label 1 if they resign voluntarily within the next six months, else 0. Exclude layoffs and retirements, or model them separately.
-- **Features (known at snapshot date):** tenure, grade, time since last promotion or raise, compa-ratio, manager and span, recent rating, engagement score, leave and absence pattern, commute or location, team attrition, market conditions.
-- **Leakage:** anything created after the decision: notice-period flags, exit-interview data, "handover started", a post-resignation rating change. Also a random split that lets the same person appear in train and test.
-- **Evaluation:** train on earlier snapshots, test on later ones; check precision, recall and lift (how many times more likely the top-scored group is to leave than an average employee) at the top 10% of scores, not accuracy (leavers are a minority). Check calibration (do people scored 30% risk really leave about 30% of the time).
-- **Fairness:** compare error rates across gender, age, and so on; avoid using protected traits and proxies.
-**What I would check, in order:** Baseline (a simple rule such as short tenure and no raise); logistic regression first, then gradient boosting; compare lift.
-**Recommendation:** HR uses scores to rank who gets a stay conversation; managers see themes, not scores; track whether the interventions reduce attrition against a comparison group. Do not use scores for performance or promotion decisions.
-**Likely follow-ups:** 1) *Why not accuracy?* With 10% leavers, "nobody leaves" is 90% accurate. 2) *Explainability?* Share main drivers per group, not individual predictions.
-**Common mistakes / traps:** Leakage; random split; reporting accuracy; acting on scores without a plan or privacy care.
+### Q29 ⭐⭐ 🟢 How do you protect employee privacy when sharing attrition or pay analysis, and when do you suppress small groups?
+**Asked at:** commonly asked (no company-specific report found); data confidentiality is a named theme in people-analytics question banks (unverified, startup.jobs snippet).
+**What the interviewer is checking:** That you treat employee data as sensitive and know practical safeguards.
+**Say this in the interview:** "I share only the detail needed, use aggregates, hide groups that are too small to be anonymous, and limit who can see the raw file."
+**Explain simply:**
+- **Minimise:** drop names, employee IDs, exact dates of birth and other identifiers; share groups, not individuals.
+- **Suppress small cells:** a cut with, say, fewer than 5 to 10 people (a threshold your policy sets) is hidden or merged, because anyone could guess who it is. Example: "attrition in the Pune finance team: 1 of 4" is effectively naming a person.
+- **Watch the subtraction trap:** if the total and every other group are shown, a hidden cell can be worked out. Hide a second cell or combine groups.
+- **Round or band:** show pay in bands, ages in ranges.
+- **Control access:** role-based access, password-protected files, no personal email, share dashboards rather than extracts.
+- **Follow the rules and purpose:** use data only for the stated purpose, in line with company policy and the applicable law (India's data protection rules); check with legal.
+**Mini-example:** A 3-woman engineering team's average pay shown by gender reveals each woman's pay range. Combine with neighbouring teams instead.
+**Likely follow-ups:** 1) *What threshold?* Set by policy; common practice is a minimum group of a handful of people. 2) *Exit-interview comments?* Anonymise or summarise themes. 3) *Does the law matter?* Yes. In India the Digital Personal Data Protection (DPDP) Act and its 2025 Rules are relevant; most duties are reported to apply from about May 2027, and a proposal to bring that forward was discussed in 2026 (search snippets; confirm current dates with legal).
+**Common mistakes / traps:** Emailing raw files; reporting tiny cells; forgetting that combining filters can re-identify people.
 
-### Q34 ⭐⭐ 🟡 An attrition model flags 200 of 2,000 employees as high risk. Over the next six months 150 employees actually leave, of whom 60 were in the flagged group. Compute precision and recall, and say whether the model is useful.
-Inline data: employees 2,000; flagged 200; actual leavers 150; leavers among flagged 60.
+### Q30 ⭐⭐ 🔴 What bias risks arise in using AI or resume-screening models in hiring, and how would you audit one for adverse impact?
+**Asked at:** commonly asked (no company-specific report found); bias in hiring algorithms and adverse-impact checks appear in prep content (unverified).
+**What the interviewer is checking:** Awareness of how bias enters (training data, proxies) and a concrete audit using selection-rate ratios.
+**Say this in the interview:** "A model trained on past hiring learns past bias, so I would audit selection rates by group, check the four-fifths ratio, test for proxy variables and run fairness tests before and after deployment, with a human review path."
+**Explain simply:**
+- Bias sources: historical labels (who was hired before), proxies (college, postcode, gaps in work history, name, hobbies standing in for gender or caste), skewed training data, features such as resume wording, and feedback loops (model picks similar people, then trains on them).
+- Audit steps: 1) Get applicant-level outputs with group labels held separately for testing. 2) Selection rate per group. 3) Impact ratio = lower group's rate / higher group's rate; below 0.80 is a flag (a rule of thumb). 4) Significance test. 5) Look at features and swap tests (change only the name or gender cue). 6) Check error rates by group. 7) Document and re-audit regularly.
+**Worked mini-example (illustrative):** Model advances 200 of 500 men (40%) and 72 of 300 women (24%). Impact ratio = 24 / 40 = 0.60, below 0.80. Test statistic about 4.6, so unlikely to be chance. Next: check if job-related scores explain the gap, and remove or retrain on proxy features.
+**Practice step:** Compute impact ratios by group and stage in Excel from a screened-versus-advanced table.
+**Likely follow-ups:** 1) *Is the 0.80 rule enough?* No, it is a flag, not proof either way. 2) *Remove gender from inputs?* Not enough because proxies remain.
+**Common mistakes / traps:** Auditing only accuracy; assuming removing protected fields removes bias; no human override; auditing once.
+
+### Q31 ⭐⭐ 🟡 Promotion data by gender is below. Compute the promotion rates, and explain how you would test whether the difference is meaningful and what else to check.
+| Group | Eligible employees | Promoted |
+|---|---|---|
+| Men | 400 | 60 |
+| Women | 200 | 20 |
 **Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Correct precision and recall, and judgement on usefulness against the base rate.
-**Say this in the interview:** "Precision is 30% and recall is 40%. The base rate is only 7.5%, so the flagged group is four times as likely to leave as a random employee: useful for prioritising, but it still misses 60% of leavers."
-**Definition in plain words:** Precision = of those flagged, the share who left = true positives / flagged. Recall = of those who left, the share we flagged = true positives / actual leavers.
-**Worked answer:** Precision = 60 / 200 = 30%. Recall = 60 / 150 = 40%. Base rate = 150 / 2,000 = 7.5%. Lift = 30% / 7.5% = 4.0. Flagged non-leavers = 140; unflagged leavers = 90 out of 1,800 unflagged (5.0%).
-**Result:** Precision 30%, recall 40%, lift 4x.
-**Check:** 60 + 90 = 150 leavers; 60 + 140 = 200 flagged.
-**Caveats:** Usefulness depends on the cost of action: if a stay conversation is cheap, 70% false alarms is tolerable; if each action is a costly bonus, it is not. Compare with a simple rule (tenure under 2 years) to see if the model adds anything. Some leavers (relocation, health) are unpredictable, so recall will never be near 100%. Also check fairness across groups.
-**Likely follow-ups:** 1) *Increase recall?* Flag more people; precision usually falls. 2) *F1?* Combines both: 2 x 0.3 x 0.4 / 0.7 = 0.343.
-**Common mistakes / traps:** Swapping precision and recall; ignoring the base rate; judging by accuracy (1,770 of 2,000 correct, 88.5%, sounds great, but it is mostly non-leavers).
+**What the interviewer is checking:** Rates, an appropriate significance test, and awareness of confounders.
+**Say this in the interview:** "Men are promoted at 15% and women at 10%, a ratio of 0.67. A two-proportion test gives p of about 0.09, so it is suggestive but not conclusive at 5%; I would check role, grade and time in grade before concluding."
+**Definition in plain words:** Promotion rate = promoted / eligible. A significance test asks how likely a gap this big is if the true rates were equal.
+**Worked answer:** Men: 60/400 = 15.0%. Women: 20/200 = 10.0%. Difference = 5 percentage points; ratio 10 / 15 = 0.67. Pooled rate = 80/600 = 13.3%. Two-proportion z-test: z about 1.70, p about 0.09 (two-sided). Fisher's exact test (better for smaller counts) gives p about 0.10.
+**Result:** 15% versus 10%; p about 0.09 to 0.10, not significant at the 5% level but borderline.
+**Check:** Equal rates would give 26.7 women promoted (13.3% of 200) against 20 observed, a shortfall of about 6.7 promotions.
+**Caveats:** Non-significant does not mean no difference: with these counts the test has limited power. Check: who counts as eligible; grade, function, location, time since last promotion and performance rating (compare within these groups, not overall, and watch for the Simpson-type mix problem); manager variation; whether women were promoted at lower rates in specific functions; trend over several years (pool years for power). If the rating itself is biased, controlling for it can hide the issue.
+**Likely follow-ups:** 1) *What if p were 0.01?* A gap this big would be unlikely by chance, still not proof of the cause. 2) *Effect size?* Report the 5-point gap and ratio with a confidence interval.
+**Common mistakes / traps:** Treating p of 0.09 as "no difference"; comparing counts (60 vs 20); ignoring grade and eligibility definitions.
 
-### Q35 ⭐⭐ 🟡 First-year attrition of campus hires is 30% against 10% for lateral hires. How do you diagnose this?
+### Q32 ⭐⭐ 🟡 Women are 45% of applicants but only 25% of final-round candidates and 22% of offers. How do you locate where the drop occurs and decide whether it is a problem?
+Inline data: women's share of applicants 45%, of shortlisted 38%, of final-round candidates 25%, of offers 22%; data by stage, role, source and recruiter available.
+**Asked at:** commonly asked (no company-specific report found); funnel adverse-impact monitoring by stage appears in vendor and prep content (unverified).
+**What the interviewer is checking:** Whether you convert shares into stage-by-stage pass rates and find the leakiest stage.
+**Say this in the interview:** "I would compute, at each stage, how women's pass-through compares with men's. Women's share falls most between shortlisted and final round, so I would dig there first, then split by role, source and recruiter."
+**Clarify first:** Is 45% the share of all applicants across all roles? Are roles with different gender mixes pooled? What does "shortlisted" mean, resume screen?
+**Structure:** Gender share by stage, then pass rate by gender, then segment cuts (role, source, recruiter, location), then process cause (screen criteria, interview panel, offer negotiation).
+**What I would check, in order:** Using the shares given, women's pass rate relative to men's (a ratio; 1.0 means equal):
+1) Applicant to shortlist: (38/62) / (45/55) = 0.75.
+2) Shortlist to final: (25/75) / (38/62) = 0.54.
+3) Final to offer: (22/78) / (25/75) = 0.85.
+4) End to end: (22/78) / (45/55) = 0.34.
+Then check each by role, source and recruiter in SQL/Power BI (GROUP BY stage, gender).
+**If the data shows...:** The largest drop (shortlist to final, ratio 0.54) is well below the four-fifths rule of thumb (0.80), so it is a problem worth investigating. If the drop sits in a few roles or one recruiter, it is local; if everywhere, it is systemic (screening criteria). If women apply mostly to roles with low hiring rates, it is mix (Simpson-type effect), not bias.
+**Numeric work (if data given):** Ratios above (rounded to 2 decimals). Two stages (0.75, 0.54) fail the 0.80 rule; the offer stage (0.85) passes.
+**Recommendation:** Audit the shortlist-to-final stage first: blind screening, structured criteria, panel diversity; track the stage ratios monthly.
+**Likely follow-ups:** 1) *Is 0.80 a law?* No, a screening guideline from US practice; use as a flag. 2) *Where does it start?* Applicant stage may also reflect job-ad reach.
+**Common mistakes / traps:** Comparing share points (45 to 22) instead of pass rates; ignoring role mix; claiming causation.
+
+### Q33 ⭐⭐ 🟡 First-year attrition of campus hires is 30% against 10% for lateral hires. How do you diagnose this?
 Inline data available: campus-hire records (college tier, branch, offer date, joining date, training batch, project allocation, manager, first-year rating) and exit reasons.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Structured diagnosis using the data listed, and awareness of comparison pitfalls.
@@ -546,7 +528,87 @@ Inline data available: campus-hire records (college tier, branch, offer date, jo
 **Likely follow-ups:** 1) *Is 30% simply normal for freshers?* Unknown without an internal history; trend by cohort. 2) *Is some attrition fine?* Yes if low performers leave.
 **Common mistakes / traps:** Comparing campus to laterals as if identical; ignoring exit timing; mixing regretted and non-regretted exits.
 
-### Q36 ⭐⭐ 🟡 One manager's team of 20 lost 8 people in a year while the company average is 12%. How do you decide whether this manager is a problem?
+### Q34 ⭐⭐ 🟢 What is the difference between headcount and FTE, and how do you compute FTE for 30 full-time employees and 10 part-timers working 20 hours a week against a 40-hour full-time week?
+Inline data: full-time employees 30; part-timers 10 at 20 hours per week; full-time week 40 hours.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** That you know headcount counts people and FTE counts workload.
+**Say this in the interview:** "Headcount is 40 people; FTE is 35, because ten half-time staff equal five full-time workers."
+**Definition in plain words:** Headcount = number of people on the payroll. FTE (full-time equivalent) = total hours worked / hours of one full-time employee.
+**Worked answer:** Full-time FTE = 30 x 1.0 = 30. Part-time FTE each = 20 / 40 = 0.5, so 10 x 0.5 = 5. Total FTE = 30 + 5 = 35. Headcount = 30 + 10 = 40.
+**Result:** Headcount 40; FTE 35.
+**Check:** Hours: (30 x 40) + (10 x 20) = 1,400 hours; 1,400 / 40 = 35.
+**Caveats:** Use FTE for capacity and cost planning (cost per FTE), headcount for benefits, licences and people counts. Attrition per headcount and per FTE can differ. Define the full-time week (40 or 45 hours) once in the metrics dictionary.
+**Likely follow-ups:** 1) *Do contractors count?* Decide and document; often counted in FTE but not in employee headcount. 2) *Which for productivity?* FTE.
+**Common mistakes / traps:** Reporting 40 as FTE; counting each part-timer as 1; mixing definitions across reports.
+
+### Q35 ⭐⭐ 🟢 How does staff turnover differ from attrition, and does the difference matter for reporting?
+**Asked at:** commonly asked (no company-specific report found); the two terms are used loosely in prep material (unverified).
+**What the interviewer is checking:** That you know the terms are often confused and insist on a written definition.
+**Say this in the interview:** "Definitions vary by company. Commonly, turnover counts every exit and replacement flow, while attrition counts leavers who are not replaced or only certain exits. So I would confirm the definition before comparing numbers."
+**Explain simply:**
+- **Turnover** (common usage): all employees leaving (resignations, dismissals, retirements, end of contract) as a share of average headcount, sometimes including the new hires who replace them.
+- **Attrition** (common usage): exits as a natural shrinkage, sometimes only voluntary exits, sometimes counting positions that are not refilled. Some firms use the two words as the same thing.
+- Worked mini-example: average headcount 1,000; 150 exits (100 resignations, 30 retirements and terminations, 20 contract ends). All exits: 15%. Resignations only: 10%. Both could be called "attrition" by different teams.
+- It matters: leadership may compare 10% with a 15% benchmark and draw the wrong conclusion. Also decide whether internal transfers and contract ends count as exits.
+**Practice step:** Write your company's one-line definition of attrition (numerator, denominator, period) and share it with every report.
+**Likely follow-ups:** 1) *Which do you report?* Both: total exits and voluntary exits, labelled. 2) *Denominator?* Average headcount for the period.
+**Common mistakes / traps:** Comparing numbers built on different definitions; assuming a textbook meaning is universal.
+
+### Q36 ⭐⭐ 🟢 In a survey of 100 employees, 60 are promoters, 25 are passives and 15 are detractors on the 0-10 recommend question. What is the employee Net Promoter Score (eNPS)?
+Inline data: promoters 60; passives 25; detractors 15.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Correct formula and sensible reading.
+**Say this in the interview:** "eNPS is percent promoters minus percent detractors: 60% minus 15% is +45."
+**Definition in plain words:** Employees are asked "how likely are you to recommend this company as a place to work?" (0-10). Promoters score 9-10, passives 7-8, detractors 0-6. eNPS = %promoters - %detractors, on a scale of -100 to +100.
+**Worked answer:** Promoters 60/100 = 60%; detractors 15/100 = 15%; passives (25%) are ignored. eNPS = 60 - 15 = +45.
+**Result:** +45 (a number, not a percentage).
+**Check:** 60 + 25 + 15 = 100. Range check: all promoters gives +100, all detractors gives -100.
+**Caveats:** Judge it against your own past scores and across teams, not against outside "good" scores. Check response rate and anonymity; a small team of 10 swings wildly. Passives still matter: a team with 0 promoters and 0 detractors scores 0 but is lukewarm.
+**Likely follow-ups:** 1) *Is +45 good?* It is positive and well above zero; trend and comparison decide. 2) *Why ignore passives?* They are neutral by design.
+**Common mistakes / traps:** Writing 45%; including passives; comparing small teams on tiny differences.
+
+### Q37 ⭐⭐ 🟢 What is billable utilisation in a services company, and what is it for a consultant with 1,320 billable hours out of 1,800 available hours?
+Inline data: billable hours 1,320; available hours 1,800.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** Definition, denominator choice and what the number implies for pricing and staffing.
+**Say this in the interview:** "Utilisation is billable hours divided by available hours: 1,320 over 1,800 is 73.3%."
+**Definition in plain words:** The share of a person's available time that is charged to clients. Utilisation = billable hours / available hours x 100.
+**Worked answer:** 1,320 / 1,800 = 0.7333, so 73.3%. Non-billable time = 480 hours (26.7%): training, bench time, internal work, pre-sales.
+**Result:** 73.3%.
+**Check:** 73.3% of 1,800 = 1,320.
+**Caveats:** "Available" must be defined: net of leave and holidays or gross? Different denominators give different rates. Higher is not always better: very high utilisation leaves no time to train or rest and may raise attrition. Targets vary by grade (juniors usually higher), so compare within grade. For HR, utilisation links to hiring plans, bench cost and burnout.
+**Likely follow-ups:** 1) *Target?* Set by the firm and level; I would not quote one without data. 2) *Link to attrition?* Very high or very low utilisation can both push exits.
+**Common mistakes / traps:** Using 2,080 total hours instead of available hours; calling bench time billable; pushing utilisation to 100%.
+
+### Q38 ⭐⭐ 🟢 What is a yield ratio in recruiting, and what is the yield from interview to offer if 120 interviews produced 30 offers?
+Inline data: interviews 120; offers 30.
+**Asked at:** commonly asked (no company-specific report found).
+**What the interviewer is checking:** That you can define stage conversion and read it.
+**Say this in the interview:** "A yield ratio is the percentage of candidates who pass from one stage to the next. Here 30 offers from 120 interviews is 25%, or one offer per four interviews."
+**Definition in plain words:** Yield = candidates who move to the next stage / candidates who entered this stage x 100.
+**Worked answer:** 30 / 120 = 0.25 = 25%. Equivalent: 120 / 30 = 4 interviews per offer.
+**Result:** 25% interview-to-offer yield.
+**Check:** 25% of 120 = 30.
+**Caveats:** Define whether the base is candidates interviewed or interview rounds; a candidate with three rounds is counted once. Compare yield by role and interviewer; a very high yield suggests the earlier screen is strong, a very low one suggests it is weak or the bar is unclear. Use yield to plan: for 10 offers you need about 40 interviews.
+**Likely follow-ups:** 1) *Is 25% good?* Compare with your own history by role. 2) *Overall yield?* Multiply stage yields.
+**Common mistakes / traps:** Counting interview rounds instead of candidates; comparing yields from different roles.
+
+### Q39 ⭐⭐ 🟢 Why do offer-to-joining drop-outs ('renege' rate) matter more in India than in many markets, and how would you measure them?
+**Asked at:** commonly asked (no company-specific report found); the reasoning below is judgement, not a verified statistic.
+**What the interviewer is checking:** Context awareness of the Indian hiring market and a clear metric.
+**Say this in the interview:** "The gap between offer and joining can be long, and candidates often hold several offers, so a share of accepted offers never turns into joiners. I measure it as joiners over accepted offers and cut it by notice period and source."
+**Explain simply:**
+- Why it can matter more (reasoning, unverified): notice periods in India are often long (commonly one to three months for lateral hires), campus offers can wait many months before joining, and candidates can hold several offers or receive counter-offers from their current employer. A long wait is more time for something to change.
+- A drop-out wastes sourcing and interview cost, delays projects, and forces restarts.
+- **Measure:** Renege rate = (offers accepted but not joined) / offers accepted x 100. Also track offer-to-join conversion = joiners / offers extended.
+- Worked mini-example: 100 offers, 80 accepted, 68 joined. Offer acceptance = 80%; renege rate = 12 / 80 = 15%; offer-to-join = 68%.
+- **Cuts:** notice-period length, source, role, salary hike offered, candidate's current company, recruiter and time-to-offer, and the contact frequency during the notice period.
+- **Levers to test:** regular engagement during notice period, early joining bonus, faster offer-to-onboard process, backup candidates.
+**Practice step:** Compute the renege rate by notice-period band from last year's offers.
+**Likely follow-ups:** 1) *How to cut it?* Test engagement and joining bonuses on random groups. 2) *Different from acceptance rate?* Acceptance is at the offer stage; renege is after acceptance.
+**Common mistakes / traps:** Using offers extended instead of accepted as the base without labelling; counting only joiners.
+
+### Q40 ⭐⭐ 🟡 One manager's team of 20 lost 8 people in a year while the company average is 12%. How do you decide whether this manager is a problem?
 Inline data: team size 20; leavers 8; company-wide attrition 12%.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Small-sample judgement: not jumping to blame, but not dismissing a real signal.
@@ -560,7 +622,7 @@ Inline data: team size 20; leavers 8; company-wide attrition 12%.
 **Likely follow-ups:** 1) *Why not blame at once?* Because the cause may sit in role or location. 2) *Why is 20 people a problem?* Small base, so one exit moves the rate by 5 points.
 **Common mistakes / traps:** Comparing to company average without context; ignoring noise; treating the test as proof.
 
-### Q37 ⭐⭐ 🟡 A 52-person company with 12 women and 40 men wants a pay equity check. How do you proceed when sample sizes are small?
+### Q41 ⭐⭐ 🟡 A 52-person company with 12 women and 40 men wants a pay equity check. How do you proceed when sample sizes are small?
 **Asked at:** commonly asked (no company-specific report found); small-sample aggregation and log-salary regression appear in vendor and institutional pay-equity blogs (unverified).
 **What the interviewer is checking:** Realism about what statistics can show with 52 people and a practical approach.
 **Say this in the interview:** "With 12 women, a regression has little power, so I would do a role-by-role comparison first, a simple adjusted model with few controls, and then review individual outliers, and I would be honest that a non-significant result is not proof of equity."
@@ -577,23 +639,7 @@ Inline data: team size 20; leavers 8; company-wide attrition 12%.
 **Likely follow-ups:** 1) *Why not a t-test?* It ignores job and level differences. 2) *Can you pool years?* Yes, with year controls, to add power.
 **Common mistakes / traps:** Over-controlling with 52 rows; reading non-significance as fairness; reporting groups of 1 or 2.
 
-### Q38 ⭐⭐ 🟡 Promotion data by gender is below. Compute the promotion rates, and explain how you would test whether the difference is meaningful and what else to check.
-| Group | Eligible employees | Promoted |
-|---|---|---|
-| Men | 400 | 60 |
-| Women | 200 | 20 |
-**Asked at:** commonly asked (no company-specific report found).
-**What the interviewer is checking:** Rates, an appropriate significance test, and awareness of confounders.
-**Say this in the interview:** "Men are promoted at 15% and women at 10%, a ratio of 0.67. A two-proportion test gives p of about 0.09, so it is suggestive but not conclusive at 5%; I would check role, grade and time in grade before concluding."
-**Definition in plain words:** Promotion rate = promoted / eligible. A significance test asks how likely a gap this big is if the true rates were equal.
-**Worked answer:** Men: 60/400 = 15.0%. Women: 20/200 = 10.0%. Difference = 5 percentage points; ratio 10 / 15 = 0.67. Pooled rate = 80/600 = 13.3%. Two-proportion z-test: z about 1.70, p about 0.09 (two-sided). Fisher's exact test (better for smaller counts) gives p about 0.10.
-**Result:** 15% versus 10%; p about 0.09 to 0.10, not significant at the 5% level but borderline.
-**Check:** Equal rates would give 26.7 women promoted (13.3% of 200) against 20 observed, a shortfall of about 6.7 promotions.
-**Caveats:** Non-significant does not mean no difference: with these counts the test has limited power. Check: who counts as eligible; grade, function, location, time since last promotion and performance rating (compare within these groups, not overall, and watch for the Simpson-type mix problem); manager variation; whether women were promoted at lower rates in specific functions; trend over several years (pool years for power). If the rating itself is biased, controlling for it can hide the issue.
-**Likely follow-ups:** 1) *What if p were 0.01?* A gap this big would be unlikely by chance, still not proof of the cause. 2) *Effect size?* Report the 5-point gap and ratio with a confidence interval.
-**Common mistakes / traps:** Treating p of 0.09 as "no difference"; comparing counts (60 vs 20); ignoring grade and eligibility definitions.
-
-### Q39 ⭐⭐ 🟡 The company has a payroll of INR 50 crore and an 8% increment budget. How much is the budget, and how would you design the allocation across performance ratings and compa-ratios?
+### Q42 ⭐⭐ 🟡 The company has a payroll of INR 50 crore and an 8% increment budget. How much is the budget, and how would you design the allocation across performance ratings and compa-ratios?
 Inline data: payroll INR 50 crore; increment budget 8%.
 **Asked at:** commonly asked (no company-specific report found); compensation-planning cases appear in HR-analytics question banks (unverified prep-site material).
 **What the interviewer is checking:** Whether you size the pool first, then allocate it by a rule (performance and position in pay range) that adds back to the budget.
@@ -610,7 +656,7 @@ Inline data: payroll INR 50 crore; increment budget 8%.
 **Likely follow-ups:** 1) *Why not equal 8% for all?* It rewards nobody in particular and top performers may leave. 2) *What if the matrix overshoots?* Scale every cell by 4.00/4.20 instead of cutting one group.
 **Common mistakes / traps:** Forgetting to check the matrix adds up to the pool; ignoring compa-ratio so low-paid people stay low; treating the pool as 8% of CTC when it is 8% of fixed pay (definitions differ).
 
-### Q40 ⭐⭐ 🟡 A company with 1,000 employees expects 18% attrition and wants net headcount growth of 120 this year. How many hires are needed, and what does that imply for the recruiting plan?
+### Q43 ⭐⭐ 🟡 A company with 1,000 employees expects 18% attrition and wants net headcount growth of 120 this year. How many hires are needed, and what does that imply for the recruiting plan?
 Inline data: opening headcount 1,000; attrition 18%; net growth target 120.
 **Asked at:** commonly asked (no company-specific report found); workforce-planning arithmetic appears in HR-analytics question banks (unverified).
 **What the interviewer is checking:** Whether you replace leavers AND add the growth, and then turn hires into a recruiting funnel.
@@ -623,7 +669,7 @@ Inline data: opening headcount 1,000; attrition 18%; net growth target 120.
 **Likely follow-ups:** 1) *What if attrition rises to 22%?* Leavers 220, hires 340. 2) *What does it imply for the recruiting team?* Check recruiter capacity: 375 offers needs roughly 1,500 interviews. 
 **Common mistakes / traps:** Hiring only 120 (forgetting replacements); applying 18% to the closing headcount; ignoring offer drop-offs and joining delays.
 
-### Q41 ⭐⭐ 🟡 Replacing a leaver is estimated to cost 50% of annual CTC. If 60 people with an average CTC of INR 12 lakh left, what is the cost of attrition, and how much would a retention programme costing INR 1.2 crore have to save to break even?
+### Q44 ⭐⭐ 🟡 Replacing a leaver is estimated to cost 50% of annual CTC. If 60 people with an average CTC of INR 12 lakh left, what is the cost of attrition, and how much would a retention programme costing INR 1.2 crore have to save to break even?
 Inline data: leavers 60; average CTC INR 12 lakh; replacement cost 50% of CTC; programme cost INR 1.2 crore.
 **Asked at:** commonly asked (no company-specific report found); cost-of-attrition cases appear in HR-analytics question banks (unverified).
 **What the interviewer is checking:** Clean unit handling (lakh and crore) and the break-even logic.
@@ -636,7 +682,7 @@ Inline data: leavers 60; average CTC INR 12 lakh; replacement cost 50% of CTC; p
 **Likely follow-ups:** 1) *What if replacement cost is 30%?* 3.6 lakh each, break-even 33 exits, more than half the group. 2) *Is a 33% fall realistic?* Test by pilot, not assumption.
 **Common mistakes / traps:** Mixing lakh and crore (1 crore = 100 lakh); using 12 lakh instead of 6 lakh per leaver; ignoring that the programme cost is spent regardless of results.
 
-### Q42 ⭐⭐ 🟡 Offer rates differ across interviewers for similar candidates, as shown below. How do you find out whether this is interviewer bias or candidate mix?
+### Q45 ⭐⭐ 🟡 Offer rates differ across interviewers for similar candidates, as shown below. How do you find out whether this is interviewer bias or candidate mix?
 | Interviewer | Candidates interviewed | Offers recommended |
 |---|---|---|
 | A | 60 | 24 |
@@ -656,41 +702,7 @@ Inline data: leavers 60; average CTC INR 12 lakh; replacement cost 50% of CTC; p
 **Likely follow-ups:** 1) *Why not just average?* Averages hide mix. 2) *Is p = 0.02 proof of bias?* No, only that chance alone is unlikely; mix could explain it.
 **Common mistakes / traps:** Ranking interviewers by raw rate; testing with tiny samples; concluding bias without controlling for role.
 
-### Q43 ⭐⭐ 🟡 Women are 45% of applicants but only 25% of final-round candidates and 22% of offers. How do you locate where the drop occurs and decide whether it is a problem?
-Inline data: women's share of applicants 45%, of shortlisted 38%, of final-round candidates 25%, of offers 22%; data by stage, role, source and recruiter available.
-**Asked at:** commonly asked (no company-specific report found); funnel adverse-impact monitoring by stage appears in vendor and prep content (unverified).
-**What the interviewer is checking:** Whether you convert shares into stage-by-stage pass rates and find the leakiest stage.
-**Say this in the interview:** "I would compute, at each stage, how women's pass-through compares with men's. Women's share falls most between shortlisted and final round, so I would dig there first, then split by role, source and recruiter."
-**Clarify first:** Is 45% the share of all applicants across all roles? Are roles with different gender mixes pooled? What does "shortlisted" mean, resume screen?
-**Structure:** Gender share by stage, then pass rate by gender, then segment cuts (role, source, recruiter, location), then process cause (screen criteria, interview panel, offer negotiation).
-**What I would check, in order:** Using the shares given, women's pass rate relative to men's (a ratio; 1.0 means equal):
-1) Applicant to shortlist: (38/62) / (45/55) = 0.75.
-2) Shortlist to final: (25/75) / (38/62) = 0.54.
-3) Final to offer: (22/78) / (25/75) = 0.85.
-4) End to end: (22/78) / (45/55) = 0.34.
-Then check each by role, source and recruiter in SQL/Power BI (GROUP BY stage, gender).
-**If the data shows...:** The largest drop (shortlist to final, ratio 0.54) is well below the four-fifths rule of thumb (0.80), so it is a problem worth investigating. If the drop sits in a few roles or one recruiter, it is local; if everywhere, it is systemic (screening criteria). If women apply mostly to roles with low hiring rates, it is mix (Simpson-type effect), not bias.
-**Numeric work (if data given):** Ratios above (rounded to 2 decimals). Two stages (0.75, 0.54) fail the 0.80 rule; the offer stage (0.85) passes.
-**Recommendation:** Audit the shortlist-to-final stage first: blind screening, structured criteria, panel diversity; track the stage ratios monthly.
-**Likely follow-ups:** 1) *Is 0.80 a law?* No, a screening guideline from US practice; use as a flag. 2) *Where does it start?* Applicant stage may also reflect job-ad reach.
-**Common mistakes / traps:** Comparing share points (45 to 22) instead of pass rates; ignoring role mix; claiming causation.
-
-### Q44 ⭐⭐ 🟡 The average gap between men's and women's pay is 15% company-wide, but within each job grade the gap is 2%. How can both be true, and what does each tell you?
-Inline data: company-wide gap 15%; gap within each grade 2%; men are concentrated in senior grades.
-**Asked at:** commonly asked (no company-specific report found); unadjusted versus adjusted pay-gap questions appear in pay-equity prep content (unverified).
-**What the interviewer is checking:** Whether you understand composition effects (more men in senior, better-paid grades) and what each gap measures.
-**Say this in the interview:** "Both can be true because the 15% is mostly about WHO is in senior grades, while the 2% is about pay for the same grade. The first points to a representation and promotion problem, the second to a small direct pay gap."
-**Explain simply:**
-- Unadjusted (company-wide) gap: average men's pay versus average women's pay, regardless of job.
-- Adjusted (within-grade) gap: compares like with like.
-- If men sit in senior, higher-paid grades, the company-wide average is pulled up for men even if each grade pays equally.
-**Worked mini-example (illustrative numbers):** Junior grade pays men 10 lakh, women 9.8 lakh; senior pays men 30 lakh, women 29.4 lakh (2% lower in each). Suppose 30% of men but 19% of women are senior. Men's average = 10 + 0.30 x 20 = 16 lakh. Women's = 9.8 + 0.19 x 19.6 = 13.52 lakh. Gap = (16 - 13.52) / 16 = 15.5%, though each grade shows only 2%.
-**What each tells you:** The 2% asks "equal pay for equal work?", a fairness and legal question; the 15% asks "equal access to well-paid roles?", a hiring, promotion and retention question.
-**Practice step:** Rebuild the example in Excel with grade shares as inputs and watch the gap move.
-**Likely follow-ups:** 1) *Is 2% fine?* Still check it is not larger in specific grades or roles. 2) *How to cut the 15%?* Promotion and hiring pipeline, not pay adjustments.
-**Common mistakes / traps:** Saying "no gender pay problem because within-grade is 2%"; treating grade as neutral when promotions may be biased (see {{Q49}}).
-
-### Q45 ⭐⭐ 🟡 A bank is rolling out a return-to-office policy of three days a week. How would you measure its effect on attrition, productivity and hiring?
+### Q46 ⭐⭐ 🟡 A bank is rolling out a return-to-office policy of three days a week. How would you measure its effect on attrition, productivity and hiring?
 **Asked at:** commonly asked (no company-specific report found); policy-impact questions appear in people-analytics question banks (unverified).
 **What the interviewer is checking:** Whether you can design a fair before-and-after comparison with a control group and sensible outcome metrics.
 **Say this in the interview:** "I would use difference-in-differences (DiD): compare the change in attrition, productivity and hiring for teams under the policy against similar teams not yet affected, because a plain before-and-after confuses the policy with everything else that changed."
@@ -705,7 +717,7 @@ Inline data: company-wide gap 15%; gap within each grade 2%; men are concentrate
 **Likely follow-ups:** 1) *No control group?* Use interrupted time series on pre-trend, flagged as weaker. 2) *Seasonality?* Compare year-on-year.
 **Common mistakes / traps:** Before-and-after only; using attendance as productivity; reading only the first month of exits.
 
-### Q46 ⭐⭐ 🟡 How would you forecast monthly headcount for the next 12 months for a company that hires in batches and has seasonal resignations?
+### Q47 ⭐⭐ 🟡 How would you forecast monthly headcount for the next 12 months for a company that hires in batches and has seasonal resignations?
 **Asked at:** commonly asked (no company-specific report found); workforce-planning forecasts appear in HR-analytics question banks (unverified).
 **What the interviewer is checking:** A roll-forward model: opening + hires - leavers, with seasonality and batch timing built in.
 **Say this in the interview:** "I would roll headcount forward month by month: closing = opening + joiners - leavers, with leavers = a base attrition rate times a seasonal index, and joiners entered on the actual batch dates, then show a range."
@@ -725,7 +737,7 @@ Inline data: company-wide gap 15%; gap within each grade 2%; men are concentrate
 **Likely follow-ups:** 1) *Where do leavers come from by tenure?* Use tenure-specific rates. 2) *Which tool?* Excel roll-forward, then SARIMA only if history is long.
 **Common mistakes / traps:** Using a flat attrition rate; hiring all in one month; ignoring joining delay after offers.
 
-### Q47 ⭐⭐ 🔴 Why is a simple annual attrition rate misleading for tenure analysis, and how would survival analysis (Kaplan-Meier) help? Explain censoring in this context.
+### Q48 ⭐⭐ 🔴 Why is a simple annual attrition rate misleading for tenure analysis, and how would survival analysis (Kaplan-Meier) help? Explain censoring in this context.
 **Asked at:** commonly asked (no company-specific report found); survival and tenure analysis appear in people-analytics question banks (unverified).
 **What the interviewer is checking:** Whether you understand time-to-event data and why people still employed are not "non-leavers".
 **Say this in the interview:** "An annual rate ignores how long people stay and who is still at risk. Kaplan-Meier estimates the share still employed at each tenure, and treats current employees as censored, meaning we only know they stayed at least this long."
@@ -739,7 +751,7 @@ Inline data: company-wide gap 15%; gap within each grade 2%; men are concentrate
 **Likely follow-ups:** 1) *Why not a simple average tenure?* Biased low for recent joiners. 2) *Next step?* Cox model for what predicts exit.
 **Common mistakes / traps:** Treating censored employees as non-events with full follow-up; mixing cohorts; comparing rates across different tenure mixes.
 
-### Q48 ⭐⭐ 🔴 The company gave retention bonuses to 300 high performers and attrition in that group fell from 15% to 9%. How do you judge whether the bonus worked when it was not randomised?
+### Q49 ⭐⭐ 🔴 The company gave retention bonuses to 300 high performers and attrition in that group fell from 15% to 9%. How do you judge whether the bonus worked when it was not randomised?
 Inline data: treated group 300 employees, attrition 15% before and 9% after; comparison group of 900 other employees, attrition 12% before and 10% after.
 **Asked at:** commonly asked (no company-specific report found); retention-programme evaluation appears in people-analytics prep content (unverified).
 **What the interviewer is checking:** Whether you use a comparison group (difference-in-differences) and recognise selection bias and regression to the mean.
@@ -753,24 +765,24 @@ Inline data: treated group 300 employees, attrition 15% before and 9% after; com
 **Likely follow-ups:** 1) *Why not a t-test?* Groups differ at baseline. 2) *Regression to the mean?* Groups chosen after a high-attrition spell would fall anyway.
 **Common mistakes / traps:** Crediting the full 6 points; ignoring the 2-point trend; ignoring selection; reading a small sample precisely.
 
-### Q49 ⭐⭐ 🔴 In a pay equity regression, grade is a control, but promotions to higher grades are themselves slower for women. What problem does that create and how do you handle it?
+### Q50 ⭐⭐ 🔴 In a pay equity regression, grade is a control, but promotions to higher grades are themselves slower for women. What problem does that create and how do you handle it?
 **Asked at:** commonly asked (no company-specific report found); adjusted pay-gap regression pitfalls appear in pay-equity prep content (unverified).
 **What the interviewer is checking:** Whether you recognise a "bad control" (a variable that is itself affected by the thing you study) and know how to separate pay from promotion effects.
 **Say this in the interview:** "If women are promoted more slowly, grade already carries part of the gender effect. Controlling for it shrinks the gap and can hide the real unfairness, so I would report both the adjusted gap and the promotion gap."
 **Explain simply:**
 - A control is meant to remove differences that are fair (experience, role). Grade is partly an outcome of the process we are auditing.
 - With grade included, the model compares women and men only inside the same grade, so any unfairness in who got promoted disappears from the estimate.
-- Example from {{Q44}}: 15.5% raw gap falls to 2% with grade. The 13.5 points that "disappeared" might be real, caused by slower promotion.
+- Example from Q27: 15.5% raw gap falls to 2% with grade. The 13.5 points that "disappeared" might be real, caused by slower promotion.
 **What to do:**
 1) Run models in layers: no controls; legitimate controls only (tenure, performance, location, skill); then add grade. Show how the gender coefficient changes.
 2) Analyse promotion separately: time to promotion by gender with survival analysis (Kaplan-Meier), or a logistic model for promotion given performance and tenure.
 3) Use a decomposition (Oaxaca-type): the gap explained by differences in characteristics versus unexplained.
 4) Use salary on log scale so the coefficient reads as a percentage gap.
-**Practice step:** Rerun the example from {{Q44}} with grade distribution held equal and see the gap.
+**Practice step:** Rerun the example from Q27 with grade distribution held equal and see the gap.
 **Likely follow-ups:** 1) *Do you then drop grade?* Keep both views and explain which question each answers. 2) *Legal angle?* Involve counsel; findings can create obligations.
 **Common mistakes / traps:** Treating the adjusted 2% as "the answer"; adding every available variable as a control; ignoring small groups.
 
-### Q50 ⭐⭐ 🔴 Leadership wants to cut payroll by 10% through layoffs. How would you design an analysis to support selection while avoiding bias and legal risk?
+### Q51 ⭐⭐ 🔴 Leadership wants to cut payroll by 10% through layoffs. How would you design an analysis to support selection while avoiding bias and legal risk?
 **Asked at:** commonly asked (no company-specific report found); layoff and restructuring analysis appears in people-analytics prep themes (unverified).
 **What the interviewer is checking:** Judgement: use objective, job-related criteria, test for adverse impact, protect confidentiality, and involve legal and HR leadership.
 **Say this in the interview:** "I would first size the target, then define role-based and criteria-based selection that is job-related, run an adverse-impact check on the resulting list, and involve legal before anything is final. I would also show alternatives to layoffs."
@@ -785,7 +797,7 @@ Inline data: treated group 300 employees, attrition 15% before and 9% after; com
 **Likely follow-ups:** 1) *Use a model to pick people?* Not as the decider; models add bias risk. 2) *Who sees the data?* Minimal access.
 **Common mistakes / traps:** Choosing names first and criteria afterwards; ignoring protected-group impact; underestimating severance; leaking data.
 
-### Q51 ⭐ 🟢 What is internal mobility rate, and what would a low rate suggest?
+### Q52 ⭐ 🟢 What is internal mobility rate, and what would a low rate suggest?
 **Asked at:** commonly asked (no company-specific report found); internal mobility is a standard talent metric in HR metric guides (unverified).
 **What the interviewer is checking:** A clear definition and a sensible reading of a low value.
 **Say this in the interview:** "It is the share of employees who moved to a new role inside the company in a period. Low can mean limited growth paths, poor visibility of openings or managers blocking moves, and I would check which."
@@ -798,7 +810,7 @@ Inline data: treated group 300 employees, attrition 15% before and 9% after; com
 **Likely follow-ups:** 1) *Is high always good?* No, too many moves disrupt teams. 2) *Include promotions?* Say which definition you use.
 **Common mistakes / traps:** Not stating the definition; dividing by closing headcount without saying; calling a low rate "bad" without a benchmark.
 
-### Q52 ⭐ 🟡 Performance ratings given by different managers have very different distributions (some give 70% top ratings, some 10%). How would you calibrate them before using ratings in an attrition or pay analysis?
+### Q53 ⭐ 🟡 Performance ratings given by different managers have very different distributions (some give 70% top ratings, some 10%). How would you calibrate them before using ratings in an attrition or pay analysis?
 **Asked at:** commonly asked (no company-specific report found); rating calibration is a differentiator topic in people-analytics prep (unverified).
 **What the interviewer is checking:** Whether you separate manager leniency from true performance before using ratings in a model.
 **Say this in the interview:** "I would not use raw ratings. I would adjust for each manager's leniency, for example by standardising within manager, or better, check against objective output, and run a calibration meeting before locking the data."
@@ -812,7 +824,7 @@ Inline data: treated group 300 employees, attrition 15% before and 9% after; com
 **Likely follow-ups:** 1) *Why not forced distribution?* Unfair for strong small teams. 2) *Use both?* Yes, model both raw and adjusted ratings.
 **Common mistakes / traps:** Using raw ratings in attrition models; z-scoring tiny teams; assuming all teams are equally strong.
 
-### Q53 ⭐ 🟡 A quick-commerce company has 10,000 delivery partners who each started in a given week. Weekly active retention is 70% at week 4 and 45% at week 12. How do you analyse delivery-partner attrition and what levers would you test?
+### Q54 ⭐ 🟡 A quick-commerce company has 10,000 delivery partners who each started in a given week. Weekly active retention is 70% at week 4 and 45% at week 12. How do you analyse delivery-partner attrition and what levers would you test?
 Inline data: week-4 active retention 70%; week-12 active retention 45%.
 **Asked at:** commonly asked (no company-specific report found); gig-workforce retention is a gap-filled theme, not a reported question (unverified).
 **What the interviewer is checking:** Cohort retention curves, hazard thinking, and testable levers.
@@ -826,7 +838,7 @@ Inline data: week-4 active retention 70%; week-12 active retention 45%.
 **Likely follow-ups:** 1) *Why a falling hazard?* Early leavers were poor fits. 2) *How judge incentives?* Compare cost against replacement cost.
 **Common mistakes / traps:** Averaging all cohorts; calling week-12 retention "attrition rate"; ignoring that "active" is a definition.
 
-### Q54 ⭐ 🟡 A company is considering replacing 50 permanent roles costing INR 10 lakh each with contract staff billed at INR 12 lakh each with no separate benefits cost. How do you compare the true costs?
+### Q55 ⭐ 🟡 A company is considering replacing 50 permanent roles costing INR 10 lakh each with contract staff billed at INR 12 lakh each with no separate benefits cost. How do you compare the true costs?
 Inline data: permanent CTC INR 10 lakh; benefits and overhead assumed an additional 20% of CTC; contract rate INR 12 lakh; replacement and onboarding costs are not given and should be listed as extra factors.
 **Asked at:** commonly asked (no company-specific report found); contract versus permanent cost comparison appears in HR finance cases (unverified).
 **What the interviewer is checking:** Whether you compare fully loaded costs, notice the near-tie, and list one-off and hidden factors.
@@ -840,7 +852,7 @@ Inline data: permanent CTC INR 10 lakh; benefits and overhead assumed an additio
 **Likely follow-ups:** 1) *What if the contract rate were 11 lakh?* Saves 50 lakh a year. 2) *Does 20% overhead include everything?* Verify.
 **Common mistakes / traps:** Comparing 10 lakh against 12 lakh; forgetting the overhead; ignoring one-off severance.
 
-### Q55 ⭐ 🟡 How do you build an HR metrics dictionary so that attrition and headcount mean the same thing across teams?
+### Q56 ⭐ 🟡 How do you build an HR metrics dictionary so that attrition and headcount mean the same thing across teams?
 **Asked at:** commonly asked (no company-specific report found); a metrics dictionary is a listed theme in people-analyst question banks (unverified).
 **What the interviewer is checking:** Governance thinking: one agreed definition, owner and source for each metric.
 **Say this in the interview:** "I would write one page per metric with the formula, denominator, inclusions and exclusions, source system, owner and refresh date, get HR, finance and business heads to sign it off, and publish one certified table so everyone uses the same numbers."
@@ -852,7 +864,7 @@ Inline data: permanent CTC INR 10 lakh; benefits and overhead assumed an additio
 **Likely follow-ups:** 1) *What if teams disagree?* Escalate to a metric owner. 2) *Historical numbers?* Restate and flag.
 **Common mistakes / traps:** Defining metrics but not the data source; ignoring contractors; letting each dashboard recompute its own version.
 
-### Q56 ⭐ 🔴 How would you evaluate whether a new employee learning-and-development programme paid back its INR 80 lakh cost?
+### Q57 ⭐ 🔴 How would you evaluate whether a new employee learning-and-development programme paid back its INR 80 lakh cost?
 Inline data: programme cost INR 80 lakh; 800 participants; outcomes available: ratings, promotions, attrition, and project billing.
 **Asked at:** commonly asked (no company-specific report found); learning-programme ROI is a differentiator topic (unverified).
 **What the interviewer is checking:** Whether you define payback in money, build a comparison group, and avoid crediting everything to the programme.
@@ -865,16 +877,3 @@ Inline data: programme cost INR 80 lakh; 800 participants; outcomes available: r
 **Recommendation:** Report payback with a range, say what portion is credited to the programme, and run the next cohort with a waitlist as a control.
 **Likely follow-ups:** 1) *Time horizon?* Benefits may take over a year. 2) *Intangibles?* Report separately.
 **Common mistakes / traps:** Comparing volunteers with non-volunteers; counting all billing growth; ignoring participants' time cost.
-
-### Q57 ⭐⭐ 🔴 What bias risks arise in using AI or resume-screening models in hiring, and how would you audit one for adverse impact?
-**Asked at:** commonly asked (no company-specific report found); bias in hiring algorithms and adverse-impact checks appear in prep content (unverified).
-**What the interviewer is checking:** Awareness of how bias enters (training data, proxies) and a concrete audit using selection-rate ratios.
-**Say this in the interview:** "A model trained on past hiring learns past bias, so I would audit selection rates by group, check the four-fifths ratio, test for proxy variables and run fairness tests before and after deployment, with a human review path."
-**Explain simply:**
-- Bias sources: historical labels (who was hired before), proxies (college, postcode, gaps in work history, name, hobbies standing in for gender or caste), skewed training data, features such as resume wording, and feedback loops (model picks similar people, then trains on them).
-- Audit steps: 1) Get applicant-level outputs with group labels held separately for testing. 2) Selection rate per group. 3) Impact ratio = lower group's rate / higher group's rate; below 0.80 is a flag (a rule of thumb). 4) Significance test. 5) Look at features and swap tests (change only the name or gender cue). 6) Check error rates by group. 7) Document and re-audit regularly.
-**Worked mini-example (illustrative):** Model advances 200 of 500 men (40%) and 72 of 300 women (24%). Impact ratio = 24 / 40 = 0.60, below 0.80. Test statistic about 4.6, so unlikely to be chance. Next: check if job-related scores explain the gap, and remove or retrain on proxy features.
-**Practice step:** Compute impact ratios by group and stage in Excel from a screened-versus-advanced table.
-**Likely follow-ups:** 1) *Is the 0.80 rule enough?* No, it is a flag, not proof either way. 2) *Remove gender from inputs?* Not enough because proxies remain.
-**Common mistakes / traps:** Auditing only accuracy; assuming removing protected fields removes bias; no human override; auditing once.
-
