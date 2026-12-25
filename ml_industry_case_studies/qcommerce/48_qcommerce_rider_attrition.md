@@ -212,15 +212,18 @@ Building a rider-week table with a safe cut-off (sketch):
 
 ```sql
 SELECT r.rider_id, w.week_start,
-       AVG(e.earnings_inr)           AS earn_mean_4w,
+       AVG(CASE WHEN e.week_start >= w.week_start - 21
+                THEN e.earnings_inr END) AS earn_mean_4w,
        STDDEV(e.earnings_inr) / NULLIF(AVG(e.earnings_inr), 0) AS earn_cv_6w,
-       MAX(CASE WHEN c.churn_date BETWEEN w.week_end + 1
+       -- churn_date = last delivery; riders already quiet for under 14 days count too
+       MAX(CASE WHEN c.churn_date BETWEEN w.week_end - 13
                                       AND w.week_end + 21
                 THEN 1 ELSE 0 END)   AS churn_next_21d
 FROM riders r
 JOIN rider_weeks w   ON w.rider_id = r.rider_id
 JOIN weekly_earnings e ON e.rider_id = r.rider_id
-                      AND e.week_start <= w.week_start   -- no future weeks
+                      AND e.week_start BETWEEN w.week_start - 35
+                                           AND w.week_start   -- last 6 weeks, no future
 LEFT JOIN voluntary_churn c ON c.rider_id = r.rider_id
 GROUP BY r.rider_id, w.week_start;
 ```
@@ -264,7 +267,7 @@ GROUP BY r.rider_id, w.week_start;
 - Flag the top 5,000 riders a month. Baseline churn in this group about 40% (2,000 riders).
 - Support (call, earnings guidance, slot flexibility, a small bonus for a few) averages about ₹150 a flagged rider: 5,000 x ₹150 = **₹7.5 lakh a month**.
 - Assume the support reduces churn in the group by 8 points: 400 riders a month retained. At ₹7,000 each = **₹28 lakh a month**.
-- Net **₹20.5 lakh a month, about ₹2.5 Cr a year**, plus about ₹0.9 Cr from reduced slow-ramp new-rider inefficiency. The model is useful, but fixing the first-14-day experience (the cohort finding) can be worth as much.
+- Net **₹20.5 lakh a month, about ₹2.5 Cr a year**. Do not add a separate saving for slow new riders, because the ₹7,000 replacement cost already includes it. The model is useful, but fixing the first-14-day experience (the cohort finding) can be worth as much.
 - Attrition moves from 11% to about 10.2% (400 of 48,000 is 0.83 points).
 
 ---

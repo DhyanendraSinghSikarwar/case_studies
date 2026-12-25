@@ -8,8 +8,8 @@ A card link is `https://raw.githubusercontent.com/DhyanendraSinghSikarwar/case_s
 - Ecommerce and quick commerce (`case_studies/ecommerce`): 23 cases
 - Statistics (`stats_case_study`): 27 cases
 - ML metrics (`ml_metrics_casestudy`): 14 cases
-- Industry: finance (`ml_industry_case_studies/finance`): 0 cases
-- Industry: quick commerce (`ml_industry_case_studies/qcommerce`): 15 cases
+- Industry: finance (`ml_industry_case_studies/finance`): 24 cases
+- Industry: quick commerce (`ml_industry_case_studies/qcommerce`): 24 cases
 - Industry: edtech (`ml_industry_case_studies/edtech`): 12 cases
 
 ## Fintech (`case_studies/fintech`)
@@ -115,6 +115,30 @@ A card link is `https://raw.githubusercontent.com/DhyanendraSinghSikarwar/case_s
 14. Part five: forecast ranges and choosing models — `ml_metrics_casestudy/regression_part5_probabilistic_and_model_selection.md`
 
 ## Industry: finance (`ml_industry_case_studies/finance`)
+1. Who will fail to repay a personal loan — `ml_industry_case_studies/finance/01_finance_credit_default_scoring.md`
+2. Catching payment fraud in real time — `ml_industry_case_studies/finance/02_finance_fraud_detection.md`
+3. Who should the collections team call first — `ml_industry_case_studies/finance/03_finance_collections_prioritization.md`
+4. Which savings customers are quietly leaving — `ml_industry_case_studies/finance/04_finance_banking_churn.md`
+5. Choosing each customer's credit card limit — `ml_industry_case_studies/finance/11_finance_credit_card_limit_assignment.md`
+6. Spotting fake and stolen identities in loan applications — `ml_industry_case_studies/finance/12_finance_application_fraud_synthetic_identity.md`
+7. Choosing the interest rate for each borrower — `ml_industry_case_studies/finance/13_finance_risk_based_loan_pricing.md`
+8. Lending to small businesses using their cash flow — `ml_industry_case_studies/finance/14_finance_msme_cashflow_lending.md`
+9. Early warning for loans that may get into trouble — `ml_industry_case_studies/finance/15_finance_portfolio_early_warning.md`
+10. Finding suspicious health insurance claims — `ml_industry_case_studies/finance/16_finance_health_claim_fraud.md`
+11. Pricing car insurance fairly for each risk — `ml_industry_case_studies/finance/17_finance_motor_insurance_pricing.md`
+12. Reducing false alarms in money laundering monitoring — `ml_industry_case_studies/finance/18_finance_aml_alert_reduction.md`
+13. Choosing the next product to offer a bank customer — `ml_industry_case_studies/finance/19_finance_cross_sell_clv.md`
+14. How much cash to put in each ATM — `ml_industry_case_studies/finance/20_finance_atm_cash_forecasting.md`
+15. Sorting bank transactions into categories — `ml_industry_case_studies/finance/21_finance_transaction_categorisation.md`
+16. Understanding what a bank customer wants — `ml_industry_case_studies/finance/22_finance_support_intent_routing.md`
+17. Which investors will stop their monthly investment — `ml_industry_case_studies/finance/23_finance_sip_stoppage_churn.md`
+18. Which home loan customers will repay early — `ml_industry_case_studies/finance/24_finance_loan_prepayment.md`
+19. Setting money aside for future loan losses — `ml_industry_case_studies/finance/25_finance_expected_credit_loss_stress_testing.md`
+20. Checking identity on a video call — `ml_industry_case_studies/finance/26_finance_video_kyc_face_match.md`
+21. Sending each payment down the best route — `ml_industry_case_studies/finance/27_finance_payment_routing_success_rate.md`
+22. Checking whether a loan model is fair — `ml_industry_case_studies/finance/28_finance_credit_model_fairness_audit.md`
+23. Which insurance customers will not renew — `ml_industry_case_studies/finance/29_finance_insurance_renewal_persistency.md`
+24. Small first loans for people with no credit history — `ml_industry_case_studies/finance/30_finance_bnpl_micro_limit_underwriting.md`
 
 ## Industry: quick commerce (`ml_industry_case_studies/qcommerce`)
 1. Forecasting demand for every product in every dark store — `ml_industry_case_studies/qcommerce/05_qcommerce_demand_forecasting.md`
@@ -132,6 +156,15 @@ A card link is `https://raw.githubusercontent.com/DhyanendraSinghSikarwar/case_s
 13. Predicting which new customers will be valuable — `ml_industry_case_studies/qcommerce/39_qcommerce_new_user_conversion_early_ltv.md`
 14. Stopping coupon abuse and false refund claims — `ml_industry_case_studies/qcommerce/40_qcommerce_promo_abuse_refund_fraud.md`
 15. Choosing a replacement when an item is missing — `ml_industry_case_studies/qcommerce/41_qcommerce_item_substitution.md`
+16. Setting delivery, handling and small cart fees — `ml_industry_case_studies/qcommerce/42_qcommerce_delivery_fee_optimisation.md`
+17. Making picking faster inside the store — `ml_industry_case_studies/qcommerce/43_qcommerce_picker_productivity_pick_path.md`
+18. Cleaning the product catalogue — `ml_industry_case_studies/qcommerce/44_qcommerce_catalogue_matching_attribute_extraction.md`
+19. Predicting when suppliers deliver and how much — `ml_industry_case_studies/qcommerce/45_qcommerce_supplier_lead_time_fill_rate.md`
+20. Sorting support complaints and refunding the clear ones — `ml_industry_case_studies/qcommerce/46_qcommerce_support_ticket_triage.md`
+21. Sending fewer and better phone notifications — `ml_industry_case_studies/qcommerce/47_qcommerce_push_notification_optimisation.md`
+22. Spotting riders who may stop working, to help them — `ml_industry_case_studies/qcommerce/48_qcommerce_rider_attrition.md`
+23. Catching fake deliveries and fake locations fairly — `ml_industry_case_studies/qcommerce/49_qcommerce_rider_gps_spoofing.md`
+24. Predicting the next half hour and calling extra help in time — `ml_industry_case_studies/qcommerce/50_qcommerce_intraday_nowcasting_surge_staffing.md`
 
 ## Industry: edtech (`ml_industry_case_studies/edtech`)
 1. Spotting learners who are about to drop out of a course — `ml_industry_case_studies/edtech/09_edtech_dropout_prediction.md`

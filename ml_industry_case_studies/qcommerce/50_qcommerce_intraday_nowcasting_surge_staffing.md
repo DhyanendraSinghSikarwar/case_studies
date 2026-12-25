@@ -131,7 +131,7 @@ flowchart LR
 
 | Issue | How it shows up here |
 | --- | --- |
-| Poisson noise | At 22 orders per 15 minutes, pure randomness gives a standard deviation of about 4.7, so a floor of about 21% error even with a perfect model |
+| Poisson noise | At 22 orders per 15 minutes, pure randomness gives a standard deviation of about 4.7 (21% of the mean), so a floor of about 17% WAPE even with a perfect model |
 | Late and out-of-order events | Orders arrive in the stream slightly late, so the last minute looks quiet |
 | Session data is noisy | Bots, browsing without intent and app crashes distort sessions |
 | Weather nowcast errors | Radar timing is off by 10 to 20 minutes, and drizzle in one pin code and dry in the next |
@@ -268,8 +268,9 @@ def posterior_rate(plan_rate, n_obs, t_obs, k=30.0):
 - With the nowcast: catch 80% (205), missed 51, precision 70% so false alerts = 205 x 0.3 / 0.7 = about 88. Cost = 51 x ₹2,400 + 88 x ₹1,100 = ₹1.22 lakh + ₹0.97 lakh = **₹2.19 lakh a day**.
 - Saving = ₹1.60 lakh a day, about **₹5.8 Cr a year**.
 - Earlier warnings (a median lead time of 20 minutes instead of a 25-minute delay) make each action more effective, which is not counted here.
+- The sum also treats a caught surge as free. Catching about 64 more surges a day means paying for more actions. If the ₹640 incentive is paid on each, the saving is about ₹4.4 Cr.
 - **Plan on about ₹4 Cr** because action effectiveness, store compliance and overlap with Case 33 rostering reduce the realised benefit.
-- Check against the noise floor: a 24% WAPE at the store-15-minute level is already close to the floor of about 21%. Do not promise much more.
+- Check against the noise floor: pure randomness alone gives about 17% WAPE for 22 orders in 15 minutes, and about 12% for 44 orders in 30 minutes. Real demand is noisier than that, so do not promise much better than the 24% target.
 
 ---
 

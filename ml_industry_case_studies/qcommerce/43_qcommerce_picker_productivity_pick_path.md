@@ -9,7 +9,7 @@
 ### Company background
 
 - Same company as Case 6: **Jhatpat** (fictional), 320 dark stores in 9 cities, about 3 lakh orders a day, about 10.95 crore orders a year, average basket about ₹480 (about 6.5 items).
-- A dark store is a small warehouse, about 3,500 square feet, with about 5,500 SKUs, narrow aisles (about 1.2 metres), chillers and a frozen section. There is no customer inside.
+- A dark store is a small warehouse, about 3,500 square feet, with about 4,500 SKUs, narrow aisles (about 1.2 metres), chillers and a frozen section. There is no customer inside.
 - Each order is picked by a **picker** (an employee, not a gig rider) using a handheld that shows the items in a suggested sequence. A packer seals the bag, and a rider collects it. The picker's time sits directly inside the delivery promise in Case 6.
 - A store handles about 940 orders a day (3 lakh divided by 320), with 6 to 8 pickers on the floor at peak.
 
@@ -153,7 +153,7 @@ flowchart LR
 
 ### Baseline first
 
-- **Baseline 1:** pick time equals a constant plus seconds per item (about 28 seconds an item plus 40 seconds for packing). MAE about 52 seconds.
+- **Baseline 1:** pick time equals a constant plus seconds per item (about 25 seconds an item plus 40 seconds for packing). MAE about 52 seconds.
 - **Baseline 2:** the same, with separate values for cold items, heavy items and store.
 - **Why it matters:** the baseline shows how much of the variance is just item count, and a defensible way to compare layouts.
 
@@ -166,7 +166,7 @@ flowchart LR
 | Mixed-effects model (store and picker random effects) | Separates layout from picker and store | Slower, less flexible | Use for fair comparison and the effect of layout |
 | Path model (travelling salesman on the aisle graph) | Gives the shortest walk for a set of items | Needs a map, pickers do not follow it exactly | For sequence suggestions |
 | **Association rules or co-purchase graph and heuristic slotting (greedy or simulated annealing)** | Fits the problem, easy to explain | Search is approximate | **Primary slotting method** |
-| Integer programming for slotting | Optimal under constraints | Slow for 5,500 SKUs, and the model is hard to explain | For a small set of high-value slots |
+| Integer programming for slotting | Optimal under constraints | Slow for 4,500 SKUs, and the model is hard to explain | For a small set of high-value slots |
 | Reinforcement learning for dynamic slotting | Theoretical appeal | Re-layouts are slow and physical, so there is no fast feedback | Not worth it |
 
 ### Decision scenarios
@@ -272,6 +272,8 @@ for sku in order:
 - Pick time 3.4 to 3.0 minutes: a 0.4 minute (about 12%) gain per order. At 3 lakh orders a day, this releases about 2,000 productive hours a day (3 lakh x 0.4 / 60).
 - That is about 12% of productive time (2,000 of 17,000 hours). Shifts are fixed blocks, so we assume about two thirds of it turns into fewer paid hours, about 8%, through shift planning and attrition and not by cutting people suddenly. 8% of ₹119 Cr is about **₹9.5 Cr**.
 - A shorter pick means about 0.4 minute off the shown ETA. Using about 1.2% conversion per minute (Case 6), about 0.48% of GMV, 0.48% x ₹5,200 Cr = about ₹25 Cr GMV, at 20% contribution about **₹5.0 Cr**.
+> **Mentor note: check the seconds.** Cutting 14 metres of walking saves roughly 12 to 20 seconds at indoor walking speed. The target is 24 seconds (0.4 minutes). The rest must come from less searching, packing and aisle waiting, so measure those in the time-and-motion study before promising it.
+
 - Combined about ₹14.5 Cr. We take a **cautious ₹11 Cr** because the gain is partly realised and the re-layout has an upfront cost.
 
 ---
@@ -366,7 +368,7 @@ flowchart LR
   - Congestion in the objective, tested at peak hours.
   - Guardrails for errors, injuries and fair use of worker data.
 - ❌ **What not to over-engineer:**
-  - Reinforcement learning or integer programs for all 5,500 SKUs.
+  - Reinforcement learning or integer programs for all 4,500 SKUs.
   - A different layout for each of the 320 stores.
   - Ranking individual pickers on a leaderboard.
 - 💡 **Key takeaway:** **In a small store, the shortest path is shared by everyone, so slot for distance and congestion together.** And do not claim a gain until a stopwatch and a matched-pair test agree with the scan logs.

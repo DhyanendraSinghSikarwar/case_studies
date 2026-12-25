@@ -348,7 +348,7 @@ flowchart TD
 | Question | Suggested answer |
 | --- | --- |
 | "Will customers abuse an instant refund?" | "Some will try, which is why we cap auto-refunds per customer, use packing and GPS evidence, and keep a permanent holdout to see whether claims rise. The threshold already includes a penalty for learning behaviour" |
-| "Why not refund every claim under ₹100, it is cheaper than an agent?" | "At ₹38 an agent versus ₹95 refunded, it looks cheaper, but if the claim rate doubles we lose far more. The 3x penalty in our maths shows where it breaks" |
+| "Why not refund every claim under ₹100, it is cheaper than an agent?" | "Skipping the agent saves ₹38, but every false claim is then paid in full (about ₹95), and if customers learn this the claim rate climbs. The 3x penalty in our maths shows where it breaks" |
 | "Can we trust a large language model with customer chats?" | "It only rephrases a message the rules already approved, personal data is masked first, and any message with a wrong amount is blocked" |
 | "What happens to the support agents?" | "They handle the hard cases, which now arrive with a summary. We expect lower repetitive load, not an unmanaged cut, and the vendor contract needs to reflect that" |
 | "Will it work in Tamil or Bengali?" | "Hinglish and English first, then each language added after a labelled test set passes. Until then those chats go to a human" |

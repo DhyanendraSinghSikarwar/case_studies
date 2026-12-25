@@ -9,7 +9,7 @@
 ### Company background
 
 - Same company as Case 6: **Jhatpat** (fictional), 320 dark stores in 9 cities, about 3 lakh orders a day, about 10.95 crore orders a year, about ₹5,200 Cr GMV a year.
-- The live catalogue has about 28,000 SKUs (a single store carries about 5,500 of them). Suppliers, brands and distributors send product data in their own formats: spreadsheets, PDFs, portal forms, and pack photos.
+- The live catalogue has about 28,000 SKUs (a single store carries about 4,500 of them). Suppliers, brands and distributors send product data in their own formats: spreadsheets, PDFs, portal forms, and pack photos.
 - About 14,000 new or changed supplier items arrive every month. A catalogue team of about 80 operators checks each one: is it already in our catalogue, and are the title, brand, pack size, MRP, diet mark and category right?
 - Mistakes in the catalogue spread to search (Case 31), substitution (Case 41), inventory (Case 8), pricing and the picking screen.
 
@@ -29,7 +29,7 @@
 | Refunds and complaints from MRP or unit-price errors, and wrong pack size | about ₹1.0 Cr a year |
 
 - Real examples of the mess: "Aashirvaad Atta 5kg", "Ashirvad Whole Wheat Flour 5 Kg" and "AASHIRVAAD SELECT ATTA 5000g" in the same category. Or "Maggi 70 g" and "Maggi Masala 280 g (4 x 70 g)", which look similar but are different products.
-- Targets: cut duplicates from 6% to 1.5%, raise the share of SKUs with all key attributes correct from 78% to 95%, and halve the manual review workload without more false merges.
+- Targets: cut duplicates from 6% to 1.5%, raise the share of SKUs with all key attributes correct from 78% to 95%, and cut the manual review workload by about 60% without more false merges.
 
 ### Stakeholders and what each wants
 
@@ -100,7 +100,7 @@ flowchart LR
 
 | Lens | Success |
 | --- | --- |
-| Business | Duplicates down to 1.5%, attributes correct on 95% of SKUs, about ₹7.6 Cr a year |
+| Business | Duplicates down to 1.5%, attributes correct on 95% of SKUs, about ₹7.0 Cr a year |
 | Model | Auto-merge precision of 99.5% or better, recall of true duplicates of 90% or better at the review threshold, per-attribute accuracy at or above the targets in the metrics table |
 | Operations | Manual review volume down by 60%, time to live listing from 6 days to under 2 days |
 
@@ -224,6 +224,8 @@ def parse_pack(title: str):
     m = PATTERN.search(title)
     if not m:
         return None  # send to the LLM or the review queue, never guess
+    if m.group(1) is None and re.search(r"pack of", title, re.I):
+        return None  # "Pack of 4" is not handled here, so do not assume a single pack
     count = int(m.group(1) or 1)
     size = float(m.group(2)) * UNIT_TO_BASE[m.group(3).lower()]
     return {"count": count, "unit_size": size, "total": count * size}
@@ -281,11 +283,11 @@ Target accuracy per attribute (on an operator-verified sample of 5,000 items):
 
 ### From model metric to business value
 
-- **Duplicates:** 6% to 1.5%. The affected long-tail GMV of about ₹156 Cr loses about 8% (about ₹12.5 Cr GMV), and at 20% contribution that is about **₹2.5 Cr**, which is recovered in large part.
+- **Duplicates:** 6% to 1.5%. The affected long-tail GMV of about ₹156 Cr loses about 8% (about ₹12.5 Cr GMV), and at 20% contribution that is about **₹2.5 Cr** in all. Cutting duplicates from 6% to 1.5% removes three quarters of them, so about **₹1.9 Cr** is recovered.
 - **Attributes:** 20% of GMV (₹1,040 Cr) sits on SKUs with weak attributes. A 1% conversion lift on that is about ₹10.4 Cr GMV, at 20% about **₹2.1 Cr**.
 - **Operations:** the review load down by 60%. 60% of ₹3.4 Cr is about **₹2.0 Cr** (the staff are redeployed to range quality and supplier work, not necessarily removed).
 - **Fewer pricing and size errors** (refunds, complaints, MRP corrections): about **₹1.0 Cr**.
-- **Total about ₹7.6 Cr a year.** A single large false merge on a top SKU could cancel a month of gains, which is why the precision floor matters more than the headline recall.
+- **Total about ₹7.0 Cr a year.** A single large false merge on a top SKU could cancel a month of gains, which is why the precision floor matters more than the headline recall.
 
 ---
 
@@ -342,7 +344,7 @@ flowchart LR
 
 > "Suppliers describe the same product in many ways, and we have about 6% duplicate listings and one in five products with missing or wrong details. The new system reads the title and the pack photo, writes the size and type in one standard format, and finds likely matches in our catalogue.
 > It only merges automatically when it is almost certain, because merging two different products is much worse than leaving two listings of the same one. Everything doubtful goes to a person, with the reason shown.
-> That halves the review work, speeds up listing, and cleans search and pricing, worth about ₹7.6 Cr a year."
+> That cuts the review work by about 60%, speeds up listing, and cleans search and pricing, worth about ₹7 Cr a year."
 
 ### Questions leadership will ask
 

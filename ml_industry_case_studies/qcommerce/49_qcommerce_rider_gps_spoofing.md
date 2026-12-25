@@ -126,7 +126,7 @@ flowchart LR
 
 ### Data volume, granularity and refresh
 
-- **Volume:** about 3 lakh trips a day. Each trip has 100 to 250 GPS points, so about 5 to 7 crore location points a day.
+- **Volume:** about 3 lakh trips a day. Each trip has 100 to 250 GPS points, so about 3 to 7.5 crore location points a day.
 - **Granularity:** point level (GPS), trip level (features), rider-day (incentive) and graph (accounts and devices).
 - **Refresh:** trip features within seconds, rider and graph features nightly.
 - **Labels:** about 1,500 audited trips a week (about 78,000 a year), plus about 9,000 customer-complaint checks a year. With a base rate near 0.2%, an audit sample of 78,000 contains only about 150 positives.

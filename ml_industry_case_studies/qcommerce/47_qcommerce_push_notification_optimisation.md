@@ -19,8 +19,8 @@
 | --- | --- |
 | Promotional pushes per push-enabled user per day (average) | about 3.2 |
 | Promotional pushes a day | about 1.58 crore |
-| Click rate | about 2.1% (about 33,000 clicks a day) |
-| Click-to-order conversion | about 35%, so about 11,600 **attributed** orders a day (last-touch) |
+| Click rate | about 2.1% (about 3.3 lakh clicks a day) |
+| Click-to-order conversion | about 3.5%, so about 11,600 **attributed** orders a day (last-touch) |
 | Share of attributed orders that are truly incremental (from a past holdout) | about 38%, so about 4,400 orders a day |
 | Contribution margin per order | about ₹38 (about 8% of ₹480) |
 | **Annual margin from incremental push orders** | **about ₹6.1 Cr** (4,400 x 365 x ₹38) |

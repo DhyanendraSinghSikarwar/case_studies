@@ -13,3 +13,12 @@
 - 39_qcommerce_new_user_conversion_early_ltv | New customer value prediction | Predict 90 day value from the first week to guide ad spend and offers.
 - 40_qcommerce_promo_abuse_refund_fraud | Coupon abuse and refund fraud | Catch abuse without punishing honest customers, using the mildest action that works.
 - 41_qcommerce_item_substitution | Item substitution | Block unsafe replacements, rank the rest by acceptance, and refund when none is good.
+- 42_qcommerce_delivery_fee_optimisation | Delivery fee setting | Learn how fees change buying through tests, and set them without hiding charges or losing customers.
+- 43_qcommerce_picker_productivity_pick_path | Picker speed and shelf layout | Predict pick time and move popular items so pickers walk and wait less.
+- 44_qcommerce_catalogue_matching_attribute_extraction | Catalogue clean up | Match duplicate products and fill in details, merging only when almost certain.
+- 45_qcommerce_supplier_lead_time_fill_rate | Supplier delivery prediction | Predict when and how much suppliers deliver, borrowing strength for small suppliers.
+- 46_qcommerce_support_ticket_triage | Support ticket sorting and refunds | Read complaints, check order records and refund clear cases, sending doubtful ones to a person.
+- 47_qcommerce_push_notification_optimisation | Phone notification planning | Decide whether, when and what to send, based on extra orders and the risk of users switching off.
+- 48_qcommerce_rider_attrition | Rider leaving prediction | Find riders who may stop and offer help, never punishment.
+- 49_qcommerce_rider_gps_spoofing | Fake delivery detection | Catch faked deliveries and locations with fair human review.
+- 50_qcommerce_intraday_nowcasting_surge_staffing | Next half hour demand | Update the daily plan live and call extra help only when the risk justifies the cost.
