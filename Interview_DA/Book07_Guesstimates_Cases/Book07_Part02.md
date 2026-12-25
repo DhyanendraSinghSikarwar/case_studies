@@ -25,7 +25,7 @@
 **Result:** about 45 lakh cups a day (plausible range 30 to 60 lakh).
 **Sanity check:** 45 lakh over 1 crore people is about 0.45 outside cups per person per day, roughly one outside cup for every second person. Believable for a tea-loving city.
 **Sensitivity:** The "share bought outside" moves the answer most: at 30% the top-down figure drops to 30 lakh, at 50% it rises to 50 lakh. Drinker share matters less (40% to 60% gives 32 to 48 lakh).
-**Likely follow-ups:** 1) *Revenue?* At an assumed Rs 10 a cup, 45 lakh cups is about Rs 4.5 crore a day. 2) *Weekend difference?* Offices close, so fewer cups; I would trim 10 to 15%.
+**Likely follow-ups:** 1) *Revenue?* At an assumed Rs 10 a cup, 45 lakh cups is about Rs 4.5 crore a day. 2) *Weekend difference?* Offices close, so fewer cups; I would trim 10 to 15%. 3) *Which assumption would you check first?* The share bought outside; I would count cups at a few stalls and offices for a day ({{Part 1 Q34}}).
 **Common mistakes / traps:** Counting home-brewed cups with stall cups; not stating the definition; giving one route and no check.
 
 ### Q2 ⭐⭐⭐ 🟢 Estimate the number of cars in Hyderabad.
@@ -48,7 +48,7 @@
 **Result:** about 6 lakh cars (range 4.5 to 7.5 lakh, from ownership of 15% to 25%).
 **Sanity check:** 6 lakh / 1 crore = about 60 cars per 1,000 people, i.e. one car per 16 people. Reasonable for an Indian metro, well below a Western city.
 **Sensitivity:** Car ownership rate dominates: each 5 points of ownership shifts the total by about 1.5 lakh.
-**Likely follow-ups:** 1) *Two-wheelers?* Many times more; see Q3. 2) *Growth?* Estimate cars added per year and compare with registrations.
+**Likely follow-ups:** 1) *Two-wheelers?* Many times more; see {{Q3}}. 2) *Growth?* Estimate cars added per year and compare with registrations.
 **Common mistakes / traps:** Skipping commercial cars; mixing city limits with the wider metro region; using people instead of households.
 
 ### Q3 ⭐⭐⭐ 🟢 Estimate the number of two-wheelers in Bengaluru.
@@ -73,7 +73,7 @@
 **Result:** about 26 lakh (range 21 to 30 lakh, from ownership of 50% to 70%).
 **Sanity check:** 26 lakh / 1.3 crore = about 200 per 1,000 people, one two-wheeler per five people. Plausible given the heavy two-wheeler use in Indian cities.
 **Sensitivity:** Ownership share is the swing factor; 10 points up or down changes the total by about 4 lakh.
-**Likely follow-ups:** 1) *Cars vs two-wheelers ratio?* I would need Bengaluru's car count; using Hyderabad's figures from Q2 and Q21 as a rough guide (about 20 lakh two-wheelers to 6 lakh cars), it is about 3 to 4 two-wheelers per car. 2) *HR angle?* Commute allowance policy depends on this mix.
+**Likely follow-ups:** 1) *Cars vs two-wheelers ratio?* I would need Bengaluru's car count; using Hyderabad's figures from {{Q2}} and {{Q21}} as a rough guide (about 20 lakh two-wheelers to 6 lakh cars), it is about 3 to 4 two-wheelers per car. 2) *HR angle?* Commute allowance policy depends on this mix.
 **Common mistakes / traps:** Assuming one vehicle per person; forgetting the same household has both a car and a two-wheeler.
 
 ### Q4 ⭐⭐⭐ 🟢 Estimate the number of coffee shops in Bengaluru.
@@ -121,7 +121,7 @@
 4. Total: 41 crore litres a day.
 5. Stations: 41 crore / 4,000 = 1.03 lakh.
 **Result:** about 1 lakh stations (3,000 litres per station gives 1.37 lakh; 5,000 gives 82,000).
-**Sanity check:** 140 crore people / 1 lakh = one station per 14,000 people, a believable spacing along roads and in towns.
+**Sanity check:** 140 crore people / 1 lakh = one station per 14,000 people, a believable spacing along roads and in towns. Official data reported about 1 lakh retail outlets (100,266) at the end of November 2025, so the estimate is in the right place.
 **Sensitivity:** Litres per station and the truck assumption move the answer most.
 **Likely follow-ups:** 1) *EV impact?* Small today; it would trim demand slowly. 2) *Highways vs city?* City stations sell more per outlet.
 **Common mistakes / traps:** Forgetting trucks (the biggest fuel user here); one national daily figure with no breakdown.
@@ -257,7 +257,7 @@
 2. Peak orders: 1.25 lakh x 60% = 75,000 over 5 hours = 15,000 an hour.
 3. Riders on road at peak: 15,000 / 1.5 = 10,000.
 4. Partners needed on the rolls: 10,000 / 0.60 = about 16,700.
-**Result:** about 16,000 partners (12,500 to 25,000 depending on rider speed, 2.0 or 1.0 orders an hour).
+**Result:** about 16,700 partners, so say 15,000 to 17,000 (12,500 to 25,000 depending on rider speed, 2.0 or 1.0 orders an hour).
 **Sanity check:** 1.25 lakh orders a day over about 16,700 partners is under 8 orders per partner per day, normal for a mix of full and part-timers.
 **Sensitivity:** Orders per rider per hour (distance, waiting at restaurants) moves it most.
 **Likely follow-ups:** 1) *Rain?* Orders rise and speed falls, so demand for riders spikes. 2) *Cost?* Multiply partners by a payout per order.
@@ -285,7 +285,7 @@
 **Result:** about Rs 4,500 crore a year (Rs 2,800 to 5,600 crore if online share is 8% to 16%).
 **Sanity check:** Rs 4,500 crore / 32.5 lakh households is about Rs 14,000 per household a year, about Rs 1,150 a month, one top-up order a fortnight. Plausible.
 **Sensitivity:** Online share. Each 4 points moves the top-down figure by about Rs 1,400 crore.
-**Likely follow-ups:** 1) *Quick commerce share?* Ask what share of orders are 10-minute delivery. 2) *Growth?* Assume yearly growth rate and project.
+**Likely follow-ups:** 1) *Quick commerce share?* Ask what share of online grocery comes through quick-commerce apps (very fast delivery). The apps dropped the "10-minute" slogan in January 2026 after the labour ministry asked, so do not build the estimate on that promise. 2) *Growth?* Assume yearly growth rate and project.
 **Common mistakes / traps:** Using population instead of households; counting restaurants.
 
 ### Q14 ⭐⭐⭐ 🟡 Estimate the number of kilograms of chicken sold in your city in a year.
@@ -329,8 +329,8 @@
 **Calculation:**
 1. Babies: 2.4 crore x 2 = 4.8 crore.
 2. Users: 4.8 crore x 15% = 72 lakh.
-3. Diapers a year: 72 lakh x 3 x 365 = 78.8 crore.
-4. Value: 78.8 crore x Rs 8 = Rs 6,307 crore.
+3. Diapers a year: 72 lakh x 3 x 365 = 788 crore.
+4. Value: 788.4 crore x Rs 8 = Rs 6,307 crore.
 **Result:** about Rs 6,300 crore a year (Rs 4,200 to 10,500 crore for 10% to 25% usage).
 **Sanity check:** Rs 8,760 per user a year (3 x 365 x Rs 8), about Rs 730 a month, matching a typical monthly pack purchase.
 **Sensitivity:** Usage share drives it: 10% gives Rs 4,200 crore, 25% gives Rs 10,500 crore.
@@ -439,7 +439,7 @@
 **Result:** about Rs 1,800 crore a year (Rs 1,600 to 2,300 crore at Rs 350 to 500).
 **Sanity check:** Rs 1,825 crore / 25 lakh households is Rs 7,300 per household a year, about Rs 600 a month across all households.
 **Sensitivity:** Ordering share and order frequency, since they scale the order count; average order value matters less.
-**Likely follow-ups:** 1) *Platform revenue?* Apply an assumed commission. 2) *Link to Q12?* Same order volume sizes the delivery fleet.
+**Likely follow-ups:** 1) *Platform revenue?* Apply an assumed commission. 2) *Link to the delivery fleet?* The same order volume sizes it ({{Q12}}). 3) *What would cut demand?* Higher delivery or platform fees, fewer ordering households or bad-weather disruption; I name which input each one changes.
 **Common mistakes / traps:** Using monthly numbers as yearly; confusing GOV with platform revenue.
 
 ### Q21 ⭐⭐⭐ 🟡 Estimate the number of electric vehicles in Hyderabad.
@@ -451,11 +451,11 @@
 **Assumptions (all assumed / approximate, unverified):**
 | Input | Value | Reason |
 |---|---|---|
-| Two-wheelers | 20 lakh (25 lakh households x 60% x 1.2 x 1.1) | as in Q3 |
+| Two-wheelers | 20 lakh (25 lakh households x 60% x 1.2 x 1.1) | as in {{Q3}} |
 | EV share of two-wheelers | 3% | recent sales, small stock |
-| Cars | 6 lakh (from Q2) | |
+| Cars | 6 lakh (from {{Q2}}) | |
 | EV share of cars | 1.5% | assumed |
-| Autos | 1.3 lakh (from Q23) | |
+| Autos | 1.3 lakh (from {{Q23}}) | |
 | EV share of autos | 8% | fleet push |
 | Delivery vans, e-buses, others | 5,000 | assumed |
 **Calculation:**
@@ -595,7 +595,7 @@
 
 **Calculation:**
 1. Adults = 1 crore x 75% = 75 lakh.
-2. Top-down ATMs = 75 lakh adults x 40 = 3,000.
+2. Top-down ATMs = 75 lakh adults x 40 ATMs per lakh adults = 3,000.
 3. Branch ATMs = 1,200 x 1.2 = 1,440.
 4. Total bottom-up = 1,440 + 1,500 = 2,940.
 **Result:** About 3,000 ATMs (range 2,000 to 4,500).
@@ -720,7 +720,7 @@ HR flavour: state how you would separate employees from contractors.
 4. Check: households = 20 lakh / 4 = 5 lakh; x 2.2 data-using phones = 11 lakh.
 **Result:** About 11 lakh users (range 9 to 13 lakh), about 55% of the city.
 **Sanity check:** The household route gives 11 lakh, close to the funnel.
-**Sensitivity:** Smartphone share: 70% instead of 80% gives 9.7 lakh (-12%).
+**Sensitivity:** Smartphone share: 70% instead of 80% gives 9.8 lakh (about -12%).
 **Likely follow-ups:** 1) Dual-SIM people? Count people, not SIMs. 2) Rural-edge residents? They lower the share a bit.
 **Common mistakes / traps:** Counting SIM cards or connections as users; applying ownership to the whole population including infants.
 
@@ -858,11 +858,11 @@ HR flavour: state which job titles you will count as data analysts.
 
 **Calculation:**
 1. IT and GCC = 50 lakh x 5% = 2.5 lakh.
-2. Other sectors = 1.5 crore x 1.5% = 2.2 lakh.
+2. Other sectors = 1.5 crore x 1.5% = 2.25 lakh.
 3. Small firms = 50,000.
-4. Total = 2.5 lakh + 2.2 lakh + 50,000 = 5.2 lakh.
+4. Total = 2.5 lakh + 2.25 lakh + 50,000 = 5.25 lakh.
 **Result:** About 5 lakh data analysts (range 3 to 8 lakh).
-**Sanity check:** 5.2 lakh analysts over about 2 crore white-collar workers (50 lakh + 1.5 crore) is roughly 1 analyst in 38 (about 2.6%); plausible but a reality check, not a second route.
+**Sanity check:** 5.25 lakh analysts over about 2 crore white-collar workers (50 lakh + 1.5 crore) is roughly 1 analyst in 38 (about 2.6%); plausible but a reality check, not a second route.
 **Sensitivity:** Analyst share in non-IT sectors: 1% instead of 1.5% lowers the total to 4.5 lakh (about -14%).
 **Likely follow-ups:** 1) Include data scientists? State separately; they are fewer. 2) How to verify? Job-portal posting counts or HRIS titles.
 **Common mistakes / traps:** Not defining the title; mixing data analysts with data engineers; skipping non-IT employers.
@@ -904,7 +904,7 @@ HR flavour: state which job titles you will count as data analysts.
 
 | Input | Value | Reason |
 |---|---|---|
-| School children | 16 lakh | from the school-going estimate, assumed |
+| School children | 16 lakh | from {{Q27}}, rounded down |
 | Buying uniforms themselves | 85% | rest get free supply or no uniform |
 | Sets a year | 2 | growth and wear |
 | Price per set | Rs 900 | assumed |
@@ -929,13 +929,13 @@ HR flavour: state which job titles you will count as data analysts.
 
 | Input | Value | Reason |
 |---|---|---|
-| Cars in Hyderabad | 6 lakh | from Q2, so answers stay consistent |
+| Cars in Hyderabad | 6 lakh | from {{Q2}}, so answers stay consistent |
 | Years before the car is sold on | 5 | assumed |
 | New car life | 10 years | assumed |
 | Used-to-new ratio | 1.5 | assumed |
 
 **Calculation:**
-1. Cars = 6 lakh (from Q2).
+1. Cars = 6 lakh (from {{Q2}}).
 2. Used sales = 6 lakh / 5 = 1.2 lakh.
 3. Check: new sales = 6 lakh / 10 = 60,000; x 1.5 = 90,000.
 **Result:** About 1 lakh used cars (range 70,000 to 1.3 lakh).
@@ -947,25 +947,25 @@ HR flavour: state which job titles you will count as data analysts.
 ### Q41 ⭐⭐ 🟡 Estimate the annual market for electric two-wheelers in India in units.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Top-down market and penetration, with a realism check per month.
-**Say this in the interview:** "About 1.8 crore two-wheelers sell a year; at 6% electric that is about 11 lakh units."
+**Say this in the interview:** "About 2.1 crore two-wheelers sell a year; at about 6.5% electric that is roughly 14 lakh units."
 **Clarify first:** Only scooters and bikes, not e-cycles or e-3-wheelers? New sales a year (not stock)? I will fix: new e-scooters and e-motorcycles, one financial year.
 **Approach:** Top-down: total two-wheeler sales times EV share; second route by month.
 **Assumptions (all assumed / approximate, unverified):**
 
 | Input | Value | Reason |
 |---|---|---|
-| All new two-wheelers sold a year | 1.8 crore | assumed, approximate |
-| EV share of sales | 6% | assumed, rising |
-| Low and high share | 3% to 9% | scenarios |
+| All new two-wheelers sold a year | 2.1 crore | rounded from FY2026 registration data (dealer federation FADA, as reported) |
+| EV share of sales | 6.5% | the FY2026 share as reported |
+| Low and high share | 5% to 8% | scenarios for the next year |
 
 **Calculation:**
-1. Total sales = 180 lakh.
-2. EVs = 180 lakh x 6% = 10.8 lakh units.
-3. Per month = 90,000; per day = 2,959.
-4. Range: 3% = 5.4 lakh; 9% = 16.2 lakh.
-**Result:** About 11 lakh units a year (range 5 to 16 lakh).
-**Sanity check:** About 90,000 a month across all states and brands, around 4 per district per day if India has about 750 districts (assumed); reasonable.
-**Sensitivity:** EV share: each 1 point is about 1.8 lakh units; 6% to 9% moves the answer by 50%.
+1. Total sales = 210 lakh.
+2. EVs = 210 lakh x 6.5% = 13.65 lakh units.
+3. Per month = about 1.14 lakh; per day = about 3,740.
+4. Range: 5% = 10.5 lakh; 8% = 16.8 lakh.
+**Result:** About 14 lakh units a year (range 10 to 17 lakh). Reported FY2026 electric two-wheeler registrations were about 14 lakh, so quote the year with the figure.
+**Sanity check:** About 1.14 lakh a month across all states and brands, around 5 per district per day if India has about 750 districts (assumed); reasonable.
+**Sensitivity:** EV share: each 1 point is about 2.1 lakh units; 6.5% to 8% moves the answer by about 23%.
 **Likely follow-ups:** 1) Include e-3-wheelers? Separate segment. 2) Subsidies? They shift the share up or down; state the assumption.
 **Common mistakes / traps:** Using the stock of vehicles instead of annual sales; ignoring the fast-changing EV share; claiming a precise figure.
 
@@ -979,7 +979,7 @@ HR flavour: state which job titles you will count as data analysts.
 
 | Input | Value | Reason |
 |---|---|---|
-| Population | 1.3 crore | assumed, same as Q3 and Q4 |
+| Population | 1.3 crore | assumed, same as {{Q3}} and {{Q4}} |
 | Aged 18 to 45 | 45% | assumed |
 | Gym members among them | 6% | assumed |
 | Gyms in the city | 3,000 | assumed |
@@ -1058,7 +1058,7 @@ HR flavour: employer-paid annual check-ups for salaried staff.
 | Input | Value | Reason |
 |---|---|---|
 | Salaried workforce | 20 lakh | assumed |
-| IT employees among them | 8 lakh | assumed from the IT estimate |
+| IT employees among them | 8 lakh | from {{Q29}} |
 | IT employers offering check-ups | 60% | assumed |
 | Uptake | 50% | assumed |
 | Other employers offering | 25% | assumed |
@@ -1150,8 +1150,8 @@ HR flavour: employer-paid annual check-ups for salaried staff.
 2. Urban adults = 34.3 crore; rural = 63.7 crore.
 3. Holders = 34.3 crore x 12% + 63.7 crore x 1.5% = 5.07 crore.
 4. Cards = 5.07 crore x 1.8 = 9.13 crore.
-**Result:** About 9.1 crore credit cards in use (range 6 to 12 crore).
-**Sanity check:** About 9 cards per 100 adults; believable.
+**Result:** About 9.1 crore credit cards in use (range 6 to 13 crore).
+**Sanity check:** About 9 cards per 100 adults; believable. Reports based on RBI data put cards outstanding at about 12 crore in 2026, so this estimate is about a quarter low. With 16% urban holders instead of 12% it becomes about 11.6 crore; say which input you would raise and why.
 **Sensitivity:** Cards per holder: 2.2 instead of 1.8 gives 11 crore (+22%).
 **Likely follow-ups:** 1) Dormant cards? Exclude them. 2) Debit cards? Separate, far more.
 **Common mistakes / traps:** Mixing holders with cards; counting debit cards; applying one share nationally.
@@ -1197,7 +1197,7 @@ HR flavour: consider replacement cycle, new hires and attrition.
 
 | Input | Value | Reason |
 |---|---|---|
-| Residents | 1.3 crore | same Bengaluru base as Q3 and Q4 |
+| Residents | 1.3 crore | same Bengaluru base as {{Q3}} and {{Q4}} |
 | Smartphone owners | 70% = 91 lakh | adults and teens |
 | Phones repaired per year | 25% | screens, batteries, charging ports |
 | Average bill | Rs 1,200 | mix of Rs 300 minor jobs and Rs 2,500+ screens |
@@ -1241,7 +1241,7 @@ HR flavour: consider replacement cycle, new hires and attrition.
 - Ask which side is easier to defend. Fix the scope on both, rerun, and see how much of the gap closes.
 - If gap remains, report both as low and high cases; a midpoint is 6.25 lakh, so "about 6 lakh, range 5.5 to 7".
 
-**Worked mini-example:** If the 1 crore includes 15 lakh people in outer areas with only 40 cars per 1,000, top-down becomes 85 lakh x 70/1,000 + 15 lakh x 40/1,000 = 5.95 + 0.6 = 6.55 lakh, closing about a third of the gap (1.5 lakh down to 1.05 lakh; illustrative split). Adding commercial cars to the bottom-up (about 6 lakh, see Q2) would close more.
+**Worked mini-example:** If the 1 crore includes 15 lakh people in outer areas with only 40 cars per 1,000, top-down becomes 85 lakh x 70/1,000 + 15 lakh x 40/1,000 = 5.95 + 0.6 = 6.55 lakh, closing about a third of the gap (1.5 lakh down to 1.05 lakh; illustrative split). Adding commercial cars to the bottom-up (about 6 lakh, see {{Q2}}) would close more.
 **Practice step:** Write two sentences stating each estimate's scope before comparing numbers.
 **Likely follow-ups:** 1) *Why not just average?* It hides the cause; a range with reasons is more useful. 2) *Which number do you trust?* The one whose inputs you can verify.
 **Common mistakes / traps:** Picking the number you built; ignoring scope mismatch; not checking the arithmetic.
@@ -1370,7 +1370,7 @@ HR flavour: state how you split fresher and experienced applicants.
 3. Total = 66.5 lakh.
 
 **Result:** about 65 to 80 lakh applications (bottom-up 66.5 lakh, top-down 82.5 lakh; fresher about a third).
-**Sanity check:** Top-down: assume these firms hire 2.5 lakh freshers (as in Q77) and 1.5 lakh experienced; at 9 and 40 applications per hire (assumed): 22.5 lakh + 60 lakh = 82.5 lakh, within about 25%.
+**Sanity check:** Top-down: assume these firms hire 2.5 lakh freshers (as in {{Q77}}) and 1.5 lakh experienced; at 9 and 40 applications per hire (assumed): 22.5 lakh + 60 lakh = 82.5 lakh, within about 25%.
 **Sensitivity:** The experienced group dominates; at 2 applications each it falls to 22 lakh (total about 45 lakh).
 **Likely follow-ups:** 1) *Referrals?* Add as a separate, smaller channel. 2) *Why applications per hire?* It is an HR funnel ratio you can check with data.
 **Common mistakes / traps:** Equating applications with unique applicants; no fresher vs experienced split.
@@ -1385,7 +1385,7 @@ HR flavour: state how you split fresher and experienced applicants.
 
 | Input | Value | Reason |
 |---|---|---|
-| Single age cohort (17-year-olds) | 1.4 lakh | 1 crore / 70 years, as in Q27 |
+| Single age cohort (17-year-olds) | 1.4 lakh | 1 crore / 70 years, as in {{Q27}} |
 | In Class 11 or 12 | 80% = 1.12 lakh | |
 | Maths stream | 35% = 39,200 per class year | |
 | Two class years | 78,400 | |
@@ -1474,9 +1474,9 @@ Price Rs 80 per employee per month (Rs 960 a year); 40% of firms serviceable (di
 
 | Input | Value | Reason |
 |---|---|---|
-| Cars now | 6 lakh, growing 6% a year | from Q2 |
+| Cars now | 6 lakh, growing 6% a year | from {{Q2}} |
 | Cars in 5 years | 8.0 lakh | 6 x 1.06^5 |
-| Two-wheelers now | 20 lakh, growing 4% | from Q21 |
+| Two-wheelers now | 20 lakh, growing 4% | from {{Q21}} |
 | Two-wheelers in 5 years | 24.3 lakh | 20 x 1.04^5 |
 | EV share of fleet | 8% cars, 10% two-wheelers | |
 | Needing public charging | 30% cars, 15% two-wheelers | rest charge at home |
@@ -1642,7 +1642,7 @@ Price Rs 80 per employee per month (Rs 960 a year); 40% of firms serviceable (di
 ### Q69 ⭐ 🟢 Estimate the number of cigarettes smoked in India in a month.
 **Asked at:** cigarettes per month appears in campus and prep-site guesstimate lists (undated search summaries, unverified).
 **What the interviewer is checking:** Smoker count, average sticks, and sensible exclusions.
-**Say this in the interview:** "Smokers times sticks a day times 30. About 450 crore cigarettes a month, range 300 to 700 crore."
+**Say this in the interview:** "Smokers times sticks a day times 30. About 450 crore cigarettes a month, range 300 to 900 crore."
 **Clarify first:** Factory cigarettes only, not bidis or chewing? Fix: cigarettes only.
 **Approach:** Top-down from adults, to smokers.
 **Assumptions (all assumed / approximate, unverified):**
@@ -1656,7 +1656,7 @@ Price Rs 80 per employee per month (Rs 960 a year); 40% of firms serviceable (di
 1. 5 crore x 3 = 15 crore sticks a day.
 2. 15 crore x 30 = 450 crore a month.
 
-**Result:** about 450 crore cigarettes a month (about 5,400 crore a year).
+**Result:** about 450 crore cigarettes a month (about 5,400 crore a year). Some industry estimates put yearly volume above 100 billion sticks, about 830 crore a month (secondary sources, not verified), so treat 450 crore as possibly low.
 **Sanity check:** About 4.5 per adult per month; at an assumed Rs 10 a stick about Rs 4,500 crore a month in retail value; 5 crore smokers is 5% of about 100 crore adults (assumed), a modest share.
 **Sensitivity:** 2 sticks a day gives 300 crore; 4.5 gives 675 crore.
 **Likely follow-ups:** 1) *Illicit trade?* Adds to the count. 2) *Gender split?* Mostly men; the split sets the smoker count.
@@ -1698,7 +1698,7 @@ Price Rs 80 per employee per month (Rs 960 a year); 40% of firms serviceable (di
 
 | Input | Value | Reason |
 |---|---|---|
-| Autos in the city | 1.3 lakh | from Q23 |
+| Autos in the city | 1.3 lakh | from {{Q23}} |
 | Due for replacement in window | 25% = 32,500 | 8-year life, 2-year window |
 | Switch with subsidy among them | 35% | |
 | Others switching early | 3% of 97,500 = 2,925 | |
@@ -1749,7 +1749,7 @@ Price Rs 80 per employee per month (Rs 960 a year); 40% of firms serviceable (di
 ### Q73 ⭐ 🟡 Estimate the size of the Indian cement industry in tonnes per year.
 **Asked at:** commonly asked in campus and prep-site guesstimate lists (IIT Guwahati, InsideIIM; prep-site claims, unverified); no company-specific report found.
 **What the interviewer is checking:** Whether you size an industrial product from what drives its demand (construction), not from per-person guesses alone.
-**Say this in the interview:** "Cement goes into houses, roads and factories, so I will size housing demand and then scale up by housing's share. I land at roughly 350 to 400 million tonnes, and I will check it per person."
+**Say this in the interview:** "Cement goes into houses, roads and factories, so I will size housing demand, scale up by housing's share and check it per person. The build-up gives about 355 million tonnes and the per-person check nearer 450 to 500, so I quote 350 to 500 and would revisit the housing inputs."
 
 **Clarify first:** Consumption or production? (Domestic consumption in a year.) Cement only, not concrete? (Cement only.) A normal recent year, ignoring slumps? (Yes.)
 **Approach:** Bottom-up from housing, cross-checked top-down per person.
@@ -1762,16 +1762,16 @@ Price Rs 80 per employee per month (Rs 960 a year); 40% of firms serviceable (di
 | Cement per sq m built | 0.25 tonne | about 5 bags, including walls, floors, plaster |
 | Repair/extension jobs | 2 crore a year, 1 tonne each | small works |
 | Housing share of all cement | 55% | rest is roads, industry, infrastructure |
-| Per-person use (check) | 250 to 320 kg a year | assumed |
+| Per-person use (check) | 300 to 360 kg a year | assumed |
 
 **Calculation:**
 1. New homes = 1 crore x 70 sq m = 70 crore sq m; x 0.25 tonne = 17.5 crore tonnes = 175 million tonnes.
 2. Repairs = 2 crore x 1 tonne = 20 million tonnes.
 3. Housing total = 175 + 20 = 195 million tonnes.
 4. All demand = 195 / 0.55 = 355 million tonnes.
-**Result:** About 350 to 400 million tonnes a year (about 360 million as the central figure; range 300 to 420).
-**Sanity check:** Top-down: 140 crore people x 280 kg = 392 million tonnes; at 250 kg it is 350 million and at 320 kg it is 448 million. The two routes agree within about 10%.
-**Sensitivity:** The housing share (50% to 60% gives 325 to 390 million) and the cement per sq m matter most; population is fixed.
+**Result:** About 350 to 500 million tonnes a year. The build-up gives 355 million; the per-person check points to the upper part of the range.
+**Sanity check:** Top-down: 140 crore people x 350 kg = 490 million tonnes (420 million at 300 kg, 504 million at 360 kg), about 40% above the build-up. An industry summary (IBEF) reports FY2026 production of about 492 million tonnes (production, not consumption), so the build-up is about a quarter low. Say so and name the suspects: homes built, area per home and the housing share.
+**Sensitivity:** The housing share (50% to 60% gives 390 to 325 million; 40% gives about 490 million) and the cement per sq m matter most; population is fixed.
 
 **Likely follow-ups:** 1) *How would you get from tonnes to rupees?* Tonnes x price per tonne (a bag is 50 kg, so 20 bags a tonne; ask for the bag price). 2) *What would shift demand?* Monsoon, elections and government infrastructure spending.
 **Common mistakes / traps:** Confusing a tonne with a bag; treating 1 crore homes as 1 crore tonnes; forgetting non-housing demand.
@@ -1787,7 +1787,7 @@ Price Rs 80 per employee per month (Rs 960 a year); 40% of firms serviceable (di
 
 | Input | Value | Reason |
 |---|---|---|
-| Households | 140 crore / 4.5 = about 31 crore | average family size assumed, same as Q16 |
+| Households | 140 crore / 4.5 = about 31 crore | average family size assumed, same as {{Q16}} |
 | Share owning a cycle | 45% | common in villages and small towns |
 | Cycles per owning household | 1.3 | some own two |
 | Life of a cycle | 10 years | cheap cycles last long |
@@ -1821,7 +1821,7 @@ Price Rs 80 per employee per month (Rs 960 a year); 40% of firms serviceable (di
 | Premium | 4.5% | 4.05 lakh | Rs 30 lakh |
 | Luxury | 0.5% | 0.45 lakh | Rs 1 crore |
 
-Total weddings assumed 90 lakh a year, the figure from Q28.
+Total weddings assumed 90 lakh a year, the figure from {{Q28}}.
 **Calculation:**
 1. Modest: 63 lakh x Rs 3 lakh = Rs 1.89 lakh crore.
 2. Mid: 22.5 lakh x Rs 10 lakh = Rs 2.25 lakh crore.
@@ -1935,7 +1935,7 @@ HR flavour.
 | Mid | 25% | Rs 12 lakh | 15% |
 | Senior | 5% | Rs 40 lakh | 20% |
 
-Placements through agencies: 10 lakh a year, which I get from about 1.3 crore job changes (Q76) plus fresher hiring, with agencies handling only a small share.
+Placements through agencies: 10 lakh a year, which I get from about 1.3 crore job changes ({{Q76}}) plus fresher hiring, with agencies handling only a small share.
 **Calculation:**
 1. Junior: 7 lakh x Rs 3.5 lakh x 8.33% = Rs 2,041 crore.
 2. Mid: 2.5 lakh x Rs 12 lakh x 15% = Rs 4,500 crore.
@@ -2087,7 +2087,7 @@ Placements through agencies: 10 lakh a year, which I get from about 1.3 crore jo
 4. Total = Rs 16,800 crore.
 **Result:** About Rs 17,000 crore (range Rs 10,000 to 20,000 crore).
 **Sanity check:** Per employee: 6 crore organised-sector employees x Rs 1,500 gift = Rs 9,000 crore; add about 50% for client and vendor gifts to get Rs 13,500 crore, near the above.
-**Sensitivity:** The large-tier budget is the biggest lever (Rs 1 to 3 crore changes the total by Rs 4,000 crore).
+**Sensitivity:** The large-tier budget is the biggest lever (moving it from Rs 2 crore down to Rs 1 crore, or up to Rs 3 crore, changes the total by Rs 4,000 crore either way).
 
 **Likely follow-ups:** 1) *Which categories?* Sweets, dry fruits, hampers, vouchers; ask for a split. 2) *How do you size one gifting startup's share?* A fraction of mid-tier buyers who order online.
 **Common mistakes / traps:** Counting only employee gifts; assuming every small firm gifts; double counting gifts bought by an HR team that also appear in the client budget.
@@ -2195,7 +2195,7 @@ HR flavour: L&D budgets for analytics upskilling.
 
 | Input | Value |
 |---|---|
-| Analysts employed | 5 lakh (from Q37) |
+| Analysts employed | 5 lakh (from {{Q37}}) |
 | In firms with formal L&D | 70% = 3.5 lakh |
 | Training spend per analyst a year | Rs 20,000 |
 | Share bought from vendors | 50% |
@@ -2213,7 +2213,7 @@ HR flavour: L&D budgets for analytics upskilling.
 **Likely follow-ups:** 1) *What would raise it?* A skills shortage or a push for AI tools. 2) *Who competes?* Online platforms and consulting firms; ask for a competitor list.
 **Common mistakes / traps:** Including college students; counting total L&D spend rather than analytics only; double counting in-house and vendor spend.
 
-### Q90 ⭐ 🔴 Estimate how many 10-minute grocery dark stores Hyderabad can support.
+### Q90 ⭐ 🔴 Estimate how many quick-commerce grocery dark stores Hyderabad can support.
 **Asked at:** commonly asked (no company-specific report found); the sources mention Hyderabad data only as background, and quick-commerce is a gap-fill topic.
 **What the interviewer is checking:** Whether you test both demand (orders) and supply (geography), and take the binding limit.
 **Say this in the interview:** "A dark store is a small warehouse serving only delivery orders. Demand says about 100 stores across all platforms; covering the city takes about 100 stores for even one platform. So I say about 100 in total, which means several platforms would each run below break-even."
@@ -2226,7 +2226,7 @@ HR flavour: L&D budgets for analytics upskilling.
 |---|---|
 | Households | 25 lakh |
 | Addressable (income, app use) | 40% = 10 lakh |
-| Active quick-commerce households | 5 lakh (half of addressable; the same 20% of households as Q46) |
+| Active quick-commerce households | 5 lakh (half of addressable; the same 20% of households as {{Q46}}) |
 | Orders per household per month | 6 |
 | Orders per store per day to break even | 1,000 |
 | Urban area covered | 400 sq km; one store covers 4 sq km |
@@ -2235,11 +2235,11 @@ HR flavour: L&D budgets for analytics upskilling.
 1. Orders per month = 5 lakh x 6 = 30 lakh; per day = 1 lakh.
 2. Stores supported = 1 lakh / 1,000 = 100.
 3. Coverage: 400 / 4 = 100 stores for one platform to cover the city; three platforms = 300.
-**Result:** About 100 dark stores in total (range 80 to 125), demand-limited; geography alone would allow up to about 300. (Q46 used 150 stores at 658 orders a day each, which is below this break-even, so the city may already be over-supplied under these assumptions.)
-**Sanity check:** 100 stores for 25 lakh households is one store per 25,000 households, about 4 sq km each over 400 sq km, which looks plausible.
+**Result:** About 100 dark stores in total (range 80 to 125), demand-limited; geography alone would allow up to about 300. ({{Q46}} used 150 stores at 658 orders a day each, which is below this break-even, so the city may already be over-supplied under these assumptions.)
+**Sanity check:** 100 stores for 25 lakh households is one store per 25,000 households, about 4 sq km each over 400 sq km, which looks plausible. Brokerage estimates reported in 2026 put real throughput at roughly 1,100 to 2,100 orders a store a day (estimates, not company figures), so 1,000 to break even is a plausible scale.
 **Sensitivity:** Break-even orders (800 gives 125 stores; 1,200 gives 83).
 
-**Likely follow-ups:** 1) *What happens with 10-minute delivery?* Coverage per store shrinks to about 2 to 3 km. 2) *What data would you request?* Real orders per store from a platform.
+**Likely follow-ups:** 1) *What if delivery must be even faster?* Each store can serve a smaller area, so more stores are needed for the same city. 2) *What data would you request?* Real orders per store from a platform.
 **Common mistakes / traps:** Counting only geography; ignoring that platforms overlap; unstated break-even.
 
 ### Q91 ⭐ 🔴 A client asks you to size the market for a new cold-chain startup for vegetables. How do you structure the estimate and what data would you request?

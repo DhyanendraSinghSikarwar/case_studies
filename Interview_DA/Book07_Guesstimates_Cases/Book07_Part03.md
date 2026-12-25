@@ -1,6 +1,6 @@
 # Book 7 — Guesstimates, Case Studies & Business Metrics | Part 3: Revenue & Operations Guesstimates 🟡🔴
 
-**Target:** 70 questions | **Actual:** 72 questions
+**Target:** 70 questions | **Actual:** 73 questions
 **Scope:** revenue and operations estimation prompts (orders per day, ridership, riders and fleet sizing, capacity, order-to-revenue conversion, peak factors) plus how to structure and sanity-check them; fully specified numeric prompts carry their inputs inline.
 
 ### Q1 ⭐⭐⭐ 🟢 Estimate the number of food delivery orders a platform like Swiggy receives in India in a day.
@@ -22,38 +22,38 @@
 2. Orders a month = 16 million x 3 = 48 million.
 3. Orders a day = 48 million / 30 = 1.6 million.
 **Result:** about 1.6 million orders a day (range 0.8 to 2.7 million).
-**Sanity check:** Supply route (assumed, unverified inputs): about 150,000 active restaurants x 10 orders a day = 1.5 million. Close to the first route.
+**Sanity check:** Supply route (assumed, unverified inputs): about 150,000 active restaurants x 10 orders a day = 1.5 million. Close to the first route. A third-party estimate for 2026, worked back from order value, puts Swiggy nearer 2 to 2.5 million food orders a day (not a company figure), so treat 1.6 million as probably low; the ordering share or frequency is what I would raise.
 **Sensitivity:** The share of people ordering is the shakiest input: 6% with 2 orders gives 0.8 million, 10% with 4 orders gives 2.7 million.
 
-**Likely follow-ups:** 1) *What if it is a Sunday?* Multiply by about 1.2 to 1.3. 2) *Why divide by 30?* To turn a monthly count into a daily average.
+**Likely follow-ups:** 1) *What if it is a Sunday?* Multiply by about 1.2 to 1.3. 2) *Why divide by 30?* To turn a monthly count into a daily average. 3) *Which assumption would you check first?* The share ordering each month, from app data or a small survey. 4) *What would cut demand?* Higher delivery or platform fees and fewer active users; both change one line of the chain.
 **Common mistakes / traps:** Starting from 1.4 billion people; mixing "registered users" with "monthly ordering users"; forgetting to say average day.
 
 ### Q2 ⭐⭐⭐ 🟢 Estimate the number of passengers who ride the Delhi Metro in a day.
 **Asked at:** Medium and upGrad guesstimate lists and a PM newsletter show this prompt (practice sites, unverified); no company-specific report found.
 **What the interviewer is checking:** Segmenting the population, a sensible share and two trips per person, then a capacity cross-check.
-**Say this in the interview:** "Catchment people x share who ride today x trips each. I land near 5 million journeys a day, about 2.5 million distinct people."
+**Say this in the interview:** "Catchment people x share who ride today x trips each. I land near 5 million trips a day, about 2.5 million distinct people."
 
-**Clarify first:** Passengers as journeys or as distinct people? Weekday average? Delhi only or NCR lines too? I fix: weekday journeys, whole network.
+**Clarify first:** Passengers as trips or as distinct people? Weekday average? Delhi only or NCR lines too? I fix: weekday trips from entry to exit, whole network. (DMRC's published "passenger journeys" count each line used, so a trip with one change counts twice.)
 **Approach:** Top-down from the catchment population, then a station-capacity check from the supply side.
 **Assumptions (all assumed / approximate, unverified):**
 | Input | Value | Reason |
 |---|---|---|
 | People living near the network | 25 million | Delhi plus nearby NCR towns |
 | Share who ride on a given day | 10% | commuters, students, shoppers |
-| Journeys per rider per day | 2 | to and back |
+| Trips per rider per day | 2 | to and back |
 | Stations | 250 | rough network size |
 | Entries per station per day | 18,000 | mix of busy and quiet stations |
 
 **Calculation:**
 1. Riders = 25 million x 10% = 2.5 million people.
-2. Journeys = 2.5 million x 2 = 5 million.
+2. Trips = 2.5 million x 2 = 5 million.
 3. Supply check: 250 x 18,000 = 4.5 million entries.
-**Result:** about 5 million journeys a day (range 4 to 6 million).
-**Sanity check:** The two routes (5.0 and 4.5 million) are within 10%.
+**Result:** about 5 million trips a day (range 4 to 6 million).
+**Sanity check:** The two routes (5.0 and 4.5 million) are within 10%. Against a published figure: DMRC reported 235.8 crore passenger journeys in 2025, about 6.46 million a day. Those are line-wise journeys; at an assumed 1.3 to 1.4 lines per trip that is about 4.6 to 5 million trips.
 **Sensitivity:** The ride share drives it: 8% gives 4 million, 12% gives 6 million.
 
 **Likely follow-ups:** 1) *Weekend?* Lower, perhaps 70 to 80% of a weekday. 2) *Peak hours?* Roughly 30 to 40% of trips fall in the two commute peaks.
-**Common mistakes / traps:** Counting a return trip once; ignoring the difference between people and journeys; no cross-check.
+**Common mistakes / traps:** Counting a return trip once; ignoring the difference between people, trips and line-wise journeys; no cross-check.
 
 ### Q3 ⭐⭐⭐ 🟢 Estimate the number of cab rides booked on ride-hailing apps in Delhi in a day.
 **Asked at:** commonly asked (no company-specific report found); ride-hailing city volumes appear on practice sites (unverified).
@@ -79,7 +79,7 @@
 **Sanity check:** Supply: 80,000 x 5 = 400,000, within 11% of the demand route.
 **Sensitivity:** Share of adult users moves it most: 10% gives 240,000, 20% gives 480,000.
 
-**Likely follow-ups:** 1) *What if you include autos?* Add a separate segment. 2) *Rides per cab seems low?* Real cabs do more; mine counts all active-in-month cabs.
+**Likely follow-ups:** 1) *What if you include autos?* Add a separate segment. 2) *Rides per cab seems low?* A full-time cab may do more; 5 is an average over every cab that works that day, including part-time ones.
 **Common mistakes / traps:** Using total population; mixing bookings and completed rides; skipping the check.
 
 ### Q4 ⭐⭐⭐ 🟢 Estimate the number of e-commerce packages delivered in Hyderabad in a day.
@@ -122,7 +122,7 @@
 - **Time:** average day, weekend, festive, or a peak hour? Weekend can be 1.2 to 1.3 times average; the peak hour is about 3 times the average hour.
 - **What counts:** placed or delivered orders (cancellations)? One order or one meal (a family order has several meals)?
 - **Share:** the platform alone or the whole market? A market of 3 million with a 50% share is 1.5 million.
-**Mini-example:** Same inputs as Q1 give 1.6 million; if the interviewer meant "placed", add about 3% cancellations: 1.65 million. A scope miss of one factor changes the answer more than a small error in any input.
+**Mini-example:** Same inputs as {{Q1}} give 1.6 million; if the interviewer meant "placed", add about 3% cancellations: 1.65 million. A scope miss of one factor changes the answer more than a small error in any input.
 **Practice step:** Write your five scope questions on a card and say them aloud before every guesstimate.
 
 **Likely follow-ups:** 1) *What if the interviewer says "just decide"?* State your scope in one line and proceed. 2) *Which question matters most?* Business and geography.
@@ -198,7 +198,7 @@
 2. Active = 3.5 million x 25% = 875,000.
 3. Orders a month = 875,000 x 6 = 5.25 million; a day = 175,000.
 **Result:** about 175,000 orders a day (range 115,000 to 280,000).
-**Sanity check:** One app with a 35% share would see about 61,000 a day, close to 60 dark stores (small local warehouses that serve only app orders) x 1,000 orders (see Q22).
+**Sanity check:** One app with a 35% share would see about 61,000 a day, close to 60 dark stores (small local warehouses that serve only app orders) x 1,000 orders (see {{Q22}}).
 **Sensitivity:** The three assumptions that move it most: (1) active share, 20% with 5 orders gives about 117,000; 30% with 8 gives 280,000; (2) frequency; (3) how much of the city is actually served.
 
 **Likely follow-ups:** 1) *Weekday vs weekend?* Weekend higher by about 10 to 20%. 2) *Why households?* Orders are placed per home.
@@ -229,7 +229,7 @@
 **Common mistakes / traps:** Reporting GMV as revenue; using city-level orders.
 
 ### Q11 ⭐⭐⭐ 🟡 Estimate the number of orders an e-commerce platform like Flipkart receives on the first day of its annual festive sale.
-**Asked at:** practice sites (Dataford, PrachHub) list sale-day orders as a Flipkart-style prompt (unverified); a news item on orders per second inspired Q16 only.
+**Asked at:** practice sites (Dataford, PrachHub) list sale-day orders as a Flipkart-style prompt (unverified); a news item on orders per second inspired {{Q16}} only.
 **What the interviewer is checking:** Active buyers, sale-day uplift, and a rate-per-second sanity check.
 **Say this in the interview:** "Monthly buyers x share who buy on day one x orders each: about 3 million orders on day one, range 2 to 5 million."
 
@@ -247,7 +247,7 @@
 2. Orders = 2.4 million x 1.3 = 3.12 million.
 3. Rate = 3.12 million / 86,400 s = 36 orders per second on average; a 3x peak is about 108 per second.
 **Result:** about 3 million orders (range 2 to 5 million).
-**Sanity check:** A 108-per-second peak is the same order of magnitude as the 110-per-second exercise figure in Q16, so the scale holds (both are assumed inputs, not verified facts).
+**Sanity check:** A 108-per-second peak is the same order of magnitude as the 110-per-second exercise figure in {{Q16}}, so the scale holds (both are assumed inputs, not verified facts).
 **Sensitivity:** Day-one share: 2% gives about 2.1 million, 5% gives about 5.2 million.
 
 **Likely follow-ups:** 1) *Normal day?* Perhaps one fifth. 2) *Value in rupees?* Orders x AOV for GMV.
@@ -263,7 +263,7 @@
 **Assumptions (all assumed / approximate, unverified):**
 | Input | Value | Reason |
 |---|---|---|
-| App orders a day in Bengaluru | 250,000 | about 60% of the all-app average day of about 417,000 in Q19 |
+| App orders a day in Bengaluru | 250,000 | about 60% of the all-app average day of about 417,000 in {{Q19}} |
 | Share in 3-hour dinner peak | 35% | 7 to 10 pm |
 | Orders per rider per hour | 2 | cycle of about 28 minutes |
 | Roster uplift | 30% | breaks, absentees (the roster is everyone scheduled, more than those on the road at once) |
@@ -274,7 +274,7 @@
 3. Riders on road = 29,167 / 2 = 14,583.
 4. Roster = 14,583 x 1.3 = 18,958, about 19,000.
 **Result:** about 15,000 riders on the road (range 12,000 to 19,000).
-**Sanity check:** Second route: 250,000 orders a day at about 17 orders per rider per day (Q8) is about 14,700 riders working that day, close to the 14,583 on the road at dinner if almost every rider on duty works the dinner peak.
+**Sanity check:** Second route: 250,000 orders a day at about 17 orders per rider per day ({{Q8}}) is about 14,700 riders working that day, close to the 14,583 on the road at dinner if almost every rider on duty works the dinner peak.
 **Sensitivity:** Rider productivity: 2.5 orders an hour gives about 11,700; 1.5 gives about 19,400.
 
 **Likely follow-ups:** 1) *Rain?* Cycle time up, so more riders. 2) *Lunch peak?* Smaller, perhaps 25%.
@@ -435,22 +435,22 @@
 ### Q20 ⭐⭐⭐ 🟡 Estimate the number of UPI payment transactions made in India in a day.
 **Asked at:** commonly asked (no company-specific report found); a UPI revenue prompt could not be sourced.
 **What the interviewer is checking:** Active users x frequency, and the reality check against population.
-**Say this in the interview:** "Active UPI (India's instant bank-to-bank payment system) users times transactions a month, divide by 30: about 400 million a day, range 270 to 600 million."
+**Say this in the interview:** "Active UPI (India's instant bank-to-bank payment system) users times transactions a month, divide by 30: about 800 million a day, range 600 million to 1.1 billion."
 
 **Clarify first:** Count all UPI payments (person-to-person and merchant)? Successful ones only? I fix: all successful transactions, average day.
 **Approach:** Bottom-up from active users.
 **Assumptions (all assumed / approximate, unverified):**
 | Input | Value | Reason |
 |---|---|---|
-| Monthly active UPI users | 400 million | smartphone adults |
-| Transactions per user a month | 30 | about one a day |
+| Monthly active UPI users | 450 million | assumed; about 55 crore users had been onboarded by June 2026, not all active |
+| Transactions per user a month | 55 | a little under two a day |
 
 **Calculation:**
-1. Monthly = 400 million x 30 = 12 billion.
-2. Daily = 12 billion / 30 = 400 million.
-**Result:** about 400 million a day (range 270 to 600 million).
-**Sanity check:** Spread over about 1.4 billion people (assumed) it is 0.29 a day each, about 1 transaction per 3.5 people daily; looks plausible. The figure should be checked against published figures (not verified here).
-**Sensitivity:** Per-user frequency: 20 a month gives 267 million; 45 gives 600 million.
+1. Monthly = 450 million x 55 = 24.75 billion.
+2. Daily = 24.75 billion / 30 = 825 million.
+**Result:** about 825 million a day, so say about 800 million (range 600 million to 1.1 billion).
+**Sanity check:** NPCI data reported for November 2026 was 24.72 billion transactions, about 824 million a day. UPI grows quickly (about 21% more than November 2025), so quote the month with the figure.
+**Sensitivity:** Per-user frequency: 45 a month gives 675 million; 65 gives 975 million.
 
 **Likely follow-ups:** 1) *Value?* Transactions x average ticket (small). 2) *Peak?* Evenings and month start.
 **Common mistakes / traps:** Counting registered accounts; forgetting the divide by 30.
@@ -467,7 +467,7 @@
 2. Daily = 60,000,000 / 30 = 2,000,000.
 **Result:** 2 million orders a day (about 730 million a year).
 **Check:** 2,000,000 x 30 = 60,000,000.
-**Caveats:** It matches the 2 million estimate in Q15, but it is an average day: weekends and peaks are higher; the 3 is an average, so heavy users matter; "monthly transacting" must exclude inactive installs.
+**Caveats:** It matches the 2 million estimate in {{Q15}}, but it is an average day: weekends and peaks are higher; the 3 is an average, so heavy users matter; "monthly transacting" must exclude inactive installs.
 
 **Likely follow-ups:** 1) *If users order 2.5 times?* 1.67 million. 2) *Weekend?* About 1.3 times.
 **Common mistakes / traps:** Dividing by 365 instead of 30.
@@ -477,7 +477,7 @@
 **What the interviewer is checking:** Two views, coverage by area and capacity by demand, and picking the binding one.
 **Say this in the interview:** "Area says about 64 stores; demand says about 61. I would plan about 60 to 65 stores."
 
-**Clarify first:** One company? Only the served core? Target delivery time (say 10 to 15 minutes)? I fix: one company with a 35% market share, served city area, a 2 km radius.
+**Clarify first:** One company? Only the served core? Target delivery time (say 10 to 15 minutes, an internal target; apps stopped advertising "10 minutes" in January 2026)? I fix: one company with a 35% market share, served city area, a 2 km radius.
 **Approach:** Both routes; the higher number binds.
 **Assumptions (all assumed / approximate, unverified):**
 | Input | Value | Reason |
@@ -485,7 +485,7 @@
 | Served urban area | 600 km2 | not the whole city limit |
 | Delivery radius | 2 km | for fast delivery |
 | Usable coverage | 75% | circles overlap and have gaps |
-| City quick-commerce orders a day | 175,000 | from Q9 |
+| City quick-commerce orders a day | 175,000 | from {{Q9}} |
 | Company share | 35% | |
 | Orders per store a day | 1,000 | busy store |
 
@@ -506,12 +506,12 @@
 **What the interviewer is checking:** Average day, then a weekday factor, then an hourly share.
 **Say this in the interview:** "Average 2 million a day, Saturday 1.2 times, the 8 pm hour carries 12% of the day: about 288,000 orders, roughly 80 a second."
 
-**Clarify first:** One platform or all? The 8 to 9 pm hour? I fix: one platform (Q15's 2 million), the 8 to 9 pm hour.
+**Clarify first:** One platform or all? The 8 to 9 pm hour? I fix: one platform (the 2 million of {{Q15}}), the 8 to 9 pm hour.
 **Approach:** Daily average, then day factor, then hour share; compare with a flat hour.
 **Assumptions (all assumed / approximate, unverified):**
 | Input | Value | Reason |
 |---|---|---|
-| Average daily orders | 2 million | from Q15 |
+| Average daily orders | 2 million | from {{Q15}} |
 | Saturday factor | 1.2 | weekend uplift |
 | Share of day in the 8 to 9 pm hour | 12% | dinner peak |
 
@@ -646,32 +646,32 @@
 **Check:** 2 million x 30 = 60 million orders; 3% = 1.8 million; x 20 = 36 million. Same.
 **Caveats:** Real cost also includes lost margin, refunds and customer trust; the 3% is the exercise input. Cancellation after assignment is the costly kind; before assignment costs nearly nothing.
 **Likely follow-ups:** 1) *Value of cutting to 2%?* Saves ₹1.2 crore a month. 2) *Which cancellations are controllable?* Restaurant delays and no-shows, found by reason code.
-**Common mistakes / traps:** Using 30 days of 3% of only one day; counting 3% of orders already cancelled before assignment.
+**Common mistakes / traps:** Mixing a daily count with a monthly one (a 30x error); counting 3% of orders already cancelled before assignment.
 
 ### Q31 ⭐⭐ 🟡 Estimate the number of tickets sold on an online railway booking platform in a day.
 **Asked at:** commonly asked (no company-specific report found); gap-fill, similar to a Delhi Metro riders method seen on practice blogs (unverified).
 **What the interviewer is checking:** Population-to-trips decomposition with a distinction between passengers and tickets.
-**Say this in the interview:** "Top-down from population: about 1.15 million reserved journeys a day, roughly 4.6 lakh online tickets, since one ticket covers about two people."
+**Say this in the interview:** "Top-down from population: about 3 million reserved journeys a day, roughly 12 lakh online tickets, since one ticket covers about two people."
 **Clarify first:** Reserved long-distance tickets only (not suburban or platform tickets), one-way journeys, one national platform, count tickets (PNR, the booking reference, bookings), not passengers.
 **Approach:** Top-down from population; a bottom-up from train seats is the cross-check.
 **Assumptions (all assumed / approximate, unverified):**
 | Input | Value | Reason |
 |---|---|---|
 | Population | 1.4 billion | round figure |
-| Share who take reserved train trips in a year | 15% | the rest never or rarely |
-| One-way reserved journeys per such person | 2 per year | one return trip |
+| Share who take reserved train trips in a year | 20% | the rest never or rarely |
+| One-way reserved journeys per such person | 4 per year | two return trips |
 | Share booked online | 80% | most reserved booking is online |
 | Passengers per ticket | 2 | families and groups |
 
 **Calculation:**
-1. Travellers = 1.4 billion x 15% = 210 million.
-2. Journeys per year = 210 million x 2 = 420 million; per day = 420 million / 365 = 1.15 million.
-3. Online passengers = 1.15 million x 80% = 0.92 million.
-4. Tickets = 0.92 million / 2 = 0.46 million.
-**Result:** about 4.6 lakh tickets a day (range 3 to 9 lakh; the supply check below points to the upper side).
-**Sanity check:** Bottom-up (assumed, unverified inputs): about 3,000 reserved long-distance trains x 1,000 reserved seats = 3 million seats a day; at 75% fill that is 2.25 million journeys, and at 80% booked online about 1.8 million online passengers, or about 0.9 million tickets at 2 per ticket. That is about twice my top-down 0.46 million, so the truth may sit higher; I would quote 3 to 9 lakh and lean to the upper half.
-**Sensitivity:** The 15% traveller share moves the answer proportionally: 10% gives about 3.1 lakh, 20% gives about 6.1 lakh.
-**Likely follow-ups:** 1) *Festival days?* Booking opens 60+ days ahead so dates spike. 2) *Why tickets not passengers?* Platform volume is counted in bookings.
+1. Travellers = 1.4 billion x 20% = 280 million.
+2. Journeys per year = 280 million x 4 = 1.12 billion; per day = 1.12 billion / 365 = 3.07 million.
+3. Online passengers = 3.07 million x 80% = 2.45 million.
+4. Tickets = 2.45 million / 2 = 1.23 million.
+**Result:** about 12 lakh tickets a day (range 9 to 16 lakh).
+**Sanity check:** Bottom-up (assumed, unverified inputs): about 3,000 reserved long-distance trains x 1,000 reserved seats = 3 million seats a day; at 85% fill, with each seat sold 1.4 times on different legs of the route, that is 3.57 million passengers, and at 80% online and 2 per ticket about 1.43 million tickets. News reports give IRCTC's average for 2025-26 as about 14.5 lakh tickets a day, close to both routes.
+**Sensitivity:** The traveller share moves the answer proportionally: 15% gives about 9.2 lakh, 25% gives about 15.3 lakh.
+**Likely follow-ups:** 1) *Festival days?* Booking opens up to 60 days before the journey date (cut from 120 days in November 2024), so demand for festival dates spikes when the window opens. 2) *Why tickets not passengers?* Platform volume is counted in bookings.
 **Common mistakes / traps:** Mixing journeys and tickets; counting unreserved and suburban trips; treating booking day as travel day (they differ).
 
 ### Q32 ⭐⭐ 🟡 A warehouse needs 250 pickers on duty every day. Each picker has one weekly off (6 working days a week) and absenteeism on working days is 8%. How many pickers should be on the roster?
@@ -706,7 +706,7 @@
 **Likely follow-ups:** 1) *AHT drops to 5 minutes?* 100 / 0.8 / 0.7 = 178.6, so 179. 2) *Why not divide by 0.3 shrinkage?* It is a loss rate, so use 1 minus it.
 **Common mistakes / traps:** Multiplying by 1.3 instead of dividing by 0.7; skipping occupancy (assuming 100% busy); treating 6 min as 0.6 hours.
 
-### Q34 ⭐⭐ 🟡 A ride-hailing city sees 600,000 completed rides a day. A cab completes 14 rides a day and is on the road (available) 80% of the fleet at any time. How many cabs must be registered?
+### Q34 ⭐⭐ 🟡 A ride-hailing city sees 600,000 completed rides a day. An active cab completes 14 rides a day, and on a given day 80% of registered cabs are active. How many cabs must be registered?
 **Given:** 600,000 rides/day; 14 rides per active cab per day; only 80% of registered cabs are active on a day.
 **Asked at:** commonly asked (no company-specific report found); gap-fill fleet-sizing calculation.
 **What the interviewer is checking:** Chaining demand to active supply, then active to registered supply.
@@ -717,7 +717,7 @@
 2. Registered = 42,857 / 0.80 = 53,571.4, round up to 53,572.
 **Result:** about 53,600 registered cabs (about 10,700 inactive on a given day).
 **Check:** 53,572 x 0.8 = 42,858 active; x 14 = about 600,000 rides. Matches.
-**Caveats:** "Rides per cab" is an average; peak-hour supply is not guaranteed by the daily number (see peak factor). The question mixes "on the road 80% of the fleet at any time" with a per-day active share; I treated it as 80% active, as the given line says.
+**Caveats:** "Rides per cab" is an average; peak-hour supply is not guaranteed by the daily number (see peak factor). The 80% is a per-day active share; a peak-hour share would need a separate calculation.
 **Likely follow-ups:** 1) *If rides per cab rise to 16?* 46,875 registered. 2) *Is this enough at peak?* Not necessarily; check peak-hour demand.
 **Common mistakes / traps:** Multiplying by 0.8 instead of dividing; treating registered and active as the same.
 
@@ -764,7 +764,7 @@
 3. Teachers = 1,000 / 4 = 250 exactly (no rounding needed).
 **Result:** 250 teachers.
 **Check:** 250 x 4 x 40 = 40,000 learner-seats.
-**Caveats:** No allowance for leave or absence: at 1 weekly off and 8% absence, roster would be 250 / 0.92 x 7/6 = 317.03, so 318 (my own extension, as in Q32). Batches may be uneven and slots may clash.
+**Caveats:** No allowance for leave or absence: at 1 weekly off and 8% absence, roster would be 250 / 0.92 x 7/6 = 317.03, so 318 (my own extension, as in {{Q32}}). Batches may be uneven and slots may clash.
 **Likely follow-ups:** 1) *Batch size 50?* 800 classes, 200 teachers. 2) *Peak slot problem?* Everyone wants the evening slot, so more teachers are needed there.
 **Common mistakes / traps:** Dividing learners by batch size without the 2 classes; forgetting leave cover.
 
@@ -829,7 +829,7 @@
 **Assumptions (all assumed / approximate, unverified):**
 | Input | Value | Reason |
 |---|---|---|
-| Passengers a day (arrivals + departures) | 80,000 | busy metro airport, smaller than the 150,000 case in Q18 |
+| Passengers a day (arrivals + departures) | 80,000 | busy metro airport, smaller than the 150,000 case in {{Q18}} |
 | Share going by cab | 30% | rest use own car, metro, bus |
 | Passengers per cab | 2 | some travel alone, some in groups |
 
@@ -1027,7 +1027,7 @@
 **Result:** 84 trucks.
 **Check:** 84 x 0.9 = 75.6 available trucks, enough for 75. With 83 trucks, 83 x 0.9 = 74.7, which falls short.
 **Caveats:** Assumes every trip is completely full (400) and trips are perfectly spread. Real trucks are often not full (say 80 to 90% loaded, an assumption), which would raise the fleet.
-**Likely follow-ups:** 1) *If trucks are only 80% full?* 75 / 0.8 = 94 on the road, then 94 / 0.9 = 104.2, so 105. 2) *What if unavailability is 15%?* 75 / 0.85 = 88.2, so 89.
+**Likely follow-ups:** 1) *If trucks are only 80% full?* 75 / 0.8 = 94 on the road, then 94 / 0.9 = 104.4, so 105. 2) *What if unavailability is 15%?* 75 / 0.85 = 88.2, so 89.
 **Common mistakes / traps:** Adding 10% to 75 (75 x 1.1 = 82.5, rounds to 83, which is short because 10% of the bigger fleet is the off-road share, not 10% of 75); forgetting the 3 trips.
 
 ### Q51 ⭐⭐ 🟡 Estimate the daily revenue of a mid-sized Indian restaurant that lists on a delivery app, split between dine-in and delivery.
@@ -1157,27 +1157,27 @@
 ### Q56 ⭐⭐ 🔴 Estimate the revenue a quick-commerce company earns per day across India, stating separately the GMV, take-rate and other-income assumptions.
 **Asked at:** prep sites list "estimate daily orders for Blinkit in Delhi" style prompts (product roles, unverified); this revenue variant is a gap-fill.
 **What the interviewer is checking:** Whether you separate GMV (sales value) from revenue and list each income stream with its own assumption.
-**Say this in the interview:** "Orders times basket gives GMV of about Rs 250 crore a day for the sector; commission and margin of 18% gives Rs 45 crore; ads and fees add Rs 15 crore, so about Rs 60 crore of revenue a day."
+**Say this in the interview:** "Orders times basket gives GMV of about Rs 450 crore a day for the sector; commission and margin of 18% gives Rs 81 crore; ads and fees add Rs 27 crore, so about Rs 108 crore of revenue a day."
 **Clarify first:** One company or the whole sector (I take the sector), revenue meaning net revenue not GMV, and marketplace accounting (revenue is the platform's share, not full basket value).
 **Approach:** Top-down from orders: GMV, then take rate, then other income.
 **Assumptions (all assumed / approximate, unverified):**
 | Input | Value | Reason |
 |---|---|---|
-| Orders per day (sector, India) | 5 million | metros and large cities |
+| Orders per day (sector, India) | 9 million | analyst estimates reported in 2026 were about 9 to 10 million |
 | Average order value | Rs 500 | grocery top-ups |
 | Take rate (commission and margin on goods) | 18% of GMV | assumed range 15-22% |
 | Advertising income | 4% of GMV | brand placement on the app |
 | Fees (delivery, handling, small-cart) | Rs 10 per order | partly waived |
 
 **Calculation:**
-1. GMV = 5,000,000 x 500 = Rs 2,500 million = Rs 250 crore.
-2. Take-rate revenue = 18% x 250 = Rs 45 crore.
-3. Ad income = 4% x 250 = Rs 10 crore.
-4. Fee income = 5,000,000 x 10 = Rs 5 crore.
-5. Total = 45 + 10 + 5 = Rs 60 crore a day.
-**Result:** About Rs 60 crore a day (range Rs 35-90 crore), about 24% of GMV; about Rs 22,000 crore a year.
-**Sanity check:** Revenue per order = 60 crore / 5 million = Rs 120, which is 24% of the Rs 500 basket. Plausible if the platform keeps a high share, but I would flag it as the first number to challenge.
-**Sensitivity:** Orders per day and take rate. 4 million orders gives Rs 48 crore; take rate at 15% gives Rs 52.5 crore.
+1. GMV = 9,000,000 x 500 = Rs 4,500 million = Rs 450 crore.
+2. Take-rate revenue = 18% x 450 = Rs 81 crore.
+3. Ad income = 4% x 450 = Rs 18 crore.
+4. Fee income = 9,000,000 x 10 = Rs 9 crore.
+5. Total = 81 + 18 + 9 = Rs 108 crore a day.
+**Result:** About Rs 108 crore a day (range Rs 60-180 crore, from 7 million orders at Rs 400 and 15% take up to 11 million at Rs 600 and 22%), about 24% of GMV; about Rs 39,000 crore a year.
+**Sanity check:** Revenue per order = 108 crore / 9 million = Rs 120, which is 24% of the Rs 500 basket. Plausible if the platform keeps a high share, but I would flag it as the first number to challenge.
+**Sensitivity:** Orders per day and take rate. 7 million orders gives Rs 84 crore; take rate at 15% gives Rs 94.5 crore.
 **Likely follow-ups:** 1) *Why not use full GMV as revenue?* Most of GMV goes to suppliers. 2) *Which stream is fastest growing?* Usually ad income.
 **Common mistakes / traps:** Reporting GMV as revenue; adding a delivery fee and commission twice; mixing own-inventory (full sales as revenue) and marketplace models.
 
@@ -1202,7 +1202,7 @@
 3. Sum = 611,000.
 4. Remove overlap: 611,000 x 0.85 = 519,000.
 **Result:** About 520,000 riders working on a day (range 400,000-800,000).
-**Sanity check:** 9 million orders over 520,000 distinct riders is about 17 orders per rider, between the 12 and 18 I used for each segment, as expected when some riders do both. Per head, it is about 1 rider per 385 people if 200 million live in served cities (the Q1 assumption).
+**Sanity check:** 9 million orders over 520,000 distinct riders is about 17 orders per rider, between the 12 and 18 I used for each segment, as expected when some riders do both. Per head, it is about 1 rider per 385 people if 200 million live in served cities (the assumption in {{Q1}}).
 **Sensitivity:** Orders per rider. At 15 food and 22 QC orders per rider, the answer drops to about 420,000.
 **Likely follow-ups:** 1) *Registered vs active?* Registered is usually a multiple of active (assumed 2 to 3x) because of churn. 2) *Part-timers?* If half work 4-hour shifts, headcount rises.
 **Common mistakes / traps:** Dividing by orders per hour and ignoring shift length; counting the same rider twice; mixing registered riders with daily active.
@@ -1293,7 +1293,7 @@
 |---|---|---|
 | Daily riders | 5 million | large network |
 | Average fare | Rs 35 | mix of short and long trips |
-| Annual ad revenue | Rs 153 crore | from Q52 |
+| Annual ad revenue | Rs 153 crore | from {{Q52}} |
 | Other income (property, parking, retail) | 10% of fares | assumed |
 
 **Calculation:**
@@ -1560,4 +1560,38 @@
 **Sensitivity:** Wastage rate. At 8% the cost doubles to about Rs 5,070.
 **Likely follow-ups:** 1) *How to reduce it?* Better demand forecasts, smaller batches, markdowns near expiry. 2) *Do you count unsold items given away?* Yes, as loss.
 **Common mistakes / traps:** Valuing at selling price instead of cost; ignoring shrink from theft or miscounts; no validation plan.
+
+### Q73 ⭐⭐ 🟡 Estimate the number of app-based rides (cab, auto and bike taxi) booked in India in a day. What would cut demand?
+**Asked at:** a ride-bookings estimate with a "what would cut demand?" follow-up appears on a prep blog (evikaacademy, search summary, unverified); no company-specific report found.
+**What the interviewer is checking:** A clean users-times-frequency chain, then whether you can link a business risk to one input and put a rough number on it.
+**Say this in the interview:** "I will count completed rides, estimate users in served cities times rides a month, and divide by 30. I get about 7.5 million a day, range 3 to 13 million."
+**Clarify first:** Completed rides or requests? All three vehicle types? Average weekday? (Completed, all three, average day.)
+**Approach:** Demand from users, checked from driver supply.
+**Assumptions (all assumed / approximate, unverified):**
+| Input | Value | Reason |
+|---|---|---|
+| People in cities with ride apps | 250 million | larger towns and metros |
+| Share who ride through an app in a month | 15% | many use own vehicles or buses |
+| Rides per user per month | 6 | a few commutes and outings |
+| Active drivers a day | 800,000 | for the supply check |
+| Rides per driver a day | 9 | mix of full and part time |
+
+**Calculation:**
+1. Monthly users = 250 million x 15% = 37.5 million.
+2. Rides a month = 37.5 million x 6 = 225 million.
+3. Rides a day = 225 million / 30 = 7.5 million.
+4. Supply check: 800,000 drivers x 9 = 7.2 million.
+
+**Result:** About 7.5 million rides a day (range 3.3 to 13.3 million, from 10% to 20% users and 4 to 8 rides).
+**Sanity check:** The two routes (7.5 and 7.2 million) are within 5%; both rest on assumptions, so agreement is support, not proof.
+**Sensitivity:** Share of users and rides per user move the answer equally in percentage terms; their ranges are wide, so verify them first.
+
+**What would cut demand?** Tie each risk to an input:
+- Higher fares or surge: with an assumed price elasticity of -0.5, a 10% fare rise cuts rides by about 5%, from 7.5 to about 7.1 million.
+- A ban or tighter rules on one vehicle type (bike taxis, for example): that segment drops, and only part of it moves to autos or cabs.
+- New metro lines or better buses: fewer rides per user on those corridors.
+- Fewer office days: fewer commute rides.
+
+**Likely follow-ups:** 1) *Rainy day?* Requests may rise while completed rides fall, because fewer drivers are out. 2) *How would you check this with data?* Compare requests, completions and unique riders by city and week. 3) *Which would you look at first if rides fell 10%?* Split into users x rides per user, then by city and vehicle type.
+**Common mistakes / traps:** Counting requests as rides; listing risks without saying which input each changes; using the whole population.
 

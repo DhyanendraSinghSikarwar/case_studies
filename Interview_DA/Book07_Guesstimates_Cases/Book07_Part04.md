@@ -14,8 +14,8 @@
 - What "good" is depends on the product: a chat or UPI app is expected to be daily; a travel booking app is not. Compare against similar products and against your own trend, not against one magic number (any benchmark such as "above 20%" is a rule of thumb, unverified).
 **Short worked example:** If MAU rises from 160,000 to 200,000 but DAU stays at 40,000, stickiness falls from 25% to 20%: you added people, but they are not coming back more often.
 **Practice step:** Pick an app you use. Guess how many days a month you open it, divide by 30, and that is your personal "stickiness".
-**Likely follow-ups:** (1) Is higher always better? No; for a rarely needed product a low ratio is normal. (2) Does it show quality? Not alone; see the limitations in Q24.
-**Common mistakes / traps:** Mixing a single-day DAU with a 30-day MAU instead of using the monthly average of DAU; using different "active" definitions for the top and bottom (see Q2); forgetting MAU includes people who were active only once.
+**Likely follow-ups:** (1) Is higher always better? No; for a rarely needed product a low ratio is normal. (2) Does it show quality? Not alone; see the limitations in {{Q24}}. (3) Can you write the query for DAU, WAU and MAU? See {{Book 2 Part 9 Q1}}.
+**Common mistakes / traps:** Mixing a single-day DAU with a 30-day MAU instead of using the monthly average of DAU; using different "active" definitions for the top and bottom (see {{Q2}}); forgetting MAU includes people who were active only once.
 
 ### Q2 ⭐⭐⭐ 🟢 How do you define an "active user" for DAU, and why does the definition matter?
 **Asked at:** commonly asked (no company-specific report found); metric-definition questions (numerator, denominator, window, exclusions) are described as typical on prep guides (unverified).
@@ -53,7 +53,7 @@
 - Do not include: costs of serving existing customers (support, delivery), or product development that benefits everyone (usually kept out; state the choice).
 - Blended CAC counts all new customers, organic and paid. Paid CAC counts only paid spend divided by paid-acquired customers. Paid CAC is higher than blended CAC.
 - Worked example: Rs 10,00,000 total cost, 400 new customers: CAC = Rs 2,500. If 150 of them came organically at no cost, paid CAC = 10,00,000 / 250 = Rs 4,000.
-**Likely follow-ups:** (1) How do you compare it? Against LTV and payback (Q20). (2) HR parallel? Cost per hire: recruiter pay, job-board fees and agency fees divided by hires.
+**Likely follow-ups:** (1) How do you compare it? Against LTV and payback ({{Q20}}). (2) HR parallel? Cost per hire: recruiter pay, job-board fees and agency fees divided by hires.
 **Common mistakes / traps:** Using only ad spend; matching one month's spend to the same month's customers when conversion takes weeks; dividing by signups instead of paying or activated customers.
 
 ### Q5 ⭐⭐⭐ 🟢 What is customer lifetime value (LTV), and what is the simple formula when monthly churn is constant?
@@ -75,10 +75,10 @@
 **Explain simply:**
 - Retention rate = users from the starting group active at the later time / users in the starting group.
 - Day-1: came back the day after install; this shows whether the first experience was worth a second visit. Day-7: whether a weekly habit is forming. Day-30: whether the product stuck for a month.
-- Example: 1,000 installs, 400 open on Day 1, so Day-1 retention is 40% (see Q17 for the full calculation).
+- Example: 1,000 installs, 400 open on Day 1, so Day-1 retention is 40% (see {{Q17}} for the full calculation).
 - Two ways to define: "classic" (active on exactly Day N) and "rolling or unbounded" (active on Day N or any day after). Always state which one.
 - Typical shape: a big drop between Day 0 and Day 1, then a flattening curve. A curve that flattens at a positive level shows a loyal core.
-**Likely follow-ups:** (1) Retention vs churn? Retention = 1 minus churn over the same group and window. (2) Which day matters? Depends on the natural usage cycle (daily app vs monthly bill-pay app).
+**Likely follow-ups:** (1) Retention vs churn? Retention = 1 minus churn over the same group and window. (2) Which day matters? Depends on the natural usage cycle (daily app vs monthly bill-pay app). (3) How would you compute month-1 retention in SQL? See {{Book 2 Part 9 Q6}}.
 **Common mistakes / traps:** Dividing by today's total users instead of the starting cohort; mixing cohorts of different dates; ignoring the definition of "active".
 
 ### Q7 ⭐⭐⭐ 🟢 What is a conversion rate, and why must its denominator be stated clearly?
@@ -103,7 +103,7 @@
 - Example: "Number of job-portal visits" is a metric. "Offer-acceptance rate of at least 80% this quarter, owned by the talent acquisition lead" is a KPI.
 - The same metric can be a KPI for one team and just background for another.
 - Fewer is better: a handful of KPIs per team, supported by many diagnostic metrics.
-**Likely follow-ups:** (1) What is a vanity metric? One that looks good but does not drive decisions, such as total downloads. (2) How do KPIs link? Through a KPI tree (Q21).
+**Likely follow-ups:** (1) What is a vanity metric? One that looks good but does not drive decisions, such as total downloads. (2) How do KPIs link? Through a KPI tree ({{Q21}}).
 **Common mistakes / traps:** Calling everything a KPI; choosing a KPI without a target or owner; picking numbers that are easy to measure rather than important.
 
 ### Q9 ⭐⭐⭐ 🟢 What is the difference between average order value (AOV) and average revenue per user (ARPU)?
@@ -115,7 +115,7 @@
 - ARPU = total revenue / number of users in the period (say which users: all active or paying only).
 - Example: Rs 10,00,000 GMV from 5,000 orders placed by 1,000 users in a month. AOV = Rs 200. Orders per user = 5. ARPU = 10,00,000 / 1,000 = Rs 1,000, which equals 200 x 5.
 - A rise in ARPU can come from a higher basket (AOV), more frequent ordering, or both. Diagnose which one before acting.
-- Use GMV or net revenue consistently; for a marketplace the app's own revenue is a fraction of GMV (see Q30).
+- Use GMV or net revenue consistently; for a marketplace the app's own revenue is a fraction of GMV (see {{Q30}}).
 **Likely follow-ups:** (1) How do you raise AOV? Bundles, minimum-value free delivery, upsell. (2) Can AOV fall while ARPU rises? Yes, if frequency grows faster.
 **Common mistakes / traps:** Using the wrong denominator (users versus orders); mixing GMV and revenue; reading ARPU for all registered users when only active ones matter.
 
@@ -127,7 +127,7 @@
 - A good North Star: reflects value delivered, is measurable, leads revenue, is influenceable by teams, and is not easy to game.
 - For UPI: "number of successful payments per monthly active user" captures both reach (users) and depth (habit). Total payment value is weaker because a few large transfers can distort it.
 - Back it with supporting metrics: new users activated, first-payment rate, payment success rate, repeat rate.
-- Mention a guardrail such as payment failure rate and fraud rate (see Q11).
+- Mention a guardrail such as payment failure rate and fraud rate (see {{Q11}}).
 - Note: these are my choices for an exercise, not any company's official metric.
 **Likely follow-ups:** (1) Why not revenue? It lags and can rise through price changes without more value. (2) Why not downloads? Vanity metric.
 **Common mistakes / traps:** Choosing a metric the team cannot influence; picking total volume (hides who is using it); naming five "North Stars".
@@ -213,7 +213,7 @@
 4. Overall = 3,000 / 100,000 = 3%. Also 0.20 x 0.30 x 0.50 = 0.03.
 **Result:** 20%, 30%, 50% step-wise; 3% overall.
 **Check:** The product of the step rates equals the overall rate. Verified by script.
-**Caveats:** The data mixes units: visits, sessions and orders are not necessarily the same unit (one person can visit several times); state that. The biggest drop in share terms is visit to cart (80% lost), but the biggest fixable leak may be checkout (half of those who started do not finish); decide by effort and value, see Q29.
+**Caveats:** The data mixes units: visits, sessions and orders are not necessarily the same unit (one person can visit several times); state that. The biggest drop in share terms is visit to cart (80% lost), but the biggest fixable leak may be checkout (half of those who started do not finish); decide by effort and value, see {{Q29}}.
 **Likely follow-ups:** (1) Which step first? Compare against benchmarks and consider the ease of a fix. (2) If checkout rises to 60%? Overall becomes 3.6%.
 **Common mistakes / traps:** Dividing every step by the visits; reading 3% as poor without a comparison.
 
@@ -291,11 +291,11 @@
     - Basket: AOV, items per order.
   - Supply: active restaurants, delivery partners online, restaurant availability, partner utilisation.
   - Operations quality: delivery time, on-time rate, cancellation rate, order accuracy, refund rate, rating.
-  - Unit economics: take rate (share of order value the app keeps), delivery cost per order, discount per order, contribution margin per order (money left per order after all costs that change with each order, see Q37).
+  - Unit economics: take rate (share of order value the app keeps), delivery cost per order, discount per order, contribution margin per order (money left per order after all costs that change with each order, see {{Q37}}).
 **What I would check, in order:** (1) Top-line trend versus last week and last year. (2) Which branch of the tree moved, in a table by city. (3) A weekly Power BI or Excel dashboard with the tree as filters.
 **If the data shows...:** Orders up but profit down: look at discounts and delivery cost. Users up, orders per user flat: acquisition without habit. Delivery time up and cancellations up: a supply problem.
 **Recommendation:** Pick 5 to 7 headline KPIs (orders, AOV, retention, delivery time, contribution margin, cancellation) with owners and targets; keep the rest as diagnostic metrics.
-**Likely follow-ups:** (1) North Star? Orders per active user per month, with a margin guardrail. (2) How would you measure quality of supply? Restaurant availability and rating.
+**Likely follow-ups:** (1) North Star? Orders per active user per month, with a margin guardrail. (2) How would you measure quality of supply? Restaurant availability and rating. (3) Which single number goes to the CEO, and how could it mislead? Contribution margin per week; it can rise while orders and repeat customers fall, so show both beside it.
 **Common mistakes / traps:** A long unstructured list; mixing inputs and outcomes; no owners or guardrails.
 
 ### Q22 ⭐⭐⭐ 🟡 How would you choose a primary metric, supporting metrics and guardrail metrics for a newly launched feature, for example a "reorder in one tap" button on a food delivery app?
@@ -533,7 +533,7 @@
 - Analysts prefer contribution margin because it leaves out fixed costs (tech team, office) yet keeps everything that scales with orders, so it guides discounts and pricing.
 **Practice step:** Build the waterfall of revenue to contribution per order in a sheet, then see what happens at a bigger discount.
 **Likely follow-ups:** Why not net profit? Fixed costs are spread over volume, so it hides the per-order story.
-**Common mistakes / traps:** Counting full order value as revenue; leaving discounts out; mixing fixed and variable costs. Verified by script.
+**Common mistakes / traps:** Counting full order value as revenue; leaving discounts out; mixing fixed and variable costs.
 
 ### Q38 ⭐⭐ 🟢 What is an acquisition-to-activation funnel for a fintech app, and what could be a sensible activation event?
 **Asked at:** commonly asked; PhonePe and fintech KPI rounds are mentioned in internal notes (unverified mapping).
@@ -646,7 +646,7 @@ Treat Rs 14 as the only variable cost and ignore taxes and payment fees. For the
 **Common mistakes / traps:** Subtracting the Rs 14 from the Rs 180 fare; applying 10% to the contribution instead of to the cost.
 
 ### Q46 ⭐⭐ 🟡 A UPI payments app has 20 million monthly active users who made 300 million successful transactions out of 320 million attempts in a month. What are the success rate and the transactions per active user?
-**Asked at:** commonly asked (no company-specific report found); a PhonePe prep guide mentions funnel metrics (see research/interview_processes.md, unverified); this exact question is unverified.
+**Asked at:** commonly asked (no company-specific report found); a PhonePe prep guide mentions funnel metrics (unverified); this exact question is unverified.
 **What the interviewer is checking:** Whether you pick the right denominator for each ratio.
 **Say this in the interview:** "Success rate is successful divided by attempted: 300/320 = 93.75%. Transactions per active user is 300 million / 20 million = 15 a month."
 **Definition in plain words:** Success rate = successful transactions / attempted transactions. Transactions per active user = successful transactions / monthly active users (MAU, people who did at least one action in the month).
@@ -714,7 +714,7 @@ Assume the blended CAC includes only paid marketing spend divided by all new cus
 **Say this in the interview:** "It assumes churn is steady, revenue is flat and the data is long enough to trust. A young startup breaks all three, and the formula also ignores margin and cash timing."
 **Explain simply:**
 - **Short history:** churn is measured over a few months of early adopters; 3% observed does not mean 3% for ever. Dividing by a tiny, noisy churn number gives huge, unreliable LTVs (1% churn gives 100 months, 0.5% gives 200).
-- **Churn is not constant:** new customers usually leave faster than old ones (see Q64), so the average lifetime is not 1 / churn.
+- **Churn is not constant:** new customers usually leave faster than old ones (see {{Q64}}), so the average lifetime is not 1 / churn.
 - **Revenue is not flat:** ARPU can grow (upsells) or shrink (discounts); the formula uses one number.
 - **No margin:** revenue is not profit; use gross-margin-adjusted ARPU.
 - **No discounting:** a rupee in 5 years is worth less than a rupee now; startups also face cash limits.
@@ -825,12 +825,12 @@ Assume the blended CAC includes only paid marketing spend divided by all new cus
 **What the interviewer is checking:** Whether you can state clear formulas with correct denominators in your own field.
 **Say this in the interview:** "Recruitment: time to fill, cost per hire, offer-accept rate. Attrition: leavers divided by average headcount, plus 90-day and 12-month new-hire attrition. Engagement: survey score, participation and eNPS."
 **Explain simply:**
-- **Recruitment:** time to fill = days from job opening to offer accepted (see Q58); cost per hire = total recruitment spend / hires; offer-accept rate = offers accepted / offers made; quality of hire = 12-month retention or performance of new hires.
+- **Recruitment:** time to fill = days from job opening to offer accepted (see {{Q58}}); cost per hire = total recruitment spend / hires; offer-accept rate = offers accepted / offers made; quality of hire = 12-month retention or performance of new hires.
 - **Attrition:** attrition % = employees who left in a period / average headcount x 100, where average headcount = (opening + closing) / 2. Also voluntary versus involuntary and regretted versus non-regretted, and early attrition (leave within 90 days).
 - **Engagement:** survey engagement score (average of favourable answers), survey participation rate, employee net promoter score (eNPS) = % promoters (9-10) minus % detractors (0-6), absenteeism rate.
 - Mini-example: opening 480, closing 520, 60 left: average 500, attrition 12%.
 **Practice step:** For each KPI write the numerator, denominator, period and exclusions.
-**Likely follow-ups:** 1) *Annualise a quarterly figure?* Multiply by 4 as an approximation, say so. 2) *Which attrition to watch?* Regretted attrition in critical roles.
+**Likely follow-ups:** 1) *Annualise a quarterly figure?* Multiply by 4 as an approximation, say so. 2) *Which attrition to watch?* Regretted attrition in critical roles. 3) *Name three attrition metrics, their denominators and what could mislead.* Overall: leavers / average headcount (hiring surges change the denominator). New-hire: leavers within 90 days / people who joined in that group (small groups swing widely). Regretted: regretted leavers / average headcount (the "regretted" tag depends on the manager's judgement).
 **Common mistakes / traps:** Dividing by closing headcount; mixing voluntary and involuntary exits; skipping the denominator in engagement.
 
 ### Q58 ⭐⭐ 🟡 What is the difference between time-to-fill and time-to-hire in recruitment analytics?
@@ -859,7 +859,7 @@ Assume the blended CAC includes only paid marketing spend divided by all new cus
 3. Excluding salaries: 24,00,000 - 4,00,000 = Rs 20,00,000; / 48 = Rs 41,666.7, about Rs 41,667.
 **Result:** Rs 50,000 all-in; about Rs 41,667 excluding recruiter salaries (a Rs 8,333 gap, 16.7% lower).
 **Check:** 48 x 50,000 = 24,00,000. And salaries per hire = 4,00,000 / 48 = Rs 8,333, which is the gap.
-**Caveats:** Decide whether internal costs count and keep it consistent when comparing periods or companies. Agency fees: Rs 14,00,000 is 58% of spend; look at cost per hire by channel (see Q60). Cost per hire ignores hire quality.
+**Caveats:** Decide whether internal costs count and keep it consistent when comparing periods or companies. Agency fees: Rs 14,00,000 is 58% of spend; look at cost per hire by channel (see {{Q60}}). Cost per hire ignores hire quality.
 **Likely follow-ups:** 1) *Which figure do you report?* All-in for the true cost, external-only for channel decisions. 2) *Add onboarding cost?* Some firms do; state it.
 **Common mistakes / traps:** Dividing by applicants rather than hires; leaving out salaries without saying so.
 
@@ -979,7 +979,7 @@ Use cost per retained hire = cost per hire divided by 12-month retention rate.
 1. Fulfilment rate and wait time by zone and hour (where supply is short).
 2. Driver earnings per hour and 4-week retention of new drivers.
 3. Rider repeat rate by cohort.
-4. Contribution per ride versus incentives (see Q45).
+4. Contribution per ride versus incentives (see {{Q45}}).
 **If the data shows...:** Rides up but driver earnings per hour down: growth is subsidised or oversupplied; slow rider promos. Wait time up and fulfilment down: supply is the bottleneck, spend on driver incentives. Driver churn up in new cohorts: onboarding or earnings problem.
 **Recommendation:** Run the North Star with a driver earnings floor as a hard guardrail, review weekly by zone, and test rider promos only where fulfilment is above target.
 **Likely follow-ups:** 1) *Why not rides alone?* It can be inflated by discounts that drain driver earnings. 2) *Why a guardrail?* A metric that must not worsen while you chase the North Star.
@@ -1036,7 +1036,7 @@ Use cost per retained hire = cost per hire divided by 12-month retention rate.
 **Numeric work (illustrative, all assumed):** Loan Rs 20,000, 12 months. Income (interest plus fees) Rs 2,600; cost of funds Rs 800; servicing Rs 200. Expected loss = 4% default x 70% loss given default x Rs 20,000 = Rs 560. Margin per loan = 2,600 - 800 - 200 - 560 = Rs 1,040. If 30% take a repeat loan with the same margin, value = 1,040 / (1 - 0.30) = Rs 1,486. If CAC is Rs 400, net LTV is about Rs 1,086.
 **If the data shows...:** early delinquency worse than the pilot means raise the loss estimate and tighten approval; repeat rate low means value rests on one loan, lower CAC limits.
 **Recommendation:** Report LTV as a range (base, stressed loss), refresh monthly, and judge channels on loss-adjusted LTV not on disbursal volume.
-**Likely follow-ups:** (1) Why not wait? Decisions on CAC and approvals cannot wait a year. (2) Why discount? Money is paid back over months, see Q84.
+**Likely follow-ups:** (1) Why not wait? Decisions on CAC and approvals cannot wait a year. (2) Why discount? Money is paid back over months, see {{Q84}}.
 **Common mistakes / traps:** Counting interest and ignoring defaults; treating a short-term repayment rate as final; ignoring cost of funds.
 
 ### Q70 ⭐ 🟢 What is the difference between gross churn and net churn?
@@ -1050,7 +1050,7 @@ Use cost per retained hire = cost per hire divided by 12-month retention rate.
 - New customers are never included in either.
 - The same split works for customer counts: gross is the share who left; net would need a rule for returning or upgraded users, so it is mostly used for revenue.
 **Practice step:** Take any subscription list and compute both for one month.
-**Likely follow-ups:** (1) Which to report? Both; gross shows leakage, net shows growth in the base. (2) Link to NRR? NRR = 1 - net churn (Q79).
+**Likely follow-ups:** (1) Which to report? Both; gross shows leakage, net shows growth in the base. (2) Link to NRR? NRR = 1 - net churn ({{Q79}}).
 **Common mistakes / traps:** Adding new-customer revenue to "net"; letting a good net figure hide high gross churn.
 
 ### Q71 ⭐ 🟢 What is a vanity metric? Give two examples from a consumer app.
@@ -1102,7 +1102,7 @@ Use cost per retained hire = cost per hire divided by 12-month retention rate.
 - Acquisition: how users arrive. Metrics: installs, cost per install, sign-ups by channel.
 - Activation: first moment of value. Metrics: bank account linked, first successful payment within 7 days.
 - Retention: coming back. Metrics: week-4 and month-3 retention of payers, transactions per active user per month.
-- Referral: users bring users. Metrics: invites sent, invite conversion, K-factor (Q72).
+- Referral: users bring users. Metrics: invites sent, invite conversion, K-factor ({{Q72}}).
 - Revenue: money made, often indirect (assumed): bill-pay and recharge fees, merchant services, loan or insurance cross-sell, ads.
 - Example funnel (assumed): 100 installs, 60 link a bank (60%), 40 pay once (40% activation).
 **Practice step:** Draw the five stages for any app you use and name one metric each.
@@ -1243,7 +1243,7 @@ Use LTV = monthly margin / (churn + discount rate) as the discounted perpetuity 
 3. LTV = 250 / 0.06 = Rs 4,166.67.
 **Result:** About Rs 4,167 (rounded).
 **Check:** Without discounting: 250 / 0.05 = Rs 5,000 (lifetime 1/0.05 = 20 months). Revenue-based and undiscounted: 500 / 0.05 = Rs 10,000. So the naive number is 2.4 times too high.
-**Caveats:** The formula assumes constant churn and constant margin; real churn is high early and lower later. The 1% monthly rate is assumed (about 12.7% a year); choose a rate your finance team uses. Cash-in-hand view: include CAC separately (Q85).
+**Caveats:** The formula assumes constant churn and constant margin; real churn is high early and lower later. The 1% monthly rate is assumed (about 12.7% a year); choose a rate your finance team uses. Cash-in-hand view: include CAC separately ({{Q85}}).
 **Likely follow-ups:** (1) Does a higher discount rate lower LTV? Yes. (2) Why ignore the discount rate in quick calculations? It is a small change for short lifetimes.
 **Common mistakes / traps:** Using ARPU not margin; using 1/churn lifetime times revenue; adding discount rate as a multiplier.
 
@@ -1260,7 +1260,7 @@ Use LTV = monthly margin / (churn + discount rate) as the discounted perpetuity 
 - Option 2, ARPU up 10% to Rs 550 (costs unchanged, margin Rs 300): LTV = Rs 6,000; LTV:CAC = 2.0; payback = 10 months. (If costs also rise by 10%, margin Rs 275: 1.83 and 10.9 months.)
 - Break-even for option 1: if cheaper users churn above 6.25% a month (25% worse), LTV falls to 4,000 and LTV:CAC returns to 1.67, no better than baseline.
 - Break-even for option 2: if the price rise lifts churn to 6% or more, LTV:CAC returns to 1.67 or below.
-**If the data shows...:** cheaper-channel users keep similar retention means option 1 wins slightly (2.08 versus 2.0) and is faster for cash; after a price rise, churn below 6% (up by less than 20%) still beats the baseline, but option 2 only catches option 1 if churn does not rise at all (it would need to fall to about 4.8%). Both together are possible and independent.
+**If the data shows...:** cheaper-channel users keep similar retention means option 1 wins slightly (2.08 versus 2.0) and is faster for cash; after a price rise, churn below 6% (up by less than 20%) still beats the baseline, but option 2 only matches option 1 if churn actually falls, to about 4.8%. Both together are possible and independent.
 **Recommendation:** The two are close on paper, so run small tests, pick by the measured churn effect, and favour the one with shorter payback if cash is tight.
 **Likely follow-ups:** (1) Which suits a cash-poor startup? Shorter payback. (2) Can both be done? Yes, check interaction.
 **Common mistakes / traps:** Assuming unchanged churn; using revenue instead of margin; ignoring payback.
@@ -1296,6 +1296,6 @@ Use LTV = monthly margin / (churn + discount rate) as the discounted perpetuity 
 5. CAC and payback: marketing spend / new paid students. Example: Rs 20 lakh spend / 400 = Rs 5,000. If price Rs 12,000 at 70% margin gives Rs 8,400, LTV:CAC = 1.68 on one purchase.
 **If the data shows...:** conversion falling with leads rising means low-quality traffic; high enrolment but low activity means refunds and churn are coming; payback lengthening means slow spending.
 **Recommendation:** One page, five numbers with week-on-week change and a four-week trend, plus guardrails (refund rate, student satisfaction, learning outcome) in a drill-down, not on the CEO page.
-**Likely follow-ups:** (1) Why not total downloads? Vanity (Q71). (2) A North Star? Weekly active learners completing a learning goal, if one must be chosen.
+**Likely follow-ups:** (1) Why not total downloads? Vanity ({{Q71}}). (2) A North Star? Weekly active learners completing a learning goal, if one must be chosen.
 **Common mistakes / traps:** Too many KPIs; revenue without engagement; no definitions; counting enrolments instead of paid ones.
 
