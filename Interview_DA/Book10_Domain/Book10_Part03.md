@@ -1,6 +1,6 @@
 # Book 10 — Domain Knowledge | Part 3: BFSI (Banking, Credit, Fintech, Insurance, Capital Markets, Risk) 🟢🟡🔴
 
-**Target:** 100 questions | **Actual:** 113 questions
+**Target:** 100 questions | **Actual:** 115 questions
 **Scope:** banking, credit and lending, collections, fintech and UPI, insurance, capital-markets basics, risk, KYC and fraud, and regulation and data privacy in plain words (awareness level only, no legal or financial advice).
 
 ### Q1 ⭐⭐⭐ 🟢 How does a bank make money? Explain interest income and non-interest (fee) income in plain words.
@@ -12,7 +12,7 @@
 - **Non-interest (fee) income:** processing fees on loans, card and ATM charges, account fees, insurance and mutual-fund commissions, foreign-exchange and trading gains.
 - **Costs against this:** interest paid to depositors, salaries and rent (the bank's HR bill is a big cost), and money set aside for loans that may go bad (provisions, meaning a cushion held back as an expected loss).
 - Profit is roughly interest income + fee income - interest paid - operating costs - provisions.
-**Likely follow-ups:** 1) *Which is more stable?* Interest income is usually the bigger and steadier part; fees vary with activity. 2) *What is the spread called as a metric?* Net interest margin (see Q18).
+**Likely follow-ups:** 1) *Which is more stable?* Interest income is usually the bigger and steadier part; fees vary with activity. 2) *What is the spread called as a metric?* Net interest margin (see {{Q18}}).
 **Common mistakes:** Forgetting that deposits are a cost to the bank (it pays interest on them); thinking fees are the main income for a typical lender.
 
 ### Q2 ⭐⭐⭐ 🟢 What is the difference between a bank, an NBFC and a fintech app, and what can each of them do with your money?
@@ -36,7 +36,7 @@
 - The counter starts from the first missed due date. Day 91 of continuous non-payment is the usual tipping point for term loans; some products, such as agricultural loans, follow different seasonal rules (from memory, unverified).
 - After NPA, the bank must stop counting the unpaid interest as income and set aside provisions (money held back against likely loss).
 - HR analogy: like an employee absent without notice for 90 days; at some point the record has to be reclassified.
-**Likely follow-ups:** 1) *What is "SMA"?* An early-warning label before NPA, for accounts 1-90 days overdue (from memory, unverified). 2) *Is an NPA the same as a write-off?* No, see Q40.
+**Likely follow-ups:** 1) *What is "SMA"?* An early-warning label before NPA, for accounts 1-90 days overdue (from memory, unverified). 2) *Is an NPA the same as a write-off?* No, see {{Q40}}.
 **Common mistakes:** Quoting 30 or 60 days; saying the borrower must be missing all payments (a single overdue amount can start the count).
 
 ### Q4 ⭐⭐⭐ 🟢 What are CASA deposits, and why does a bank want a high CASA share?
@@ -60,9 +60,9 @@
 - Typical steps: collect identity and address proof, verify them (document check, face match, OTP-based or video checks), then store the result.
 - Why: criminals open accounts under false names to move illegal money; lenders also need a real person to chase for repayment.
 - In India the rules come from the RBI and the anti-money-laundering law (PMLA); specifics such as accepted documents and re-KYC cycles are from memory, unverified, confirm with the compliance team.
-- Data angle: KYC creates the customer master (name, ID numbers, address), which every other table joins to. Bad KYC data breaks everything downstream (see Q23).
+- Data angle: KYC creates the customer master (name, ID numbers, address), which every other table joins to. Bad KYC data breaks everything downstream (see {{Q23}}).
 **Likely follow-ups:** 1) *What is re-KYC?* Periodic refresh of details. 2) *Full KYC vs minimal KYC?* Lower-verification accounts get tighter limits (from memory, unverified).
-**Common mistakes:** Treating KYC as a one-time sales formality; ignoring that KYC data is itself sensitive (see Q22).
+**Common mistakes:** Treating KYC as a one-time sales formality; ignoring that KYC data is itself sensitive (see {{Q22}}).
 
 ### Q6 ⭐⭐⭐ 🟢 What is DPD (days past due), and how are delinquency buckets such as 0, 1-30, 31-60, 61-90 and 90+ used in reports?
 **Asked at:** commonly asked (no company-specific report found); collections-analytics job listings mention DPD distribution (unverified).
@@ -70,10 +70,10 @@
 **Say this in the interview:** "DPD is the number of days since a due payment was missed. Buckets group loans by how late they are, so we can see how many are healthy and how many are sliding toward NPA."
 **Explain simply:**
 - Example: EMI due 5 March, unpaid on 20 March, so DPD = 15, bucket 1-30.
-- **0 (current):** paid on time. **1-30:** mildly late, often forgetfulness. **31-60 and 61-90:** real trouble, collections effort rises. **90+:** usually NPA territory (Q3).
+- **0 (current):** paid on time. **1-30:** mildly late, often forgetfulness. **31-60 and 61-90:** real trouble, collections effort rises. **90+:** usually NPA territory ({{Q3}}).
 - Reports show count and balance by bucket, month by month. A shift from 1-30 into 31-60 is an early warning.
-- When an overdue amount is paid, DPD resets, so the same loan can move back.
-**Likely follow-ups:** 1) *Is the bucket on count or amount?* Show both; a few big loans can distort amount. 2) *How do you track movement?* Roll rates (not asked here; see the roll-rate question later in this part).
+- When all overdue amounts are paid, DPD returns to 0, so the same loan can move back. Paying only one of several missed instalments just lowers the DPD.
+**Likely follow-ups:** 1) *Is the bucket on count or amount?* Show both; a few big loans can distort amount. 2) *How do you track movement?* Roll rates (see {{Q20}}).
 **Common mistakes:** Measuring DPD from the loan start rather than the due date; mixing buckets on a different cut-off date.
 
 ### Q7 ⭐⭐⭐ 🟢 Name the main retail loan products (home, personal, auto, two-wheeler, gold, credit card) and say how their risks differ.
@@ -101,7 +101,7 @@
 - **Payee's bank (beneficiary):** receives and credits.
 - **NPCI (National Payments Corporation of India):** runs the switch that routes the message and settles between banks.
 - A failed payment can fail at any of these steps, so failure analysis needs each party's response code.
-**Likely follow-ups:** 1) *Where does a payment get "stuck"?* Often when one bank's response is delayed. 2) *Why do apps not earn fees?* Merchant fees are largely not charged on UPI (policy position changes; from memory, unverified).
+**Likely follow-ups:** 1) *Where does a payment get "stuck"?* Often when one bank's response is delayed. 2) *Do apps earn a fee on each payment?* Mostly not so far: merchant fees have been zero on UPI, and a change for larger merchant payments was announced in 2026 and then deferred (see {{Q71}}).
 **Common mistakes:** Believing the app holds the money; leaving NPCI out.
 
 ### Q9 ⭐⭐⭐ 🟢 What are credit risk, market risk and operational risk? Give one everyday example of each.
@@ -141,12 +141,12 @@
 **Likely follow-ups:** 1) *Why does applying for many loans hurt?* Many enquiries signal credit hunger. 2) *Is a thin file bad?* Not bad, just unknown.
 **Common mistakes:** Saying the score includes income or salary; treating it as a guarantee.
 
-### Q12 ⭐⭐⭐ 🟢 What is the difference between life insurance and general insurance? Explain premium, sum assured and claim.
+### Q12 ⭐⭐ 🟢 What is the difference between life insurance and general insurance? Explain premium, sum assured and claim.
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** Basic insurance vocabulary.
 **Say this in the interview:** "Life insurance pays on death or maturity of a policy; general insurance covers losses such as health, motor or fire, usually for one year at a time."
 **Explain simply:**
-- **Premium:** the price the customer pays for cover (monthly or yearly).
+- **Premium:** the price the customer pays for cover (monthly or yearly). Since 22 September 2025, individual life and health premiums carry no GST; group covers are still taxed (Department of Financial Services, seen as a search snippet).
 - **Sum assured:** the amount the insurer promises to pay if the insured event happens (for life) or the maximum cover (general uses "sum insured").
 - **Claim:** the request to be paid after the event; the insurer checks and then settles or rejects it.
 - **Life:** long-term (10-30 years), payout is for death or survival.
@@ -161,10 +161,10 @@
 **Say this in the interview:** "Gross NPA is all bad loans; net NPA is gross NPA minus the provisions the bank has already set aside against them, so it shows the loss still uncovered."
 **Explain simply:**
 - Gross NPA ratio = gross NPAs / gross advances.
-- Net NPA ratio = (gross NPAs - provisions) / (gross advances - provisions). Exact formulas differ slightly between sources; the question's definition is used in Q15.
+- Net NPA ratio = (gross NPAs - provisions) / (gross advances - provisions). Exact formulas differ slightly between sources; the question's definition is used in {{Q15}}.
 - Simple picture: Rs 1,500 crore of bad loans; the bank has already put Rs 900 crore aside. Net bad loans = Rs 600 crore.
 - A bank with high gross but strong provisions can look safer on a net basis.
-**Likely follow-ups:** 1) *Which is higher?* Gross is always at least net. 2) *What is the provision coverage ratio?* Provisions / gross NPAs (60% in Q15).
+**Likely follow-ups:** 1) *Which is higher?* Gross is always at least net. 2) *What is the provision coverage ratio?* Provisions / gross NPAs (60% in {{Q15}}).
 **Common mistakes:** Treating net NPA as "after recoveries"; subtracting provisions from the numerator only and forgetting the denominator.
 
 ### Q14 ⭐⭐⭐ 🟢 What are the common types of fraud in banking and fintech (card fraud, account takeover, loan application fraud, first-party fraud)?
@@ -323,7 +323,7 @@ Output: `ABCDE1234F | 2`. Plain words: two customer IDs share one PAN, so they a
 **Likely follow-ups:** 1) *Do you delete duplicates?* No; flag them, and let the data owner merge. 2) *How do you measure improvement?* Duplicate rate and mandatory-field completeness month on month.
 **Common mistakes:** Treating the same name as proof of duplicate (different people share names); deleting records without owner approval; ignoring case and spacing differences.
 
-### Q24 ⭐⭐⭐ 🟡 Calculate the cost-to-income ratio and say whether lower or higher is better and why.
+### Q24 ⭐⭐ 🟡 Calculate the cost-to-income ratio and say whether lower or higher is better and why.
 Data (Rs crore, one year): operating expenses 4,200; net interest income 6,000; other (fee and treasury) income 1,500. Use operating income = net interest income plus other income.
 **Asked at:** commonly asked (no company-specific report found); cost-to-income is in banking ratio lists (unverified).
 **What the interviewer is checking:** Whether you know the formula and which direction means efficiency.
@@ -460,7 +460,7 @@ Data: January 2025 cohort: 1,000 loans, 20 were 30+ DPD at month-on-book 3 (MOB 
 **What the interviewer is checking:** Understanding of payment revenue.
 **Say this in the interview:** "A payment gateway securely carries card or UPI payment details from the customer's checkout to the banks and returns the result. It earns a small percentage of each transaction."
 **Explain simply:**
-- **MDR (merchant discount rate)** is the fee the merchant pays on a payment, shared among the gateway, the merchant's bank and the card network (from memory, unverified; UPI rules differ).
+- **MDR (merchant discount rate)** is the fee the merchant pays on a payment, shared among the gateway, the merchant's bank and the card network (from memory, unverified; UPI rules differ, see {{Q71}}).
 - **Take rate** = the gateway's own revenue / total payment value processed. Example with invented numbers: Rs 2 crore processed, Rs 2 lakh revenue = 1.0%.
 - Extra income: setup or subscription fees, fast settlement, and fraud tools.
 **Likely follow-ups:** 1) *Is MDR all the gateway's income?* No, banks and networks take a share. 2) *Why track success rate?* Failed payments lose merchant sales.
@@ -516,7 +516,7 @@ Data: January 2025 cohort: 1,000 loans, 20 were 30+ DPD at month-on-book 3 (MOB 
 - **SIP (systematic investment plan):** an auto-debit that buys units regularly, for example Rs 5,000 a month. Like a recurring deposit in style, but the value moves with markets.
 - Analyst angle: SIP count, SIP stop rate and AUM by investor segment are common metrics.
 **Likely follow-ups:** 1) *Does a lower NAV mean cheaper?* No, NAV is only a unit price, not a measure of value. 2) *Is a SIP a guaranteed return?* No, returns depend on markets.
-**Common mistakes:** Thinking a low NAV fund is a bargain; confusing AUM growth from inflows with growth from market gains (see Q62).
+**Common mistakes:** Thinking a low NAV fund is a bargain; confusing AUM growth from inflows with growth from market gains (see {{Q62}}).
 
 ### Q39 ⭐⭐ 🟢 What is the difference between term insurance, endowment and ULIP in plain words?
 **Asked at:** commonly asked (no company-specific report found).
@@ -563,8 +563,8 @@ Data: January 2025 cohort: 1,000 loans, 20 were 30+ DPD at month-on-book 3 (MOB 
 - The cardholder tells their bank (the **issuer**) that a charge is wrong: fraud, item not delivered, duplicate charge.
 - The issuer raises a dispute with the merchant's bank (the **acquirer**), which debits the merchant, often with a dispute fee.
 - The merchant can submit evidence (delivery proof, signed receipt). If accepted, the money goes back to the merchant.
-- Who finally bears the loss depends on card network rules, the type of fraud and whether the payment was authenticated (for example with an OTP). Exact liability rules are from memory, unverified.
-- Analysts track the **chargeback ratio** (disputes divided by transactions) because too high a ratio can bring penalties (see Q59).
+- Who finally bears the loss depends on card network rules, the type of fraud and whether the payment was authenticated (for example with an OTP). Since 1 April 2026, RBI directions require two authentication factors for domestic digital payments unless exempted (search snippet). Exact liability rules are from memory, unverified.
+- Analysts track the **chargeback ratio** (disputes divided by transactions) because too high a ratio can bring penalties (see {{Q59}}).
 **Likely follow-ups:** 1) *Is a refund the same?* No, a refund is merchant-initiated. 2) *What data is needed?* Transaction ID, reason code, dates, evidence status.
 **Common mistakes:** Assuming the bank always absorbs the loss; mixing up refund and chargeback.
 
@@ -689,7 +689,7 @@ Data: customer A limit Rs 1,00,000, balance Rs 90,000. Customer B limit Rs 9,00,
 **Likely follow-ups:** 1) *Which is better for the company's exposure?* Portfolio (limit-weighted). 2) *How would you flag risk?* Count customers above a threshold, such as above 80% utilisation.
 **Common mistakes:** Averaging percentages across unequal bases; hiding stretched customers behind a low pooled figure.
 
-### Q52 ⭐⭐ 🟡 A loan funnel is below. Calculate stage-to-stage and overall conversion and say where you would look first for improvement.
+### Q52 ⭐⭐⭐ 🟡 A loan funnel is below. Calculate stage-to-stage and overall conversion and say where you would look first for improvement.
 Data: leads 20,000; applications started 8,000; sanctioned 4,000; disbursed 3,200.
 **Asked at:** commonly asked (no company-specific report found); funnel conversion appears in fintech and lending prep guides (unverified).
 **What the interviewer is checking:** Whether you can turn four counts into rates and then choose where to act using volume, cost and effort, not just the lowest percentage.
@@ -831,7 +831,7 @@ Data: card fraud losses Rs 2.4 crore on total card spend of Rs 1,200 crore in a 
 **Likely follow-ups:** 1) *Percent or percentage point?* If it moves from 20 to 25 bp, that is up 5 bp, or 25% in relative terms. 2) *Is it gross or net of recoveries?* State which. 3) *Does timing matter?* Frauds are reported late, so recent quarters look lower at first.
 **Common mistakes:** Mixing crore and lakh; forgetting the 100 when converting percent to bp; comparing quarters without allowing for late-reported fraud.
 
-### Q61 ⭐⭐ 🟡 A payment gateway report and a bank settlement file are below. How would you reconcile them and what are the likely causes of the gap?
+### Q61 ⭐⭐⭐ 🟡 A payment gateway report and a bank settlement file are below. How would you reconcile them and what are the likely causes of the gap?
 Data: gateway shows 10,000 successful payments worth Rs 1.20 crore. Bank settlement file shows 9,940 payments worth Rs 1.19 crore.
 **Asked at:** commonly asked (no company-specific report found); reconciliation appears in payments and finance-operations JDs and guides (unverified).
 **What the interviewer is checking:** A structured matching approach, not guessing at causes.
@@ -1002,13 +1002,14 @@ Choice: a threshold of 4 or 5 depends on team capacity and the cost of a missed 
 ### Q71 ⭐⭐ 🟡 What does UPI "zero MDR" mean, and how do UPI apps still earn revenue?
 **Asked at:** commonly asked (no company-specific report found); UPI structure is flagged as useful prep for fintech loops (unverified).
 **What the interviewer is checking:** That you understand the payments business model and why transaction volume alone is not revenue.
-**Say this in the interview:** "MDR is the fee a merchant pays on each payment. Zero MDR means the merchant pays nothing to accept UPI, so apps earn from other products built on the user base, not from the payment itself."
+**Say this in the interview:** "MDR is the fee a merchant pays on each payment. UPI has run on zero MDR for merchants, so apps have earned mainly from other products built on the user base. A fee on some larger merchant payments was announced in 2026 and then put on hold, so I would check the current position."
 **Explain simply:**
-- **MDR (Merchant Discount Rate)** is the percentage a shop pays the bank for accepting a card or digital payment. Cards charge it; UPI person-to-merchant payments carry none (from memory, unverified: a government policy since 2020, which could change).
+- **MDR (Merchant Discount Rate)** is the percentage a shop pays for accepting a card or digital payment. Cards charge it; UPI person-to-merchant payments have carried none since 2020.
+- **2026 change (check before the interview):** in September 2026 a 0.4% MDR on UPI merchant payments above Rs 2,000 (capped at Rs 300, with different rules for some sectors and small merchants) was announced to start around 15 October. It was then deferred, and no new date had been given in December 2026. This rests on news search snippets only.
 - If payments are free, the app needs other income. Typical routes: lending referrals or loans, insurance and investment distribution, bill-payment and recharge commissions, merchant services (card-machine style devices, soundbox rentals), advertising and cashback-funded brand tie-ups, and wallet or prepaid-instrument fees.
 - Payments are therefore often a **customer acquisition** tool; the analyst question becomes "how much revenue per active user from the other products?"
 - An analyst tracks cost per transaction (infrastructure, cashback, support) against revenue per user.
-**Likely follow-ups:** 1) *Can an app be profitable on UPI alone?* Hard when MDR is zero; hence the push into financial products. 2) *What is take rate?* Revenue divided by transaction value.
+**Likely follow-ups:** 1) *Can an app be profitable on UPI alone?* Hard when MDR is zero; hence the push into financial products. 2) *What is take rate?* Revenue divided by transaction value. 3) *If a 0.4% MDR did apply, what is it on a Rs 5,000 merchant payment?* Rs 20, paid by the merchant and shared among the banks and apps in the chain, so it is not all the app's revenue.
 **Common mistakes:** Saying "UPI is free so apps earn nothing"; stating a current MDR rule as certain; ignoring cashback cost.
 
 ### Q72 ⭐⭐ 🟡 How would you define an active customer for a bank, a UPI app and an insurer, and why do the definitions differ?
@@ -1100,7 +1101,7 @@ KS = the biggest gap = 46.2 points (at band 2). Area under the cumulative curve 
 - **Stage 3:** credit-impaired, commonly default at about 90 days; lifetime loss, with interest usually recognised only on the net amount.
 - Stage migration hits profit: a loan moving from 1 to 2 raises the provision.
 **Worked example:** invented Rs 10,00,000 loan, LGD 45%. Stage 1 with 12-month PD 2%: ECL = 0.02 x 0.45 x 10,00,000 = Rs 9,000. Moved to stage 2 with lifetime PD 8%: ECL = Rs 36,000. Stage 3, PD treated as 100%: Rs 4,50,000.
-**Regulation / privacy note (awareness only):** which entities apply this (NBFCs versus banks, and bank timelines) is from memory, unverified; confirm with the finance team.
+**Regulation / privacy note (awareness only):** RBI issued expected-credit-loss directions for commercial banks on 27 April 2026, effective 1 April 2027, while keeping the NPA classification rules (search summaries; the full text was not read). Many NBFCs already report under Ind AS 109 (from memory, unverified). Confirm with the finance team.
 **Likely follow-ups:** 1) *Why forward-looking?* So losses are recognised earlier. 2) *Who sets PD?* Models plus economic scenarios, reviewed by risk.
 **Common mistakes:** Calling stage 3 "any NPA"; omitting LGD; thinking provisions are actual losses.
 
@@ -1123,7 +1124,7 @@ KS = the biggest gap = 46.2 points (at band 2). Area under the cumulative curve 
 **Say this in the interview:** "From memory, it is India's law on handling personal data: take it with consent, use it only for the stated purpose, and protect it. I would follow two habits: use only the data I need, and keep it masked and access-controlled."
 **Explain simply:**
 - **Personal data** is anything that identifies a person: name, phone, account number, PAN.
-- The Act (passed 2023; its rules and timelines are from memory, unverified) is built on consent, a stated purpose, limited collection, accuracy, security and the person's right to ask about, correct or delete their data.
+- The Act (passed 2023; the DPDP Rules were notified in November 2025 and most duties apply from about May 2027, per search results) is built on consent, a stated purpose, limited collection, accuracy, security and the person's right to ask about, correct or delete their data.
 - **Habit 1, minimise:** pull only the columns needed for the analysis; avoid names and phone numbers when an anonymous ID will do.
 - **Habit 2, protect and respect purpose:** mask or hash identifiers, share files only through approved channels, and do not reuse data for a purpose the customer did not agree to.
 - Employee data deserves the same care, which an HR person already knows well.
@@ -1151,7 +1152,7 @@ KS = the biggest gap = 46.2 points (at band 2). Area under the cumulative curve 
 **Say this in the interview:** "From memory, the guidelines aim to protect borrowers using lending apps: clear cost disclosure, money moving directly between lender and borrower, consent for data use, and a way to complain. An analyst should know which fields prove compliance."
 **Explain simply:**
 - **Lending service provider (LSP):** the app or firm that finds borrowers for a bank or NBFC (non-bank lender).
-- Points usually recalled (from memory, unverified; rules have been revised): a **key fact statement** showing the full cost and charges before the loan; disbursal and repayment directly with the lender's account, not through a third party's pool; a cooling-off period to exit; limits on data collected and storing it with consent; named grievance contact; no hidden fees.
+- The current text is the RBI (Digital Lending) Directions, 2025, issued May 2025 (search snippets). Main points (check the exact wording): a **key fact statement** showing the full cost and charges before the loan; disbursal and repayment directly with the lender's account, not through a third party's pool; a cooling-off period of at least one day to exit; limits on data collected and storing it with consent; named grievance contact; no hidden fees.
 **Data and tables involved:**
 - Loan ID, lender, LSP name, application timestamp.
 - Key fact statement shown (yes/no, timestamp, version) and APR disclosed.
@@ -1223,7 +1224,7 @@ KS = the biggest gap = 46.2 points (at band 2). Area under the cumulative curve 
 **Likely follow-ups:** 1) *Correlation or cause?* Control for account mix and bucket difficulty. 2) *Cut by what?* Tenure, team, shift, portfolio bucket.
 **Common mistakes:** Comparing agents on different portfolios; counting headcount, not present agents; ignoring ramp-up time.
 
-### Q86 ⭐⭐ 🔴 A personal-loan portfolio's 30+ DPD rate rose from 3% to 4.5% over three months. How would you investigate, and what cuts would you make first?
+### Q86 ⭐⭐⭐ 🔴 A personal-loan portfolio's 30+ DPD rate rose from 3% to 4.5% over three months. How would you investigate, and what cuts would you make first?
 **Asked at:** commonly asked (no company-specific report found); DPD distribution and portfolio segmentation appear in BFSI analyst job listings (unverified).
 **What the interviewer is checking:** Whether you break a headline number into parts before guessing at causes.
 **Say this in the interview:** "First I would confirm the number is real and defined the same way in both periods. Then I would split the rise by vintage (month the loan was given), segment, channel, region and lender policy change, to see if it is one pocket or everywhere."
@@ -1341,7 +1342,7 @@ Mix illustration: two groups with claim ratios 70% and 95%. At a 70/30 member sp
 **Explain simply:**
 - The fintech finds and serves customers; the bank has cheap money and a licence. Co-lending lets both put money in, in an agreed split.
 - **DLG:** like a partner saying "if your loans go bad, I will cover the first part of the loss, up to an agreed limit."
-- Rules on these arrangements, including caps on guarantees, exist and have changed (from memory, unverified, confirm with the compliance team).
+- RBI's Digital Lending Directions, 2025 cap a DLG at 5% of the amount disbursed in that loan portfolio. The Co-Lending Arrangements Directions, 2025, effective 1 January 2026, require each lender to keep at least 10% of every loan on its own books. Both points come from search snippets; confirm with the compliance team.
 - **Analyst relevance:** reports must show portfolio by lender, share of each, and loss against the guarantee cap.
 **Likely follow-ups:** 1) *Why would a bank agree?* New customers, lower acquisition cost. 2) *What would you track?* Delinquency of the shared book and guarantee usage.
 **Common mistakes:** Assuming the fintech always lends its own money; ignoring that the guarantee is capped.
@@ -1427,7 +1428,7 @@ Data: quarterly revenue Rs 300 crore; active clients 20 lakh.
 **What the interviewer is checking:** Which linking keys you would use to spot suspicious patterns.
 **Say this in the interview:** "Loan stacking is taking many loans from different lenders at nearly the same time before any shows up on the bureau. Synthetic identity fraud builds a fake person from mixed real and made-up details. In both, shared devices, phones and addresses give them away."
 **Explain simply:**
-- Lenders learn about other loans only when the bureau updates, which creates a gap that stackers use.
+- Lenders learn about other loans only when the bureau updates, which creates a gap that stackers use. RBI moved lender reporting to bureaus from fortnightly to weekly from 1 July 2026 (search snippets), which narrows but does not close the gap.
 - **Signals:** many applications within days; the same device, phone, email or address across different "customers"; a very new bureau file with high limits; mismatched details such as an ID that does not fit the age.
 - **Privacy:** use of device and identity data must follow consent and security rules (from memory, unverified, confirm with the compliance team).
 **Worked example (code a candidate might write):**
@@ -1549,7 +1550,7 @@ Branch A is most productive on business; C is busiest per person, so may be unde
 **What the interviewer is checking:** Whether you can turn a business rule into a data filter.
 **Say this in the interview:** "A dormant account has had no customer-initiated transaction for a set period. I identify it from the last transaction date, and banks use the data to reactivate customers and to control fraud risk."
 **Explain simply:**
-- **Inactive/dormant:** no customer-made debit or credit for a defined time. The exact periods (for example around 12 months inactive and 24 months dormant) are from memory, unverified; check the bank's policy.
+- **Inactive/inoperative:** no customer-made transaction for a defined time. Under RBI's revised instructions (January 2024), a savings or current account with no customer-induced transaction for over two years is **inoperative**; banks review accounts idle for more than a year (search snippets). Check the bank's own labels, such as "dormant".
 - **Identification:** latest customer-initiated transaction date per account, ignoring bank-made entries such as interest credits or fees; days since then compared with the threshold.
 - **Uses:** reactivation campaigns, extra checks before allowing a transaction (dormant accounts are a fraud target), and reporting. Like an employee who has not logged in for months.
 **Regulation / privacy note (awareness only):** Rules on dormant accounts and unclaimed deposits come from the regulator (from memory, unverified, confirm with the compliance/legal team). Use customer contact data only for permitted purposes.
@@ -1630,3 +1631,74 @@ The 1,500 customers (15%) with 2 or 3 misses hold 400 of 720 bads (55.6%).
 **Regulation / privacy note (awareness only):** Credit models are usually reviewed by model-risk and compliance teams; check fairness across groups (from memory, unverified).
 **Likely follow-ups:** 1) *Why not just 3 EMIs?* Early data is thin; add bureau or income data later. 2) *Metric?* Ranking measures such as Gini or KS (from memory).
 **Common mistakes:** Testing on the training data; ignoring customers who prepaid; a tiny band with a noisy rate.
+
+### Q114 ⭐⭐⭐ 🟡 Live SQL: find loans that missed 3 or more EMIs in a row.
+Table: `emi(loan_id, emi_no, status)`, one row per instalment, `status` is `PAID` or `MISSED`. Data is invented.
+**Asked at:** typical lending or collections SQL round (not a specific company's reported question).
+**What the interviewer is checking:** The "consecutive rows" pattern (gaps and islands), not just a count of misses.
+**Say this in the interview:** "A count of misses is not enough, because they must be next to each other. I number only the missed rows and subtract that number from the instalment number; rows in one unbroken run get the same difference, so I can group on it."
+**Explain simply:**
+- Loan 1 pays EMI 1, misses 2, 3, 4, pays 5. Loan 2 misses 1, pays 2, misses 3 and 4. Loan 3 pays 1 and 2, misses 3, 4, 5.
+- For loan 1, the missed EMIs 2, 3, 4 get row numbers 1, 2, 3. The differences are all 1, so they form one group of three.
+- Loan 2 has three misses in total but the longest run is two, so it must not appear.
+```sql
+-- keep only missed EMIs and mark each unbroken run with the same group number
+with missed as (
+  select loan_id, emi_no,
+         emi_no - row_number() over (partition by loan_id order by emi_no) as grp
+  from emi
+  where status = 'MISSED'
+)
+select loan_id,
+       min(emi_no) as first_missed,
+       max(emi_no) as last_missed,
+       count(*)    as months_in_a_row
+from missed
+group by loan_id, grp
+having count(*) >= 3
+order by loan_id;
+```
+Output (run on SQLite):
+
+| loan_id | first_missed | last_missed | months_in_a_row |
+|---|---|---|---|
+| 1 | 2 | 4 | 3 |
+| 3 | 3 | 5 | 3 |
+
+**Likely follow-ups:** 1) *Why not `count(*)` per loan?* It would wrongly include loan 2. 2) *Only loans in a run right now?* Keep runs whose last missed EMI equals the loan's latest EMI number. 3) *What if a month's row is absent?* The numbers jump, which breaks the run; decide whether an absent row means missed, and fix the data first. 4) *What if there are duplicate rows?* De-duplicate on loan and EMI number first.
+**Common mistakes:** Using `lag` for exactly three and missing longer runs or repeating them; forgetting `partition by loan_id`.
+
+### Q115 ⭐⭐⭐ 🟡 Live SQL: build a month-to-month bucket movement (roll rate) table from loan snapshots.
+Table: `snap(loan_id, month, bucket)`, one row per loan per month. Data is invented: five loans in October and November 2026.
+**Asked at:** typical credit-risk or collections SQL round (not a specific company's reported question).
+**What the interviewer is checking:** A self-join on loan ID across two months, and percentages on the correct base.
+**Say this in the interview:** "I join October's snapshot to November's for the same loan, count each from-bucket to to-bucket pair, and divide by the number of loans that started in that from-bucket."
+**Explain simply:**
+- Each row of the result answers "of the loans that were here last month, how many are there now?"
+- The base is the October count of that bucket, so the percentages for one from-bucket add to 100.
+```sql
+select a.bucket as from_bucket,
+       b.bucket as to_bucket,
+       count(*) as loans,
+       -- window sum = all loans that started in the same from_bucket
+       round(100.0 * count(*) / sum(count(*)) over (partition by a.bucket), 1) as pct_of_from
+from snap a
+join snap b
+  on b.loan_id = a.loan_id
+ and b.month = '2026-11'
+where a.month = '2026-10'
+group by a.bucket, b.bucket
+order by a.bucket, b.bucket;
+```
+Output (run on SQLite):
+
+| from_bucket | to_bucket | loans | pct_of_from |
+|---|---|---|---|
+| 0 | 1-30 | 1 | 100.0 |
+| 1-30 | 0 | 1 | 25.0 |
+| 1-30 | 1-30 | 1 | 25.0 |
+| 1-30 | 31-60 | 2 | 50.0 |
+
+The roll rate from 1-30 is 50%, the cure rate 25% and the stay rate 25% (same ideas as {{Q20}}).
+**Likely follow-ups:** 1) *Why an inner join, and what does it lose?* Loans closed or written off have no November row and vanish, so percentages look better or worse than reality; use a left join and label them "closed or missing". 2) *Many months?* Join each month to the next one with a date function, or use `lead(bucket)` per loan, checking that the next row really is the next month. 3) *By amount?* Sum the October balance instead of counting.
+**Common mistakes:** Dividing by all loans instead of the from-bucket; using November counts as the base; bucket names sorting as text in a confusing order.

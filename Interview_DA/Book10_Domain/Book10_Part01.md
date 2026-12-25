@@ -1,6 +1,6 @@
 # Book 10 — Domain Knowledge | Part 1: HR / People Analytics 🟢🟡🔴
 
-**Target:** 120 questions | **Actual:** 150 questions
+**Target:** 120 questions | **Actual:** 153 questions
 **Scope:** HR and people-analytics domain knowledge: headcount types, attrition mechanics, hiring funnel, engagement, DEI metrics, compensation, workforce planning, HRIS data and payroll basics, privacy of employee data.
 
 ### Q1 ⭐⭐⭐ 🟢 What is an HRIS, and which systems (core HR, applicant tracking, payroll, learning, performance, attendance) feed the data an HR analyst works with?
@@ -48,7 +48,7 @@
 **Likely follow-ups:** 1) *What if two stakeholders want different numbers?* Agree one written definition per metric. 2) *Who do you trust for headcount?* Whatever reconciles to payroll and is signed off by HR operations.
 **Common mistakes:** Sending the same dashboard to everyone; building without asking the decision; letting HR and finance each keep their own headcount.
 
-### Q4 ⭐⭐⭐ 🟢 What is the difference between an employee ID, a position ID and a requisition ID, and why does an analyst need all three to join HR tables correctly?
+### Q4 ⭐⭐ 🟢 What is the difference between an employee ID, a position ID and a requisition ID, and why does an analyst need all three to join HR tables correctly?
 **Asked at:** commonly asked (no company-specific report found); position-based HRIS design is common in Workday-style systems (from memory, unverified).
 **What the interviewer is checking:** That you understand keys and the grain of each table, not just column names.
 **Say this in the interview:** "Employee ID identifies the person, position ID identifies the seat in the org chart, and requisition ID identifies a request to fill a seat. They answer different questions, so joining on the wrong one gives wrong counts."
@@ -99,7 +99,7 @@
 **Likely follow-ups:** 1) *How do late entries affect reports already shared?* Past figures can change; decide a freeze or restatement rule. 2) *Which date for a promotion count?* Effective date.
 **Common mistakes:** Joining on the latest row only; using entry date as the event date; forgetting that back-dated changes alter closed periods.
 
-### Q8 ⭐⭐⭐ 🟢 What is the difference between grade, band, level, designation and job family in an HR data table?
+### Q8 ⭐⭐ 🟢 What is the difference between grade, band, level, designation and job family in an HR data table?
 **Asked at:** commonly asked (no company-specific report found); the terms vary by company (unverified).
 **What the interviewer is checking:** That you can read an HR table without confusing seniority, pay and job content.
 **Say this in the interview:** "These overlap and every company uses them slightly differently, so I check the company's job architecture document. Broadly: job family is the type of work, level and grade show seniority and pay structure, band groups grades, and designation is the title."
@@ -124,7 +124,8 @@
 - **Employer PF (provident fund):** retirement contribution paid by the company; part of CTC, never in the employee's hand monthly. **Employee PF** is deducted from the employee's salary.
 - **Variable pay:** performance-linked amount, paid later and only if earned.
 - Gross monthly salary = basic + HRA + special allowance (fixed monthly cash). Take-home = gross minus employee deductions (employee PF, professional tax, income tax deducted at source, called TDS).
-- Component percentages and statutory details below are invented and, for rules, from memory, unverified; confirm with the payroll or compliance team.
+- **Newer rule to mention (labour codes, in force from 21 November 2025):** if excluded items (such as HRA and employer PF) are more than half of total pay, the extra is counted back into "wages" for statutory calculations. It is a cap on exclusions, not a rule that basic must be 50% of CTC. See {{Q151}}.
+- Component percentages below are invented; statutory details are awareness level only, so confirm with the payroll or compliance team.
 **Worked example:** Assume CTC of 12,00,000 a year. Basic 40% of CTC = 4,80,000. HRA 50% of basic = 2,40,000. Employer PF 12% of basic = 57,600. Variable 10% of CTC = 1,20,000. Special allowance (balance) = 12,00,000 - 4,80,000 - 2,40,000 - 57,600 - 1,20,000 = 3,02,400. Fixed gross a year = 4,80,000 + 2,40,000 + 3,02,400 = 10,22,400, so gross per month = 85,200. Employee PF 12% of basic = 4,800 a month; assume professional tax of 200 a month. Monthly take-home before income tax = 85,200 - 4,800 - 200 = 80,200. Income tax (TDS) would reduce it further and depends on the employee's declarations. All amounts in rupees; no rounding needed.
 **Likely follow-ups:** 1) *Why does take-home differ from CTC divided by 12?* CTC includes employer PF and variable. 2) *Which figure for cost analysis?* CTC; for employee experience, take-home.
 **Common mistakes:** Calling CTC the salary the employee receives; treating variable pay as guaranteed; forgetting employer PF sits inside CTC (some companies add it on top, so confirm the definition).
@@ -203,7 +204,7 @@
 **Likely follow-ups:** 1) *Why compare to applicants?* Representation in hiring depends on who applies. 2) *Small groups?* Suppress or combine them.
 **Common mistakes:** Reporting only overall representation; treating a gap as proof of bias without controls; naming individuals in small cells.
 
-### Q15 ⭐⭐⭐ 🟢 What are the fixed, variable and long-term components of an employee's total rewards (fixed pay, bonus, ESOP or RSU, benefits), and how does total rewards differ from CTC?
+### Q15 ⭐⭐ 🟢 What are the fixed, variable and long-term components of an employee's total rewards (fixed pay, bonus, ESOP or RSU, benefits), and how does total rewards differ from CTC?
 **Asked at:** commonly asked (no company-specific report found).
 **What the interviewer is checking:** That you can break pay into parts and know what each measures.
 **Say this in the interview:** "Total rewards is everything of value the employee gets from the employer, including benefits and equity. CTC is a narrower cost-to-company number, usually fixed pay, variable pay and statutory costs."
@@ -230,7 +231,7 @@
 **Likely follow-ups:** 1) *What data for supply?* Headcount by team, past attrition rates, notice-period list, retirement ages. 2) *Who owns demand?* Business leaders with finance.
 **Common mistakes:** Planning only total numbers; using last year's attrition blindly; ignoring hiring lead time.
 
-### Q17 ⭐⭐⭐ 🟢 What are the main steps of a monthly payroll run (attendance and leave cut-off, new joiners and exits, increments, deductions, payslips, bank file), and which of these steps produce data an analyst may use?
+### Q17 ⭐⭐ 🟢 What are the main steps of a monthly payroll run (attendance and leave cut-off, new joiners and exits, increments, deductions, payslips, bank file), and which of these steps produce data an analyst may use?
 **Asked at:** commonly asked (no company-specific report found); payroll is called a core people-analytics dataset in vendor commentary (unverified).
 **What the interviewer is checking:** That you know the payroll cycle and can say which outputs are reliable for analysis.
 **Say this in the interview:** "Payroll closes the month's inputs, calculates pay, checks it and pays it. Several steps leave tables I can use, especially the final payroll register."
@@ -257,7 +258,7 @@
 - **Caste, religion, gender, disability:** protected characteristics; wrongly used, they enable discrimination. Analysts may need them only in aggregate (for example, diversity counts).
 - **Bank account and government ID numbers (such as PAN or Aadhaar):** direct fraud and identity-theft risk; an analyst rarely needs the raw number, a masked version is enough.
 - **Role-based access** means permissions follow the job (payroll officer, HRBP, analyst, manager), not the person. It limits the damage of mistakes and leaks, and gives an audit trail of who saw what.
-**Regulation / privacy note (awareness only):** Indian data-protection law (the DPDP Act 2023) and company policy expect employers to protect personal data; from memory, unverified, confirm with the compliance/legal team.
+**Regulation / privacy note (awareness only):** Indian data-protection law (the DPDP Act 2023; rules notified November 2025, with the main duties due from about May 2027) and company policy expect employers to protect personal data; awareness only, confirm with the compliance/legal team.
 **Likely follow-ups:** 1) *What would you do as an analyst?* Ask for the minimum columns, use employee IDs instead of names, mask IDs and bank numbers, and share only aggregates. 2) *Can you email a salary file?* No; use the approved shared location with restricted access.
 **Common mistakes:** Pulling every column "just in case"; sharing raw extracts on email or chat; showing small-group salary averages that point to one person.
 
@@ -297,9 +298,9 @@
 | = Total reductions | 69 |
 | **Closing (30 April)** | **1,248** |
 
-Net change is +48 heads (1,200 + 117 - 69 = 1,248). For attrition, only the 61 resignations and terminations normally count as exits; the 8 transfers out leave the entity but not the company (see Q23).
+Net change is +48 heads (1,200 + 117 - 69 = 1,248). For attrition, only the 61 resignations and terminations normally count as exits; the 8 transfers out leave the entity but not the company (see {{Q23}}).
 **Likely follow-ups:** 1) *Why not count transfers as hires?* They are not new to the company, and mixing them inflates hiring. 2) *The closing figure does not match HRIS, what then?* Look for late-entered joiners or leavers and date cut-off differences.
-**Common mistakes:** Forgetting transfers; counting a resignation in the month it was submitted rather than the last working day (Q21); not reconciling to the system's closing count.
+**Common mistakes:** Forgetting transfers; counting a resignation in the month it was submitted rather than the last working day ({{Q21}}); not reconciling to the system's closing count.
 
 ### Q21 ⭐⭐⭐ 🟡 An employee resigns on 5 October, serves a 60-day notice period and has a last working day of 4 December. In which month should the exit be counted in an attrition report, and what rule would you write for the data dictionary?
 **Asked at:** commonly asked (no company-specific report found).
@@ -376,7 +377,7 @@ Net change is +48 heads (1,200 + 117 - 69 = 1,248). For attrition, only the 61 r
 **Explain simply:**
 - **Weaknesses:** leavers give polite reasons ("better opportunity", "personal reasons"); not everyone attends the interview; free text is inconsistent; one "primary" reason hides several; the interviewer's own judgement affects the answer.
 - **Coding:** map free text to a fixed list (compensation, manager, growth, relocation, health, personal, other), with a short guide so two coders choose the same code; allow a secondary reason.
-- **Cross-checks:** compare with pay position in band (Q35), time since last promotion, manager's team attrition, engagement scores, and exit interview coverage (percentage of leavers interviewed).
+- **Cross-checks:** compare with pay position in band ({{Q35}}), time since last promotion, manager's team attrition, engagement scores, and exit interview coverage (percentage of leavers interviewed).
 - Report coverage (for example, "interviews for 70% of leavers") beside the reasons.
 **Likely follow-ups:** 1) *Is there a better time to ask?* Some firms survey again 3 to 6 months after leaving, or use stay interviews. 2) *Should you report "personal reasons" as is?* Show it, but flag that it often hides other causes.
 **Common mistakes:** Treating stated reasons as the truth; reporting without coverage; letting each recruiter invent new categories.
@@ -564,7 +565,7 @@ Dept C: approved 40, filled 28
 **Likely follow-ups:** 1) *Which is the "official" headcount?* HRIS, once reconciled; payroll is the cost source. 2) *Is a 7 gap alarming?* Not by itself; unexplained IDs are.
 **Common mistakes:** Assuming one system is wrong; not defining the cut-off; reconciling by names instead of IDs; ignoring ghost-employee risk (mention it carefully, as a control check, not an accusation).
 
-### Q39 ⭐⭐⭐ 🟡 Monthly payroll cost rose from INR 4.10 crore to INR 4.45 crore. Build a bridge from the data below and say how much is unexplained.
+### Q39 ⭐⭐ 🟡 Monthly payroll cost rose from INR 4.10 crore to INR 4.45 crore. Build a bridge from the data below and say how much is unexplained.
 New joiners added INR 0.20 crore
 Exits removed INR 0.12 crore
 Increments effective this month added INR 0.15 crore
@@ -603,7 +604,7 @@ Total change = 0.35. Explained = 0.30 (86% of the change). Unexplained = 0.05 (1
 - **Consent:** the Act is built around notice and consent, but I recall that it also lists "legitimate uses", which I believe include some employment-related purposes. How wide that is should be confirmed.
 - **Candidate data** (CVs, interview notes) is also personal data; I would use it only for the hiring purpose.
 - **Deletion:** data should not be kept longer than the purpose needs; people can ask for correction and erasure, subject to legal retention.
-**Regulation / privacy note (awareness only):** From memory, unverified: the Act was passed in 2023; rules and the dates by which obligations apply have been reported differently across sources. Confirm everything with the compliance/legal team.
+**Regulation / privacy note (awareness only):** The Act was passed in 2023 and the DPDP Rules were notified in November 2025. Reports give about 13 May 2027 as the date the main duties apply (checked December 2026, news and law-firm summaries only; a shorter timeline was discussed but not confirmed). Confirm with the compliance/legal team.
 **What it means for an analyst:** Use only the columns needed, mask IDs in shared files, restrict access by role, and avoid personal data in emails and personal laptops.
 **Likely follow-ups:** 1) *Can you share the file with a vendor?* Only with a contract and approval. 2) *What about old candidate data?* Follow the retention rule; do not keep indefinitely "just in case".
 **Common mistakes:** Sounding like a lawyer and giving legal certainty; assuming consent alone covers everything; forgetting candidates, not only employees, are covered.
@@ -691,8 +692,9 @@ Total change = 0.35. Explained = 0.30 (86% of the change). Unexplained = 0.05 (1
 - **Last working day (LWD):** the final day the person is employed.
 - **Notice buyout:** paying money instead of serving some or all of the notice; this shortens the period.
 - **Full-and-final settlement (F&F):** the last payment of dues (salary, leave encashment, recoveries) after exit.
+- **Time limit (India, awareness only):** under the Code on Wages, in force from 21 November 2025, *wages* due to someone who resigns or is removed are payable within two working days. Other items, such as gratuity, follow their own timelines. Confirm the reading with the payroll or legal team.
 **Exit table fields:** employee ID, resignation date, notice days (policy), notice days served, buyout flag and amount, LWD, F&F paid date, exit type.
-**Likely follow-ups:** 1) *Which date counts for attrition?* Usually LWD (see Q21). 2) *Why store resignation date?* For forecasting from the pending-exit pipeline.
+**Likely follow-ups:** 1) *Which date counts for attrition?* Usually LWD (see {{Q21}}). 2) *Why store resignation date?* For forecasting from the pending-exit pipeline.
 **Common mistakes:** Storing only one date; counting exits at resignation date; forgetting buyout changes the LWD.
 
 ### Q47 ⭐⭐ 🟢 What is span of control, how is it computed from a reporting hierarchy table, and what might very high or very low values suggest?
@@ -768,7 +770,7 @@ Result: manager 3 has 4 direct reports, manager 2 has 3, manager 1 has 2, manage
 - **ESI (Employees' State Insurance):** health insurance for lower-paid employees; both share a small percentage, applicable under a salary limit.
 - **Professional tax:** a state-level tax deducted from salary, in states where it applies.
 - **TDS on salary (income tax deducted at source):** the employer deducts the employee's income tax and pays it to the government; it is the employee's money, not company cost.
-- **Gratuity:** a lump sum paid after a minimum years of service; the company usually builds a provision for it, so it is an employer cost.
+- **Gratuity:** a lump sum paid after a minimum period of service (generally five years; under the labour codes in force from November 2025, one year for fixed-term employees); the company usually builds a provision for it, so it is an employer cost.
 **For employee cost reporting:** employer PF, employer ESI, gratuity provision (and bonus provision), not employee deductions or TDS.
 **Regulation / privacy note (awareness only):** From memory, unverified: rates, ceilings and eligibility change; confirm with payroll or finance before using any figure.
 **Likely follow-ups:** 1) *Is TDS a cost to the company?* No, it is withheld from the employee. 2) *Why add employer costs to salary?* To see the true cost of an employee.
@@ -831,7 +833,7 @@ Managers A and B report to a director; C, D and E report to a different director
 - **View 2, new structure:** January to June exits are re-cut to the unit the person belongs to under the new split (restated history), so both new departments get a full year. Say that this is a "pro forma" view, meaning it applies the new structure backwards.
 - **Alternative:** report each new unit only from July (six months) and annualise carefully, stating that the figure is a part-year rate.
 - Keep a mapping table: old_dept, new_dept, effective date. Put a footnote on every chart.
-**Likely follow-ups:** 1) *People who moved in July?* They are transfers, not exits (see Q56). 2) *Which view for the board?* The one that matches last year's comparison, plus the new view for forward planning.
+**Likely follow-ups:** 1) *People who moved in July?* They are transfers, not exits (see {{Q56}}). 2) *Which view for the board?* The one that matches last year's comparison, plus the new view for forward planning.
 **Common mistakes:** Calculating a new unit's rate on a headcount that only exists from July; annualising six months without saying so; silently changing the denominator.
 
 ### Q56 ⭐⭐ 🟡 A mid-year reorganisation moved 120 people from sales operations to a new shared-services unit. How do you stop this movement from showing up as attrition in one unit and as hiring in another?
@@ -842,7 +844,7 @@ Managers A and B report to a director; C, D and E report to a different director
 - **Attrition** counts people who leave the company. **Hiring** counts people who join it. A reorganisation moves people inside the company, so neither applies.
 - The problem arises when the system closes one record (exit-like) and opens another (join-like). Use a movement type field: Hire, Exit, Transfer-in, Transfer-out, Promotion, Reorg.
 - **Unit-level reporting:** show opening headcount, plus hires, plus transfers in, minus exits, minus transfers out, equals closing headcount. For sales operations, the 120 is a transfer-out, so headcount falls by 120 but attrition does not rise.
-- **Rate comparison:** for trends, restate history so the 120 people are in the shared-services unit for the whole period (as in Q55), or adjust the denominator.
+- **Rate comparison:** for trends, restate history so the 120 people are in the shared-services unit for the whole period (as in {{Q55}}), or adjust the denominator.
 - Check: company total headcount must not change because of the move (120 out, 120 in, net 0). If it does, the movement was coded as an exit and a hire.
 - Also check that service dates and employee IDs are retained, otherwise tenure resets to zero.
 **Likely follow-ups:** 1) *Do you ever count internal moves as exits?* For a unit-level "loss of talent" view only, shown separately as "unit outflow". 2) *Hiring by the new unit?* Count them as transfers-in, not hires.
@@ -918,7 +920,7 @@ Stayers: 940 total, 376 below midpoint
 **Likely follow-ups:** 1) *Is a high rate good?* Maybe, but it may also mean people leave to find out the market is no better. 2) *Contractors who become employees?* Define whether they count.
 **Common mistakes:** Counting new IDs as fresh hires; not stating the denominator; treating returning interns as the same as experienced rehires.
 
-### Q62 ⭐⭐ 🟡 The company's attrition is 16% but it rose from 9% in the sales team to 25% while engineering stayed at 8%. What further cuts (tenure, manager, location, hire source, pay position) would you apply first, and in what order?
+### Q62 ⭐⭐ 🟡 Company attrition is 16%. In sales it rose from 9% to 25%, while engineering stayed at 8%. What further cuts (tenure, manager, location, hire source, pay position) would you apply first, and in what order?
 **Asked at:** commonly asked (no company-specific report found); drill-down on attrition is a staple of HR analytics question banks (unverified).
 **What the interviewer is checking:** Structured, hypothesis-led drill-down instead of random slicing.
 **Say this in the interview:** "I would focus on sales, split voluntary from forced exits, then cut by tenure, then manager, location, hire source and pay position, because each step narrows where the problem sits."
@@ -928,7 +930,7 @@ Stayers: 940 total, 376 below midpoint
 - **2. Manager:** are exits concentrated under a few managers? That is the strongest, most actionable cut.
 - **3. Location:** is it one city or office (local competitor, site issue)?
 - **4. Hire source:** campus, agency or referral; some sources bring people who leave early.
-- **5. Pay position:** below band midpoint, or high-performers paid low (see Q57).
+- **5. Pay position:** below band midpoint, or high-performers paid low (see {{Q57}}).
 - Then combine the top two cuts (for example new joiners under three managers). Stop cutting when the groups get too small to trust.
 - Remember the rate is a headcount mix issue too: sales has high turnover roles by nature, so compare with last year and with the industry (benchmarks from memory, unverified).
 **Likely follow-ups:** 1) *Why tenure first?* It separates early-stage from long-term causes cheaply. 2) *Next step?* Exit interview themes and a stay survey for the affected team.
@@ -957,7 +959,7 @@ Stayers: 940 total, 376 below midpoint
 - Realistic case: assume 10% of accepted offers do not join (an invented figure; use your own history): 36 x 0.9 = 32.4, rounded to 32, so 168 + 32 = **200**, about 83% of plan.
 - **Assumptions:** the 36 join before year end; no extra offers beyond those 36; the 240 is for the whole plan period, so the remaining 36 (or 40) will need new offers made soon, given the time-to-hire and notice periods; interpretation: "by September" is the plan cut-off date, not a year-end target. If the plan runs to year end, say so and re-state.
 - Note: hires made are not the same as headcount; exits during the period offset them.
-**Likely follow-ups:** 1) *What would you tell the business?* We need roughly 36 more offers at once to hit plan, and the notice periods make that unlikely this year. 2) *Net headcount?* Subtract expected exits.
+**Likely follow-ups:** 1) *What would you tell the business?* We are about 40 joiners short, which at the assumed 10% drop-out means about 45 new offers right away (40 / 0.9 = 44.4, rounded up), and notice periods make that unlikely this year. 2) *Net headcount?* Subtract expected exits.
 **Common mistakes:** Counting accepted offers as hires; forgetting offer drop-out; not stating the plan period.
 
 ### Q65 ⭐⭐ 🟡 One recruiter closed 18 positions from 30 assigned requisitions in a quarter and another closed 9 from 12. How would you compare them fairly?
@@ -998,7 +1000,7 @@ Stayers: 940 total, 376 below midpoint
 - **First-week attrition:** joined, then left in the first 7 days: 3 / 56 = **5.4%** of actual joiners (3 / 60 = 5.0% of expected). State the denominator.
 - Combined loss from the expected group: 7 / 60 = **11.7%**; only 53 remain.
 - Definitions vary by company ("early attrition" may mean 30, 90 or 180 days); say yours.
-- **Pre-joining data to review:** notice period length and notice-buyout status, number of days between offer and joining, competing offers, pay increase offered, source (agency, referral, campus), recruiter and hiring manager, BGV delays (see Q68), engagement during notice, interview experience and any change of role or location after the offer.
+- **Pre-joining data to review:** notice period length and notice-buyout status, number of days between offer and joining, competing offers, pay increase offered, source (agency, referral, campus), recruiter and hiring manager, BGV delays (see {{Q68}}), engagement during notice, interview experience and any change of role or location after the offer.
 - Check for patterns: one recruiter, one role, long notice periods, small pay hikes.
 **Likely follow-ups:** 1) *Reduce it?* Stay in touch during notice, early manager call, a clear first-day plan. 2) *Do exits count in attrition?* Yes, as early attrition; no-shows are normally not employees.
 **Common mistakes:** Calling a no-show "attrition"; not stating the denominator; treating the 7 as one number.
@@ -1038,6 +1040,7 @@ SELECT COUNT(DISTINCT candidate_id)                AS candidates_interviewed,
 FROM interviews;
 ```
 Output: 4 candidates, 6 sessions. Join to an offers table for offers and hires.
+Sample rows behind it (candidate, round: panelists): C1 r1: A, B; C1 r2: C, D, E; C2 r1: A, B; C2 r2: C; C3 r1: A, D; C4 r1: B (11 rows).
 
 **Likely follow-ups:** 1) *Is a high number bad?* It can mean unclear job criteria or a slow, repetitive process; compare by role. 2) *Why panel-member count?* It shows the real interviewer time spent.
 **Common mistakes:** Counting panel rows as interviews; dividing by hires when a role had no hires yet; mixing roles with different round counts.
@@ -1596,7 +1599,7 @@ On a small invented table of 6 employees (grade G5: employee 1 joined 2018 on 9.
 **What the interviewer is checking:** Can you use effective-dated records to rebuild a past date and justify snapshots.
 **Say this in the interview:** I keep a table of month-end dates and join it to the effective-dated employee history, so each person appears in a month if the month-end falls within their effective period and status is active.
 **Explain simply:**
-- Effective-dated records have effective-from and effective-to dates per version (see Q7); the open row ends at 9999-12-31.
+- Effective-dated records have effective-from and effective-to dates per version (see {{Q7}}); the open row ends at 9999-12-31.
 - Build: month-end calendar table, join on date between from and to, filter to active, group by the attributes (department, grade).
 - Save the result as a snapshot table, with one row per employee per month, instead of recomputing.
 
@@ -1610,8 +1613,8 @@ where h.status = 'Active'
 group by m.snapshot_date, h.dept
 order by m.snapshot_date, h.dept;
 ```
-On invented data (3 people), the output was: 31 Jan Sales 2, Ops 1; 29 Feb Sales 1, Ops 2; 31 Mar Sales 1, Ops 1. It says: employee 2 moved from Sales to Ops on 15 February, and employee 3 was terminated on 10 March, so was missing in March.
-- Why keep snapshots: the reports never change when later corrections arrive (or, if they change, you know why), faster dashboards, audit evidence of what was reported (see Q150), history of department names and managers as they were, and simple trend charts.
+Sample history (invented): employee 1 in Sales, active since May 2023; employee 2 in Sales until 14 Feb 2024, then Ops; employee 3 in Ops, with a `Terminated` row from 10 March 2024. `month_ends` holds 31 Jan, 29 Feb and 31 Mar 2024. The output was: 31 Jan Sales 2, Ops 1; 29 Feb Sales 1, Ops 2; 31 Mar Sales 1, Ops 1. It says: employee 2 moved from Sales to Ops on 15 February, and employee 3 was terminated on 10 March, so was missing in March.
+- Why keep snapshots: the reports never change when later corrections arrive (or, if they change, you know why), faster dashboards, audit evidence of what was reported (see {{Q150}}), history of department names and managers as they were, and simple trend charts.
 - Cost: storage and a rule for restating when late corrections are made.
 **Likely follow-ups:**
 - Late-entered change? Re-run the affected month, log the restatement.
@@ -1650,7 +1653,7 @@ On invented data (3 people), the output was: 31 Jan Sales 2, Ops 1; 29 Feb Sales
 - **Contract then permanent:** the contractor's record ends and a permanent one starts. Tenure may need both records joined.
 - **Rehire:** someone leaves and returns later. Depending on the system they get a new record or a new ID, which can inflate counts and break tenure.
 - **Rule:** keep a history table (all records) and derive a "current" view with one row per person, defined by a clear rule (latest start date, or the record flagged primary).
-**Worked example:** The sample table below (invented) has 3 people and 6 records. The query keeps the most recent record per person.
+**Worked example:** The sample table (invented) has 3 people and 6 records: E101 Contract (start 2021-04-01) then Permanent (2022-04-01); E102 Permanent (2019-06-01), left, rehired (2024-02-01); E103 Permanent (2020-01-15) and a second, concurrent Part-time record (2023-05-01). The query keeps the most recent record per person.
 ```sql
 -- Rank each person's records from newest to oldest
 SELECT employee_id, employment_type, start_date
@@ -1663,7 +1666,7 @@ FROM (
 WHERE recency_rank = 1;   -- keep only the newest record
 ```
 Output: E101 Permanent 2022-04-01; E102 Permanent 2024-02-01; E103 Part-time 2023-05-01. Three rows for three people, and `employment_records` still holds all six rows for history. Note E103 shows only the part-time record, which is why "primary record" rules must be agreed (here E103 has two open records, so the rule matters).
-**Likely follow-ups:** 1) *How do you calculate tenure for a rehire?* Agree a policy: continuous service from the latest start, or total of all stints; state it. 2) *What if the rehire has a new ID?* Match on a stable attribute under HR guidance, such as a national ID held securely, and flag for HR to confirm.
+**Likely follow-ups:** 1) *How do you calculate tenure for a rehire?* Agree a policy: continuous service from the latest start, or total of all stints; state it. 2) *What if the rehire has a new ID?* Match on a stable attribute under HR guidance, such as a national ID held securely, and flag for HR to confirm. 3) *Why ROW_NUMBER and not RANK?* If two records share the latest start date, RANK keeps both; ROW_NUMBER keeps one, so add a tie-breaker (for example the primary flag) to the ORDER BY so the choice is not random.
 **Common mistakes:** Deleting older rows; counting rows instead of distinct people; no written rule for "primary".
 
 ### Q106 ⭐⭐ 🟡 What is a position-based versus a person-based HR model, and why does vacancy reporting need positions?
@@ -1726,7 +1729,7 @@ Output (rates, each row sums to 1): L1 stays 0.750, to L2 0.112, to L3 0.012, ex
 - **Successor:** an employee nominated as a possible replacement; **readiness** is a rating from talent review meetings (ready now, 1-2 years, 3+ years).
 - Data needed: critical roles list, successor nominations with readiness and date reviewed, current roles, performance ratings, potential ratings, retention-risk indicators, incumbent retirement or exit dates.
 - Start from the critical roles list so roles with zero successors still appear (use a left join).
-**Worked example:** Five critical roles, six nominations rated ready now or in 1 to 2 years (invented):
+**Worked example:** Five critical roles, six nominations rated ready now or in 1 to 2 years (invented): HR Head has one (1-2 years); Plant Head three (one ready now, two in 1-2 years); Finance Controller two (both ready now); IT Head and Sales Head none.
 ```sql
 -- Count successors by readiness; LEFT JOIN keeps roles with no successors
 SELECT r.critical_role,
@@ -1808,7 +1811,7 @@ Campus: 80 hires, 60 retained, 75.0% retention, avg rating 3.1, ramp 110 days. R
 - Test using the "view as role" option and a second person.
 - Keep the mapping maintained: when a partner changes unit, access must change too.
 - **Possible leaks:** company-wide totals or averages that reveal other units; exports and screenshots; users with edit rights who bypass the role; data refreshed to an unsecured file; small-unit numbers that identify people; names in tooltips; an admin dataset shared separately.
-**Likely follow-ups:** 1) *Who manages the mapping?* HR systems team, with periodic access reviews. 2) *Can partners see company totals?* Only if policy allows, via a separate aggregated page.
+**Likely follow-ups:** 1) *Static or dynamic RLS?* Static means one role per business unit; dynamic means one role that reads the logged-in user and looks up their unit in the mapping table, which is easier to maintain. 2) *Who bypasses it?* In Power BI, people with workspace edit roles (Admin, Member, Contributor) see all rows, so give business partners view access only. 3) *Can partners see company totals?* Only if policy allows, via a separate aggregated page.
 **Common mistakes:** Testing only as the admin; forgetting leavers and movers; securing the report but not the dataset.
 
 ### Q115 ⭐⭐ 🟡 An employee asks the company to show all the personal data it holds about them. What awareness of employee data rights should an analyst have, and what would your role be?
@@ -1816,7 +1819,7 @@ Campus: 80 hires, 60 retained, 75.0% retention, avg rating 3.1, ramp 110 days. R
 **What the interviewer is checking:** That you know to route the request properly and cooperate, not freelance.
 **Say this in the interview:** "I would not answer it myself. I would tell the employee the request goes through the HR or privacy team, then help by identifying where their data sits and producing the extract once the request is approved and the identity is verified."
 **Explain simply:**
-- People generally have a right to know what personal data an organisation holds about them and to ask for correction. This is the idea behind many privacy laws, including India's DPDP Act (from memory, unverified: details, timelines and exemptions need to be confirmed with the compliance or legal team).
+- People generally have a right to know what personal data an organisation holds about them and to ask for correction. This is the idea behind many privacy laws, including India's DPDP Act, whose main duties and rights are due from about May 2027 (awareness only: details and exemptions need to be confirmed with the compliance or legal team).
 - The company usually has a named process and owner, such as a data protection officer or privacy lead.
 - Analyst role: map the systems (HRIS, payroll, attendance, learning, recruitment, email), pull only that person's records, exclude other people's data (for example comments by a manager that name colleagues) as the privacy team decides, and log what was shared.
 - Never send the data informally by email or chat.
@@ -2040,7 +2043,7 @@ Campus: 80 hires, 60 retained, 75.0% retention, avg rating 3.1, ramp 110 days. R
 **Say this in the interview:** "I would first verify that the market comparison is right for each person, then rank by how far below market, performance, criticality, flight risk and fairness against peers. For finance I would show a cost range by target level and by start date, including on-costs."
 **Explain simply:**
 - **Check the data first:** job match to market survey, location, pay components, tenure (new joiners often sit lower).
-- **Market ratio** (often loosely called compa-ratio here) is pay divided by the market reference pay for the job; 0.85 means 15% below. In the strict sense, compa-ratio divides by the internal pay-range midpoint (Q35); I use the market figure here, so state which.
+- **Market ratio** (often loosely called compa-ratio here) is pay divided by the market reference pay for the job; 0.85 means 15% below. In the strict sense, compa-ratio divides by the internal pay-range midpoint ({{Q35}}); I use the market figure here, so state which.
 - **Priority score:** gap size, performance, critical skill, exit risk, internal equity, with a documented rule so it is defensible.
 - **Fairness:** check by gender and group so the fix does not create a new gap.
 - **Options:** correct to market in one step, to 90% of market now, or phase over two cycles.
@@ -2070,7 +2073,7 @@ Campus: 80 hires, 60 retained, 75.0% retention, avg rating 3.1, ramp 110 days. R
 - **Compare** with unaffected locations (a difference-in-differences view): did the others also fall?
 - Look for the sub-group driving it (one team, one shift).
 **Worked example (invented):** about 60 and 55 respondents, spread of 18 points: standard error of the difference (how much the gap would wobble by chance) = sqrt(18^2/60 + 18^2/55) = 3.4; 95% margin = 1.96 x 3.4 = about 6.6 points. A 10-point drop is larger than that, so probably real, though not by much. With around 300 and 280 respondents, the margin would be about 2.9.
-**Likely follow-ups:** 1) *Did response change?* Check first (see Q124). 2) *Next step?* Listening sessions to test the explanation.
+**Likely follow-ups:** 1) *Did response change?* Check first (see {{Q124}}). 2) *Next step?* Listening sessions to test the explanation.
 **Common mistakes:** Reacting to small-group swings; claiming a cause from one data link; ignoring company-wide trends.
 
 ### Q135 ⭐ 🟢 What is a BPO or contact-centre "nesting period" and why do those workforces track first-90-day attrition so closely?
@@ -2259,7 +2262,7 @@ Campus: 80 hires, 60 retained, 75.0% retention, avg rating 3.1, ramp 110 days. R
 - **Internal movement:** an employee changes role (transfer), grade (promotion) or both.
 - Denominator is vacancies filled (not opened, not including cancelled ones); say so.
 - Why it matters: career growth, lower hiring cost, and retention.
-**Worked example (invented data, SQLite):**
+**Worked example (invented data, SQLite):** `filled_vacancies` has one row per filled vacancy: G3 has 3 external and 1 internal, G4 has 2 internal and 1 external, G5 has 2 internal and 1 external.
 ```sql
 -- For each grade, count filled vacancies and how many went to employees
 SELECT
@@ -2310,3 +2313,77 @@ Output: G3: 4 filled, 1 internal, 25.0%; G4: 3 filled, 2 internal, 66.7%; G5: 3 
 **Regulation / privacy note (awareness only):** Share only what the auditor needs, via a secure channel (from memory, unverified, confirm with the compliance/legal team).
 **Likely follow-ups:** 1) *If it does not tie?* Investigate and document; do not force it. 2) *Backdated entries?* Compare the snapshot against the later data to find them.
 **Common mistakes:** Using today's HRIS data for a past date; ignoring contractors in the definition; unexplained differences.
+
+
+### Q151 ⭐⭐ 🟡 India's new labour codes are in force. What changes for salary structure and HR data, and what would you check as an analyst? Answer from general awareness.
+**Asked at:** commonly asked (no company-specific report found); a current-affairs check for India HR and payroll analytics roles (judgement).
+**What the interviewer is checking:** Whether you follow changes that move payroll cost, can state the main idea without overclaiming, and turn it into a data check.
+**Say this in the interview:** "The four labour codes came into force on 21 November 2025. The one I would watch for data is the common definition of wages: if excluded components are more than half of total pay, the excess is added back to wages. So I would find the affected employees and estimate the cost effect, with payroll and legal confirming the rules."
+**Explain simply:**
+- **Labour codes:** four laws (wages, industrial relations, social security, and occupational safety and working conditions) that replaced many older labour laws.
+- **The 50% test:** it is a limit on the excluded items (such as HRA, conveyance and employer PF), not a rule that "basic must be 50% of CTC". Which items count is detailed and has been explained in government FAQs, so do not guess it.
+- **Why HR data changes:** a higher "wages" figure can raise statutory costs that are calculated on wages, such as the gratuity provision.
+- **Other points:** fixed-term employees qualify for gratuity after one year; final wages on exit are due within two working days; central rules were notified in May 2026, but many states were still finalising their own rules.
+- **Analyst's job:** list each pay component, tag it as included or excluded (as payroll and legal decide), flag employees who fail the test, and size the extra cost.
+**Worked example (invented; treating HRA, employer PF and conveyance as excluded):** total pay INR 1,00,000 a month: basic 35,000, HRA 35,000, conveyance 20,000, employer PF 10,000. Excluded = 65,000, which is 65%. The limit is 50,000, so 15,000 is added back and wages for the test become 35,000 + 15,000 = 50,000.
+**Data and tables involved:** `payroll_components` (employee, month, component, amount, included or excluded flag), employee master (worker type, joining date, state).
+**Regulation / privacy note (awareness only):** based on news and law-firm summaries checked December 2026; state rules and official FAQs can change the detail. Confirm with the compliance/legal team.
+**Likely follow-ups:** 1) *Does take-home pay fall?* It can, if PF is restructured onto a higher base; it depends on the company's PF policy. 2) *How would you present it to the CHRO?* Number of employees affected, extra annual cost as a low and high range, and the open legal questions.
+**Common mistakes:** Saying "basic must be 50% of CTC"; quoting state rules you have not checked; changing pay structures from an analyst's spreadsheet without payroll and legal.
+
+### Q152 ⭐⭐⭐ 🟡 Live SQL: given an `employees` table with join date, exit date and exit type, write a query for voluntary attrition rate by department for 2025.
+**Asked at:** commonly asked (no company-specific report found); a typical live-SQL task for HR analytics roles (judgement).
+**What the interviewer is checking:** Whether you define the metric before typing, handle NULL exit dates, and can explain the grain of the result.
+**Say this in the interview:** "I will define it first: voluntary exits in 2025 divided by average headcount, where average headcount is the mean of the opening and closing counts. The result has one row per department."
+**Clarify first:** Which exits count as voluntary? Opening and closing average, or monthly average? Are contractors included? Is someone counted on their last working day?
+**Code / Steps:** (SQL; sample `employees` rows: Sales has 5 people with 2 voluntary exits in 2025; Ops has 4 with 1 voluntary and 1 involuntary)
+```sql
+WITH by_department AS (
+    SELECT
+        dept,
+        -- employed on 1 January
+        SUM(CASE WHEN join_date <= '2025-01-01'
+                  AND (exit_date IS NULL OR exit_date >= '2025-01-01')
+                 THEN 1 ELSE 0 END) AS opening_headcount,
+        -- still employed after 31 December
+        SUM(CASE WHEN join_date <= '2025-12-31'
+                  AND (exit_date IS NULL OR exit_date > '2025-12-31')
+                 THEN 1 ELSE 0 END) AS closing_headcount,
+        SUM(CASE WHEN exit_type = 'Voluntary'
+                  AND exit_date BETWEEN '2025-01-01' AND '2025-12-31'
+                 THEN 1 ELSE 0 END) AS voluntary_exits
+    FROM employees
+    GROUP BY dept
+)
+SELECT
+    dept,
+    opening_headcount,
+    closing_headcount,
+    voluntary_exits,
+    -- NULLIF avoids divide-by-zero
+    ROUND(100.0 * voluntary_exits
+          / NULLIF((opening_headcount + closing_headcount) / 2.0, 0), 1) AS attrition_pct
+FROM by_department
+ORDER BY attrition_pct DESC;
+```
+Output: Sales: opening 4, closing 3, 2 exits, 57.1%; Ops: opening 3, closing 2, 1 exit, 40.0%. In plain words: Sales is losing people faster, though these tiny numbers are only for practice.
+**Likely follow-ups:**
+- *One person joined and left within 2025. Are they counted?* In the exits, yes; in neither headcount snapshot. A monthly average headcount is fairer when there are many such people.
+- *What if an employee changed department?* This table only has today's department; join to an effective-dated history and use the department on the exit date ({{Q41}}).
+- *How would you check the total?* Company exits must equal the sum of department exits, and closing headcount must tie to the HR system.
+- *An AI assistant wrote this query for you. What do you check?* The date boundaries, NULL handling, whether a join repeats rows, and a hand count for one department.
+**Common mistakes:** Dividing by today's total rows; dropping current employees with `exit_date <> ...` (NULL is never matched by that); using integer division.
+
+### Q153 ⭐⭐ 🟡 The recruiting team wants to use an AI tool to shortlist resumes. What would you check before and after it goes live?
+**Asked at:** commonly asked (no company-specific report found); an emerging AI-in-HR scenario (judgement).
+**What the interviewer is checking:** Whether you see bias, privacy and measurement risks, and keep a human responsible for the decision.
+**Say this in the interview:** "Before launch I would check what data it learned from, test whether shortlist rates differ across groups, and compare it with recruiters on a sample. After launch I would keep a human decision, monitor the same rates monthly and give candidates a route to ask for review."
+**Explain simply:**
+- **The risk:** a tool trained on past hiring can copy past preferences, for example favouring certain colleges or penalising career gaps.
+- **Before:** what inputs it uses (remove name, photo, age, gender), whether proxies remain (college, address), accuracy against a recruiter-labelled sample, and privacy approval for sending resumes to the vendor.
+- **After:** shortlist rate by group, share of good candidates it rejected (spot-check a random sample of rejects), drift over time, and complaints.
+- **Selection-rate ratio:** one group's shortlist rate divided by the highest group's rate. A common US screening rule of thumb flags a ratio below 0.8 (the "four-fifths rule"); it is a prompt to investigate, not proof of bias, and not an Indian legal test. Note: on 8 December 2026 the US employment regulator (EEOC) voted to drop this rule from its guidelines, effective 30 days after official publication (news reports; check the current status).
+**Worked example (invented):** men 200 applicants, 60 shortlisted = 30%; women 100 applicants, 21 shortlisted = 21%. Ratio = 21 / 30 = 0.70, below 0.8, so I would investigate which features drive the gap.
+**Regulation / privacy note (awareness only):** some countries regulate AI in hiring; confirm what applies with the compliance/legal team.
+**Likely follow-ups:** 1) *If you remove gender, is it fair?* Not necessarily; other fields can stand in for it. 2) *You do not collect gender. Then what?* Test on a voluntary, consented sample or an outside audit; say the limit openly. 3) *Who is accountable?* The hiring team, not the tool.
+**Common mistakes:** Trusting the vendor's accuracy claim; checking only speed saved; letting the tool reject people with no human review.

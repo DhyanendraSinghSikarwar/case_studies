@@ -1,6 +1,6 @@
 # Book 10 — Domain Knowledge | Part 4: Healthcare & Pharma 🟢🟡🔴
 
-**Target:** 70 questions | **Actual:** 79 questions
+**Target:** 70 questions | **Actual:** 80 questions
 **Scope:** hospital operations and KPIs, health insurance claims and revenue cycle, clinical trials, pharma sales analytics, coding standards, and patient-privacy awareness in plain words (no medical advice, no legal advice).
 
 ### Q1 ⭐⭐⭐ 🟢 In plain words, how does a multispecialty hospital work, and what is the difference between OPD, IPD, emergency and day-care patients?
@@ -28,7 +28,7 @@
 - **Data trail:** registration and clinical record at the provider, then a bill with diagnosis and procedure codes, then a claim to the payer, then an approval, partial approval or denial, then payment.
 - **Why analysts care:** the provider sees clinical detail; the payer sees many hospitals' claims but little clinical detail. Your questions depend on whose data you hold.
 - **HR parallel:** employer-sponsored health cover is just HR acting as one kind of payer.
-**Likely follow-ups:** 1) *Who is the customer?* Both the patient and the payer, with different needs. 2) *What is a TPA?* A middle administrator for insurers (see Q19).
+**Likely follow-ups:** 1) *Who is the customer?* Both the patient and the payer, with different needs. 2) *What is a TPA?* A middle administrator for insurers (see {{Q19}}).
 **Common mistakes:** Assuming the patient always pays the hospital; ignoring that the same bill is seen differently by provider and payer.
 
 ### Q3 ⭐⭐⭐ 🟢 What is a health insurance claim, and what is the difference between a cashless claim and a reimbursement claim?
@@ -37,7 +37,7 @@
 **Say this in the interview:** "A claim is a formal request to the insurer to pay for treatment. In cashless, the insurer settles directly with the hospital; in reimbursement, the patient pays first and then claims the money back."
 **Explain simply:**
 - **Claim:** the bill plus supporting documents (discharge summary, reports) sent to the insurer or its administrator.
-- **Cashless:** usually only at network hospitals (hospitals that have an agreement with the insurer). The hospital asks for approval first (see Q20) and the patient pays only non-covered items.
+- **Cashless:** usually only at network hospitals (hospitals that have an agreement with the insurer). The hospital asks for approval first (see {{Q20}}) and the patient pays only non-covered items.
 - **Reimbursement:** the patient pays the hospital, collects documents and submits them afterwards; the insurer reviews and pays the patient. Often used at non-network hospitals or when cashless was not approved.
 - **Analyst angle:** the two flows have different data owners, different delays and different rejection reasons, so analyse them separately.
 - Rules and timelines differ by insurer and regulator; confirm specifics with the insurance team.
@@ -54,7 +54,7 @@
 - **Why it matters:** counting "diabetes patients" from free-text notes would be chaos; codes let you filter, group, compare hospitals and check whether a procedure fits a diagnosis (a common claim-denial check).
 - **Quality risk:** codes are entered by coders or doctors, so mistakes and "upcoding" (picking a higher-paying code) exist. Treat codes as a record of billing and documentation, not perfect clinical truth.
 - **HR parallel:** like standard job-family codes: they make headcount comparable.
-**Likely follow-ups:** 1) *ICD vs CPT?* ICD codes the diagnosis, CPT codes procedures (see Q30). 2) *What if a patient has several diagnoses?* Usually one primary and several secondary codes; decide which you count.
+**Likely follow-ups:** 1) *ICD vs CPT?* ICD codes the diagnosis, CPT codes procedures (see {{Q30}}). 2) *What if a patient has several diagnoses?* Usually one primary and several secondary codes; decide which you count.
 **Common mistakes:** Grouping by exact code when a broader group is intended; ignoring secondary diagnoses; assuming coding is always accurate.
 
 ### Q5 ⭐⭐⭐ 🟢 What is an EMR/EHR and a hospital information system (HIS), and what kinds of tables or data would an analyst get from them?
@@ -79,7 +79,7 @@
 - **Basic habits:** minimum data (only needed columns); remove or mask names, phone numbers and IDs; work in approved systems, not personal laptops or email; no screenshots with identifiers; small groups can identify people, so hide tiny counts.
 - **Consent and purpose:** data collected for treatment may not be free to use for other purposes; check with the data owner.
 - **Employee parallel:** the same care applies to HR records such as medical leave.
-- **Regulation / privacy note (awareness only):** from memory, unverified, confirm with the compliance/legal team. The US has HIPAA, India has the Digital Personal Data Protection Act (DPDP) and other health-record guidelines; details and dates must be confirmed.
+- **Regulation / privacy note (awareness only):** from memory, unverified, confirm with the compliance/legal team. The US has HIPAA, India has the Digital Personal Data Protection Act, 2023 (DPDP; Rules notified November 2025, most duties from about May 2027, per search results) and other health-record guidelines; confirm details.
 **Likely follow-ups:** 1) *What if a manager asks for names?* Ask for the purpose and route through the data owner. 2) *What is masking?* Hiding or replacing identifiers.
 **Common mistakes:** Emailing raw extracts; thinking removing the name alone makes data anonymous; reporting counts of one or two people.
 
@@ -116,11 +116,11 @@
 **What the interviewer is checking:** Judgement: picking few KPIs that cover capacity, efficiency, money and quality.
 **Say this in the interview:** "I would choose bed occupancy, average length of stay, ARPOB, claim denial rate and 30-day readmission rate. They cover capacity, flow, earning power, billing health and care quality."
 **Explain simply:**
-- **Bed occupancy:** how full the beds are (Q10); too low wastes capacity, too high strains staff.
-- **ALOS:** average days a patient stays (Q11); long stays tie up beds.
-- **ARPOB:** revenue per occupied bed per day (Q12); shows earning power.
-- **Claim denial rate:** share of claims insurers refuse (Q13); lost or delayed cash.
-- **30-day readmission rate:** patients returning soon after discharge (Q14); a quality signal.
+- **Bed occupancy:** how full the beds are ({{Q10}}); too low wastes capacity, too high strains staff.
+- **ALOS:** average days a patient stays ({{Q11}}); long stays tie up beds.
+- **ARPOB:** revenue per occupied bed per day ({{Q12}}); shows earning power.
+- **Claim denial rate:** share of claims insurers refuse ({{Q13}}); lost or delayed cash.
+- **30-day readmission rate:** patients returning soon after discharge ({{Q14}}); a quality signal.
 - Others could be emergency wait time, OPD no-show, theatre utilisation. Keep five so management can act.
 - Define each metric on the dashboard (counting rule, denominator) and show trend, not just a single number.
 **Likely follow-ups:** 1) *Why not 20 KPIs?* Too many hide the signal. 2) *What would you add for patients' experience?* Wait times or feedback score.
@@ -135,7 +135,7 @@ A hospital has 120 available beds. In a 30-day month the census records 2,880 in
 - **Bed days available** = 120 beds x 30 days = 3,600.
 - **Occupancy** = 2,880 / 3,600 = 0.80 = **80 percent**.
 - **Data feeding it:** the midnight census (a headcount of occupied beds each night) from the admission, discharge and transfer records, plus the bed master (how many beds exist).
-- Definition used here: available beds as denominator; some hospitals use staffed beds (Q31).
+- Definition used here: available beds as denominator; some hospitals use staffed beds ({{Q31}}).
 **Worked example:** 120 x 30 = 3,600 bed days; 2,880 / 3,600 = 80.0 percent, exactly. The average midnight census is 2,880 / 30 = 96 patients.
 **Likely follow-ups:** 1) *Is 80 percent good?* Depends on the hospital; very high values mean little room for emergencies. 2) *Does it include day-care?* Usually not, state it.
 **Common mistakes:** Using patients admitted instead of inpatient days; using 31 days for a 30-day month; forgetting beds under maintenance.
@@ -149,7 +149,7 @@ In a month, 450 patients were discharged and they stayed a total of 1,980 patien
 - **ALOS** = 1,980 / 450 = **4.4 days** (patients discharged in the month).
 - A tertiary hospital with complex surgeries will naturally have longer stays than one doing mostly short procedures.
 - **Before comparing:** align the definition (do both count day-care and deaths?), compare the same specialty or diagnosis group, check outliers (a few very long stays pull the average up; look at the median too), and use the same period.
-- **Why management watches it:** shorter stays free beds, but too short may mean early discharge and readmissions (Q14).
+- **Why management watches it:** shorter stays free beds, but too short may mean early discharge and readmissions ({{Q14}}).
 **Worked example:** 1,980 / 450 = 4.40 days exactly. A few 40-day stays could make the average 4.4 while most patients stay 2 to 3 days; the median shows this.
 **Likely follow-ups:** 1) *Why median?* Less distorted by outliers. 2) *Which patients are in the denominator?* Discharged ones, including deaths, unless stated.
 **Common mistakes:** Dividing by admissions instead of discharges without saying so; comparing different specialties; ignoring outliers.
@@ -213,7 +213,7 @@ Therapy market: Rs 30 crore this year, up 8 percent from last year. Brand A sold
 **Likely follow-ups:** 1) *If the market is growing fast, is 12 percent good?* It must be compared with 8 percent; here it beats it. 2) *Source of market data?* Third-party audit data, availability varies.
 **Common mistakes:** Subtracting the growth rates (4 points) instead of using the ratio; saying share rose "0.5 percent"; using different periods for brand and market.
 
-### Q16 ⭐⭐⭐ 🟡 A trial needs 200 enrolled patients and the expected screen failure rate is 40 percent. How many people must be screened, and why does this matter for planning?
+### Q16 ⭐⭐ 🟡 A trial needs 200 enrolled patients and the expected screen failure rate is 40 percent. How many people must be screened, and why does this matter for planning?
 **Asked at:** commonly asked (no company-specific report found); screen failure and enrolment metrics appear in trial-operations sources (trade press, unverified).
 **What the interviewer is checking:** Whether you divide by the success rate rather than adding the failure rate.
 **Say this in the interview:** "If 40 percent fail screening, only 60 percent are enrolled, so I need 200 divided by 0.6, about 333.3, so 334 people screened."
@@ -233,7 +233,7 @@ Therapy market: Rs 30 crore this year, up 8 percent from last year. Brand A sold
 **Say this in the interview:** "I would first agree what counts as a denial, then ask for one row per claim with its payer, department, amounts, dates and the denial reason code. My first cuts are denial rate and denied rupees by payer, department, reason and month, to find where the money is lost."
 **Explain simply:**
 - A *claim* is the hospital's bill sent to the insurer (the *payer*) for payment. A *denial* means the payer refused to pay all or part of it.
-- Define it first: count by number of claims and by rupee value, and say whether you mean the first-time (initial) denial or what stays denied after appeals (see Q13).
+- Define it first: count by number of claims and by rupee value, and say whether you mean the first-time (initial) denial or what stays denied after appeals (see {{Q13}}).
 **Data and tables involved:**
 - *Claims table:* claim ID, patient ID, admission and discharge dates, department, doctor, payer, TPA (the insurer's claims handler), billed amount, approved amount, status.
 - *Denial table:* claim ID, denial date, reason code and text, appeal date, appeal outcome.
@@ -285,7 +285,7 @@ In plain words: Cardio loses the most rupees, Ortho has the highest rate, so bot
 **Say this in the interview:** "A TPA is a company that handles health-claim paperwork for insurers: it checks policies, approves cashless requests and processes claims. It holds policyholder, hospital, pre-authorisation and claim data."
 **Explain simply:**
 - An insurer may outsource claims handling to a TPA, much like a company outsourcing payroll processing. Some insurers handle claims in-house instead.
-- Typical tasks: verify the policy is active and the illness is covered, decide pre-authorisation (Q20), manage the hospital network, settle or reject claims, handle queries.
+- Typical tasks: verify the policy is active and the illness is covered, decide pre-authorisation ({{Q20}}), manage the hospital network, settle or reject claims, handle queries.
 - Data held: policy and member details, hospital network list and agreed rates, pre-auth requests and decisions with times, claim amounts approved and rejected, rejection reasons, settlement dates.
 - For an analyst, TPA data is the "other side" of the hospital's own claims table; reconciling the two explains many differences.
 **Regulation / privacy note (awareness only):** TPAs are regulated by the insurance regulator, IRDAI; details from memory, unverified, confirm with the compliance/legal team. They hold sensitive health data, so access is restricted.
@@ -300,7 +300,7 @@ In plain words: Cardio loses the most rupees, Ortho has the highest rate, so bot
 - In a *cashless* claim the patient pays nothing (or only non-covered items) at the hospital; the insurer pays the hospital directly.
 - Steps: the hospital sends a pre-auth request with diagnosis and estimated cost; the TPA approves, queries or rejects; the amount may be revised later (enhancement) if treatment grows.
 - Turnaround time (TAT) is the gap from request to decision. A slow answer means the patient waits, beds stay blocked, or the family pays upfront and claims later.
-- Analyst view: report median and 90th percentile TAT by payer, not just the average, and track the share approved at first attempt. Specific regulatory time limits exist; from memory, unverified, I would not quote them.
+- Analyst view: report median and 90th percentile TAT by payer, not just the average, and track the share approved at first attempt. In India, IRDAI's May 2024 master circular asks insurers to decide a cashless request within one hour and give discharge approval within three hours of the hospital's request (news summaries; check for later changes).
 **Likely follow-ups:** 1) *Does approval guarantee payment?* No, the final bill can still be partly cut. 2) *Which cut shows delay?* TAT by payer and hour of day.
 **Common mistakes:** Reporting only averages; counting weekends and hours differently by payer; ignoring queries sent back to the hospital.
 
@@ -310,9 +310,9 @@ In plain words: Cardio loses the most rupees, Ortho has the highest rate, so bot
 **Say this in the interview:** "Registration, pre-authorisation or eligibility check, treatment and charge capture, coding, billing, claim submission, payer response with denial handling, and finally payment collection and reconciliation."
 **Explain simply:**
 - *Registration:* patient details and insurance captured (errors here cause later denials).
-- *Eligibility / pre-auth:* is the patient covered and approved (Q20).
+- *Eligibility / pre-auth:* is the patient covered and approved ({{Q20}}).
 - *Charge capture:* every service given (room, tests, drugs) is recorded as a billable item; missed items are lost revenue.
-- *Coding:* the diagnosis and procedures are turned into standard codes (see Q30).
+- *Coding:* the diagnosis and procedures are turned into standard codes (see {{Q30}}).
 - *Billing and claim submission:* the final bill goes to the insurer or the patient.
 - *Denials and follow-up:* rejected claims are corrected and appealed.
 - *Collection:* money received is matched to bills; unpaid balances go to follow-up.
@@ -354,7 +354,7 @@ In plain words: Cardio loses the most rupees, Ortho has the highest rate, so bot
 - *Sponsor:* usually the pharma company that wants the drug approved.
 - *CRO (contract research organisation):* an outside firm that manages monitoring, data and statistics for the sponsor.
 - *Site and investigator:* the investigator leads the study at one site and is responsible for the patients there.
-- *CRF:* a (now mostly electronic) form with one set of entries per patient per visit: measurements, medicines, adverse events (Q25).
+- *CRF:* a (now mostly electronic) form with one set of entries per patient per visit: measurements, medicines, adverse events ({{Q25}}).
 - Data flows from site CRFs to a clinical database, gets checked and cleaned, then analysed. Analysts query it by site and patient.
 **Regulation / privacy note (awareness only):** Trial participants are identified by a code, not a name; consent and ethics review rules apply (from memory, unverified, confirm with the compliance/legal team).
 **Likely follow-ups:** 1) *Why look at data by site?* Sites differ in quality and speed. 2) *Who cleans data?* Usually clinical data management at the CRO or sponsor.
@@ -395,6 +395,7 @@ In plain words: Cardio loses the most rupees, Ortho has the highest rate, so bot
 - Effects: unique patients are overcounted; repeat visits and readmissions are missed (a readmission under a new ID looks like a new patient); history, such as allergies, is split; revenue per patient looks wrong.
 - Fixes: match on name, date of birth, phone and similar fields; the registration desk should search before creating; keep a merge log for approved merges.
 **Regulation / privacy note (awareness only):** Matching uses personal data, so do it inside the approved system with limited access (from memory, unverified, confirm with the compliance/legal team).
+- In India you may also meet the **ABHA** number, a 14-digit national health account ID under the Ayushman Bharat Digital Mission. It is not compulsory for insurance, so do not assume every patient has one (search results).
 **Likely follow-ups:** 1) *Can two people share an ID?* Rare, but worse; it mixes records. 2) *How do you size the problem?* Share of IDs that match on date of birth and name.
 **Common mistakes:** Counting rows as patients; merging records on name alone.
 
@@ -420,7 +421,7 @@ In plain words: Cardio loses the most rupees, Ortho has the highest rate, so bot
 - *IPD (inpatient) revenue:* room rent, nursing, doctor fees, procedures, implants, drugs; fewer, larger bills.
 - Pharmacy and diagnostics often bring volume but at different margins than procedures (stated as a general idea, unverified for any hospital).
 - Why mix matters: a rise in total revenue could be more patients, a higher price, or a shift to costlier procedures. Analyst view: split revenue by stream, by payer type (cash, insurance, government schemes) and by specialty, then compare with volumes.
-- It also changes metrics such as revenue per occupied bed (Q12).
+- It also changes metrics such as revenue per occupied bed ({{Q12}}).
 **Likely follow-ups:** 1) *Why look at payer mix?* Different payers pay differently and deny differently. 2) *What is a mix effect?* Total changes just from the share of streams shifting.
 **Common mistakes:** Looking only at total revenue; ignoring pharmacy sales that run outside the main bill.
 
@@ -447,7 +448,7 @@ In plain words: Cardio loses the most rupees, Ortho has the highest rate, so bot
 - Same occupied beds, different percentage. If 80 beds are occupied: out of 100 is 80.0%, out of 90 is 88.9%, out of 80 is 100.0% (computed, invented numbers).
 - Staffed-bed occupancy shows real pressure on capacity; licensed-bed occupancy shows how well the asset is used. Management may want different views.
 - Dashboard fixes: write the denominator in the title ("occupancy on staffed beds"), show beds, bed-days and occupied beds beside the %, keep a metric definition note, and never change the definition mid-year without marking it.
-- Also state the timing: midnight census or daily average (Q32).
+- Also state the timing: midnight census or daily average ({{Q32}}).
 **Likely follow-ups:** 1) *Which one do you pick?* Ask management; show both if unsure. 2) *Beds under maintenance?* Exclude from staffed, and record why.
 **Common mistakes:** Comparing hospitals using different denominators; a bare "Occupancy 88%" tile.
 
@@ -684,7 +685,7 @@ Arm A: 12 of 60 patients reported at least one AE. Arm B: 6 of 60 patients repor
 **Likely follow-ups:** 1) *Why by arm?* Unequal dropout can signal tolerability or bias. 2) *Rate against enrolled or randomised?* State the base; definitions differ.
 **Common mistakes:** Showing completers only; no reasons; mixing screen failures with dropouts (screen failures never enrolled).
 
-### Q49 ⭐⭐ 🟡 What basic data checks would you run on a hospital admission-discharge table before reporting any length-of-stay figure?
+### Q49 ⭐⭐⭐ 🟡 What basic data checks would you run on a hospital admission-discharge table before reporting any length-of-stay figure?
 **Asked at:** commonly asked (no company-specific report found); healthcare analyst guides stress data validation before reporting (prep-site level, unverified).
 **What the interviewer is checking:** Whether you clean data before quoting a number, and know what typically breaks in hospital records.
 **Say this in the interview:** "Before any length-of-stay (LOS) number I check for missing discharge dates, discharge before admission, duplicate admissions, same-day cases, and patients still in hospital. Then I state how I handled each."
@@ -733,7 +734,7 @@ So most of B's gap is case mix; a small real excess remains.
 - Spot patterns: a doctor or ward whose share of high-severity codes is far above peers with similar patients; sudden jumps after a pricing change; very short stays billed at high severity; the same code for nearly every patient.
 - Report as "this pattern differs from peers; reasons could be case mix, documentation or coding practice; please review", with the data and caveats.
 **Regulation / privacy note (awareness only):** billing fraud rules exist in most countries; from memory, unverified, confirm with the compliance/legal team. Share patient-level detail only with authorised reviewers.
-**Likely follow-ups:** 1) *How to compare fairly?* Against peers with similar case mix (Q50). 2) *Who gets the finding?* Compliance or the coding lead, not the doctor's manager directly.
+**Likely follow-ups:** 1) *How to compare fairly?* Against peers with similar case mix ({{Q50}}). 2) *Who gets the finding?* Compliance or the coding lead, not the doctor's manager directly.
 **Common mistakes:** Calling an outlier "fraud"; ignoring case mix; sending patient lists widely.
 
 ### Q52 ⭐⭐ 🟡 In plain words, what do India's DPDP Act and the US HIPAA rule try to protect, and how do they affect an analyst who works with patient data?
@@ -741,7 +742,7 @@ So most of B's gap is case mix; a small real excess remains.
 **What the interviewer is checking:** That you respect patient privacy and know the basic habits, without playing lawyer.
 **Say this in the interview:** "Both protect personal information: DPDP is India's general personal-data law, HIPAA is the US rule for health information held by healthcare organisations and their partners (my understanding, from memory, unverified). As an analyst I use only the data I need, for the stated purpose, with access controls."
 **Explain simply:**
-- **DPDP Act** (Digital Personal Data Protection Act, India): consent and purpose-based handling of personal data, with duties on the organisations that decide why data is used. Details and enforcement dates: from memory, unverified.
+- **DPDP Act** (Digital Personal Data Protection Act, India): consent and purpose-based handling of personal data, with duties on the organisations that decide why data is used. The DPDP Rules were notified in November 2025 and most duties apply from about May 2027 (search results).
 - **HIPAA** (US): protects "protected health information" (health data tied to a person). It covers things like who may see it and how it is secured; specifics unverified.
 - Effects on you: request minimum columns (no name or phone if not needed), work in approved systems only (no emailing patient files or personal laptops), do not copy data to personal tools, report any leak at once, and follow retention rules.
 - Like payroll data in HR: salary details are shared on a need-to-know basis; patient data is even more sensitive.
@@ -756,7 +757,7 @@ So most of B's gap is case mix; a small real excess remains.
 **Explain simply:**
 - **Purpose limitation** means data collected for one reason should not be reused for another unrelated one without a valid basis. Patients agreed to treatment, not to being targeted by offers.
 - Concerns: consent; sensitivity (diagnosis can reveal a condition and cause distress or discrimination); trust and reputation; whether patients were told; who else would see it (agencies, vendors).
-- Safer options: use only consented contacts, aggregate trends (visits by area and service), de-identified data (Q54), or general public-health messages.
+- Safer options: use only consented contacts, aggregate trends (visits by area and service), de-identified data ({{Q54}}), or general public-health messages.
 - Be constructive: note the business goal and propose a compliant route.
 **Regulation / privacy note (awareness only):** rules on secondary use and marketing differ by country and are tighter for health data; from memory, unverified, confirm with the compliance/legal team.
 **Likely follow-ups:** 1) *Manager insists?* Escalate in writing to compliance; do not proceed alone. 2) *What can you do meanwhile?* Aggregate, non-identifying analysis.
@@ -789,12 +790,12 @@ So most of B's gap is case mix; a small real excess remains.
 **Likely follow-ups:** 1) *How do you test it?* Log in as sample roles and check nothing extra appears. 2) *Shared exports?* Avoid; share the dashboard link instead.
 **Common mistakes:** One report for everyone with all columns; exporting to Excel and emailing.
 
-### Q56 ⭐⭐ 🔴 The average length of stay rose from 4.2 to 5.1 days over three months. How would you investigate?
+### Q56 ⭐⭐⭐ 🔴 The average length of stay rose from 4.2 to 5.1 days over three months. How would you investigate?
 **Asked at:** commonly asked (no company-specific report found); ALOS is a core hospital KPI (vendor sources, unverified).
 **What the interviewer is checking:** A structured breakdown: data first, then mix, then process.
 **Say this in the interview:** "First confirm the data and definition did not change. Then split by case type, department, doctor, admission source and discharge day, to see whether it is a mix shift or a real slowdown in the process."
 **Explain simply:**
-- Step 1, data: new open stays, missing discharge dates, a changed rule for day cases, a new ward feeding in (Q49).
+- Step 1, data: new open stays, missing discharge dates, a changed rule for day cases, a new ward feeding in ({{Q49}}).
 - Step 2, mix: did more complex cases arrive (more emergencies, older patients, a new specialty)? Compare ALOS within each case type.
 - Step 3, process: discharge delays (pending tests, paperwork, insurance approval, no transport), weekend discharges, bed or staff shortages, a few extreme stays dragging the mean (check the median and top 10 longest stays).
 - Step 4, report: split of the 0.9-day rise into mix and rate, plus a short list of actions for the operations team.
@@ -813,12 +814,12 @@ So with no slowdown inside either group, the rise from 4.2 to 5.1 can come entir
 - **Bed occupancy** = occupied bed-days / available bed-days. **ARPOB** (average revenue per occupied bed per day) = revenue / occupied bed-days. Definitions vary (available vs staffed beds), so state yours.
 - Likely causes: more low-priced cases (package-rate or government-scheme patients), longer stays of stable low-billing patients, fewer high-value surgeries, bigger discounts, delayed or missed billing, rising denials, more day-care in beds.
 - Check by department, payer type, and procedure type; compare the same months last year.
-**Worked example:** 100 beds, 90 days, 92% occupancy: occupied bed-days = 100 x 90 x 0.92 = 8,280. If revenue is Rs 4.5 crore (Rs 45,000,000), ARPOB = 45,000,000 / 8,280 = about Rs 5,435 per day (rounded). All figures are invented and small, only to keep the arithmetic easy; real hospital values differ (compare Q12).
+**Worked example:** 100 beds, 90 days, 92% occupancy: occupied bed-days = 100 x 90 x 0.92 = 8,280. If revenue is Rs 4.5 crore (Rs 45,000,000), ARPOB = 45,000,000 / 8,280 = about Rs 5,435 per day (rounded). All figures are invented and small, only to keep the arithmetic easy; real hospital values differ (compare {{Q12}}).
 Mix effect (illustrative): package patients (fixed-price package rate) earn Rs 4,000 per day, others Rs 7,000. At 40% package share ARPOB = 0.4x4,000 + 0.6x7,000 = Rs 5,800; at 55% it is 0.55x4,000 + 0.45x7,000 = Rs 5,350, a fall of 7.8% with occupancy unchanged.
 **Likely follow-ups:** 1) *Is high occupancy then good?* Only if the right cases fill the beds. 2) *Cost side?* Add cost per occupied bed to see margin.
 **Common mistakes:** Treating occupancy as profit; mixing outpatient revenue into a bed metric.
 
-### Q58 ⭐⭐ 🔴 The claim denial rate rose from 8 percent to 14 percent in one quarter. How would you break this down and what would you report?
+### Q58 ⭐⭐⭐ 🔴 The claim denial rate rose from 8 percent to 14 percent in one quarter. How would you break this down and what would you report?
 **Asked at:** commonly asked (no company-specific report found); denials and revenue-cycle analysis appear in US-healthcare analyst postings (unverified).
 **What the interviewer is checking:** Segmented thinking, mix versus rate, and clear reporting of a 6-point rise.
 **Say this in the interview:** "A denial is a claim the insurer refuses to pay. I would first define the rate, then split by insurer, denial reason, department, claim size and submission month to find where the 6 percentage points come from."
@@ -828,6 +829,7 @@ Mix effect (illustrative): package patients (fixed-price package rate) earn Rs 4
 - Check timing: claims still pending look neither paid nor denied and can distort a quarter.
 - Report: the rise in percentage points, the top two or three drivers, rupees at risk, what share is fixable (documentation, pre-auth), and actions with owners.
 **Worked example:** 10,000 claims each quarter (illustrative).
+
 | Payer | Q1 claims, rate | Q2 claims, rate |
 |---|---|---|
 | X | 5,000 at 4% | 3,000 at 4% |
@@ -847,7 +849,7 @@ Mix effect (illustrative): package patients (fixed-price package rate) earn Rs 4
 - **Therapy market** = all brands treating one condition (for example diabetes). **Market share** = our sales / market sales. **Primary sales** are our sales to distributors; **secondary sales** are distributors to chemists. Prescriptions show real demand.
 - Cuts: share by competitor and by new launches; by city or territory; by doctor specialty and prescriber decile; by pack or strength; by channel; month trend.
 - Internal factors: stock-outs, field-force vacancies or attrition in that region (an HR link: rep turnover), call frequency, promotion spend, price or discount changes, distributor issues.
-- Data needed: third-party audit data (Q63), internal primary and secondary sales, call reports, stock and supply logs, price history, competitor activity.
+- Data needed: third-party audit data ({{Q63}}), internal primary and secondary sales, call reports, stock and supply logs, price history, competitor activity.
 **Likely follow-ups:** 1) *How to tell stocking from demand?* Compare primary and secondary sales; large gaps suggest channel stock build or shortage. 2) *Rule out?* One-off tender or reporting changes.
 **Common mistakes:** Looking only at our own sales; mixing primary and secondary sales; ignoring territory vacancies.
 
@@ -927,7 +929,7 @@ Mix effect (illustrative): package patients (fixed-price package rate) earn Rs 4
 - **837 (from memory, unverified):** the claim; carries patient, provider, diagnosis codes, procedure codes and billed amount.
 - **835 (from memory, unverified):** the explanation of payment; carries paid amount, patient share, adjustment and denial reason codes.
 - **Analyst use:** after the files are parsed into tables, match claim ID from the 837 to the 835 to compute denial rate, paid versus billed, and days from submission to payment.
-**Likely follow-ups:** 1) *Why might one 837 match several 835 lines?* Payers can pay or adjust line by line, and in parts. 2) *Why is the match not always one to one?* Resubmissions, partial payments and reversals.
+**Likely follow-ups:** 1) *Why might one 837 match several 835 lines?* Payers can pay or adjust line by line, and in parts. 2) *Why is the match not always one to one?* Resubmissions, partial payments and reversals. 3) *Is there an Indian equivalent?* India is building the National Health Claims Exchange (NHCX) to standardise claim messages between hospitals, insurers and TPAs; adoption is uneven (search results).
 **Common mistakes:** Treating billed amount as revenue; ignoring that a claim can be resubmitted and appear twice.
 
 ### Q66 ⭐ 🟡 In plain words, what is the difference between CDISC SDTM and ADaM datasets in clinical trial reporting?
@@ -1110,3 +1112,39 @@ Example: a company has 50 brands; the top 10 brands give Rs 72 crore of Rs 90 cr
 - Be honest about what these systems cannot show: patient outcomes, satisfaction, staff data.
 **Likely follow-ups:** 1) *How to avoid clutter?* Few metrics, red and green flags. 2) *Who validates numbers?* Finance and department heads.
 **Common mistakes:** Too many metrics; no definitions or comparison period; mixing booked bed counts with staffed beds.
+
+### Q80 ⭐⭐⭐ 🟡 Live SQL: calculate the 30-day unplanned readmission rate for October discharges.
+Table: `admissions(patient_id, admit_date, discharge_date, admit_type)`, where `admit_type` is `EMERGENCY` or `PLANNED`. Data is invented, and the table runs to the end of November.
+**Asked at:** typical healthcare SQL round (not a specific company's reported question).
+**What the interviewer is checking:** Using the same patient's next admission, stating the definition, and picking the right denominator.
+**Say this in the interview:** "First I define it: an October discharge counts as readmitted if the same patient's next admission is unplanned and starts within 30 days. I use lead to fetch that next admission, then divide by all October discharges."
+**Explain simply:**
+- `lead` looks one row ahead for the same patient, ordered by admission date.
+- The filter on discharge month is applied **after** `lead`, so a November readmission is still visible.
+- Real definitions also remove patients who died and often transfers; say so.
+- `julianday` is SQLite; in MySQL use `datediff(next_admit, discharge_date)`, in PostgreSQL subtract the dates.
+```sql
+with ordered as (
+  select patient_id, admit_date, discharge_date,
+         lead(admit_date) over (partition by patient_id order by admit_date) as next_admit,
+         lead(admit_type) over (partition by patient_id order by admit_date) as next_type
+  from admissions
+)
+select count(*) as index_discharges,
+       sum(case when julianday(next_admit) - julianday(discharge_date) <= 30
+                 and next_type = 'EMERGENCY' then 1 else 0 end) as readmitted,
+       round(100.0 * sum(case when julianday(next_admit) - julianday(discharge_date) <= 30
+                 and next_type = 'EMERGENCY' then 1 else 0 end) / count(*), 1) as readmit_pct
+from ordered
+where discharge_date between '2026-10-01' and '2026-10-31';
+```
+The data: patient 1 is discharged 5 October and returns as an emergency on 20 October (discharged 23 October). Patient 2 has two planned stays (3–4 and 18–19 October). Patient 3 is discharged 12 October and returns on 25 November. Patient 4 is discharged 28 October and returns as an emergency on 10 November. Patient 5 has one stay.
+Output (run on SQLite):
+
+| index_discharges | readmitted | readmit_pct |
+|---|---|---|
+| 7 | 2 | 28.6 |
+
+The two are patients 1 and 4. Patient 2's return was planned, and patient 3's came after 44 days.
+**Likely follow-ups:** 1) *Why not filter October inside the first step?* November returns would be lost and the rate would look too low. 2) *Can one patient count twice?* Yes, each discharge is a separate index stay here; say if the hospital counts patients. 3) *Data only to 31 October?* Late-October discharges would not have had 30 days, so report September instead. 4) *By department?* Group by the department of the first stay, not the readmission.
+**Common mistakes:** A self-join that counts one discharge several times; including planned returns; using admissions instead of discharges as the base. The same ideas appear in {{Q14}} and {{Q78}}.

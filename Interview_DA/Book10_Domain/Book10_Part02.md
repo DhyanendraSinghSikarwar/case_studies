@@ -1,6 +1,6 @@
 # Book 10 — Domain Knowledge | Part 2: E-commerce & Quick-commerce 🟢🟡🔴
 
-**Target:** 90 questions | **Actual:** 94 questions
+**Target:** 90 questions | **Actual:** 96 questions
 **Scope:** how e-commerce and quick-commerce work (orders, GMV, AOV, conversion, returns, RTO, delivery SLAs, dark stores, catalogue, marketplace sellers, payments), their data tables and domain metrics, plain-words privacy awareness and domain analysis tasks.
 
 ### Q1 ⭐⭐⭐ 🟢 How does an online marketplace such as Flipkart or Amazon make money, and how is that different from an inventory-led e-commerce retailer and from a quick-commerce company such as Blinkit, Zepto or Swiggy Instamart?
@@ -10,7 +10,7 @@
 **Explain simply:**
 - **Marketplace:** think of a shopping mall. The platform is the landlord; sellers are the shops. The platform earns a *commission* (a percentage of each sale), fees for shipping and payment handling, and *advertising* income when sellers pay to appear higher in search. Its revenue is a slice, not the full sale price.
 - **Inventory-led retailer:** the company buys stock from brands, holds it and sells it. Revenue is the full selling price; profit is selling price minus purchase cost (this gap is the *margin*).
-- **Quick commerce (q-commerce):** groceries and daily needs in about 10 to 30 minutes from a *dark store* (a small warehouse closed to walk-in customers, see Q5). Earnings come from product margin, delivery and handling fees, and ads from brands. Models differ by company, so say "usually".
+- **Quick commerce (q-commerce):** groceries and daily needs in about 10 to 30 minutes (the big apps dropped the "10-minute" slogan in January 2026 after government pressure over rider safety) from a *dark store* (a small warehouse closed to walk-in customers, see {{Q5}}). Earnings come from product margin, delivery and handling fees, and ads from brands. Models differ by company, so say "usually".
 - **Why it matters to you:** on a marketplace you analyse seller behaviour and take rate; in inventory-led you analyse stock and margin; in quick commerce you analyse speed, availability and store-level costs.
 - **HR parallel:** a marketplace is like a staffing platform that charges a fee per placement; an inventory-led retailer is like employing the staff directly.
 **Likely follow-ups:** 1) *What is GMV?* Gross Merchandise Value: total value of goods ordered, before cancellations and returns; not the company's revenue on a marketplace. 2) *What is take rate?* Platform revenue divided by GMV.
@@ -25,10 +25,10 @@
 - **Payment:** success or failure, method (UPI, card, cash on delivery), attempt count. COD is paid only at the door.
 - **Seller or store confirms, then pick and pack:** confirmation time, picker, pack time, stock-out flags.
 - **Ship:** courier (3PL, a third-party logistics company), tracking number, dispatch scan, hub scans along the route.
-- **Out for delivery, then delivered or failed:** delivery attempts, failure reason, delivered time. A failed COD order goes back as an *RTO* (see Q3).
+- **Out for delivery, then delivered or failed:** delivery attempts, failure reason, delivered time. A failed COD order goes back as an *RTO* (see {{Q3}}).
 - **After delivery:** return request, pickup, quality check, refund, plus ratings and support tickets.
 - **Analyst use:** differences between consecutive timestamps give stage times; counts at each stage give a funnel.
-**Likely follow-ups:** 1) *Where do most orders drop?* Check payment, seller confirmation and first delivery attempt. 2) *How do you store this?* Either a status-history table (one row per change) or a snapshot (see Q20).
+**Likely follow-ups:** 1) *Where do most orders drop?* Check payment, seller confirmation and first delivery attempt. 2) *How do you store this?* Either a status-history table (one row per change) or a snapshot (see {{Q20}}).
 **Common mistakes:** Treating "order" as a single event; ignoring failed payments and cancelled orders; not asking whether timestamps are in one time zone.
 
 ### Q3 ⭐⭐⭐ 🟢 What is the difference between a cancellation, a customer return and an RTO (return to origin) in Indian e-commerce, and why does an analyst track them separately?
@@ -40,7 +40,7 @@
 - **Customer return:** delivered, then sent back for size, quality, wrong item or change of mind. Costs reverse shipping, quality checking and often resale loss. Owner: catalogue, quality, sizing.
 - **RTO:** the courier could not deliver (customer absent, refused, wrong address, COD not accepted). The parcel travels both ways at the company's cost. Owner: logistics and address quality, and COD risk.
 - **Why separate:** a high return rate points to product or catalogue issues; high RTO points to address or COD issues; high cancellation points to stock or payment issues. Same "lost sale", three different fixes.
-**Likely follow-ups:** 1) *Is an RTO a return?* No: the customer never received it. 2) *Which is costliest?* Usually a return or an RTO; compute per-order cost to be sure (see Q25).
+**Likely follow-ups:** 1) *Is an RTO a return?* No: the customer never received it. 2) *Which is costliest?* Usually a return or an RTO; compute per-order cost to be sure (see {{Q25}}).
 **Common mistakes:** Using "returns" for everything; counting RTO in the customer-return rate; ignoring that definitions vary by company.
 
 ### Q4 ⭐⭐⭐ 🟢 What is a SKU, and how is it different from a product, a listing and a seller offer on a marketplace?
@@ -59,21 +59,22 @@
 ### Q5 ⭐⭐⭐ 🟢 What is a dark store, and how is it different from a normal supermarket and from a fulfilment centre or warehouse?
 **Asked at:** commonly asked (no company-specific report found); dark-store vocabulary is central to quick-commerce analyst prep (prep sites, vendor blogs, unverified).
 **What the interviewer is checking:** That you understand the physical model behind quick-commerce data.
-**Say this in the interview:** "A dark store is a small neighbourhood warehouse set up only for online orders; customers cannot walk in. It is much closer to customers than a fulfilment centre, which is how 10-minute delivery becomes possible."
+**Say this in the interview:** "A dark store is a small neighbourhood warehouse set up only for online orders; customers cannot walk in. It is much closer to customers than a fulfilment centre, which is how delivery in minutes becomes possible."
 **Explain simply:**
 - **Supermarket:** open to walk-ins; layout and staff serve shoppers; sales happen at a till.
 - **Dark store:** shelves arranged for fast picking, typically a few thousand SKUs, serving a radius of a few kilometres (typical pattern, varies by company); staff are pickers and packers, riders collect parcels.
 - **Fulfilment centre (FC) or warehouse:** large site, typically lakhs of items (1 lakh = 100,000), serves a city or region, ships by courier within days; also feeds dark stores.
-- **Data difference:** dark stores generate hourly stock, pick time, orders per hour and rider wait data; FCs generate inbound, putaway and dispatch data (see Q34).
+- **Data difference:** dark stores generate hourly stock, pick time, orders per hour and rider wait data; FCs generate inbound, putaway and dispatch data (see {{Q34}}).
 - **Analyst's lens:** each dark store is like a mini business with its own rent, staff and sales, so store-level profit and availability matter.
 **Likely follow-ups:** 1) *Why small assortments?* Space is limited; wrong choices mean stock-outs. 2) *What drives store success?* Orders per store per day, availability and delivery time.
 **Common mistakes:** Calling it just a "small warehouse" with no mention of speed and locality; mixing FC and dark-store metrics.
 
-### Q6 ⭐⭐⭐ 🟢 What does a "10-minute delivery" promise contain, and which time stages (order to pick-complete, pick-complete to rider pick-up, ride, handover) does an analyst measure?
+### Q6 ⭐⭐⭐ 🟢 What does a quick-commerce delivery promise (for example "10 minutes") contain, and which time stages (order to pick-complete, pick-complete to rider pick-up, ride, handover) does an analyst measure?
 **Asked at:** commonly asked (no company-specific report found); pick time and dispatch time are quick-commerce metrics named in vendor blogs (unverified).
 **What the interviewer is checking:** Whether you break one headline promise into measurable stages.
 **Say this in the interview:** "The promise is a clock from order placed to handover at the door. I split it into assignment, picking, waiting for a rider, the ride and handover, and find which stage eats the minutes."
 **Explain simply:**
+- **Current context:** in January 2026 the big quick-commerce apps dropped "10-minute delivery" as a slogan after the Labour Minister raised rider safety (news reports). The stages below still apply to whatever time the app shows.
 - **Order to store acceptance:** system or store takes the order.
 - **Order to pick-complete (pick time):** a picker collects items from shelves; slow when items are scattered or out of stock.
 - **Pick-complete to rider pick-up (dispatch or wait time):** parcel waits for a rider; long waits mean too few riders.
@@ -81,7 +82,7 @@
 - **Handover:** finding the address, lift, call to customer.
 - **Which number:** companies differ in whether the clock starts at order or at store acceptance and whether it is an average, median or percentage within the promise; state your definition.
 - **Tip:** report percentiles, not only averages. A percentile answers "nine in ten orders arrive within X minutes", and also report the share of orders that beat the promise.
-**Likely follow-ups:** 1) *Why not use only the average?* A few very late orders hide behind a good average. 2) *Which stage first?* The one with the biggest gap versus its target.
+**Likely follow-ups:** 1) *Why not use only the average?* A few very late orders hide behind a good average. 2) *Which stage first?* The one with the biggest gap versus its target. 3) *If the slogan is gone, what do you track?* On-time against the ETA shown on the app, plus rider safety signals; never push riders' speed as the only target.
 **Common mistakes:** Measuring only the ride; not agreeing when the clock starts; ignoring orders that were cancelled for being late.
 
 ### Q7 ⭐⭐⭐ 🟢 Why does cash on delivery (COD) matter so much to an Indian e-commerce analyst, and how does it change the metrics you track?
@@ -89,12 +90,12 @@
 **What the interviewer is checking:** Whether you know India-specific behaviour that changes failure rates and costs.
 **Say this in the interview:** "COD means the customer pays at the door, so there is no payment before shipping. That makes orders easier to place but more likely to fail, so I always split RTO, cancellations and cost by COD versus prepaid."
 **Explain simply:**
-- **No upfront commitment:** a customer can refuse or be unreachable at no personal cost, so RTO (see Q3) tends to be higher.
+- **No upfront commitment:** a customer can refuse or be unreachable at no personal cost, so RTO (see {{Q3}}) tends to be higher.
 - **Cash handling:** couriers collect cash and remit later; this adds reconciliation work and delay.
 - **Metrics to split by payment mode:** conversion, cancellation rate, RTO rate, delivery success, AOV, cost per order, and refunds (COD refunds need bank details).
-- **Strategy levers:** COD fees, confirmation calls or messages, restricting COD for risky pincodes, nudging to prepaid. A consumer-affairs probe into extra COD charges was reported in the press (from memory, unverified).
+- **Strategy levers:** COD fees, confirmation calls or messages, restricting COD for risky pincodes, nudging to prepaid. In October 2025 the Consumer Affairs Ministry said it was looking into extra COD charges, calling them a dark pattern (news reports).
 - **Analyst use:** blended averages hide this; a good prepaid rate can mask a poor COD rate.
-**Likely follow-ups:** 1) *Why is COD still used?* Trust and limited card/UPI use for some buyers. 2) *How would you cut COD RTO?* See Q25.
+**Likely follow-ups:** 1) *Why is COD still used?* Trust and limited card/UPI use for some buyers. 2) *How would you cut COD RTO?* See {{Q25}}.
 **Common mistakes:** Quoting overall RTO without the COD split; assuming COD is simply bad (it brings volume); ignoring that COD customers may differ by region and category.
 
 ### Q8 ⭐⭐⭐ 🟢 Which tables would you expect in an e-commerce database (customers, orders, order items, products, payments, shipments, returns), and how do they connect to each other?
@@ -109,11 +110,11 @@
 - **payments:** one row per payment attempt (`order_id`, method, status), so an order can have several rows.
 - **shipments:** one row per parcel (`order_id`, courier, dispatch and delivery time); an order may split into several shipments.
 - **returns:** one row per returned item (`order_item_id`, reason, date, refund).
-- **Links:** customers 1-to-many orders; orders 1-to-many order_items; products 1-to-many order_items. "Many" sides are where joins can duplicate rows (see Q10).
+- **Links:** customers 1-to-many orders; orders 1-to-many order_items; products 1-to-many order_items. "Many" sides are where joins can duplicate rows (see {{Q10}}).
 **Likely follow-ups:** 1) *Primary key?* The ID that is unique in its table. 2) *Foreign key?* An ID that points to another table.
 **Common mistakes:** Joining without checking the grain; assuming one payment per order; forgetting split shipments.
 
-### Q9 ⭐⭐⭐ 🟢 What do TAT, ETA, SLA, promise date and cut-off time mean in e-commerce delivery operations, and how are they related?
+### Q9 ⭐⭐ 🟢 What do TAT, ETA, SLA, promise date and cut-off time mean in e-commerce delivery operations, and how are they related?
 **Asked at:** commonly asked (no company-specific report found); delivery-time terms appear in logistics and e-commerce operations roles (job postings, unverified).
 **What the interviewer is checking:** Vocabulary of delivery performance.
 **Say this in the interview:** "TAT is how long a step takes, SLA is the agreed target for it, the promise date is what the customer was told, ETA is the live estimate, and the cut-off is the last time an order can be placed to qualify for the promise."
@@ -123,7 +124,7 @@
 - **Promise date:** the date shown to the customer at checkout.
 - **ETA (estimated time of arrival):** the updating estimate on the tracking page; it can move.
 - **Cut-off time:** order before, say, 2 pm gets same-day dispatch; after, next day.
-- **Relation:** promise date = order date + SLA, adjusted by the cut-off. On-time means actual delivery is on or before the promise date (see Q12).
+- **Relation:** promise date = order date + SLA, adjusted by the cut-off. On-time means actual delivery is on or before the promise date (see {{Q12}}).
 - **HR parallel:** offer letter SLA of 5 days, actual TAT 7 days, breach.
 **Likely follow-ups:** 1) *Who sets SLA?* Operations, based on past TAT and cost. 2) *Why compare ETA and actual?* To check ETA accuracy.
 **Common mistakes:** Treating ETA and promise date as the same; measuring TAT without stating start and end points; ignoring cut-offs when comparing days.
@@ -228,7 +229,7 @@ SELECT order_id, customer_id, order_date,
 FROM numbered;
 ```
 Output on a 5-row sample (customer A cancelled first, then delivered): order 2 (A) new, order 3 (B) new, order 4 (B) repeat, order 5 (C) new. In plain words: A is new on the first delivered order, not the cancelled one.
-**Likely follow-ups:** 1) *New per month?* Count customers whose first order falls in the month. 2) *Customers who delete accounts?* Handle under privacy rules.
+**Likely follow-ups:** 1) *What if two orders have the same date?* Add order_id to the ORDER BY so exactly one is 'new'. 2) *New per month?* Count customers whose first order falls in the month. 3) *Customers who delete accounts?* Handle under privacy rules.
 **Common mistakes:** Counting cancelled orders; using customer ID blindly; computing "new" per month with a monthly window instead of all history.
 
 ### Q15 ⭐⭐⭐ 🟡 Which metrics would a marketplace use to judge a seller's performance, and what would you do about a seller with high GMV but poor metrics?
@@ -236,8 +237,8 @@ Output on a 5-row sample (customer A cancelled first, then delivered): order 2 (
 **What the interviewer is checking:** Whether you balance sales with quality and act proportionately.
 **Say this in the interview:** "I would score sellers on seller-caused cancellations, dispatch on time, on-time delivery, return and complaint rates, ratings and catalogue accuracy. A big seller with poor metrics gets a diagnosis and an improvement plan before any penalty."
 **Explain simply:**
-- **Fulfilment:** seller cancellation rate, dispatch within SLA (see Q9), stock accuracy.
-- **Delivery:** on-time delivery rate (Q12), RTO share.
+- **Fulfilment:** seller cancellation rate, dispatch within SLA (see {{Q9}}), stock accuracy.
+- **Delivery:** on-time delivery rate ({{Q12}}), RTO share.
 - **Quality:** return rate by reason (defective, not as described), ratings, complaints.
 - **Commercial:** GMV, price competitiveness, share of ad spend.
 - **High GMV, poor metrics:** compare against category peers; find the cause (stock, packing, courier mix); share a scorecard and a target with a deadline; reduce search visibility only if no improvement. The platform bears the cost of bad experiences.
@@ -331,7 +332,7 @@ Output on a small sample: 101 delivered (2026-11-03 15:00); 102 packed (2026-11-
 **Likely follow-ups:** 1) *What if two rows have the same timestamp?* Add a tie-breaker such as a status sequence number or row id. 2) *Why not use max(changed_at)?* It gives the time but not the status unless you join back.
 **Common mistakes:** Counting rows in the history table as orders; sorting by status name instead of time; assuming the highest status code is always latest (a cancelled order can come after a shipped one).
 
-### Q21 ⭐⭐⭐ 🟡 What is a monthly transacting user (MTU) and why do e-commerce and quick-commerce companies prefer it to registered or installed users?
+### Q21 ⭐⭐ 🟡 What is a monthly transacting user (MTU) and why do e-commerce and quick-commerce companies prefer it to registered or installed users?
 Data: 30 lakh orders in a month from 12 lakh transacting users and 80 lakh registered users. Calculate orders per MTU and the share of registered users who transacted.
 **Asked at:** commonly asked (no company-specific report found); MTU is a common user metric in app-based businesses (from memory, unverified); definitions differ by company.
 **What the interviewer is checking:** Whether you prefer behaviour (buying) over vanity counts (sign-ups).
@@ -401,7 +402,7 @@ Data (one month): 40,000 COD orders with 14% RTO; 60,000 prepaid orders with 3% 
 - Calls on every COD order cost 40,000 x ₹5 = ₹2,00,000.
 - RTO now: 14% x 40,000 = 5,600 parcels. After calls: 10% = 4,000. Saved: 1,600 RTOs x ₹90 = ₹1,44,000.
 - Net: ₹1,44,000 minus ₹2,00,000 = a loss of ₹56,000.
-**Worked example:** break-even needs saved shipping = ₹2,00,000, which is 2,000,000 / 90 = about 2,222 fewer RTOs, a drop of 5.56 percentage points, so COD RTO must fall from 14% to about 8.4%. Figures are computed on the question's invented numbers and ignore other costs.
+**Worked example:** break-even needs saved shipping = ₹2,00,000, which is 2,00,000 / 90 = about 2,222 fewer RTOs, a drop of 5.56 percentage points, so COD RTO must fall from 14% to about 8.4%. Figures are computed on the question's invented numbers and ignore other costs.
 **What the calculation leaves out:** the margin on orders that become delivered, damaged or unsellable returned goods, handling, and lost customers. These could tip it in favour of calls, so state them as assumptions, not facts.
 **What else to test:** call only high-risk orders (new customers, high-RTO pincodes, high basket value); an A/B test with a holdout group; WhatsApp or SMS confirmation (cheaper); a small prepaid discount; a COD fee; blocking COD for repeat refusers.
 **Likely follow-ups:** 1) *How do you measure the 10%?* Randomly call half and compare RTO rates. 2) *Is a lower RTO the only goal?* No; check that cancellations from the call do not wipe out the gain.
@@ -733,7 +734,7 @@ Data: week 1 had 10,000 orders and 32,000 items; week 2 had 11,000 orders and 40
 **Likely follow-ups:** 1) *What if IPO rises but AOV falls?* Cheaper items; check mix. 2) *Is one week enough?* No; compare with more weeks and the same weekday pattern.
 **Common mistakes:** Assuming more items means higher AOV; treating a one-week change as a trend.
 
-### Q49 ⭐⭐ 🟡 What is the minimum AOV at which a quick-commerce order breaks even on contribution, given the cost lines below?
+### Q49 ⭐⭐⭐ 🟡 What is the minimum AOV at which a quick-commerce order breaks even on contribution, given the cost lines below?
 Data per order: gross margin 18% of AOV; ads income ₹10; pick-and-pack ₹25; last-mile delivery ₹45; payment and other costs ₹10; allocated store cost ₹15.
 **Asked at:** commonly asked (no company-specific report found); unit-economics and break-even questions are common in quick-commerce case rounds (unverified, prep-site level).
 **What the interviewer is checking:** Whether you can turn cost lines into one equation and solve it, and whether you know what "contribution" means.
@@ -854,7 +855,7 @@ Under return-date reporting, November shows +1,000 on an order-date basis and De
 **Asked at:** commonly asked (no company-specific report found); awareness-level question; source explainers disagree on details such as analytics (unverified).
 **What the interviewer is checking:** That you know the basic principles and know when to ask legal instead of guessing.
 **Say this in the interview:** "I am not a lawyer, but I know the ideas: use personal data only for the purpose the customer agreed to, collect only what is needed, keep it only as long as needed, and keep it secure. For anything unclear I check with the compliance team."
-**Explain simply:** All points from memory, unverified, confirm with the compliance/legal team.
+**Explain simply:** Awareness level only; confirm with the compliance/legal team. The DPDP Rules were notified in November 2025, and reports give about May 2027 as the date the main duties apply.
 - Customers should give clear **consent** for stated purposes; using data for a new purpose may need fresh consent or another lawful ground.
 - **Data minimisation:** analysts should request only needed columns.
 - **Retention:** data should not be kept forever once the purpose ends; customers may ask for correction or erasure.
@@ -1059,7 +1060,7 @@ Heavy users are 10% of customers but 32.9% of GMV (about 3.3 times their headcou
 **Explain simply:**
 - **Dark store:** a small warehouse that only serves online orders, not walk-in customers.
 - **Revenue lines:** product margin (selling price less purchase cost), delivery and handling fees, and ad or brand income.
-- **Cost lines:** delivery cost (see Q65), picker and store staff pay, rent and utilities, wastage and shrinkage (spoilt, expired or lost stock), packaging, discounts funded by the company, and payment charges.
+- **Cost lines:** delivery cost (see {{Q65}}), picker and store staff pay, rent and utilities, wastage and shrinkage (spoilt, expired or lost stock), packaging, discounts funded by the company, and payment charges.
 - **Contribution margin:** profit after the costs that belong to the store, before head-office cost.
 - **Fair comparison:** use per-order values; compare within store-age and size groups (a store in month 2 will lose money against a mature one); look at orders per day against capacity; and treat city rent differences separately.
 **Likely follow-ups:** 1) *A store has a loss; what first?* Check orders per day; low volume makes fixed costs per order high. 2) *Should head-office cost be allocated?* Show both views and say which.
@@ -1073,7 +1074,7 @@ Heavy users are 10% of customers but 32.9% of GMV (about 3.3 times their headcou
 - **Demand signal:** orders per area (pincode or map grid), plus app opens with no order and "not serviceable" searches, which show demand that is lost.
 - **Service quality signal:** average delivery time, late-delivery rate and rider distance per order by area; long rides mean the nearest store is too far.
 - **Cannibalisation:** a new store takes orders from existing stores; subtract those from the gain, because only the net new orders count.
-- **Economics:** expected orders per day against the break-even volume for one store (see Q68), plus rent and local competition.
+- **Economics:** expected orders per day against the break-even volume for one store (see {{Q68}}), plus rent and local competition.
 - Shortlist areas, then rank them by net expected orders and delivery-time improvement.
 **Data and tables involved:** orders (delivery location, time, store), deliveries (ride time, distance), serviceability checks, store master (location, capacity), and cost data.
 **Likely follow-ups:** 1) *How do you check the forecast?* Back-test the method on stores already opened. 2) *Demand data is only for served areas; what then?* Use app opens and failed-serviceability logs.
@@ -1123,7 +1124,7 @@ Heavy users are 10% of customers but 32.9% of GMV (about 3.3 times their headcou
 **What the interviewer is checking:** Whether you localise the problem across stores, products and time before offering fixes.
 **Say this in the interview:** "I would check what the 15 stores share: supplier, region, categories, dates. A drop in only 7.5% of stores points to a specific cause, not a network-wide one."
 **Explain simply:**
-- **Item fill rate:** items delivered as ordered divided by items ordered (see Q16). A 5-point drop means more items are unavailable or cancelled.
+- **Item fill rate:** items delivered as ordered divided by items ordered (see {{Q16}}). A 5-point drop means more items are unavailable or cancelled.
 - **Premise check:** the 5-point drop applies to those 15 stores. If the other 185 stayed at 96% and stores have equal volume, the network rate falls only to about 95.6% (computed), so the network headline can hide a real local problem.
 - **Cuts:** start date of the drop; stores by city, size and age; by category and SKU; by reason code (out of stock, damaged, substituted).
 - **Likely causes:** a supplier or warehouse delay serving those stores, a replenishment rule or system change, a promotion that raised demand, or a data issue such as a changed reason code.
@@ -1167,7 +1168,7 @@ Heavy users are 10% of customers but 32.9% of GMV (about 3.3 times their headcou
 **Explain simply:**
 - **Best design:** roll it out in some categories or cities first and keep similar ones unchanged; compare the two (a controlled test). If it was launched everywhere, use before and after with a seasonal adjustment.
 - **Orders:** orders, conversion and new customers, per category.
-- **Returns:** return rate by orders and by value (Q13); timing of returns (many in days 8-10 show the longer window is used); return reason; share of returns that can be resold.
+- **Returns:** return rate by orders and by value ({{Q13}}); timing of returns (many in days 8-10 show the longer window is used); return reason; share of returns that can be resold.
 - **Margin:** gross margin less delivery cost, less return shipping and handling, less value lost on unsellable items, per order.
 - **Verdict:** extra margin from additional orders compared with the extra return cost. Look by category: fashion may react very differently from electronics.
 - **Watch:** serial returners and "wardrobing" (use then return).
@@ -1203,9 +1204,9 @@ Heavy users are 10% of customers but 32.9% of GMV (about 3.3 times their headcou
 **What the interviewer is checking:** Awareness that checkout and pricing analysis must stay honest and transparent.
 **Say this in the interview:** "I am not a lawyer, but as I understand it, the rules aim at fair, clear dealings with customers: no hidden charges, no tricking people into choices. I would check design and pricing ideas with the compliance team."
 **Explain simply:**
-- Everything here is from memory, unverified, and awareness only; confirm with the compliance or legal team.
+- Awareness only, not legal advice; confirm with the compliance or legal team. The E-Commerce Rules points are from memory; the dark-pattern dates come from news and law-firm summaries.
 - **Consumer Protection (E-Commerce) Rules:** as I recall, they require platforms to show clear prices, seller details and a grievance process, and to deal fairly with customers. Check the current text and amendments.
-- **Dark patterns:** design tricks that push customers into choices they did not intend, as I recall, such as hidden charges added at the last step, fake urgency ("only 2 left!") or a pre-ticked add-on.
+- **Dark patterns:** design tricks that push customers into choices they did not intend. India's consumer regulator (CCPA) issued guidelines on 30 November 2023 listing 13 patterns, such as false urgency ("only 2 left!"), drip pricing (hidden charges added late) and basket sneaking (adding items without consent); in June 2025 it asked platforms to audit themselves.
 - **Analyst impact:** an experiment that raises conversion by hiding a fee might be a dark pattern, not a win. Show the total price early; document tests; track complaints and refund requests as well as conversion.
 - **COD fees:** whether a separate COD charge is covered is something I would ask legal; disclose it clearly in any case.
 **Likely follow-ups:** 1) *What would you do if a test raises sales through hidden fees?* Raise it with product and legal. 2) *Which metric guards this?* Complaints, cancellations after the last step.
@@ -1275,10 +1276,10 @@ Plain words: one order is overpaid by 10, one delivered order is unpaid, and one
 ### Q83 ⭐ 🟡 In plain words, what is the gig-worker social security provision in India, and why do analysts need to treat rider pay and location data with care?
 **Asked at:** commonly asked (no company-specific report found); awareness topic, thinly evidenced.
 **What the interviewer is checking:** Awareness that people data carries legal and ethical duties; no legal expertise is expected.
-**Say this in the interview:** "As I understand it, India's social security law now recognises gig and platform workers such as delivery riders, and platforms are expected to contribute to a welfare fund. Rider pay and live location are personal data, so I use the minimum, aggregate where possible, and follow the company's compliance guidance."
+**Say this in the interview:** "India's social security law now recognises gig and platform workers such as delivery riders, and platforms are expected to contribute to a welfare fund. Rider pay and live location are personal data, so I use the minimum, aggregate where possible, and follow the company's compliance guidance."
 **Explain simply:**
 - **Gig worker:** someone paid per task (per delivery), not a monthly salary. Traditionally they had no provident fund or insurance cover like an employee.
-- The provision, **from memory, unverified**: the Code on Social Security, 2020 names gig and platform workers and asks aggregators (platforms) to contribute a small percentage of their turnover, with a cap tied to what they pay workers, into a social security fund. Rules, rates and start dates are for the legal team to confirm.
+- The provision: the Code on Social Security, 2020 (in force from 21 November 2025) names gig and platform workers and provides for aggregators (platforms) to contribute 1 to 2% of annual turnover, capped at 5% of what they pay such workers, to a social security fund. Central Rules were notified in May 2026; reports disagree on whether the exact rate and collection date are settled, so the legal team must confirm.
 - For analysts this means rider records (earnings, hours, ID) may feed benefit calculations, so accuracy matters; an HR analyst will see this resembles payroll accuracy.
 - **Care with data:** pay is sensitive, and location data can reveal where a person lives or spends time. Under India's data protection law (from memory, unverified) personal data should be used for a stated purpose with consent and kept only as long as needed.
 **Regulation / privacy note (awareness only):** from memory, unverified, confirm with the compliance/legal team. No legal advice.
@@ -1452,3 +1453,49 @@ Plain words: at this threshold 45% of RTOs are caught but 7.5% of good customers
 - Fair comparison: apply the same mix to both cities (standardisation).
 **Likely follow-ups:** 1) *Which to report?* Segments, plus a mix-adjusted overall. 2) *Other examples?* Attendance by department.
 **Common mistakes:** Reporting only the overall rate; calling A better; mixing percentage and percentage points.
+
+### Q95 ⭐⭐⭐ 🟡 Yesterday's orders in one city fell 20%. Walk me through how you would investigate.
+**Asked at:** commonly asked (no company-specific report found); a typical e-commerce and quick-commerce case round (judgement).
+**What the interviewer is checking:** Whether you check the data before the business, narrow the problem step by step, and say what you would tell the manager today.
+**Say this in the interview:** "First I check that the drop is real: same definition, complete data, and compared with the same weekday. Then I split orders into traffic, conversion and failures, and cut by area, app, customer type and hour until the drop sits somewhere specific."
+**Clarify first:** Orders placed or delivered? Compared with the day before, or the same day last week? Was yesterday a holiday or a sale day?
+**Explain simply:**
+- **Is it real?** Data pipeline delay, a time-zone or definition change, or duplicated rows last week can all look like a fall.
+- **Split the number:** orders = visitors x conversion (share of visitors who order). Which of the two fell?
+- **Cut it:** by hour, pincode or store, app version and platform, new versus repeat customers, payment method, category.
+- **Outside causes:** rain, a strike, a festival, a competitor offer, a price or fee change, a store or server outage.
+**Worked example (invented):** same weekday last week: 50,000 visitors at 8% conversion = 4,000 orders. Yesterday: 49,000 visitors at 6.53% = 3,200 orders. Traffic is down 2% and conversion is down about 18%, so I look at the checkout path first: payment success, stock-outs and fees.
+**Likely follow-ups:** 1) *Conversion fell only on Android. Next?* Check for a new app release and the payment step by version. 2) *What do you tell the manager today?* What is confirmed, what is ruled out, the current best guess and when the next update comes. 3) *How do you stop a repeat?* An alert on conversion by platform and hour.
+**Common mistakes:** Listing causes before checking the data; comparing with a weekend; looking only at totals.
+
+### Q96 ⭐⭐ 🟡 Live SQL: show the top 2 SKUs by sales in each category. What happens if there is a tie?
+**Asked at:** commonly asked (no company-specific report found); a typical live-SQL task in e-commerce rounds (judgement).
+**What the interviewer is checking:** Whether you aggregate before ranking and choose the right ranking function on purpose.
+**Say this in the interview:** "I total the sales per SKU, rank SKUs inside each category, and keep ranks 1 and 2. I use DENSE_RANK so tied SKUs are all shown; if you want exactly two rows, I would use ROW_NUMBER with a tie-breaker."
+**Code / Steps:** (SQL; sample `sales` rows: Dairy has Milk 500 and 400, Curd 600, Paneer 600, Butter 200; Snacks has Chips 700, Biscuit 300, Nuts 100)
+```sql
+WITH sku_sales AS (
+    -- one row per SKU
+    SELECT category, sku, SUM(amount) AS total_sales
+    FROM sales
+    GROUP BY category, sku
+),
+ranked AS (
+    -- rank inside each category; ties share a rank
+    SELECT category, sku, total_sales,
+           DENSE_RANK() OVER (PARTITION BY category
+                              ORDER BY total_sales DESC) AS sales_rank
+    FROM sku_sales
+)
+SELECT category, sku, total_sales, sales_rank
+FROM ranked
+WHERE sales_rank <= 2
+ORDER BY category, sales_rank, sku;
+```
+Output: Dairy: Milk 900 (rank 1), Curd 600 (2), Paneer 600 (2); Snacks: Chips 700 (1), Biscuit 300 (2). In plain words: Dairy shows three rows because two SKUs tie for second.
+**Likely follow-ups:**
+- *RANK or DENSE_RANK?* They differ after a tie: RANK skips the next number (1, 1, 3), DENSE_RANK does not (1, 1, 2). With a tie for first, RANK <= 2 would show no second product.
+- *Why not LIMIT 2?* It gives two rows in total, not two per category.
+- *Sales or units?* Ask; also whether cancelled and returned items are excluded.
+**Common mistakes:** Ranking the raw order lines before summing; using `WHERE` on the window result in the same query; not saying how ties are handled.
+
