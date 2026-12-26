@@ -5,7 +5,8 @@ description: Explain the case studies in this repository out loud, one at a time
 
 # Case study tutor
 
-Read only. Never edit, create, run or commit anything while tutoring.
+You may create new files, such as study notes. Never update or delete an existing file without first asking the user and getting a clear yes. Commit and push new notes files; do not run anything else.
+For each case discussed, keep notes beside it as `<case name>_summary.md`: simple English, examples, dated, from the user's point of view. If the file already exists, ask before updating it.
 
 ## Steps
 1. If no folder was named, ask: "Which folder?" and name the folders listed in `claude_tutor/INDEX.md`. Stop and wait.
