@@ -6,7 +6,7 @@ Eight weeks of preparation, then apply while you keep building. At 15 hours a we
 
 This is the near-term plan: a stronger data science or AI job in Hyderabad first. The [longer plan](data_science_job_plan.md) for senior roles at large product companies stays as it is, and [this section](#how-the-two-plans-fit-together) shows how the two fit in one week.
 
-Track it with the [task sheet](hyderabad_first_move_tracker.html). To open it, use **Download raw file** on GitHub, then open the file in your computer's browser.
+Track it with the [task sheet](hyderabad_first_move_tracker.html), and tick single questions in the [practice tracker](interview_practice/tracker.html). To open either, use **Download raw file** on GitHub, then open the file in your computer's browser.
 
 - [Start here](#start-here)
 - [What these jobs ask for](#what-these-jobs-ask-for)
@@ -31,8 +31,8 @@ Track it with the [task sheet](hyderabad_first_move_tracker.html). To open it, u
 
 Do these in the first week:
 
-1. **SQL, 5 hours:** the starred questions in [Book 3, Part 1](../interviews/Book3_SQL/Book3_SQL_Part01.md). Write each answer in pandas too.
-2. **DSA, 2 hours:** three easy array questions from [Book 5, Part 1](../interviews/Book5_DSA/Book5_DSA_Part01.md).
+1. **SQL, 5 hours:** read [Book 3, Part 1](../interviews/Book3_SQL/Book3_SQL_Part01.md), then do week 1's SQL and pandas questions in the [practice tracker](interview_practice/tracker.html).
+2. **DSA, 2 hours:** week 1's DSA questions in the practice tracker. [Book 5, Part 1](../interviews/Book5_DSA/Book5_DSA_Part01.md) explains the topic.
 3. **Building, 8 hours:** a small FastAPI service with two tests, pushed to GitHub. It becomes Project 1.
 4. **At work:** ask to own one generative AI or deployment task. Employers ask for production experience, and side projects only partly replace it.
 
@@ -107,7 +107,7 @@ Expect three to five rounds. One guide puts Novartis at about 35 days from start
 - **[Optum guide](https://dataford.io/interview-guides/optum/data-scientist):** window functions, messy data and ML depth.
 - **JPMorgan:** a coding assessment, a technical call, then three or four interviews in one day.
 
-For questions to practise, use the interview practice set planned for this folder. This plan doesn't repeat its lists.
+For more on each round, read the [interview rounds guide](interview_practice/05_Interview_rounds.md) in the practice set.
 
 ## Your week
 
@@ -140,6 +140,12 @@ Offers are most likely between late April and July. That is an estimate. Your no
 
 Everything here is free to read. I opened each outside link except where a note says otherwise. Your own books come first, because they have questions and answers together.
 
+### Which questions to practise
+
+Use the [interview practice set](interview_practice/README.md), week by week. Its weeks 1 to 8 match weeks 1 to 8 here, so there is one question list and not two. The books explain a topic when it is new, and their starred questions are spare practice.
+
+From week 9, coding time drops to 4 hours. Redo what you missed, and leave its trees, graphs and dynamic programming until after the first move.
+
 ### SQL and pandas
 
 | Weeks | Topic | Your books | Also read |
@@ -155,12 +161,14 @@ Everything here is free to read. I opened each outside link except where a note 
 
 Easy first, then medium. Skip hard ones for this move.
 
-| Weeks | Topic | Book 5 | Starred |
-| --- | --- | --- | --- |
-| 1–5 | Arrays and hashing | [Part 1](../interviews/Book5_DSA/Book5_DSA_Part01.md) | 14 |
-| 6–10 | Two pointers, sliding window | [Part 2](../interviews/Book5_DSA/Book5_DSA_Part02.md) | 15 |
-| 11–13 | Strings | [Part 3](../interviews/Book5_DSA/Book5_DSA_Part03.md) | 10 |
-| 14–16 | Stacks and queues | [Part 4](../interviews/Book5_DSA/Book5_DSA_Part04.md) | 8 |
+| Weeks | Topic | Book 5 |
+| --- | --- | --- |
+| 1–2 | Arrays and hashing | [Part 1](../interviews/Book5_DSA/Book5_DSA_Part01.md) |
+| 2–4 | Two pointers, sliding window | [Part 2](../interviews/Book5_DSA/Book5_DSA_Part02.md) |
+| 4–5 | Stacks and queues | [Part 4](../interviews/Book5_DSA/Book5_DSA_Part04.md) |
+| 6–7 | Binary search | [Part 5](../interviews/Book5_DSA/Book5_DSA_Part05.md) |
+| 7–8 | Linked lists | [Part 6](../interviews/Book5_DSA/Book5_DSA_Part06.md) |
+| 9–16 | Redo what you missed, then strings and the starred questions left in Parts 1 to 4 | [Part 3](../interviews/Book5_DSA/Book5_DSA_Part03.md) |
 
 - [How to prepare, by NeetCode](https://blog.neetcode.io/p/prepare-coding-interviews): why learning patterns beats solving random problems. It links to a free roadmap with videos.
 - [Grind 75](https://www.techinterviewhandbook.org/grind75/): a question list you can filter by difficulty.
@@ -498,7 +506,7 @@ So on 26 April, join the longer plan at its week 10 for coding practice and its 
 
 **What can wait until after the first move**
 
-- DSA from binary search onward: trees, graphs and dynamic programming
+- DSA from trees onward: heaps, graphs and dynamic programming
 - Fine-tuning and training deep learning models
 - Long system design rounds
 - Applications to Microsoft, Amazon, Google, Uber, Flipkart and Walmart

@@ -5,23 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hyderabad first move: task sheet</title>
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--text:#1d2329;--mute:#5d6772;--line:#dde1e4;--acc:#0f6b5c;--accbg:#e2f1ee}
-@media (prefers-color-scheme:dark){:root{--bg:#14181b;--card:#1d2327;--text:#e8ebed;--mute:#9ca7b0;--line:#323a40;--acc:#5cc4b1;--accbg:#1d3833}}
+:root{--bg:#f6f7f5;--card:#fff;--text:#1d2321;--mute:#5c6763;--line:#dde2df;--acc:#0f6b5c;--accbg:#e0f0ec}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--card:#1d2321;--text:#e8ecea;--mute:#a0aba6;--line:#333c38;--acc:#5cc4b0;--accbg:#1f3a35}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+main{max-width:920px;margin:0 auto;padding:24px 16px 64px}
 h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0}
 p{margin:0 0 12px}.mute{color:var(--mute);font-size:.9rem}
 a{color:var(--acc)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
 .bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar{height:8px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--acc)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button,select,input{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 11px;min-height:40px}
 button{cursor:pointer}button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
 button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
 summary{cursor:pointer;padding:12px 16px;font-weight:600}
 summary span{font-weight:400;color:var(--mute);font-size:.9rem;margin-left:8px}
 .task{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}
@@ -38,7 +38,7 @@ td{padding:4px}td input,td select{width:100%}
 <body>
 <main>
 <h1>Hyderabad first move: task sheet</h1>
-<p class="mute">16 weeks, 4 January to 25 April 2027. Follows <a href="https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/plan%20to%20achieve%20your%20goal/hyderabad_first_move_plan.md">the plan</a>.</p>
+<p class="mute">16 weeks, 4 January to 25 April 2027. Follows <a href="https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/plan%20to%20achieve%20your%20goal/hyderabad_first_move_plan.md">the plan</a>. Tick single interview questions in the <a href="https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/plan%20to%20achieve%20your%20goal/interview_practice/README.md">practice tracker</a>.</p>
 
 <div class="card" id="warn" role="alert" hidden>This browser isn't keeping your marks. Open the file in Chrome, Edge or Firefox on a computer, outside a private window.</div>
 
@@ -50,8 +50,8 @@ td{padding:4px}td input,td select{width:100%}
 <section class="card" aria-label="Saving">
   <p>Your marks save by themselves in this browser, on this computer. Open the same file again and they are still here.</p>
   <div class="row">
-    <button id="save">Download a backup</button>
-    <button id="load">Restore a backup</button>
+    <button id="save">Save backup</button>
+    <button id="load">Load backup</button>
     <input type="file" id="file" accept="application/json,.json" hidden>
     <span id="msg" class="mute" role="status"></span>
   </div>
@@ -80,17 +80,25 @@ const TASKS=[
 "id": "sql1",
 "w": 1,
 "k": "Skills",
-"t": "SQL: grouping, starred questions",
+"t": "SQL: grouping, then week 1 of SQL and pandas in the practice tracker",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part01.md",
-"d": "Each answer written in SQL and in pandas"
+"d": "The link explains the topic"
 },
 {
 "id": "dsa1",
 "w": 1,
 "k": "Skills",
-"t": "DSA: three questions on arrays and hashing",
+"t": "DSA: week 1 of the practice tracker, arrays and hashing",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"d": "The link explains the topic"
+},
+{
+"id": "prac0",
+"w": 1,
+"k": "Skills",
+"t": "Open the practice tracker, and check that it starts on 4 January",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/plan%20to%20achieve%20your%20goal/interview_practice/README.md",
+"d": ""
 },
 {
 "id": "read1",
@@ -160,17 +168,17 @@ const TASKS=[
 "id": "sql2",
 "w": 2,
 "k": "Skills",
-"t": "SQL: joins, starred questions",
+"t": "SQL: joins, then week 2 of SQL and pandas in the practice tracker",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part02.md",
-"d": "Each answer written in SQL and in pandas"
+"d": "The link explains the topic"
 },
 {
 "id": "dsa2",
 "w": 2,
 "k": "Skills",
-"t": "DSA: three questions on arrays and hashing",
+"t": "DSA: week 2 of the practice tracker, arrays and two pointers",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"d": "The link explains the topic"
 },
 {
 "id": "read3",
@@ -216,17 +224,17 @@ const TASKS=[
 "id": "sql3",
 "w": 3,
 "k": "Skills",
-"t": "SQL: subqueries and CTEs",
+"t": "SQL: subqueries and CTEs, then week 3 of SQL and pandas in the practice tracker",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part03.md",
-"d": "Each answer written in SQL and in pandas"
+"d": "The link explains the topic"
 },
 {
 "id": "dsa3",
 "w": 3,
 "k": "Skills",
-"t": "DSA: three questions on arrays and hashing",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: week 3 of the practice tracker, two pointers and sliding window",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
+"d": "The link explains the topic"
 },
 {
 "id": "read4",
@@ -280,17 +288,17 @@ const TASKS=[
 "id": "sql4",
 "w": 4,
 "k": "Skills",
-"t": "SQL: ranking windows",
+"t": "SQL: ranking windows, then week 4 of SQL and pandas in the practice tracker",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part04.md",
-"d": "Each answer written in SQL and in pandas"
+"d": "The link explains the topic"
 },
 {
 "id": "dsa4",
 "w": 4,
 "k": "Skills",
-"t": "DSA: three questions on arrays and hashing",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: week 4 of the practice tracker, sliding window and stacks",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part04.md",
+"d": "The link explains the topic"
 },
 {
 "id": "read6",
@@ -336,17 +344,17 @@ const TASKS=[
 "id": "sql5",
 "w": 5,
 "k": "Skills",
-"t": "SQL: running totals and LAG",
+"t": "SQL: running totals and LAG, then week 5 of SQL and pandas in the practice tracker",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part05.md",
-"d": "Each answer written in SQL and in pandas"
+"d": "The link explains the topic"
 },
 {
 "id": "dsa5",
 "w": 5,
 "k": "Skills",
-"t": "DSA: three questions on arrays and hashing",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: week 5 of the practice tracker, stacks and queues",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part04.md",
+"d": "The link explains the topic"
 },
 {
 "id": "read7",
@@ -400,17 +408,17 @@ const TASKS=[
 "id": "sql6",
 "w": 6,
 "k": "Skills",
-"t": "SQL: dates and retention",
+"t": "SQL: dates and retention, then week 6 of SQL and pandas in the practice tracker",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part06.md",
-"d": "Each answer written in SQL and in pandas"
+"d": "The link explains the topic"
 },
 {
 "id": "dsa6",
 "w": 6,
 "k": "Skills",
-"t": "DSA: three questions on two pointers and sliding window",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: week 6 of the practice tracker, binary search",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part05.md",
+"d": "The link explains the topic"
 },
 {
 "id": "blog6",
@@ -448,17 +456,17 @@ const TASKS=[
 "id": "sql7",
 "w": 7,
 "k": "Skills",
-"t": "SQL: streaks and sessions",
+"t": "SQL: streaks and sessions, then week 7 of SQL and pandas in the practice tracker",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part07.md",
-"d": "Each answer written in SQL and in pandas"
+"d": "The link explains the topic"
 },
 {
 "id": "dsa7",
 "w": 7,
 "k": "Skills",
-"t": "DSA: three questions on two pointers and sliding window",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: week 7 of the practice tracker, binary search and linked lists",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part06.md",
+"d": "The link explains the topic"
 },
 {
 "id": "read9",
@@ -536,17 +544,17 @@ const TASKS=[
 "id": "sql8",
 "w": 8,
 "k": "Skills",
-"t": "SQL: funnels",
+"t": "SQL: funnels, then week 8 of SQL and pandas in the practice tracker",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part08.md",
-"d": "Each answer written in SQL and in pandas"
+"d": "The link explains the topic"
 },
 {
 "id": "dsa8",
 "w": 8,
 "k": "Skills",
-"t": "DSA: three questions on two pointers and sliding window",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: week 8 of the practice tracker, linked lists",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part06.md",
+"d": "The link explains the topic"
 },
 {
 "id": "read13",
@@ -656,9 +664,9 @@ const TASKS=[
 "id": "dsa9",
 "w": 9,
 "k": "Skills",
-"t": "DSA: three questions on two pointers and sliding window",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: redo two you missed, then one new easy or medium question",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
+"d": "No trees, graphs or dynamic programming yet"
 },
 {
 "id": "ml9",
@@ -728,9 +736,9 @@ const TASKS=[
 "id": "dsa10",
 "w": 10,
 "k": "Skills",
-"t": "DSA: three questions on two pointers and sliding window",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: redo two you missed, then one new easy or medium question",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
+"d": "No trees, graphs or dynamic programming yet"
 },
 {
 "id": "ml10",
@@ -792,9 +800,9 @@ const TASKS=[
 "id": "dsa11",
 "w": 11,
 "k": "Skills",
-"t": "DSA: three questions on strings",
+"t": "DSA: redo two you missed, then one new easy or medium question",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"d": "No trees, graphs or dynamic programming yet"
 },
 {
 "id": "ml11",
@@ -872,9 +880,9 @@ const TASKS=[
 "id": "dsa12",
 "w": 12,
 "k": "Skills",
-"t": "DSA: three questions on strings",
+"t": "DSA: redo two you missed, then one new easy or medium question",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"d": "No trees, graphs or dynamic programming yet"
 },
 {
 "id": "ml12",
@@ -936,9 +944,9 @@ const TASKS=[
 "id": "dsa13",
 "w": 13,
 "k": "Skills",
-"t": "DSA: three questions on strings",
+"t": "DSA: redo two you missed, then one new easy or medium question",
 "u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"d": "No trees, graphs or dynamic programming yet"
 },
 {
 "id": "ml13",
@@ -1000,9 +1008,9 @@ const TASKS=[
 "id": "dsa14",
 "w": 14,
 "k": "Skills",
-"t": "DSA: three questions on stacks and queues",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part04.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: redo two you missed, then one new easy or medium question",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
+"d": "No trees, graphs or dynamic programming yet"
 },
 {
 "id": "ml14",
@@ -1072,9 +1080,9 @@ const TASKS=[
 "id": "dsa15",
 "w": 15,
 "k": "Skills",
-"t": "DSA: three questions on stacks and queues",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part04.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: redo two you missed, then one new easy or medium question",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
+"d": "No trees, graphs or dynamic programming yet"
 },
 {
 "id": "ml15",
@@ -1128,9 +1136,9 @@ const TASKS=[
 "id": "dsa16",
 "w": 16,
 "k": "Skills",
-"t": "DSA: three questions on stacks and queues",
-"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part04.md",
-"d": "Easy first, then medium. Redo last week's misses"
+"t": "DSA: redo two you missed, then one new easy or medium question",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
+"d": "No trees, graphs or dynamic programming yet"
 },
 {
 "id": "ml16",
@@ -1313,12 +1321,12 @@ function apps(){
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{S.view=b.dataset.view;keep();draw();});
 $("open").onclick=()=>{S.hide=!S.hide;keep();draw();};
 $("add").onclick=()=>{S.apps.push({c:"",r:"",d:new Date().toLocaleDateString("en-CA"),f:"No",s:"Sent",n:""});keep();apps();const r=$("apps").lastElementChild;r.querySelector("input").focus();};
-$("save").onclick=()=>{const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})),download:"first_move_backup_"+new Date().toLocaleDateString("en-CA")+".json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$("msg").textContent="Backup downloaded.";};
+$("save").onclick=()=>{const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})),download:"first_move_backup_"+new Date().toLocaleDateString("en-CA")+".json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$("msg").textContent="Backup saved to your downloads.";};
 $("load").onclick=()=>$("file").click();
 $("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
   try{const o=JSON.parse(await f.text());if(!o||typeof o.done!=="object"||!o.done)throw 0;
     if(!confirm("Replace the marks in this browser with this backup?"))return;
-    S=clean(o);keep();draw();apps();$("msg").textContent="Backup restored.";}
+    S=clean(o);keep();draw();apps();$("msg").textContent="Backup loaded.";}
   catch(x){$("msg").textContent="That file isn't a backup from this sheet. Nothing changed.";}};
 draw();apps();
 </script>
