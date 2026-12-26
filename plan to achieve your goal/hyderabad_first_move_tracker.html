@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyderabad first move: task sheet</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--text:#1d2329;--mute:#5d6772;--line:#dde1e4;--acc:#0f6b5c;--accbg:#e2f1ee}
+@media (prefers-color-scheme:dark){:root{--bg:#14181b;--card:#1d2327;--text:#e8ebed;--mute:#9ca7b0;--line:#323a40;--acc:#5cc4b1;--accbg:#1d3833}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0}
+p{margin:0 0 12px}.mute{color:var(--mute);font-size:.9rem}
+a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}
+.bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:7px 11px;min-height:40px}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+summary{cursor:pointer;padding:12px 16px;font-weight:600}
+summary span{font-weight:400;color:var(--mute);font-size:.9rem;margin-left:8px}
+.task{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:10px 16px;border-top:1px solid var(--line)}
+.task input[type=checkbox]{width:20px;height:20px;min-height:0;margin:3px 0 0;accent-color:var(--acc)}
+.task.done label{color:var(--mute);text-decoration:line-through}
+.kind{font-size:.8rem;color:var(--mute)}
+.note{width:100%;margin-top:6px;min-height:34px;padding:4px 9px;font-size:.9rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:720px}
+th{text-align:left;font-size:.85rem;color:var(--mute);font-weight:500;padding:6px 4px}
+td{padding:4px}td input,td select{width:100%}
+#warn{border-color:#c0562f}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Hyderabad first move: task sheet</h1>
+<p class="mute">16 weeks, 4 January to 25 April 2027. Follows <a href="https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/plan%20to%20achieve%20your%20goal/hyderabad_first_move_plan.md">the plan</a>.</p>
+
+<div class="card" id="warn" role="alert" hidden>This browser isn't keeping your marks. Open the file in Chrome, Edge or Firefox on a computer, outside a private window.</div>
+
+<section class="card" aria-label="Progress">
+  <p id="total" style="font-weight:600"></p>
+  <div class="bars" id="bars"></div>
+</section>
+
+<section class="card" aria-label="Saving">
+  <p>Your marks save by themselves in this browser, on this computer. Open the same file again and they are still here.</p>
+  <div class="row">
+    <button id="save">Download a backup</button>
+    <button id="load">Restore a backup</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+    <span id="msg" class="mute" role="status"></span>
+  </div>
+  <p class="mute" style="margin:10px 0 0">Take a backup each Sunday, and use it to move to another computer. Keep it out of the public repository, because it holds your notes and applications.</p>
+</section>
+
+<div class="row" role="group" aria-label="View">
+  <button data-view="week">By week</button>
+  <button data-view="kind">By type</button>
+  <button id="open">Hide finished</button>
+</div>
+<div id="list"></div>
+
+<section class="card" aria-label="Applications">
+  <h2>Applications</h2>
+  <p class="mute">Start in week 9. Add a row for each one.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Company</th><th>Role</th><th>Date sent</th><th>Referral</th><th>Stage</th><th>Next step</th><th></th></tr></thead>
+    <tbody id="apps"></tbody></table></div>
+  <p style="margin:12px 0 0"><button id="add">Add an application</button></p>
+</section>
+</main>
+<script>
+const TASKS=[
+{
+"id": "sql1",
+"w": 1,
+"k": "Skills",
+"t": "SQL: grouping, starred questions",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part01.md",
+"d": "Each answer written in SQL and in pandas"
+},
+{
+"id": "dsa1",
+"w": 1,
+"k": "Skills",
+"t": "DSA: three questions on arrays and hashing",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "read1",
+"w": 1,
+"k": "Reading",
+"t": "FastAPI tutorial: first steps to request body",
+"u": "https://fastapi.tiangolo.com/tutorial/",
+"d": ""
+},
+{
+"id": "read2",
+"w": 1,
+"k": "Reading",
+"t": "FastAPI testing",
+"u": "https://fastapi.tiangolo.com/tutorial/testing/",
+"d": ""
+},
+{
+"id": "blog1",
+"w": 1,
+"k": "Reading",
+"t": "Blog, Swiggy: Hermes V3, a conversational AI analyst",
+"u": "https://bytes.swiggy.com/hermes-v3-building-swiggys-conversational-ai-analyst-a41057a2279d",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj1",
+"w": 1,
+"k": "Projects",
+"t": "Project 1: FastAPI service, two tests, Git",
+"u": "",
+"d": "It runs locally and the tests pass"
+},
+{
+"id": "cv1",
+"w": 1,
+"k": "CV and people",
+"t": "Ask at work to own one generative AI or deployment task",
+"u": "",
+"d": ""
+},
+{
+"id": "cv2",
+"w": 1,
+"k": "CV and people",
+"t": "List 20 people at target companies, alumni and former colleagues first",
+"u": "",
+"d": ""
+},
+{
+"id": "ref1",
+"w": 1,
+"k": "CV and people",
+"t": "Contact two people at target companies",
+"u": "",
+"d": "Ask about their work, not for a job yet"
+},
+{
+"id": "sql2",
+"w": 2,
+"k": "Skills",
+"t": "SQL: joins, starred questions",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part02.md",
+"d": "Each answer written in SQL and in pandas"
+},
+{
+"id": "dsa2",
+"w": 2,
+"k": "Skills",
+"t": "DSA: three questions on arrays and hashing",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "read3",
+"w": 2,
+"k": "Reading",
+"t": "RAG basics",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book2_GenAI/Book2_GenAI_Part06.md",
+"d": ""
+},
+{
+"id": "blog2",
+"w": 2,
+"k": "Reading",
+"t": "Blog, Eugene Yan: Patterns for building LLM systems",
+"u": "https://eugeneyan.com/writing/llm-patterns/",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj2",
+"w": 2,
+"k": "Projects",
+"t": "Project 1: Download, clean and split the labels",
+"u": "",
+"d": "Each piece keeps its drug name and section"
+},
+{
+"id": "ref2",
+"w": 2,
+"k": "CV and people",
+"t": "Contact two people at target companies",
+"u": "",
+"d": "Ask about their work, not for a job yet"
+},
+{
+"id": "sql3",
+"w": 3,
+"k": "Skills",
+"t": "SQL: subqueries and CTEs",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part03.md",
+"d": "Each answer written in SQL and in pandas"
+},
+{
+"id": "dsa3",
+"w": 3,
+"k": "Skills",
+"t": "DSA: three questions on arrays and hashing",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "read4",
+"w": 3,
+"k": "Reading",
+"t": "LLM Zoomcamp: vector search module",
+"u": "https://github.com/DataTalksClub/llm-zoomcamp",
+"d": ""
+},
+{
+"id": "read5",
+"w": 3,
+"k": "Reading",
+"t": "Window functions tutorial",
+"u": "https://www.thoughtspot.com/sql-tutorial/sql-window-functions",
+"d": ""
+},
+{
+"id": "blog3",
+"w": 3,
+"k": "Reading",
+"t": "Blog, Uber: QueryGPT",
+"u": "https://www.uber.com/en-US/blog/query-gpt/",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj3",
+"w": 3,
+"k": "Projects",
+"t": "Project 1: Search",
+"u": "",
+"d": "The right section is in the top 5 for 10 sample questions"
+},
+{
+"id": "ref3",
+"w": 3,
+"k": "CV and people",
+"t": "Contact two people at target companies",
+"u": "",
+"d": "Ask about their work, not for a job yet"
+},
+{
+"id": "sql4",
+"w": 4,
+"k": "Skills",
+"t": "SQL: ranking windows",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part04.md",
+"d": "Each answer written in SQL and in pandas"
+},
+{
+"id": "dsa4",
+"w": 4,
+"k": "Skills",
+"t": "DSA: three questions on arrays and hashing",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "read6",
+"w": 4,
+"k": "Reading",
+"t": "Advanced RAG",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book2_GenAI/Book2_GenAI_Part07.md",
+"d": ""
+},
+{
+"id": "blog4",
+"w": 4,
+"k": "Reading",
+"t": "Blog, Bayer and Thoughtworks: Building reliable agentic AI",
+"u": "https://martinfowler.com/articles/reliable-llm-bayer.html",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj4",
+"w": 4,
+"k": "Projects",
+"t": "Project 1: Answers with sources",
+"u": "",
+"d": "Every answer names the label and section"
+},
+{
+"id": "ref4",
+"w": 4,
+"k": "CV and people",
+"t": "Contact two people at target companies",
+"u": "",
+"d": "Ask about their work, not for a job yet"
+},
+{
+"id": "sql5",
+"w": 5,
+"k": "Skills",
+"t": "SQL: running totals and LAG",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part05.md",
+"d": "Each answer written in SQL and in pandas"
+},
+{
+"id": "dsa5",
+"w": 5,
+"k": "Skills",
+"t": "DSA: three questions on arrays and hashing",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part01.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "read7",
+"w": 5,
+"k": "Reading",
+"t": "LLM evaluation",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book2_GenAI/Book2_GenAI_Part09.md",
+"d": ""
+},
+{
+"id": "read8",
+"w": 5,
+"k": "Reading",
+"t": "Evaluate a RAG application",
+"u": "https://docs.langchain.com/langsmith/evaluate-rag-tutorial",
+"d": ""
+},
+{
+"id": "blog5",
+"w": 5,
+"k": "Reading",
+"t": "Blog, Hamel Husain: AI evals",
+"u": "https://hamel.dev/blog/posts/evals-faq/",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj5",
+"w": 5,
+"k": "Projects",
+"t": "Project 1: 50 test questions, 10 with no answer in the data",
+"u": "",
+"d": "You have a first score for each measure"
+},
+{
+"id": "ref5",
+"w": 5,
+"k": "CV and people",
+"t": "Contact two people at target companies",
+"u": "",
+"d": "Ask about their work, not for a job yet"
+},
+{
+"id": "sql6",
+"w": 6,
+"k": "Skills",
+"t": "SQL: dates and retention",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part06.md",
+"d": "Each answer written in SQL and in pandas"
+},
+{
+"id": "dsa6",
+"w": 6,
+"k": "Skills",
+"t": "DSA: three questions on two pointers and sliding window",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "blog6",
+"w": 6,
+"k": "Reading",
+"t": "Blog, Flipkart: LLMs for relevance labelling",
+"u": "https://blog.flipkart.tech/llms-for-relevance-automating-high-quality-product-relevance-labeling-in-flipkart-search-ddd5ca50b584",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj6",
+"w": 6,
+"k": "Projects",
+"t": "Project 1: Improve search, chunks and prompt",
+"u": "",
+"d": "Each change is scored, and you kept a table of results"
+},
+{
+"id": "ref6",
+"w": 6,
+"k": "CV and people",
+"t": "Contact two people at target companies",
+"u": "",
+"d": "Ask about their work, not for a job yet"
+},
+{
+"id": "sql7",
+"w": 7,
+"k": "Skills",
+"t": "SQL: streaks and sessions",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part07.md",
+"d": "Each answer written in SQL and in pandas"
+},
+{
+"id": "dsa7",
+"w": 7,
+"k": "Skills",
+"t": "DSA: three questions on two pointers and sliding window",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "read9",
+"w": 7,
+"k": "Reading",
+"t": "Docker workshop",
+"u": "https://docs.docker.com/get-started/workshop/",
+"d": ""
+},
+{
+"id": "read10",
+"w": 7,
+"k": "Reading",
+"t": "FastAPI in containers",
+"u": "https://fastapi.tiangolo.com/deployment/docker/",
+"d": ""
+},
+{
+"id": "read11",
+"w": 7,
+"k": "Reading",
+"t": "ECS Express Mode: first service",
+"u": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-first-run.html",
+"d": ""
+},
+{
+"id": "blog7",
+"w": 7,
+"k": "Reading",
+"t": "Blog, Anthropic: Building effective agents",
+"u": "https://www.anthropic.com/research/building-effective-agents",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj7",
+"w": 7,
+"k": "Projects",
+"t": "Project 1: Docker and AWS",
+"u": "",
+"d": "A live link, with cost and response time per question logged"
+},
+{
+"id": "ref7",
+"w": 7,
+"k": "CV and people",
+"t": "Contact two people at target companies",
+"u": "",
+"d": "Ask about their work, not for a job yet"
+},
+{
+"id": "cv3",
+"w": 7,
+"k": "CV and people",
+"t": "Rewrite the CV around results with numbers",
+"u": "https://www.techinterviewhandbook.org/resume/",
+"d": "Every recent role has one result you can explain"
+},
+{
+"id": "sql8",
+"w": 8,
+"k": "Skills",
+"t": "SQL: funnels",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part08.md",
+"d": "Each answer written in SQL and in pandas"
+},
+{
+"id": "dsa8",
+"w": 8,
+"k": "Skills",
+"t": "DSA: three questions on two pointers and sliding window",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "read12",
+"w": 8,
+"k": "Reading",
+"t": "Build a RAG agent with LangGraph",
+"u": "https://docs.langchain.com/oss/python/langgraph/agentic-rag",
+"d": ""
+},
+{
+"id": "blog8",
+"w": 8,
+"k": "Reading",
+"t": "Blog, Flipkart: How Flipkart plans its supply chain",
+"u": "https://blog.flipkart.tech/the-pulse-of-indias-supply-chain-how-flipkart-plans-for-500-million-customers-part-1-50d241ca494f",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj8",
+"w": 8,
+"k": "Projects",
+"t": "Project 1: Agent step: compare two drugs, or search again when results are weak",
+"u": "",
+"d": "It stops after a fixed number of tries"
+},
+{
+"id": "ref8",
+"w": 8,
+"k": "CV and people",
+"t": "Contact two people at target companies",
+"u": "",
+"d": "Ask about their work, not for a job yet"
+},
+{
+"id": "cv8",
+"w": 8,
+"k": "CV and people",
+"t": "Fill in Project 1's CV line with your own scores",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/plan%20to%20achieve%20your%20goal/hyderabad_first_move_plan.md#project-1-drug-label-assistant",
+"d": "No number you did not measure"
+},
+{
+"id": "cv4",
+"w": 8,
+"k": "CV and people",
+"t": "Add project links, and get two people to read the CV",
+"u": "",
+"d": ""
+},
+{
+"id": "cv5",
+"w": 8,
+"k": "CV and people",
+"t": "Update LinkedIn and job site profiles to match the CV",
+"u": "",
+"d": ""
+},
+{
+"id": "cv6",
+"w": 8,
+"k": "CV and people",
+"t": "Ask for a referral for one real opening",
+"u": "",
+"d": ""
+},
+{
+"id": "cv7",
+"w": 8,
+"k": "CV and people",
+"t": "Write six work stories for the hiring manager round",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book9_SoftSkills/Book9_SoftSkills_Part01.md",
+"d": ""
+},
+{
+"id": "app0",
+"w": 8,
+"k": "Applying",
+"t": "Go through the ready to apply checklist",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/plan%20to%20achieve%20your%20goal/hyderabad_first_move_plan.md#ready-to-apply",
+"d": ""
+},
+{
+"id": "sql9",
+"w": 9,
+"k": "Skills",
+"t": "SQL: four medium questions against the clock",
+"u": "https://datalemur.com/questions?category=SQL",
+"d": "15 minutes each"
+},
+{
+"id": "dsa9",
+"w": 9,
+"k": "Skills",
+"t": "DSA: three questions on two pointers and sliding window",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "ml9",
+"w": 9,
+"k": "Skills",
+"t": "Statistics: tests, intervals, sample size",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book1_DS_ML/Book1_DS_ML_Part13.md",
+"d": "Answers said aloud"
+},
+{
+"id": "read13",
+"w": 9,
+"k": "Reading",
+"t": "Case study: demand forecasting",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/ml_industry_case_studies/qcommerce/05_qcommerce_demand_forecasting.md",
+"d": ""
+},
+{
+"id": "read14",
+"w": 9,
+"k": "Reading",
+"t": "Randomised experiments",
+"u": "https://matheusfacure.github.io/python-causality-handbook/02-Randomised-Experiments.html",
+"d": ""
+},
+{
+"id": "blog9",
+"w": 9,
+"k": "Reading",
+"t": "Blog, Swiggy: Demand forecasting in Instamart",
+"u": "https://bytes.swiggy.com/adaptive-metric-alignment-for-demand-forecasting-in-instamart-9aa5d2fca308",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj9",
+"w": 9,
+"k": "Projects",
+"t": "Project 2: Explore the data, and forecast \"same as this day last week\"",
+"u": "",
+"d": "You have a baseline error and bias"
+},
+{
+"id": "app9",
+"w": 9,
+"k": "Applying",
+"t": "Send five applications, consulting and data services first",
+"u": "",
+"d": "Add each one to the applications table below"
+},
+{
+"id": "sql10",
+"w": 10,
+"k": "Skills",
+"t": "SQL: four medium questions against the clock",
+"u": "https://datalemur.com/questions?category=SQL",
+"d": "15 minutes each"
+},
+{
+"id": "dsa10",
+"w": 10,
+"k": "Skills",
+"t": "DSA: three questions on two pointers and sliding window",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part02.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "ml10",
+"w": 10,
+"k": "Skills",
+"t": "A/B tests: design and unclear results",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book1_DS_ML/Book1_DS_ML_Part10.md",
+"d": "Answers said aloud"
+},
+{
+"id": "read15",
+"w": 10,
+"k": "Reading",
+"t": "MLForecast walkthrough",
+"u": "https://nixtlaverse.nixtla.io/mlforecast/docs/getting-started/end_to_end_walkthrough.html",
+"d": ""
+},
+{
+"id": "blog10",
+"w": 10,
+"k": "Reading",
+"t": "Blog, DoorDash: Ensemble forecasting",
+"u": "https://careersatdoordash.com/blog/how-doordash-built-an-ensemble-learning-model-for-time-series-forecasting/",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj10",
+"w": 10,
+"k": "Projects",
+"t": "Project 2: A boosted-tree model with past sales, discount, weather and holidays",
+"u": "",
+"d": "It beats the baseline on later weeks it never saw"
+},
+{
+"id": "app10",
+"w": 10,
+"k": "Applying",
+"t": "Send five applications, consulting and data services first",
+"u": "",
+"d": "Add each one to the applications table below"
+},
+{
+"id": "sql11",
+"w": 11,
+"k": "Skills",
+"t": "SQL: four medium questions against the clock",
+"u": "https://datalemur.com/questions?category=SQL",
+"d": "15 minutes each"
+},
+{
+"id": "dsa11",
+"w": 11,
+"k": "Skills",
+"t": "DSA: three questions on strings",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "ml11",
+"w": 11,
+"k": "Skills",
+"t": "ML: metrics and imbalance",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book1_DS_ML/Book1_DS_ML_Part03.md",
+"d": "Answers said aloud"
+},
+{
+"id": "read16",
+"w": 11,
+"k": "Reading",
+"t": "Case study: stock-outs",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/ml_industry_case_studies/qcommerce/08_qcommerce_stockout_phantom_inventory.md",
+"d": ""
+},
+{
+"id": "read17",
+"w": 11,
+"k": "Reading",
+"t": "FreshRetailNet paper",
+"u": "https://arxiv.org/html/2505.16319v2",
+"d": ""
+},
+{
+"id": "blog11",
+"w": 11,
+"k": "Reading",
+"t": "Blog, Instacart: Item availability",
+"u": "https://company.instacart.com/tech-innovation/how-instacarts-item-availability-evolved-over-the-pandemic",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj11",
+"w": 11,
+"k": "Projects",
+"t": "Project 2: Stock-out correction",
+"u": "",
+"d": "Error and bias are compared before and after"
+},
+{
+"id": "app11",
+"w": 11,
+"k": "Applying",
+"t": "Send five applications, half through referrals",
+"u": "",
+"d": "Add each one to the applications table below"
+},
+{
+"id": "app11b",
+"w": 11,
+"k": "Applying",
+"t": "Review: if ten applications brought no call, fix the CV",
+"u": "",
+"d": ""
+},
+{
+"id": "sql12",
+"w": 12,
+"k": "Skills",
+"t": "SQL: four medium questions against the clock",
+"u": "https://datalemur.com/questions?category=SQL",
+"d": "15 minutes each"
+},
+{
+"id": "dsa12",
+"w": 12,
+"k": "Skills",
+"t": "DSA: three questions on strings",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "ml12",
+"w": 12,
+"k": "Skills",
+"t": "ML: trees and boosting",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book1_DS_ML/Book1_DS_ML_Part04.md",
+"d": "Answers said aloud"
+},
+{
+"id": "read18",
+"w": 12,
+"k": "Reading",
+"t": "PySpark quickstart, one hour",
+"u": "https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html",
+"d": ""
+},
+{
+"id": "blog12",
+"w": 12,
+"k": "Reading",
+"t": "Blog, Walmart: Pillars of demand forecasting",
+"u": "https://medium.com/walmartglobaltech/pillars-of-walmarts-demand-forecasting-f6722de86e1a",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj12",
+"w": 12,
+"k": "Projects",
+"t": "Project 2: FastAPI and Docker",
+"u": "",
+"d": "One request returns a 7-day forecast"
+},
+{
+"id": "app12",
+"w": 12,
+"k": "Applying",
+"t": "Send five applications, half through referrals",
+"u": "",
+"d": "Add each one to the applications table below"
+},
+{
+"id": "sql13",
+"w": 13,
+"k": "Skills",
+"t": "SQL: one timed mock set, then pandas live coding",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part12.md",
+"d": "Set finished without notes"
+},
+{
+"id": "dsa13",
+"w": 13,
+"k": "Skills",
+"t": "DSA: three questions on strings",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part03.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "ml13",
+"w": 13,
+"k": "Skills",
+"t": "Forecasting questions",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book1_DS_ML/Book1_DS_ML_Part06.md",
+"d": "Answers said aloud"
+},
+{
+"id": "read19",
+"w": 13,
+"k": "Reading",
+"t": "ML monitoring course, modules 1 and 2",
+"u": "https://learn.evidentlyai.com/",
+"d": ""
+},
+{
+"id": "blog13",
+"w": 13,
+"k": "Reading",
+"t": "Blog, Netflix: What is an A/B test?",
+"u": "https://netflixtechblog.com/what-is-an-a-b-test-b08cc1b57962",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj13",
+"w": 13,
+"k": "Projects",
+"t": "Project 2: AWS and a drift check",
+"u": "",
+"d": "A live link, and a weekly drift report"
+},
+{
+"id": "app13",
+"w": 13,
+"k": "Applying",
+"t": "Send five applications, half through referrals",
+"u": "",
+"d": "Add each one to the applications table below"
+},
+{
+"id": "sql14",
+"w": 14,
+"k": "Skills",
+"t": "SQL: one timed mock set, then pandas live coding",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part12.md",
+"d": "Set finished without notes"
+},
+{
+"id": "dsa14",
+"w": 14,
+"k": "Skills",
+"t": "DSA: three questions on stacks and queues",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part04.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "ml14",
+"w": 14,
+"k": "Skills",
+"t": "Forecasting: explain Project 2 choices aloud",
+"u": "https://otexts.com/fpppy/",
+"d": "Answers said aloud"
+},
+{
+"id": "read20",
+"w": 14,
+"k": "Reading",
+"t": "Behavioural interviews",
+"u": "https://www.techinterviewhandbook.org/behavioral-interview/",
+"d": ""
+},
+{
+"id": "blog14",
+"w": 14,
+"k": "Reading",
+"t": "Blog, Walmart: CUPED",
+"u": "https://medium.com/walmartglobaltech/how-walmart-leverages-cuped-and-reduces-experimentation-lifecycle-eae2446c2ee4",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj14",
+"w": 14,
+"k": "Projects",
+"t": "Project 2: Write-up",
+"u": "",
+"d": "One page: the problem, the result, what it saves, what it can't do"
+},
+{
+"id": "cv9",
+"w": 14,
+"k": "CV and people",
+"t": "Fill in Project 2's CV line with your own scores",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/plan%20to%20achieve%20your%20goal/hyderabad_first_move_plan.md#project-2-quick-commerce-demand-forecast",
+"d": "No number you did not measure"
+},
+{
+"id": "app14",
+"w": 14,
+"k": "Applying",
+"t": "Send five applications, half through referrals",
+"u": "",
+"d": "Add each one to the applications table below"
+},
+{
+"id": "sql15",
+"w": 15,
+"k": "Skills",
+"t": "SQL: one timed mock set, then pandas live coding",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part12.md",
+"d": "Set finished without notes"
+},
+{
+"id": "dsa15",
+"w": 15,
+"k": "Skills",
+"t": "DSA: three questions on stacks and queues",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part04.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "ml15",
+"w": 15,
+"k": "Skills",
+"t": "Mock interview 1: SQL and project",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book6_Scenarios/Book6_Scenarios_Part09.md",
+"d": "Answers said aloud"
+},
+{
+"id": "read21",
+"w": 15,
+"k": "Reading",
+"t": "Test Python with GitHub Actions",
+"u": "https://docs.github.com/en/actions/tutorials/build-and-test-code/python",
+"d": ""
+},
+{
+"id": "blog15",
+"w": 15,
+"k": "Reading",
+"t": "Blog, PhonePe: Real-time fraud model",
+"u": "https://tech.phonepe.com/building-phonepes-real-time-transaction-model-to-prevent-frauds-a-journey/",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj15",
+"w": 15,
+"k": "Projects",
+"t": "Automatic tests on both projects",
+"u": "",
+"d": "Tests run on every push"
+},
+{
+"id": "app15",
+"w": 15,
+"k": "Applying",
+"t": "Send five applications, half through referrals",
+"u": "",
+"d": "Add each one to the applications table below"
+},
+{
+"id": "sql16",
+"w": 16,
+"k": "Skills",
+"t": "SQL: one timed mock set, then pandas live coding",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book3_SQL/Book3_SQL_Part12.md",
+"d": "Set finished without notes"
+},
+{
+"id": "dsa16",
+"w": 16,
+"k": "Skills",
+"t": "DSA: three questions on stacks and queues",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book5_DSA/Book5_DSA_Part04.md",
+"d": "Easy first, then medium. Redo last week's misses"
+},
+{
+"id": "ml16",
+"w": 16,
+"k": "Skills",
+"t": "Mock interview 2: case and generative AI",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/interviews/Book6_Scenarios/Book6_Scenarios_Part07.md",
+"d": "Answers said aloud"
+},
+{
+"id": "blog16",
+"w": 16,
+"k": "Reading",
+"t": "Blog, Stripe: How we built Radar",
+"u": "https://stripe.dev/blog/how-we-built-it-stripe-radar",
+"d": "Three lines: problem, what they tried, how they measured it"
+},
+{
+"id": "proj16",
+"w": 16,
+"k": "Projects",
+"t": "Fix the weak spots interviews showed",
+"u": "",
+"d": "Both links work and both READMEs are current"
+},
+{
+"id": "app16",
+"w": 16,
+"k": "Applying",
+"t": "Send five applications, half through referrals",
+"u": "",
+"d": "Add each one to the applications table below"
+},
+{
+"id": "app16b",
+"w": 16,
+"k": "Applying",
+"t": "Decide the next step with the longer plan",
+"u": "https://github.com/DhyanendraSinghSikarwar/case_studies/blob/goal-plan-folder/plan%20to%20achieve%20your%20goal/hyderabad_first_move_plan.md#how-the-two-plans-fit-together",
+"d": ""
+}
+];
+const KEY="hyderabad-first-move-v1",KINDS=["Skills","Reading","Projects","CV and people","Applying"];
+const STAGES=["Sent","Recruiter call","Online test","Technical","Hiring manager","Offer","Closed"];
+const START=new Date(2027,0,4);
+const $=id=>document.getElementById(id);
+const blank=()=>({done:{},notes:{},apps:[],view:"week",hide:false});
+function clean(o){
+  const s=blank(); if(!o||typeof o!=="object") return s;
+  for(const t of TASKS){ if(o.done&&o.done[t.id]) s.done[t.id]=String(o.done[t.id]); if(o.notes&&o.notes[t.id]) s.notes[t.id]=String(o.notes[t.id]); }
+  if(Array.isArray(o.apps)) s.apps=o.apps.filter(a=>a&&typeof a==="object").map(a=>({c:String(a.c||""),r:String(a.r||""),d:String(a.d||""),f:String(a.f||"No"),s:STAGES.includes(a.s)?a.s:"Sent",n:String(a.n||"")}));
+  if(o.view==="kind") s.view="kind"; s.hide=!!o.hide; return s;
+}
+let S=blank();
+try{ S=clean(JSON.parse(localStorage.getItem(KEY))); localStorage.setItem(KEY+"-test","1"); localStorage.removeItem(KEY+"-test"); }catch(e){ $("warn").hidden=false; }
+function keep(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){ $("warn").hidden=false; } }
+const el=(n,p={},...k)=>{const e=document.createElement(n);Object.assign(e,p);e.append(...k);return e;};
+const fmt=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short"});
+function dates(w){const a=new Date(START);a.setDate(a.getDate()+(w-1)*7);const b=new Date(a);b.setDate(b.getDate()+6);return fmt(a)+" to "+fmt(b);}
+function nowWeek(){return Math.min(16,Math.max(1,Math.floor((Date.now()-START)/6048e5)+1));}
+const openSet=new Set(["week"+nowWeek(),"kindSkills"]);
+function count(l){return l.filter(t=>S.done[t.id]).length;}
+function progress(){
+  const n=count(TASKS); $("total").textContent=n+" of "+TASKS.length+" tasks done";
+  $("bars").replaceChildren(...KINDS.map(k=>{const l=TASKS.filter(t=>t.k===k),c=count(l);
+    const i=el("i"); i.style.width=(100*c/l.length)+"%";
+    return el("div",{},el("div",{className:"mute",textContent:k+": "+c+" of "+l.length}),el("div",{className:"bar"},i));}));
+  document.querySelectorAll("details").forEach(d=>{const l=TASKS.filter(t=>S.view==="week"?"week"+t.w===d.dataset.g:"kind"+t.k===d.dataset.g);d.querySelector(".n").textContent=count(l)+" of "+l.length;});
+}
+function task(t){
+  const box=el("input",{type:"checkbox",id:"t-"+t.id,checked:!!S.done[t.id]});
+  const row=el("div",{className:"task"+(box.checked?" done":"")});
+  const info=el("div",{className:"kind"});
+  const say=()=>{info.replaceChildren(document.createTextNode((S.view==="week"?t.k:"Week "+t.w)+(t.d?". "+t.d:"")+(S.done[t.id]?". Done "+S.done[t.id]:"")));};
+  box.onchange=()=>{ if(box.checked) S.done[t.id]=fmt(new Date()); else delete S.done[t.id]; keep(); row.classList.toggle("done",box.checked); say(); progress(); };
+  const note=el("input",{className:"note",type:"text",placeholder:"Note",value:S.notes[t.id]||""});
+  note.setAttribute("aria-label","Note for "+t.t);
+  note.oninput=()=>{ if(note.value) S.notes[t.id]=note.value; else delete S.notes[t.id]; keep(); };
+  const body=el("div",{},el("label",{htmlFor:box.id,textContent:t.t})); 
+  if(t.u) body.append(" ",el("a",{href:t.u,target:"_blank",rel:"noopener noreferrer",textContent:"Open"}));
+  say(); body.append(info,note); row.append(box,body); return row;
+}
+function draw(){
+  const groups=S.view==="week"?Array.from({length:16},(_,i)=>["week"+(i+1),"Week "+(i+1),dates(i+1),TASKS.filter(t=>t.w===i+1)]):KINDS.map(k=>["kind"+k,k,"",TASKS.filter(t=>t.k===k)]);
+  $("list").replaceChildren(...groups.map(([id,name,sub,l])=>{
+    const d=el("details",{open:openSet.has(id)}); d.dataset.g=id;
+    d.ontoggle=()=>{d.open?openSet.add(id):openSet.delete(id);};
+    d.append(el("summary",{},name,el("span",{textContent:sub}),el("span",{className:"n"})),...l.filter(t=>!(S.hide&&S.done[t.id])).map(task)); return d;}));
+  document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===S.view));
+  $("open").setAttribute("aria-pressed",S.hide); progress();
+}
+function apps(){
+  $("apps").replaceChildren(...S.apps.map((a,i)=>{
+    const inp=(k,type,label)=>{const e=el("input",{type,value:a[k]});e.setAttribute("aria-label",label);e.oninput=()=>{a[k]=e.value;keep();};return el("td",{},e);};
+    const sel=(k,o,label)=>{const e=el("select",{},...o.map(v=>el("option",{textContent:v})));e.value=a[k];e.setAttribute("aria-label",label);e.onchange=()=>{a[k]=e.value;keep();};return el("td",{},e);};
+    const del=el("button",{textContent:"Remove"});del.onclick=()=>{if(confirm("Remove "+(a.c||"this application")+"?")){S.apps.splice(i,1);keep();apps();}};
+    return el("tr",{},inp("c","text","Company"),inp("r","text","Role"),inp("d","date","Date sent"),sel("f",["No","Yes"],"Referral"),sel("s",STAGES,"Stage"),inp("n","text","Next step"),el("td",{},del));}));
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{S.view=b.dataset.view;keep();draw();});
+$("open").onclick=()=>{S.hide=!S.hide;keep();draw();};
+$("add").onclick=()=>{S.apps.push({c:"",r:"",d:new Date().toLocaleDateString("en-CA"),f:"No",s:"Sent",n:""});keep();apps();const r=$("apps").lastElementChild;r.querySelector("input").focus();};
+$("save").onclick=()=>{const a=el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})),download:"first_move_backup_"+new Date().toLocaleDateString("en-CA")+".json"});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$("msg").textContent="Backup downloaded.";};
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  try{const o=JSON.parse(await f.text());if(!o||typeof o.done!=="object"||!o.done)throw 0;
+    if(!confirm("Replace the marks in this browser with this backup?"))return;
+    S=clean(o);keep();draw();apps();$("msg").textContent="Backup restored.";}
+  catch(x){$("msg").textContent="That file isn't a backup from this sheet. Nothing changed.";}};
+draw();apps();
+</script>
+</body>
+</html>
