@@ -4,19 +4,23 @@ Updated 26 December 2026.
 
 Eight weeks of preparation, then apply while you keep building. At 15 hours a week from 4 January 2027, you can send your first applications on 1 March and finish the plan on 25 April.
 
-This is the near-term plan: a stronger data science or AI job in Hyderabad first. The [longer plan](data_science_job_plan.md) for senior roles at large product companies stays as it is, and [this section](#how-the-two-plans-fit-together) shows how the two fit in one week.
+This is the near-term plan: a stronger data science or AI job in Hyderabad first, in fintech, banking or e-commerce, at 5 to 6 years of experience. The [longer plan](data_science_job_plan.md) for senior roles at large product companies stays as it is, and [this section](#how-the-two-plans-fit-together) shows how the two fit in one week.
 
 Track it with the [task sheet](hyderabad_first_move_tracker.html), and tick single questions in the [practice tracker](interview_practice/tracker.html). To open either, use **Download raw file** on GitHub, then open the file in your computer's browser.
 
 - [Start here](#start-here)
 - [What these jobs ask for](#what-these-jobs-ask-for)
 - [Which companies and titles](#which-companies-and-titles)
+- [Fintech and e-commerce in Hyderabad](#fintech-and-e-commerce-in-hyderabad)
 - [Which domain](#which-domain)
 - [Interview rounds and difficulty](#interview-rounds-and-difficulty)
 - [Your week](#your-week)
 - [Plan at a glance](#plan-at-a-glance)
 - [Skills and what to read](#skills-and-what-to-read)
 - [How many projects](#how-many-projects)
+- [Which project covers which skill](#which-project-covers-which-skill)
+- [Pitch it at 5 to 6 years](#pitch-it-at-5-to-6-years)
+- [Learn from GitHub, then build your own](#learn-from-github-then-build-your-own)
 - [Project 1: drug label assistant](#project-1-drug-label-assistant)
 - [Project 2: quick-commerce demand forecast](#project-2-quick-commerce-demand-forecast)
 - [What AWS may cost](#what-aws-may-cost)
@@ -38,7 +42,7 @@ Do these in the first week:
 
 ## What these jobs ask for
 
-This counts 13 Hyderabad postings from October to December 2026, each read in full. Nine of them accept 5 years. The level is inferred from the title and the years asked.
+This counts 13 Hyderabad postings from October to December 2026, each read in full, across all industries. What fintech and e-commerce add is [further down](#which-domain). Nine of them accept 5 years. The level is inferred from the title and the years asked.
 
 | Skill | Postings (of 13) | What to be able to show |
 | --- | --- | --- |
@@ -72,24 +76,67 @@ Aim for a senior title, or "Associate" at a bank, where that word means a mid-le
 
 | Group | Companies | Title to ask for | Notes |
 | --- | --- | --- | --- |
-| Banks and finance | JPMorgan Chase, Wells Fargo, DBS, SEI | Associate at JPMorgan, Senior Data Scientist elsewhere | DBS asks for 6 to 9.5 years. No opening read for JPMorgan or Wells Fargo |
+| Banks and fintech | JPMorgan Chase, DBS, SEI, Synchrony, Wells Fargo | Associate or Senior Associate at JPMorgan, Senior Data Scientist elsewhere | More in [the next section](#fintech-and-e-commerce-in-hyderabad) |
+| E-commerce and retail | Advance Auto Parts, Blue Yonder, Amazon | Data Scientist, Associate Data Scientist, Data Science Consultant | More in the next section |
 | Pharma and health | Optum, Roche, Amgen, Novartis, MSD, Syneos Health, Cohere Health | Senior Data Scientist, Senior Associate, Applied Scientist | The largest group I found. MSD asks for 6+ years. No opening read for Optum |
 | Other large companies | P&G, Micron, TriNet | Senior AI Engineer, Senior Data Scientist | TriNet asks for 6+ years |
 | Consulting and data services | PwC, Koantek, Syren Cloud, Deloitte | AI Engineer, Senior Data Scientist | Good early interviews. Ask about the project before you say yes |
-| Leave for the longer plan | Microsoft, Amazon, Uber, Apple | | Harder rounds with DSA. Go when you are ready |
+| Leave for the longer plan | Microsoft, Uber, Apple, and Amazon's applied scientist roles | | Harder rounds with DSA. Go when you are ready |
 
 Read [Book 7, Part 3](../interviews/Book7_Companies/Book7_Companies_Part03.md) before an interview at JPMorgan or Optum.
 
+## Fintech and e-commerce in Hyderabad
+
+**Fintech and banking has many more employers here than e-commerce.** No list is complete, and a company on a list may not have a data science team, so use these counts for the balance between the two.
+
+| Source, late 2026 | Fintech, banking and insurance | E-commerce and retail |
+| --- | --- | --- |
+| [GCC Pros](https://www.gccpros.com/gcc-in-hyderabad), company centres | 78 in banking, fintech and capital markets, plus 20 in insurance | 25 in retail and consumer goods |
+| [GCC Explorer](https://gccexplorer.com/gcc-companies-in-hyderabad), company centres | 57 | 19 in retail and wholesale |
+| [Built In](https://builtin.com/companies/location/as/india/hyderabad/type/ecommerce-companies), companies with an office | | 29 in e-commerce |
+
+### Fintech and banking
+
+| Company | In Hyderabad? | Data science openings I found in December 2026 |
+| --- | --- | --- |
+| JPMorgan Chase | Yes | Two: [Applied AI ML Senior Associate](https://finddatasciencejobs.com/jobs/applied-ai-ml-senior-associate-jpmorgan-chase-465818) and [Quant Analytics Senior Associate](https://finddatasciencejobs.com/jobs/quant-analytics-senior-associate-jpmorgan-chase-452464) |
+| DBS and SEI | Yes | One each, in [the postings](#the-postings) |
+| Synchrony | Yes | None open. A [senior analyst role](https://builtin.com/job/sr-analyst-data-science-l08/7985475) closed in January 2026 |
+| Wells Fargo | Yes | None open. A [quantitative role](https://jobs.anitab.org/companies/wells-fargo/jobs/89155024-senior-quantitative-analytics-specialist-gen-ai) I read from August is closed |
+| HSBC | Yes | None confirmed. The ones I could open were elsewhere, such as Bengaluru and Kolkata |
+| Fiserv | Yes, [an office](https://builtinhyderabad.in/company/fiserv) | None. The ones I saw were in Pune and Thane |
+| FIS | Couldn't confirm a current data role | None. The ones I saw were in Pune and Atlanta |
+
+**Also search:** Tide and Wise (money laundering and fraud analytics), Vanguard, Mastercard, State Street, S&P Global, Experian, TransUnion, Bank of America and UBS. All had Hyderabad openings or offices, but I didn't find an open data scientist role that fits.
+
+### E-commerce and retail
+
+| Company | In Hyderabad? | Data science openings I found in December 2026 |
+| --- | --- | --- |
+| Advance Auto Parts, car parts retail | Yes | [Associate Data Scientist](https://gullyhire.in/job/advanceauto-associate-data-scientist-c682de), 4 to 7 years. **The closest match to Project 2** |
+| Blue Yonder, software for retailers | Yes | [Data Science Consultant](https://finddatasciencejobs.com/jobs/data-science-consultant-machine-learning-advanced-analytics-python-sql-jda-452216), 5 to 7 years |
+| Amazon | Yes | [Data Scientist II, seller services](https://gullyhire.in/job/amazon-data-scientist-ii-international-seller-services-386e05), 2+ years. Try this one, and leave its applied scientist roles for later |
+| Costco | Yes, [a technology centre](https://gccexplorer.com/gcc/costco-wholesale) | None read. Check its careers page |
+| Swiggy | Only sales and field roles seen | None. Its data science roles are in Bengaluru |
+| Flipkart | Only warehouse and delivery roles seen | None confirmed. Its data roles are in Bengaluru |
+
 ## Which domain
 
-Choose the team by the problem it works on, not only by industry. These problems lead on to the longer plan's companies:
+**Lead with fintech and banking, and apply to e-commerce and retail beside it.** Fintech has more employers in Hyderabad. E-commerce has fewer openings, but they fit Project 2 well. In my 13 postings, pharma and health was still the largest group with 5, so keep it as your third search.
 
-- **Forecasting, ranking and recommendations:** used by e-commerce and delivery companies.
-- **Experiments:** A/B testing is common at consumer companies.
-- **Fraud and risk:** used by banks and payment companies.
-- **Generative AI in production:** in 11 of the 13 postings.
+| | Fintech and banking | E-commerce and retail |
+| --- | --- | --- |
+| Problems | Fraud, money laundering, credit risk, collections | Demand forecasting, stock, ranking, recommendations, pricing |
+| Machine learning | Rare events, cut-offs chosen by cost, honest probabilities | Time series, boosted trees, ranking, optimisation |
+| What interviewers push on | Can you explain a declined customer? How do you catch drift? | Did it raise sales or cut waste? How did you test it? |
+| Tools beyond Python and SQL | PySpark or Databricks, sometimes SAS or Snowflake | PySpark or Databricks, Snowflake, Power BI or Streamlit |
+| Generative AI | Central in JPMorgan's applied AI role | A plus at Advance Auto Parts and Amazon |
+| Your projects | Project 1, Extra 6, Extra 1 | Project 2, Extra 7, Extra 3 |
+| Your case studies | [Fraud detection](../ml_industry_case_studies/finance/02_finance_fraud_detection.md), [credit default](../ml_industry_case_studies/finance/01_finance_credit_default_scoring.md), [money laundering alerts](../ml_industry_case_studies/finance/18_finance_aml_alert_reduction.md) | [Search ranking](../ml_industry_case_studies/qcommerce/31_qcommerce_search_ranking.md), [add-on recommendations](../ml_industry_case_studies/qcommerce/32_qcommerce_cart_addon_recommendation.md), [refund fraud](../ml_industry_case_studies/qcommerce/40_qcommerce_promo_abuse_refund_fraud.md) |
 
-E-commerce is a good long-term direction, but few Hyderabad openings I found are in it. Of the 13 postings, 5 are in pharma or health, 3 in consulting and data services, 2 in banking and finance, and 3 elsewhere. So **apply mainly to pharma, health and banking, and use Project 2 to show you can do e-commerce problems.** Previous e-commerce experience is not needed for that.
+**Can you move from fintech to e-commerce later?** Yes. SQL, experiments, customer models, fraud models and production work all carry over. Ranking and recommendations don't, which is why Extra 7 is in this plan.
+
+Read the domain question sets in [Book 6, Part 9](../interviews/Book6_Scenarios/Book6_Scenarios_Part09.md) before any of these interviews. [Book 7, Part 2](../interviews/Book7_Companies/Book7_Companies_Part02.md) covers Indian e-commerce and payment companies.
 
 ## Interview rounds and difficulty
 
@@ -201,25 +248,100 @@ Easy first, then medium. Skip hard ones for this move.
 | 13–14 | Forecasting | Book 1, Part 6 | [Forecasting: Principles and Practice, in Python](https://otexts.com/fpppy/), free online |
 | 15–16 | Cases and mock interviews | [Book 6](../interviews/Book6_Scenarios), Parts 5, 7 and 9 | [Behavioural interviews](https://www.techinterviewhandbook.org/behavioral-interview/) |
 
-Spend one hour on the [PySpark DataFrame quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html) before applying to DBS, SEI or Amgen.
+Spend one hour on the [PySpark DataFrame quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html) before applying to DBS, SEI, Amgen, Synchrony or Advance Auto Parts.
 
 ## How many projects
 
-Two, finished properly. Both run on AWS with cost, speed and error tracking, so you don't need a third project only to show deployment.
+Two core projects, finished properly, then the extras for your domain. Both core projects run on AWS with cost, speed and error tracking.
 
 | Project | Proves | Hours | Weeks |
 | --- | --- | --- | --- |
-| 1. Drug label assistant | Generative AI, RAG, agents, evaluation, APIs, Docker, AWS | 64 | 1–8 |
+| 1. Drug label assistant, or the same build on banking rules | Generative AI, RAG, agents, evaluation, APIs, Docker, AWS | 64 | 1–8 |
 | 2. Quick-commerce demand forecast | Machine learning, time series, statistics, production work, e-commerce problems | 48 | 9–14 |
 
-Apply once Project 1 is live. After that, [pick an extra](#extra-projects-for-other-skills) if a job you want needs another skill.
+Apply once Project 1 is live. Then add by domain:
+
+| If you want | Do these, in this order | Extra hours |
+| --- | --- | --- |
+| Fintech and banking | Extra 6 (payment fraud), then Extra 1 (credit default) | 32 |
+| E-commerce and retail | Extra 7 (recommender), then Extra 3 (did the ad work?) | 34 |
+| Every skill in the table below | Extras 6, 7, 3, 2 and 4 | 72 |
+
+**If a fintech interview comes first,** do Extra 6 in weeks 9 and 10 and move Project 2 back by two weeks.
+
+## Which project covers which skill
+
+**The two core projects and seven extras together cover all the skills in the 13 postings and most of what fintech and e-commerce add.** What they don't cover is listed under the table. ● means it is a main part, ○ means you use it lightly.
+
+| Skill | P1 | P2 | E1 | E2 | E3 | E4 | E5 | E6 | E7 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Python, clean and tested | ● | ● | ○ | ○ | ○ | ○ | ● | ● | ● |
+| Generative AI and RAG | ● | | | | | | ○ | | |
+| Agents | ○ | | | | | | ● | | |
+| LLM evaluation | ● | | | | | | ● | | |
+| SQL | | | | ● | | ○ | ● | ○ | |
+| pandas | ○ | ● | ○ | ● | ○ | ○ | | ● | ○ |
+| Machine learning | | ● | ● | | ○ | | | ● | ● |
+| Deep learning (PyTorch) | | | | | | | | | ● |
+| Statistics | | ○ | ○ | | ● | | | | |
+| A/B testing | | | | | ● | | | | |
+| Time series | | ● | | | | | | | |
+| APIs, Docker and AWS | ● | ● | | | | | | | |
+| CI/CD | ● | ● | | | | | | | |
+| Monitoring and drift | ● | ● | | | | | | ● | |
+| Spark | | | | | | ● | | | |
+| Power BI or Tableau | | | | ● | | | | | |
+| **Fintech:** fraud and rare events | | | ○ | | | | | ● | |
+| **Fintech:** credit risk, reason codes, fairness | | | ● | | | | | ○ | |
+| **E-commerce:** ranking and recommendations | | | | | | | | | ● |
+| **E-commerce:** stock and waste decisions | | ● | | | | | | | |
+| **E-commerce:** customer behaviour and retention | | | | ● | ○ | | | | ○ |
+
+**Not covered by any project**
+
+| Gap | Who asks | What to do |
+| --- | --- | --- |
+| SAS | Some JPMorgan and Synchrony analytics roles, beside Python | Skip it. Apply where Python is accepted |
+| Snowflake | JPMorgan's analytics role and Blue Yonder | Your SQL carries over. Say you haven't used it |
+| Fine-tuning a language model | JPMorgan's applied AI role | Know when it beats RAG. Building it belongs to the longer plan |
+| Full optimisation and operations research | Blue Yonder, Advance Auto Parts | Project 2 turns a forecast into an order quantity. Read [reordering](../ml_industry_case_studies/qcommerce/36_qcommerce_replenishment_reorder_optimisation.md) for the rest |
+| DSA | Amazon, and online tests elsewhere | The [practice set](interview_practice/README.md) |
+| Leading people | Senior interviews | Only work can show this. Write it up as a work story |
+
+## Pitch it at 5 to 6 years
+
+At this level the model is the easy part. Interviewers look for judgement, so each project needs these on one page in its README:
+
+1. **The decision:** who acts on the output, and what they do differently.
+2. **The baseline:** what a simple rule achieves, and whether your model is worth its extra cost.
+3. **Two choices you rejected,** with the numbers behind them.
+4. **The result in business terms:** waste, loss, sales or hours, with your assumptions written down.
+5. **What breaks it:** drift, bad inputs, missing data, and the check that catches each one.
+6. **The release plan:** test on a small share first, what would make you roll back, and who gets told.
+7. **What you would hand to a junior,** and what you would review yourself.
+
+Don't present a project as job experience. Say that you built it to show a skill, then connect it to a decision you made at work.
+
+## Learn from GitHub, then build your own
+
+Each project below has two or three GitHub projects worth studying. They are there to show what good looks like. Yours should use different data, or answer a different question.
+
+1. Read the README, and write down what a busy interviewer would remember.
+2. Run it if you can. Note what broke.
+3. Close it, then write your own version from your own notes.
+4. Add one thing it doesn't do.
+
+- **No licence means no copying.** You can read it, but the code stays the author's. With a licence such as MIT or Apache, credit what you reuse.
+- **How I chose them:** one well-known project where I found one, plus small finished projects that report honest results. Many of the small ones are new and have few or no stars, so I chose them for how complete they are.
+- **What I checked:** I read each README in December 2026. I didn't run the code or repeat the results.
 
 ## Project 1: drug label assistant
 
 An assistant that answers questions from official drug labels and shows its source. It covers the skill most postings ask for, in the industry with the most openings I found.
 
 - **Data:** US [drug labels from openFDA](https://open.fda.gov/data/spl/), updated weekly. The FDA [dedicates most of its data to the public domain](https://open.fda.gov/license/). Start with about 200 labels.
-- **Aiming at banks instead?** Use public RBI circulars, as in the longer plan. The build is the same. Link to the circulars rather than copying them into your repo.
+- **Leading with fintech?** Use public RBI circulars instead, as in the longer plan, and choose in week 1. The 17 steps are the same, but the documents need more cleaning, so start with 50. Link to the circulars rather than copying them into your repo. Good test questions compare an old rule with the one that replaced it.
+- **Leading with e-commerce?** Keep the drug labels. Project 2 and Extra 7 carry that domain.
 
 | Step | Week | What to do | Hours | Done when |
 | --- | --- | --- | --- | --- |
@@ -249,7 +371,13 @@ An assistant that answers questions from official drug labels and shows its sour
 | --- | --- |
 | [Drug label API](https://open.fda.gov/apis/drug/label/how-to-use-the-endpoint/) and [example queries](https://open.fda.gov/apis/drug/label/example-api-queries/) | Getting the labels. You can try it without a key |
 | [LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) | The guide, step by step |
-| [Fitness assistant](https://github.com/alexeygrigorev/fitness-assistant), by the course's teacher | Reference: a finished question-answering app with test scores, an API, Docker and cost tracking. It states no licence, so read it but don't copy it |
+
+**Learn from these GitHub projects**
+
+| Project | Why it is worth studying | Licence | What yours should add |
+| --- | --- | --- | --- |
+| [Production agentic RAG course](https://github.com/jamwithai/production-agentic-rag-course) | About 10,000 stars. Keyword search first, then combined search, tracing and an agent, with tests | MIT | A public link. It runs only on your own computer |
+| [Fitness assistant](https://github.com/alexeygrigorev/fitness-assistant), by the LLM Zoomcamp teacher | A finished app that scores both its search and its answers, with a cost dashboard | None stated | Correct refusals, and the source shown with every answer |
 
 **What the finished project must show**
 
@@ -303,7 +431,14 @@ Predict daily demand for fresh groceries at each store, and correct for the hour
 | --- | --- |
 | [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) | The data. It loads in three lines of Python |
 | [MLForecast walkthrough](https://nixtlaverse.nixtla.io/mlforecast/docs/getting-started/end_to_end_walkthrough.html) | The guide, from features to testing on past dates |
-| [The dataset owner's baseline code](https://github.com/Dingdong-Inc/frn-50k-baseline) | Reference: how they recover hidden demand, then forecast. It uses heavier models than you need |
+
+**Learn from these GitHub projects**
+
+| Project | Why it is worth studying | Licence | What yours should add |
+| --- | --- | --- | --- |
+| [Retail demand forecasting](https://github.com/Ugoddy/Retail-Demand-Forecasting) | Closest to a full job: tests for leaking future data, testing on several past dates, a stock simulation, a live dashboard and AWS | None seen | The correction for sold-out hours |
+| [Dataset owner's baseline](https://github.com/Dingdong-Inc/frn-50k-baseline) | How the owners recover hidden demand, on the same data | Apache 2.0 | A simpler model, an API and a live link |
+| [Many model forecasting](https://github.com/databricks-industry-solutions/many-model-forecasting), by Databricks | How a company trains forecasts for thousands of products at once with Spark | Databricks' own licence, so read its terms | One clear business result |
 
 **What the finished project must show**
 
@@ -351,17 +486,19 @@ At 2 GB of memory and 5 seconds a question, the free Lambda allowance covers abo
 
 ## Extra projects for other skills
 
-These are optional and come after the two core projects, so they don't delay your first applications. Do one at a time, in this order, or start with the one that matches a job you want. All five take about 76 hours.
+These are optional and come after the two core projects, so they don't delay your first applications. Do one at a time, and [start with your domain](#how-many-projects). All seven take about 112 hours, so nobody needs all of them before applying.
 
-| Order | Project | Skill it proves | Postings asking (of 13) | Hours |
+| Extra | Project | Skill it proves | Domain | Hours |
 | --- | --- | --- | --- | --- |
-| 1 | Credit default model | Classic machine learning | 10 | 16 |
-| 2 | Retail sales analysis | SQL, pandas and a dashboard | 10 for SQL, 3 for Power BI or Tableau | 12 |
-| 3 | Did the ad work? | Statistics and experiments | 7 and 4 | 14 |
-| 4 | Features with Spark | PySpark | 3 | 10 |
-| 5 | SQL agent | AI agents | 7 | 24 |
+| 1 | Credit default model | Credit risk, cost-based cut-offs, fairness | Fintech | 16 |
+| 2 | Retail sales analysis | SQL, pandas and a dashboard | E-commerce, and any role with a SQL round | 12 |
+| 3 | Did the ad work? | Statistics and experiments | E-commerce | 14 |
+| 4 | Features with Spark | PySpark | Both | 10 |
+| 5 | SQL agent | AI agents | Both | 24 |
+| 6 | Payment fraud model | Rare events, alerts and drift | Fintech | 16 |
+| 7 | Product recommender | Ranking, recommendations and PyTorch | E-commerce | 20 |
 
-**Check your repo first.** Its projects folder already has code for a credit scorecard (project 01), churn and offer testing (project 07) and a product recommender (project 06). If you can explain every choice in one of them, deploying and polishing it is faster than starting extras 1 or 3 again.
+**Check your repo first.** Its projects folder already has code for a credit scorecard (project 01), churn and offer testing (project 07) and a product recommender (project 06). If you can explain every choice in one of them, deploying and polishing it is faster than starting extras 1, 3 or 7 again.
 
 ### Extra 1: credit default model
 
@@ -369,7 +506,14 @@ These are optional and come after the two core projects, so they don't delay you
 - **Guide:** [Choosing a cut-off by business cost](https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html), and [Book 1, Part 3](../interviews/Book1_DS_ML/Book1_DS_ML_Part03.md).
 - **Steps:** logistic regression baseline, boosted trees, calibration, a cut-off chosen by cost, then a fairness check by age and gender.
 - **Done when:** you can say what the chosen cut-off saves compared with 0.5, and why.
-- **Good for:** banks and finance.
+- **Good for:** DBS, Synchrony, JPMorgan's analytics roles and credit bureaus.
+
+**Learn from these GitHub projects**
+
+| Project | Why it is worth studying | Licence | What yours should add |
+| --- | --- | --- | --- |
+| [Credit risk scoring](https://github.com/Sudeepcpc/credit-risk-scoring) | Same data, taken all the way: a cost-based cut-off, reasons for each decision, fairness, drift, an API and automatic tests | None stated | A comparison with a simple points scorecard |
+| [OptBinning](https://github.com/guillermo-navas-palencia/optbinning) | About 540 stars. A tested library for the points scorecards banks use | Apache 2.0 | Your own scorecard built with it, and what it loses against boosted trees |
 
 > Built a credit default model on ____ customers. Choosing the cut-off by cost cut expected loss by ____% against the default cut-off. (Python, scikit-learn, LightGBM)
 
@@ -379,7 +523,14 @@ These are optional and come after the two core projects, so they don't delay you
 - **Guide:** [Book 3, Part 6](../interviews/Book3_SQL/Book3_SQL_Part06.md) for retention, and [DuckDB in Python](https://duckdb.org/docs/2.0/clients/python/overview) to run SQL on your computer.
 - **Steps:** clean cancellations, monthly retention by joining month, repeat purchase rate, top products by window function, then one dashboard page.
 - **Done when:** ten saved queries answer ten business questions, and the page leads with one recommendation.
-- **Good for:** any role with a live SQL round.
+- **Good for:** any role with a live SQL round, and e-commerce analytics.
+
+**Learn from these GitHub projects**
+
+| Project | Why it is worth studying | Licence | What yours should add |
+| --- | --- | --- | --- |
+| [E-commerce analytics with dbt](https://github.com/dhia-sa/ecommerce-analytics-dbt) | Clean tables built in SQL with 66 data tests, a dashboard and automatic checks | None stated | Fewer tables, and one clear recommendation on the first page |
+| [Intermediate SQL project](https://github.com/lukebarousse/Int_SQL_Project), by a SQL teacher | Three business questions, one page each. A good model for a short README | None stated | Real data. It uses a sample company, and doesn't say how its charts were checked |
 
 > Analysed ____ sales lines in SQL to find why ____. Showed that ____% of first-time buyers return within ____ days, and recommended ____. (SQL, pandas, Power BI)
 
@@ -389,7 +540,14 @@ These are optional and come after the two core projects, so they don't delay you
 - **Guide:** [Randomised experiments](https://matheusfacure.github.io/python-causality-handbook/02-Randomised-Experiments.html) and [evaluating causal models](https://matheusfacure.github.io/python-causality-handbook/19-Evaluating-Causal-Models.html).
 - **Steps:** check the groups match, measure the effect with an interval, work out the sample size needed, then test who responds most.
 - **Done when:** a one-page note says whether to run the ad, for whom, and how sure you are.
-- **Good for:** Roche, Syneos Health, Cohere Health, Amgen, and consumer companies later.
+- **Good for:** e-commerce and consumer companies, plus Roche, Syneos Health, Cohere Health and Amgen.
+
+**Learn from these GitHub projects**
+
+| Project | Why it is worth studying | Licence | What yours should add |
+| --- | --- | --- | --- |
+| [Experimentation lab](https://github.com/DGskywalker/experimentation-lab) | The best model for this extra: checks the groups, sizes the test, shows why early peeking misleads, then decides whether to launch | None stated | A decision note for one manager, on one page |
+| [Uplift modeling](https://github.com/soundaryaXai/uplift-modeling) | Tests who responds on two datasets, with intervals, and reports openly where nothing worked | MIT | What targeting saves in ad spend |
 
 > Analysed a randomised ad test on ____ users. Measured a lift of ____ (95% interval ____ to ____), and showed that targeting the top ____% keeps ____% of the gain. (Python, statistics)
 
@@ -399,7 +557,15 @@ These are optional and come after the two core projects, so they don't delay you
 - **Guide:** [PySpark DataFrame quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html) and [Spark SQL](https://spark.apache.org/docs/latest/sql-getting-started.html).
 - **Steps:** rebuild Project 2's features in PySpark on your computer, check that they match pandas, then time both.
 - **Done when:** both versions match, and you can explain partitions and why one step was slow.
-- **Good for:** DBS, SEI and Amgen.
+- **Where to run it:** your computer is enough. To put Databricks on the CV too, repeat it on the [free edition](https://docs.databricks.com/aws/en/getting-started/free-edition-limitations), which is for non-commercial use and has daily limits.
+- **Good for:** DBS, SEI, Synchrony, Advance Auto Parts and Amgen.
+
+**Learn from these GitHub projects**
+
+| Project | Why it is worth studying | Licence | What yours should add |
+| --- | --- | --- | --- |
+| [PySpark example project](https://github.com/AlexIoannides/pyspark-example-project) | About 2,100 stars. How to lay out and test a Spark job. No longer updated since August 2026 | None seen | A speed comparison with pandas |
+| [Many model forecasting](https://github.com/databricks-industry-solutions/many-model-forecasting) | The next step up: Spark used to train many models | Databricks' own licence | A small version you can explain fully |
 
 > Rebuilt a feature pipeline for ____ million rows in PySpark, cutting run time from ____ to ____ minutes. (PySpark, Spark SQL)
 
@@ -409,9 +575,63 @@ These are optional and come after the two core projects, so they don't delay you
 - **Guide:** [Build a SQL agent](https://docs.langchain.com/oss/python/langchain/sql-agent), and the Uber and Swiggy posts below.
 - **Steps:** a plain prompt as baseline, then table search, error repair, read-only access and a cost limit. Score each version on the same questions.
 - **Done when:** you have a score for each version, and it can't change any data.
-- **Good for:** Koantek asks for this directly. It is also the agent project in the longer plan's weeks 25–30.
+- **Good for:** JPMorgan's applied AI role, and Koantek, which asks for this directly. It is also the agent project in the longer plan's weeks 25–30.
+
+**Learn from these GitHub projects**
+
+| Project | Why it is worth studying | Licence | What yours should add |
+| --- | --- | --- | --- |
+| [SQL agent evaluation](https://github.com/oladri-renuka/sql-agent-eval) | Tests every change on 1,534 questions and checks whether the gain is real. Its score rose only from 63.6% to 66.6%, and it says so | None stated | Cost per correct answer |
+| [Semantic text-to-SQL agent](https://github.com/kolihhan/semantic-text2sql-agent) | Read-only access, a limit on repairs, and tests that remove one part at a time | None stated | A list of the questions it should refuse |
 
 > Built an agent that turns questions into SQL. Raised correct answers from ____% to ____% on ____ benchmark questions, at ____ per question. (Python, LangGraph, SQL)
+
+### Extra 6: payment fraud model
+
+- **Data:** the [simulated card payments](https://fraud-detection-handbook.github.io/fraud-detection-handbook/Chapter_3_GettingStarted/SimulatedDataset.html) from the free Fraud Detection Handbook: about 1.75 million payments, 5,000 customers and 183 days, with 0.8% fraud. Say in the README that it is simulated.
+- **Guide:** the handbook's chapter on [measuring fraud models](https://fraud-detection-handbook.github.io/fraud-detection-handbook/Chapter_4_PerformanceMetrics/Introduction.html), your [fraud case study](../ml_industry_case_studies/finance/02_finance_fraud_detection.md), and [Book 1, Part 3](../interviews/Book1_DS_ML/Book1_DS_ML_Part03.md).
+- **Steps:**
+  1. Test on later dates only, with a gap, because fraud is confirmed days after the payment (2 h).
+  2. Build spending and risk history features in SQL, using only past payments (4 h).
+  3. Compare a simple rule, logistic regression and boosted trees (3 h).
+  4. Score by average precision, and by fraud caught in the 100 alerts a team can check each day (2 h).
+  5. Choose the cut-off by cost, and give three plain reasons for each alert (3 h).
+  6. Write a drift check, then change the fraud pattern on purpose to test it (2 h).
+- **Done when:** you can say how much fraud the team catches with 100 alerts a day, against the simple rule, and how you would notice a new pattern.
+- **Good for:** JPMorgan, Synchrony, Tide, Wise, Mastercard, and refund fraud teams in e-commerce.
+
+**Learn from these GitHub projects**
+
+| Project | Why it is worth studying | Licence | What yours should add |
+| --- | --- | --- | --- |
+| [Fraud Detection Handbook](https://github.com/Fraud-Detection-Handbook/fraud-detection-handbook) | About 750 stars. A whole book with code, and the source of your data | GPL v3 for code, CC BY-SA 4.0 for text | Your own model code, costs and alert reasons |
+| [Fraud Guard](https://github.com/CapCoder0/Fraud-Guard) | The production side: live scoring with reasons, comparing two models, and going back to the old one when data drifts | None seen | An honest score. It also uses made-up payments, and you need far fewer tools |
+
+> Built a payment fraud model on ____ simulated card payments. At 100 alerts a day it caught ____% of fraud, against ____% for a rule, with a reason for each alert. (Python, SQL, LightGBM, SHAP)
+
+### Extra 7: product recommender
+
+- **Data:** [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) again, so the cleaning from Extra 2 carries over. CC BY 4.0.
+- **Guide:** [the implicit library's tutorial](https://benfred.github.io/implicit/tutorial_lastfm.html), your [add-on recommendation](../ml_industry_case_studies/qcommerce/32_qcommerce_cart_addon_recommendation.md) and [search ranking](../ml_industry_case_studies/qcommerce/31_qcommerce_search_ranking.md) case studies, and [Book 1, Part 7](../interviews/Book1_DS_ML/Book1_DS_ML_Part07.md).
+- **Steps:**
+  1. Split by date, and recommend the most popular products as a baseline (3 h).
+  2. Find candidates from shared purchases, with matrix factorisation (4 h).
+  3. Train a small two-tower model in PyTorch, one side for customers and one for products (6 h).
+  4. Rank the candidates with LightGBM (4 h).
+  5. Report results separately for new, light and heavy customers (2 h).
+  6. Write the A/B test you would run before launch (1 h).
+- **Done when:** one table compares all four against the popularity list, for each customer group, including where they lose.
+- **Good for:** Amazon, Blue Yonder, and Swiggy, Flipkart or Meesho in Bengaluru later.
+
+**Learn from these GitHub projects**
+
+| Project | Why it is worth studying | Licence | What yours should add |
+| --- | --- | --- | --- |
+| [Recommenders](https://github.com/recommenders-team/recommenders) | About 22,000 stars. The standard library of methods and measures | MIT | One method explained well, not ten |
+| [Personalized recommender course](https://github.com/decodingai-magazine/personalized-recommender-course) | About 650 stars. Finding candidates with two towers, then ranking, on H&M fashion data with a live demo | MIT | Your own data and a simpler setup |
+| [E-commerce recommender](https://github.com/hosnahatami04/ecommerce-recommender) | Small and honest: it shows its first model losing to a popularity list, explains why, then fixes it, with tests, an API and Docker | MIT | The PyTorch model, and the A/B test design |
+
+> Built a two-stage product recommender on ____ purchases. Raised NDCG@10 from ____ to ____ against a popularity list, with separate results for new customers. (Python, PyTorch, LightGBM)
 
 ## Blogs: one post a week
 
@@ -457,13 +677,13 @@ About 30 minutes each Sunday. After each post, write three lines: the problem, w
 
 Referrals get you seen, but most hires still come from direct applications. In [one US hiring software company's data for 2021 to 2024](https://www.ashbyhq.com/talent-trends-report/reports/referrals?read=full), 40% of referred applicants got an interview, against 3% of direct ones. Do both.
 
-1. **Weeks 1–8:** contact two people a week at your target companies. Start with alumni and former colleagues, and ask about their work first.
+1. **Weeks 1–8:** contact two people a week at your target companies, one in fintech and one in e-commerce or retail where you can. Start with alumni and former colleagues, and ask about their work first.
 2. **Week 8:** ask for a referral when a real opening fits, with the link and three lines on why.
 
 ### Applying, from week 9
 
 1. **Weeks 9–10:** five applications a week. Begin with consulting and data services to get practice.
-2. **Weeks 11–16:** five to eight a week to pharma, health and banks, half through referrals.
+2. **Weeks 11–16:** five to eight a week, half through referrals. Aim for three in fintech and banking, one in e-commerce or retail, and the rest in pharma, health and other large companies.
 3. **After every interview:** write down each question the same day, and practise the ones you missed.
 4. **After ten applications with no call:** fix the CV before you send more.
 5. **When a recruiter calls:** ask for the level, the rounds, whether there is a coding test, and what the team builds.
@@ -478,6 +698,7 @@ You don't need the whole plan. Start when you can tick these:
 - [ ] Project 1 is live, with scores on 50 questions
 - [ ] Explain Project 1 in 3 minutes, including what failed
 - [ ] The CV has a result with a number in every recent role
+- [ ] For your lead domain, you can explain one of its case studies from start to finish
 - [ ] You have spoken to at least five people at target companies
 
 ## How the two plans fit together
@@ -497,7 +718,7 @@ You don't add 15 hours to 15 hours. This plan takes the week until April, and tw
 | --- | --- |
 | Book 5, Parts 1–4 | DSA weeks 1–9 |
 | Book 3, Parts 1–8, plus timed sets | SQL weeks 1–14 |
-| Project 2 as an API, or Extra 1 | The scoring API in weeks 1–6 |
+| Project 2 as an API, or Extra 1 or 6 | The scoring API in weeks 1–6 |
 | Project 1 with its test questions | The RAG project in weeks 7–14, and part of LLM evaluation |
 | Docker, AWS and automatic tests | Part of weeks 15–24 |
 | Extra 5, if you build it | The data analyst agent in weeks 25–30 |
@@ -507,9 +728,9 @@ So on 26 April, join the longer plan at its week 10 for coding practice and its 
 **What can wait until after the first move**
 
 - DSA from trees onward: heaps, graphs and dynamic programming
-- Fine-tuning and training deep learning models
+- Fine-tuning, and training large deep learning models
 - Long system design rounds
-- Applications to Microsoft, Amazon, Google, Uber, Flipkart and Walmart
+- Applications to Microsoft, Google, Uber, Flipkart, Walmart and Amazon's applied scientist roles
 
 **What it costs:** the longer plan was due to end on 7 November 2027. With this move first, expect it around February 2028. In return you should have production AI work on your CV, which most of its target jobs ask for. About a year in the new job before the second move is a sensible aim.
 
@@ -531,10 +752,22 @@ So on 26 April, join the longer plan at its week 10 for coding practice and its 
 | [Senior Data Scientist, Syren Cloud](https://nextraise.ai/jobs/senior-data-scientist-at-syren-cloud-8de0267d7ab4) | 4–6 | 12 Nov |
 | [Senior Data Scientist, TriNet](https://nextraise.ai/jobs/senior-data-scientist-at-trinet-15cb192f7e88) | 6+ | 6 Oct |
 
-**Best matches for the two projects:** Syren Cloud asks for hands-on forecasting. Koantek and Amgen ask for RAG and agents.
+**Read later for the two domains,** and not in the counts above:
+
+| Role in Hyderabad | Years | Posted | Asks for |
+| --- | --- | --- | --- |
+| [Applied AI ML Senior Associate, JPMorgan](https://finddatasciencejobs.com/jobs/applied-ai-ml-senior-associate-jpmorgan-chase-465818) | Not stated | Early December | LLM apps in production, FastAPI, LangGraph, evaluation, PyTorch |
+| [Quant Analytics Senior Associate, JPMorgan](https://finddatasciencejobs.com/jobs/quant-analytics-senior-associate-jpmorgan-chase-452464) | 6+, or 4+ with an advanced degree | About October | Strong SQL, Python or SAS, Snowflake or Databricks, Tableau |
+| [Associate Data Scientist, Advance Auto Parts](https://gullyhire.in/job/advanceauto-associate-data-scientist-c682de) | 4–7 | 26 Nov | Forecasting, optimisation, PySpark, Databricks, drift checks |
+| [Data Science Consultant, Blue Yonder](https://finddatasciencejobs.com/jobs/data-science-consultant-machine-learning-advanced-analytics-python-sql-jda-452216) | 5–7 | About October | ML, SQL, Snowflake, statistics, operations research, Power BI or Streamlit |
+| [Data Scientist II, Amazon](https://gullyhire.in/job/amazon-data-scientist-ii-international-seller-services-386e05) | 2+ | 1 Dec | ML, SQL, a master's degree. Generative AI preferred |
+
+**Best matches for the two projects:** Syren Cloud and Advance Auto Parts ask for hands-on forecasting. Koantek and Amgen ask for RAG and agents.
 
 ### Limits of this research
 
 - 13 postings is a small sample, and all came from two job sites. Check that a role is still open.
 - Counts include a skill whether it was required or preferred.
+- What each domain asks for rests on about ten postings, some of them closed, so treat it as a guide.
+- "None" means I found no opening in December 2026. It doesn't mean the company never hires for this in Hyderabad.
 - Hours, dates and offer timing are estimates.
