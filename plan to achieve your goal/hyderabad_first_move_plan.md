@@ -16,8 +16,11 @@ Track it with the [task sheet](hyderabad_first_move_tracker.html). To open it, u
 - [Your week](#your-week)
 - [Plan at a glance](#plan-at-a-glance)
 - [Skills and what to read](#skills-and-what-to-read)
+- [How many projects](#how-many-projects)
 - [Project 1: drug label assistant](#project-1-drug-label-assistant)
 - [Project 2: quick-commerce demand forecast](#project-2-quick-commerce-demand-forecast)
+- [What AWS may cost](#what-aws-may-cost)
+- [Extra projects for other skills](#extra-projects-for-other-skills)
 - [Blogs: one post a week](#blogs-one-post-a-week)
 - [CV, referrals and applying](#cv-referrals-and-applying)
 - [Ready to apply?](#ready-to-apply)
@@ -176,12 +179,10 @@ Easy first, then medium. Skip hard ones for this move.
 | --- | --- | --- |
 | Git, tests, APIs | [Book 4](../interviews/Book4_MLOps), Parts 1 and 6 | [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/) and [testing](https://fastapi.tiangolo.com/tutorial/testing/) |
 | Docker | Book 4, Part 2 | [Docker workshop](https://docs.docker.com/get-started/workshop/), then [FastAPI in containers](https://fastapi.tiangolo.com/deployment/docker/) |
-| AWS | Book 4, Part 10 | [Your first ECS Express Mode service](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-first-run.html) |
+| AWS | Book 4, Part 10 | [Python on Lambda with a container](https://docs.aws.amazon.com/lambda/latest/dg/python-image.html), then [AWS's FastAPI example](https://github.com/aws/aws-lambda-web-adapter/blob/main/examples/fastapi/README.md) |
 | Automatic tests | Book 4, Part 7 | [Test Python with GitHub Actions](https://docs.github.com/en/actions/tutorials/build-and-test-code/python) |
 | Monitoring | Book 4, Part 8 | [Free ML monitoring course](https://learn.evidentlyai.com/), modules 1 and 2 |
 | All of it, in order | | [MLOps Zoomcamp](https://github.com/DataTalksClub/mlops-zoomcamp), free and self-paced. Use it as a reference |
-
-**AWS changed something:** App Runner, which many tutorials use, is [closed to new customers](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html). AWS now points to ECS Express Mode. It creates a load balancer and other billed parts, so set a budget alert first and delete the service when you don't need it. New AWS accounts get [free credits for up to 6 months](https://aws.amazon.com/free/).
 
 ### ML, statistics and experiments
 
@@ -194,6 +195,17 @@ Easy first, then medium. Skip hard ones for this move.
 
 Spend one hour on the [PySpark DataFrame quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html) before applying to DBS, SEI or Amgen.
 
+## How many projects
+
+Two, finished properly. Both run on AWS with cost, speed and error tracking, so you don't need a third project only to show deployment.
+
+| Project | Proves | Hours | Weeks |
+| --- | --- | --- | --- |
+| 1. Drug label assistant | Generative AI, RAG, agents, evaluation, APIs, Docker, AWS | 64 | 1–8 |
+| 2. Quick-commerce demand forecast | Machine learning, time series, statistics, production work, e-commerce problems | 48 | 9–14 |
+
+Apply once Project 1 is live. After that, [pick an extra](#extra-projects-for-other-skills) if a job you want needs another skill.
+
 ## Project 1: drug label assistant
 
 An assistant that answers questions from official drug labels and shows its source. It covers the skill most postings ask for, in the industry with the most openings I found.
@@ -201,16 +213,25 @@ An assistant that answers questions from official drug labels and shows its sour
 - **Data:** US [drug labels from openFDA](https://open.fda.gov/data/spl/), updated weekly. The FDA [dedicates most of its data to the public domain](https://open.fda.gov/license/). Start with about 200 labels.
 - **Aiming at banks instead?** Use public RBI circulars, as in the longer plan. The build is the same. Link to the circulars rather than copying them into your repo.
 
-| Week | Build | Done when |
-| --- | --- | --- |
-| 1 | FastAPI service, two tests, Git | It runs locally and the tests pass |
-| 2 | Download, clean and split the labels | Each piece keeps its drug name and section |
-| 3 | Search | The right section is in the top 5 for 10 sample questions |
-| 4 | Answers with sources | Every answer names the label and section |
-| 5 | 50 test questions, 10 with no answer in the data | You have a first score for each measure |
-| 6 | Improve search, chunks and prompt | Each change is scored, and you kept a table of results |
-| 7 | Docker and AWS | A live link, with cost and response time per question logged |
-| 8 | Agent step: compare two drugs, or search again when results are weak | It stops after a fixed number of tries |
+| Step | Week | What to do | Hours | Done when |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | Create the repo and a FastAPI app with one route and two tests | 4 | It runs on your computer and the tests pass |
+| 2 | 1 | Download 200 labels through the API and save them | 4 | One saved file per label |
+| 3 | 2 | Clean the labels and split them by section | 5 | Each piece keeps its drug name, section and label id |
+| 4 | 2 | Write 10 sample questions with the right section for each | 3 | You checked all 10 by hand |
+| 5 | 3 | Build keyword search as a baseline | 3 | You know how often the right section is in the top 5 |
+| 6 | 3 | Add embedding search, then combine the two | 5 | It beats keyword search on the 10 questions |
+| 7 | 4 | Answer only from the sections found, and name the source | 5 | Every answer shows its label and section |
+| 8 | 4 | Refuse when the source has no answer, and check inputs | 3 | It says "not in the labels" instead of guessing |
+| 9 | 5 | Write 50 test questions, 10 with no answer in the data | 5 | Each has an expected answer and source |
+| 10 | 5 | Write a scoring script | 3 | One command gives the first scores |
+| 11 | 6 | Read every failure, group them, and fix the two largest groups | 5 | You can name the main causes |
+| 12 | 6 | Score again after each change | 3 | A table shows what helped and what didn't |
+| 13 | 7 | Write the Dockerfile | 3 | It runs from the container on your computer |
+| 14 | 7 | Set a budget alert, then deploy on AWS Lambda | 5 | A public link answers a question |
+| 15 | 8 | Log cost and time per question, with an alarm on errors | 3 | One dashboard shows all three |
+| 16 | 8 | Add an agent step that compares two drugs | 3 | It stops after a fixed number of tries |
+| 17 | 8 | Write the README, a diagram and a 2-minute demo | 2 | A stranger can follow it |
 
 **Put on the page:** "Information only, not medical advice."
 
@@ -246,18 +267,24 @@ Predict daily demand for fresh groceries at each store, and correct for the hour
 | Includes | Hourly sales and stock status, discounts, holidays, weather |
 | Licence | CC BY 4.0: you can use and share it if you credit the source |
 
-**Why not Instacart:** its data has no calendar dates and no prices, so it can't support a real demand forecast. The official download link I found is dead, and I couldn't confirm the terms of the copies.
+**Why not Instacart:** its data has no calendar dates and no prices, so it can't support a real demand forecast. The official download link I found is dead, and I couldn't confirm the terms of the copies. If you want to build a product recommender, this repo already has one: project 06 in the projects folder.
 
 **The point to make in interviews:** when an item is sold out, sales show zero but demand isn't zero. A model trained on raw sales orders too little. In the paper, correcting for this cut one model's error from 31.75% to 29.02% and removed nearly all of its bias.
 
-| Week | Build | Done when |
-| --- | --- | --- |
-| 9 | Explore the data, and forecast "same as this day last week" | You have a baseline error and bias |
-| 10 | A boosted-tree model with past sales, discount, weather and holidays | It beats the baseline on later weeks it never saw |
-| 11 | Stock-out correction | Error and bias are compared before and after |
-| 12 | FastAPI and Docker | One request returns a 7-day forecast |
-| 13 | AWS and a drift check | A live link, and a weekly drift report |
-| 14 | Write-up | One page: the problem, the result, what it saves, what it can't do |
+| Step | Week | What to do | Hours | Done when |
+| --- | --- | --- | --- | --- |
+| 1 | 9 | Load the data, pick one city, and measure how often items sell out | 4 | You have one page of findings |
+| 2 | 9 | Forecast "same as this day last week" on the last 14 days | 4 | You have a baseline error and bias |
+| 3 | 10 | Add features: past sales, averages, discount, holidays, weather | 4 | No feature uses information from the future |
+| 4 | 10 | Train LightGBM, testing on several later date ranges | 4 | It beats the baseline |
+| 5 | 11 | Estimate demand for sold-out hours from similar hours in stock | 5 | You can explain the method in two sentences |
+| 6 | 11 | Train again and compare, on days that were fully in stock | 3 | Error and bias, before and after |
+| 7 | 12 | Serve it with FastAPI, with tests | 5 | One request returns a 7-day forecast |
+| 8 | 12 | Write the Dockerfile | 3 | It runs from the container |
+| 9 | 13 | Deploy on AWS Lambda | 3 | A public link returns a forecast |
+| 10 | 13 | Write a weekly drift report, with an alarm on errors | 5 | It flags a change you make on purpose |
+| 11 | 14 | Turn the error into waste and lost sales | 3 | Your assumptions are written down |
+| 12 | 14 | Write the README, a chart and a 2-minute demo | 5 | It states the 90-day limit |
 
 - **Say the limit openly:** 90 days can't show yearly patterns such as festivals.
 - **Read first:** your own case studies on [demand forecasting](../ml_industry_case_studies/qcommerce/05_qcommerce_demand_forecasting.md), [stock-outs](../ml_industry_case_studies/qcommerce/08_qcommerce_stockout_phantom_inventory.md) and [reordering](../ml_industry_case_studies/qcommerce/36_qcommerce_replenishment_reorder_optimisation.md).
@@ -283,8 +310,100 @@ Predict daily demand for fresh groceries at each store, and correct for the hour
 
 ### Keep the projects your own
 
-- Write your own code. The reference code above belongs to other people, so learn from it and don't list it as yours. If you reuse a piece, credit it in the README and check its licence first.
+- Write your own code. The reference code belongs to other people, so learn from it and don't list it as yours. If you reuse a piece, credit it in the README and check its licence first.
 - Fill the blanks only with numbers you measured. Interviewers will ask how you got them.
+- The same goes for the extras.
+
+## What AWS may cost
+
+Close to nothing if you use AWS Lambda, which runs your app only when someone calls it. Prices are from AWS's pages in December 2026, for its US East region. Check your own region.
+
+| Step | What AWS charges for | Free allowance | If you go over |
+| --- | --- | --- | --- |
+| Budget alert | Nothing | [Free to set up](https://docs.aws.amazon.com/hands-on/latest/control-your-costs-free-tier-budgets/control-your-costs-free-tier-budgets.html) | |
+| Storing the container | [Storage in ECR](https://aws.amazon.com/ecr/pricing/) | 500 MB a month for a new customer's first year | $0.10 per GB a month |
+| Running the app | [Lambda](https://aws.amazon.com/lambda/pricing/) | 1 million requests and 400,000 GB-seconds every month | $0.20 per million requests, plus compute |
+| Logs and alarms | [CloudWatch](https://aws.amazon.com/cloudwatch/pricing/) | 5 GB of logs, 10 alarms and 3 dashboards a month | Charged by use |
+
+At 2 GB of memory and 5 seconds a question, the free Lambda allowance covers about 40,000 questions a month.
+
+**Stay inside it**
+
+1. Set the budget alert before anything else.
+2. Delete old containers from ECR, and keep each one small.
+3. Limit how many copies of the app can run at once, because the link is public.
+4. Set a spending limit with your LLM provider too. That bill is separate from AWS.
+
+**New AWS account?** You get [$100 in credits, and up to $100 more](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.md). On the free plan, the account closes after 6 months or when the credits run out, and your live links stop. Move to the paid plan before then. The Lambda allowance stays free.
+
+**Avoid for now**
+
+- **App Runner:** many tutorials use it, but it is [closed to new customers](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html).
+- **ECS Express Mode left running:** AWS suggests it instead, but its smallest default setup costs about $50 a month, by my sum from the [Fargate](https://aws.amazon.com/fargate/pricing/) and [load balancer](https://aws.amazon.com/elasticloadbalancing/pricing/) prices. To learn it, follow the [first service guide](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-first-run.html) for an afternoon, then delete the service and its load balancer.
+
+## Extra projects for other skills
+
+These are optional and come after the two core projects, so they don't delay your first applications. Do one at a time, in this order, or start with the one that matches a job you want. All five take about 76 hours.
+
+| Order | Project | Skill it proves | Postings asking (of 13) | Hours |
+| --- | --- | --- | --- | --- |
+| 1 | Credit default model | Classic machine learning | 10 | 16 |
+| 2 | Retail sales analysis | SQL, pandas and a dashboard | 10 for SQL, 3 for Power BI or Tableau | 12 |
+| 3 | Did the ad work? | Statistics and experiments | 7 and 4 | 14 |
+| 4 | Features with Spark | PySpark | 3 | 10 |
+| 5 | SQL agent | AI agents | 7 | 24 |
+
+**Check your repo first.** Its projects folder already has code for a credit scorecard (project 01), churn and offer testing (project 07) and a product recommender (project 06). If you can explain every choice in one of them, deploying and polishing it is faster than starting extras 1 or 3 again.
+
+### Extra 1: credit default model
+
+- **Data:** [Default of credit card clients](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients), 30,000 customers, CC BY 4.0.
+- **Guide:** [Choosing a cut-off by business cost](https://scikit-learn.org/stable/auto_examples/model_selection/plot_cost_sensitive_learning.html), and [Book 1, Part 3](../interviews/Book1_DS_ML/Book1_DS_ML_Part03.md).
+- **Steps:** logistic regression baseline, boosted trees, calibration, a cut-off chosen by cost, then a fairness check by age and gender.
+- **Done when:** you can say what the chosen cut-off saves compared with 0.5, and why.
+- **Good for:** banks and finance.
+
+> Built a credit default model on ____ customers. Choosing the cut-off by cost cut expected loss by ____% against the default cut-off. (Python, scikit-learn, LightGBM)
+
+### Extra 2: retail sales analysis
+
+- **Data:** [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), about 1.07 million sales lines over two years, CC BY 4.0.
+- **Guide:** [Book 3, Part 6](../interviews/Book3_SQL/Book3_SQL_Part06.md) for retention, and [DuckDB in Python](https://duckdb.org/docs/2.0/clients/python/overview) to run SQL on your computer.
+- **Steps:** clean cancellations, monthly retention by joining month, repeat purchase rate, top products by window function, then one dashboard page.
+- **Done when:** ten saved queries answer ten business questions, and the page leads with one recommendation.
+- **Good for:** any role with a live SQL round.
+
+> Analysed ____ sales lines in SQL to find why ____. Showed that ____% of first-time buyers return within ____ days, and recommended ____. (SQL, pandas, Power BI)
+
+### Extra 3: did the ad work?
+
+- **Data:** [Criteo uplift data](https://huggingface.co/datasets/criteo/criteo-uplift), about 14 million users from randomised ad tests. Its licence is for non-commercial use, which covers a portfolio. Start with a 1 million row sample.
+- **Guide:** [Randomised experiments](https://matheusfacure.github.io/python-causality-handbook/02-Randomised-Experiments.html) and [evaluating causal models](https://matheusfacure.github.io/python-causality-handbook/19-Evaluating-Causal-Models.html).
+- **Steps:** check the groups match, measure the effect with an interval, work out the sample size needed, then test who responds most.
+- **Done when:** a one-page note says whether to run the ad, for whom, and how sure you are.
+- **Good for:** Roche, Syneos Health, Cohere Health, Amgen, and consumer companies later.
+
+> Analysed a randomised ad test on ____ users. Measured a lift of ____ (95% interval ____ to ____), and showed that targeting the top ____% keeps ____% of the gain. (Python, statistics)
+
+### Extra 4: features with Spark
+
+- **Data:** the same [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K), 4.85 million rows, so you already know it.
+- **Guide:** [PySpark DataFrame quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html) and [Spark SQL](https://spark.apache.org/docs/latest/sql-getting-started.html).
+- **Steps:** rebuild Project 2's features in PySpark on your computer, check that they match pandas, then time both.
+- **Done when:** both versions match, and you can explain partitions and why one step was slow.
+- **Good for:** DBS, SEI and Amgen.
+
+> Rebuilt a feature pipeline for ____ million rows in PySpark, cutting run time from ____ to ____ minutes. (PySpark, Spark SQL)
+
+### Extra 5: SQL agent
+
+- **Data:** [BIRD Mini-Dev](https://github.com/bird-bench/mini_dev), 500 questions over 11 databases with correct answers, CC BY-SA 4.0.
+- **Guide:** [Build a SQL agent](https://docs.langchain.com/oss/python/langchain/sql-agent), and the Uber and Swiggy posts below.
+- **Steps:** a plain prompt as baseline, then table search, error repair, read-only access and a cost limit. Score each version on the same questions.
+- **Done when:** you have a score for each version, and it can't change any data.
+- **Good for:** Koantek asks for this directly. It is also the agent project in the longer plan's weeks 25–30.
+
+> Built an agent that turns questions into SQL. Raised correct answers from ____% to ____% on ____ benchmark questions, at ____ per question. (Python, LangGraph, SQL)
 
 ## Blogs: one post a week
 
@@ -370,9 +489,10 @@ You don't add 15 hours to 15 hours. This plan takes the week until April, and tw
 | --- | --- |
 | Book 5, Parts 1–4 | DSA weeks 1–9 |
 | Book 3, Parts 1–8, plus timed sets | SQL weeks 1–14 |
-| Project 2 as an API | The scoring API in weeks 1–6 |
+| Project 2 as an API, or Extra 1 | The scoring API in weeks 1–6 |
 | Project 1 with its test questions | The RAG project in weeks 7–14, and part of LLM evaluation |
 | Docker, AWS and automatic tests | Part of weeks 15–24 |
+| Extra 5, if you build it | The data analyst agent in weeks 25–30 |
 
 So on 26 April, join the longer plan at its week 10 for coding practice and its week 15 for building.
 
