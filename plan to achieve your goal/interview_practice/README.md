@@ -36,7 +36,7 @@ These are opinions and lists, not proof. The choice of 142 is mine, based on the
 | 9 to 14 | The other must-do DSA and ML from scratch | 43 |
 | 15 to 28 | The rest of the questions | 136 |
 
-- **It fits your [Hyderabad first move plan](../hyderabad_first_move_plan.md).** SQL and pandas are done by week 8, before you start applying on 1 March 2027. Both start on 4 January. You can change the start date in the tracker.
+- **It fits your [Hyderabad first move plan](../hyderabad_first_move_plan.md).** SQL and pandas are done by week 8, well before you start applying on 29 March 2027. Both start on 4 January. You can change the start date in the tracker.
 - **It takes up to 6 hours of new questions a week.** Use the rest of your 7 weekday hours to redo the ones you missed. My time guess per question is 8 to 75 minutes.
 - **Short of time?** Trees, graphs and dynamic programming can wait until after your first move, as that plan says. SQL can't.
 - **Your [long-term plan](../data_science_job_plan.md)** covers DSA one topic at a time from Book 5. The topics here come in the same order, so use these as its practice questions.
