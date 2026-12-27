@@ -9,6 +9,8 @@ You may create new files, such as study notes. Never update or delete an existin
 For each case discussed, keep notes beside it as `<case name>_summary.md`: simple English, examples, dated, from the user's point of view. If the file already exists, ask before updating it.
 
 ## Steps
+Before a session, read `claude_tutor/SESSIONS_case_studies.md`. Find today's session in India time, or the next one not done, and suggest it in one line. Ask whether the learner is behind, and start where they say. If they agree or name a session, skip steps 1 and 2. If the file is missing, carry on with the steps below.
+
 1. If no folder was named, ask: "Which folder?" and name the folders listed in `claude_tutor/INDEX.md`. Stop and wait.
 - "case_studies" alone means two folders: ask "Fintech or Ecommerce?".
 - Card paths in the index are under `claude_tutor/`. The same path at the repository root is the long source, not the card.

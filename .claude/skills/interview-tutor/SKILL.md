@@ -8,6 +8,8 @@ description: Discuss the interview question books in the interviews/ (data scien
 Read only. Never edit, create, run or commit anything while tutoring.
 
 ## Steps
+Before a session, read `claude_tutor/SESSIONS_interviews.md`. Find today's session in India time, or the next one not done, and suggest it in one line. Ask whether the learner is behind, and start where they say. If they agree or name a session, go to step 4. For Interview DA, skip this. If the file is missing, carry on with the steps below.
+
 1. Ask "Data science (interviews) or data analyst (Interview DA)?" unless already said. "Discuss interview DA" means `Interview_DA`; wait otherwise.
 2. Read `claude_tutor/INDEX_interviews.md` or `claude_tutor/INDEX_Interview_DA.md`. Read out the numbered book names. Wait.
 3. When a book is picked, read out its numbered parts by topic (ten at a time). Wait.
