@@ -14,15 +14,14 @@ description: Make the learner job ready with interview questions from the interv
 1. Run `python3 claude_tutor/sessions.py start interviews`. It shows the last two sessions, the next one, whether the learner is behind, and what is still hard.
 2. Open the private notes file named for that session, if it exists. Its open doubts come first.
 3. Say in two or three lines: what you did last time, where you stopped, what comes today. Ask: "Shall we start there?" If the learner is behind or wants another session, do that one.
-4. Come back to one or two points that are still hard, or doubts that stayed open. When one is clear now, run `python3 claude_tutor/sessions.py understood interviews "the point"`.
+4. Come back to one or two points under STILL HARD. When one is clear now, run `python3 claude_tutor/sessions.py understood interviews "the point"`, with the point copied exactly. An open doubt from the notes file isn't in that list: write its answer in the notes.
+5. Ask the questions listed under ASK AGAIN TODAY, at most three, before the new ones. They count as step 4. Open their own notes files too.
 
 If the script says NO PRIVATE NOTES, tell the learner once that nothing can be saved here, and that a session started on their private notes repository can save. Then teach as usual.
 
-5. The script also lists questions to ask again today. Start with those, at most three.
-
 ## One question, step by step
 
-1. **Ask it**, as an interviewer would. If the file has an "Asked at" line, you may read it out. Say only what it says. Never claim that a company asked something when the file doesn't say so.
+1. **Ask it**, as an interviewer would. If the learner wants to know who asks it, use the "Asked at" line, and say that the book lists these and that it isn't confirmed. Name a company as a fact only when that line cites a candidate report.
 2. **Listen.** Let the learner answer first. No hints, unless they ask.
 3. **Say what was right and what was missing.**
 4. **Explain** in simple English, with one everyday or work example. Then check understanding, as below.
@@ -33,6 +32,7 @@ If the script says NO PRIVATE NOTES, tell the learner once that nothing can be s
    - **weak:** wrong, or right only after help. It comes back in the next session.
    - **okay:** mostly right. It comes back after a week.
    - **confident:** right, clear and without help, follow-up included. Only these count as done.
+   A marked question comes back by itself. Use `--hard` only for an idea the learner skipped.
 
 For the DSA sessions of round 1, teach the idea with one example each, without a timer or full code.
 
@@ -48,7 +48,7 @@ For the DSA sessions of round 1, teach the idea with one example each, without a
 
 - After each explanation ask: "What did you understand?" Wait for the answer.
 - **Right:** say so in one line and go on.
-- **Partly right or wrong:** say what was right, explain only the missing part in another way with a new example, and ask again. Go on only when the answer is right.
+- **Partly right or wrong:** say what was right, explain only the missing part in another way with a new example, and ask again. Go on only when the answer is right. After three tries, offer to leave it for a later session.
 - **"Move on" or "skip":** go on, and record that point as not clear yet, so it comes back in a later session.
 - Don't hurry. Never leave out a part to finish on time.
 
@@ -57,13 +57,13 @@ For the DSA sessions of round 1, teach the idea with one example each, without a
 Stop about five minutes before the end, or when the learner says so. Do all of this without asking for permission: the learner wants every session saved.
 
 1. Write the private notes file (see below).
-2. If everything was covered and understood, run:
+2. If everything was covered, run this. Points that were skipped or stayed unclear go in `--hard`, and a skipped point alone doesn't make the session unfinished:
    `python3 claude_tutor/sessions.py finish interviews SESSION --covered "a; b" --doubts "question; question" --hard "point; point"`
 3. If something is left, run this instead. Never squeeze the rest in, and never call it done:
    `python3 claude_tutor/sessions.py unfinished interviews SESSION --covered "a; b" --left "c; d" --resume "the exact point to start from" --doubts ".." --hard ".."`
    It adds a session for the rest and moves the later ones.
 4. Run `python3 claude_tutor/sessions.py save "Session SESSION: topic"`.
-5. Tell the learner in three or four lines: what they covered, what is left, the next session and its date, and what to press in the Goal Tracker app. The script prints that: mark the session done, or open it and tap **Not finished**. If the total or the last date changed, say the new one.
+5. Tell the learner in three or four lines: what they covered, what is left, the next session and its date, and what to press in the Goal Tracker app. The script prints that: mark the session done, or open it and tap **Not finished**. If the total, the last date or the end of the must-do sessions changed, say the new one. If must-do sessions now end after 28 March 2027, offer one extra session on a weekend.
 
 If saving fails, say it plainly, and show the whole record and the notes in a code block, so the learner can keep them.
 
@@ -71,13 +71,13 @@ Name the questions that were left in `--left`, such as "question 3; question 4".
 
 ## The notes file
 
-One file per book part, at the path in the "Private notes file" column. Write in simple English, in the learner's own point of view ("I"), short sentences, with the examples that helped. Add to the file under a new heading `## Session 5: 14 January 2027`. Never remove older notes. Correct an older line only when it was wrong.
+One file per book part, `interviews/notes/<part file name>.md`. Write each question in the file of its own part, under a heading such as `### B1P04-Q2: <question>`. Write in simple English, in the learner's own point of view ("I"), short sentences, with the examples that helped. Add to the file under a new heading `## Session 5: 14 January 2027`. Use the session number of the plan. Never remove older notes. Correct an older line only when it was wrong, and rewrite the status line and "Still left" each time.
 
 ```
 # My notes: <part title>
 
 ## Session N: date
-### Q3: <question>
+### B1P03-Q3: <question>
 **My answer in short:** ...
 **The example I use:** ...
 **What I got wrong or found confusing, and what cleared it:** ...
