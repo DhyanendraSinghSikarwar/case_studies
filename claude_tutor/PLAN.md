@@ -1,5 +1,18 @@
 # Plan: review the case studies, then make them explainable by Claude (voice or text)
 
+## Teaching plan (27 December 2026)
+All content is divided into sessions, the most important first, with the basics before what depends on them. These files are the plan the tutors follow:
+
+| Tutor | Plan | Sessions |
+|---|---|---|
+| Case studies | [SESSIONS_case_studies.md](SESSIONS_case_studies.md) | 180, for all 154 cases |
+| Interviews, round 1 | [SESSIONS_interviews.md](SESSIONS_interviews.md) | 52, for the 231 most important questions, the first 94 before 28 March 2027 |
+| Interviews, round 2 | [SESSIONS_interviews_round2.md](SESSIONS_interviews_round2.md) | 236, for the other 839 three-star questions |
+
+In each session the tutor explains in simple English, asks for the learner's approach or answer, fixes the gaps, and goes on only when the learner has understood. What isn't finished goes on in an added session. The learner's history and notes are kept in a private place, never here.
+
+The rest of this page is how the cases were reviewed and the tutor was built.
+
 ## Order
 | # | Step | Scope |
 |---|---|---|
@@ -36,10 +49,11 @@
 - Written to be read aloud: short sentences, no tables or code unless asked
 
 ### How a session goes
-1. "Discuss case study" → Claude asks which folder.
-2. You name it → Claude lists its cases.
-3. You pick one → short summary, then end-to-end in parts, pausing for doubts.
-4. Doubts are answered from the card, then the source file.
+1. "Start case study tutor" → Claude says where you stopped and what comes next.
+2. The case in simple English, without the solution.
+3. Your approach, then the gaps in it, one at a time.
+4. The rest of the case in parts. After each, you say what you understood.
+5. Doubts are answered from the card, then the source file. Notes and history are saved privately.
 
 ## Where voice can work
 | Option | Voice | Note |
