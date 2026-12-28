@@ -6,6 +6,8 @@ Updated 28 December 2026.
 
 This is the near-term plan: a stronger data science or AI job in Hyderabad first, in fintech, banking or e-commerce, at 5 to 6 years of experience. The [longer plan](data_science_job_plan.md) for senior roles at large product companies stays as it is, and [this section](#how-the-two-plans-fit-together) shows how the two fit together.
 
+**What to practise, and in which order:** the [practice sessions](practice_sessions/README.md), one skill per session, with your book's question numbers first and then links to the practice sites.
+
 Track it with the [task sheet](hyderabad_first_move_tracker.html), and tick single questions in the [practice tracker](interview_practice/tracker.html). To open either, use **Download raw file** on GitHub, then open the file in your computer's browser.
 
 - [Start here](#start-here)
@@ -35,8 +37,8 @@ Track it with the [task sheet](hyderabad_first_move_tracker.html), and tick sing
 
 Do these in the first week:
 
-1. **SQL, 5 hours:** read [Book 3, Part 1](../interviews/Book3_SQL/Book3_SQL_Part01.md), then do week 1's SQL and pandas questions in the [practice tracker](interview_practice/tracker.html).
-2. **DSA, 2 hours:** week 1's DSA questions in the practice tracker. [Book 5, Part 1](../interviews/Book5_DSA/Book5_DSA_Part01.md) explains the topic.
+1. **Practice, 4 hours:** the first four [practice sessions](practice_sessions/README.md): [SQL 1](practice_sessions/01_SQL.md#sql-session-1-filters-order-and-missing-values), [pandas 1](practice_sessions/02_Pandas.md#pandas-session-1-load-look-and-select), [NumPy 1](practice_sessions/03_NumPy.md#numpy-session-1-arrays-slices-and-masks), [ML from scratch 1](practice_sessions/04_ML_from_scratch.md#ml-from-scratch-session-1-splits-and-basic-scores). Each session is one skill only.
+2. **No DSA yet.** Six short lessons, [theory first](practice_sessions/06_DSA_basics.md), start on 21 January.
 3. **Building, 5 hours:** a small FastAPI service with two tests that run on every push to GitHub. It becomes Project 1.
 4. **At work:** ask to own one generative AI or deployment task. Employers ask for production experience, and side projects only partly replace it.
 
@@ -61,14 +63,14 @@ This counts 24 Hyderabad postings from October to December 2026, each read in fu
 | A/B testing | 6 | Design a test and read an unclear result | Project 2, a store test |
 | Docker | 5 | Your own Dockerfile | Both projects |
 | Time series | 5 | A forecast compared with a simple baseline | Project 2 |
-| DSA | 0 | Easy questions, in case of a coding test | The practice set |
+| DSA | 0 | Easy questions, in case of a coding test | The [DSA basics](practice_sessions/06_DSA_basics.md) |
 
 - **Your strongest card:** machine learning is in 21 of 24.
 - **Your biggest gap:** generative AI is in 20 of 24 and production work in 16. A chatbot in a notebook won't be enough. The project has to be deployed and tested.
 - **Watching a live model is asked for too:** 5 of the 11 newest postings name monitoring. Fewer name a tool for tracking experiments, but interviewers can ask how you know which model is live.
 - **One generative AI project is not enough on its own.** Roche, Amgen and Blue Yonder ask for statistics and classic machine learning, and Syren Cloud wants forecasting first. That is why this plan has two projects.
 - **Other cities look the same.** Eight more postings in Bengaluru, Pune, Mumbai, Gurugram and Hyderabad ask for generative AI in seven and machine learning in seven.
-- **DSA is not listed in any of them.** Some banks and payment companies still use an online coding test, so keep a light habit.
+- **DSA is not listed in any of them.** Some banks and payment companies still use an online coding test, so learn the basics before you apply, and leave the rest for the longer plan.
 
 ## Which companies and titles
 
@@ -162,7 +164,7 @@ For more on each round, read the [interview rounds guide](interview_practice/05_
 
 | What | Hours a week |
 | --- | --- |
-| SQL, pandas and DSA practice, with ML and statistics from week 9 | 6 to 7 |
+| Practice sessions in SQL, pandas, NumPy and ML from scratch, the DSA basics, and ML and statistics questions from week 9 | 5 to 7 |
 | Project work | 5 |
 | One blog post and a short review | 1 |
 
@@ -172,11 +174,11 @@ If you follow a weekly schedule of your own, keep its days and hours. The order 
 
 | Weeks | Dates in 2027 | Practice | Project, 5 h a week |
 | --- | --- | --- | --- |
-| 1–4 | 2 Jan – 31 Jan | SQL and pandas 5 h, DSA 2 h | Project 1: tests, data, search with sources |
-| 5–8 | 1 Feb – 28 Feb | SQL and pandas 4 to 5 h, DSA 2 h | Project 1: refusals, 40 test questions, fixing failures |
-| 9–12 | 1 Mar – 28 Mar | SQL and pandas 2 h, DSA 2 h, ML and statistics 2 h, CV 1 h | Project 1: Docker, AWS, the agent, write-up |
+| 1–4 | 2 Jan – 31 Jan | Practice sessions 4 h. DSA basics 1 h, from 21 Jan | Project 1: tests, data, search with sources |
+| 5–8 | 1 Feb – 28 Feb | Practice sessions 4 h, DSA basics 1 h | Project 1: refusals, 40 test questions, fixing failures |
+| 9–12 | 1 Mar – 28 Mar | Practice sessions 2 h, DSA basics 1 h until 22 Mar, ML and statistics 2 h, CV 1 h | Project 1: Docker, AWS, the agent, write-up |
 | **13** | **From 29 Mar** | **Start applying** | |
-| 13–19 | 29 Mar – 16 May | Until week 16 the same, with applying 1 h. Then applying and what you missed | Project 2: SQL, model, Spark, MLflow, stock-out correction |
+| 13–19 | 29 Mar – 16 May | Until week 16, redo what you missed, ML and statistics 2 h, applying 1 h. Then applying and what you missed | Project 2: SQL, model, Spark, MLflow, stock-out correction |
 | 20–27 | 17 May – 11 Jul | Applying, interviews and what you missed | Project 2: API, AWS, weekly retraining, release, store test, dashboard, Airflow and Kubernetes |
 | 28–29 | 12 Jul – 25 Jul | The same | Project 1, part 2: fine-tuning |
 
@@ -192,36 +194,37 @@ Everything here is free to read. I opened each outside link except where a note 
 
 ### Which questions to practise
 
-Use the [interview practice set](interview_practice/README.md), week by week. Its weeks 1 to 8 match weeks 1 to 8 here, so there is one question list and not two. The books explain a topic when it is new, and their starred questions are spare practice.
+Follow the [practice sessions](practice_sessions/README.md). Open today's session, for example pandas session 2, and it gives you the topics, the question numbers in your own book, and then the questions on LeetCode, HackerRank and the other sites. Sessions take turns between the skills, and one session is never mixed.
 
-From week 9, coding time drops to 4 hours a week. Redo what you missed, and leave its trees, graphs and dynamic programming until after the first move.
+The [interview practice set](interview_practice/README.md) still holds the answers, and the sessions link to them. Its own weekly list includes DSA from week 1, so follow the sessions for the order, and use its tracker only to tick questions.
 
-### SQL and pandas
+### Practice sessions, week by week
 
-| Weeks | Topic | Your books | Also read |
-| --- | --- | --- | --- |
-| 1–2 | Grouping and joins | [Book 3](../interviews/Book3_SQL), Parts 1–2 | [DataLemur's SQL tutorial](https://datalemur.com/sql-tutorial) |
-| 3–4 | CTEs and ranking windows | Book 3, Parts 3–4 | [Window functions tutorial](https://www.thoughtspot.com/sql-tutorial/sql-window-functions), with an editor to practise in |
-| 5–6 | Running totals, LAG, retention | Book 3, Parts 5–6 | [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html) |
-| 7–8 | Streaks, sessions, funnels | Book 3, Parts 7–8 | [Kaggle's pandas course](https://www.kaggle.com/learn/pandas), if pandas still feels slow |
-| 9–12 | Medium questions against the clock | [Book 1, Part 12](../interviews/Book1_DS_ML/Book1_DS_ML_Part12.md) | [DataLemur's question list](https://datalemur.com/questions?category=SQL) |
-| 13–16 | Timed mock sets | [Book 3, Part 12](../interviews/Book3_SQL/Book3_SQL_Part12.md) | |
-
-### DSA, light
-
-Easy first, then medium. Skip hard ones for this move.
-
-| Weeks | Topic | Book 5 |
+| Week | Sessions, in order | Also read |
 | --- | --- | --- |
-| 1–2 | Arrays and hashing | [Part 1](../interviews/Book5_DSA/Book5_DSA_Part01.md) |
-| 2–4 | Two pointers, sliding window | [Part 2](../interviews/Book5_DSA/Book5_DSA_Part02.md) |
-| 4–5 | Stacks and queues | [Part 4](../interviews/Book5_DSA/Book5_DSA_Part04.md) |
-| 6–7 | Binary search | [Part 5](../interviews/Book5_DSA/Book5_DSA_Part05.md) |
-| 7–8 | Linked lists | [Part 6](../interviews/Book5_DSA/Book5_DSA_Part06.md) |
-| 9–16 | Redo what you missed, then strings and the starred questions left in Parts 1 to 4 | [Part 3](../interviews/Book5_DSA/Book5_DSA_Part03.md) |
+| 1 | [SQL 1](practice_sessions/01_SQL.md#sql-session-1-filters-order-and-missing-values), [pandas 1](practice_sessions/02_Pandas.md#pandas-session-1-load-look-and-select), [NumPy 1](practice_sessions/03_NumPy.md#numpy-session-1-arrays-slices-and-masks), [ML from scratch 1](practice_sessions/04_ML_from_scratch.md#ml-from-scratch-session-1-splits-and-basic-scores) | [DataLemur's SQL tutorial](https://datalemur.com/sql-tutorial), for the basics |
+| 2 | [SQL 2](practice_sessions/01_SQL.md#sql-session-2-group-count-and-having), [pandas 2](practice_sessions/02_Pandas.md#pandas-session-2-new-columns-without-loops), [NumPy 2](practice_sessions/03_NumPy.md#numpy-session-2-broadcasting-and-no-loops), [ML from scratch 2](practice_sessions/04_ML_from_scratch.md#ml-from-scratch-session-2-linear-regression) |  |
+| 3 | [SQL 3](practice_sessions/01_SQL.md#sql-session-3-case-and-rates), [pandas 3](practice_sessions/02_Pandas.md#pandas-session-3-cleaning-types-blanks-text-and-repeats), [NumPy 3](practice_sessions/03_NumPy.md#numpy-session-3-sorting-counting-and-windows), [ML from scratch 3](practice_sessions/04_ML_from_scratch.md#ml-from-scratch-session-3-logistic-regression-with-the-maths) | [10 minutes to pandas](https://pandas.pydata.org/docs/user_guide/10min.html) |
+| 4 | [SQL 4](practice_sessions/01_SQL.md#sql-session-4-joins-1-inner-left-and-missing-rows), [pandas 4](practice_sessions/02_Pandas.md#pandas-session-4-groupby), [NumPy 4](practice_sessions/03_NumPy.md#numpy-session-4-distances-matrices-and-stable-maths), [ML from scratch 4](practice_sessions/04_ML_from_scratch.md#ml-from-scratch-session-4-k-means-and-nearest-neighbours) |  |
+| 5 | [SQL 5](practice_sessions/01_SQL.md#sql-session-5-joins-2-self-joins-zeros-and-double-counting), [pandas 5](practice_sessions/02_Pandas.md#pandas-session-5-merge), [ML from scratch 5](practice_sessions/04_ML_from_scratch.md#ml-from-scratch-session-5-roc-auc-and-precision-recall), [SQL 6](practice_sessions/01_SQL.md#sql-session-6-joins-3-pairs-and-bought-everything-questions) | [Window functions tutorial](https://www.thoughtspot.com/sql-tutorial/sql-window-functions), before SQL 8 |
+| 6 | [pandas 6](practice_sessions/02_Pandas.md#pandas-session-6-ranking-and-top-n-per-group), [ML from scratch 6](practice_sessions/04_ML_from_scratch.md#ml-from-scratch-session-6-decision-tree), [SQL 7](practice_sessions/01_SQL.md#sql-session-7-subqueries-and-ctes), [pandas 7](practice_sessions/02_Pandas.md#pandas-session-7-reshape-pivot-melt-and-crosstab) | [Kaggle's pandas course](https://www.kaggle.com/learn/pandas), if pandas still feels slow |
+| 7 | [ML from scratch 7](practice_sessions/04_ML_from_scratch.md#ml-from-scratch-session-7-from-raw-table-to-scored-model), [SQL 8](practice_sessions/01_SQL.md#sql-session-8-window-functions-1-ranking), [pandas 8](practice_sessions/02_Pandas.md#pandas-session-8-dates-and-rolling-windows), [SQL 9](practice_sessions/01_SQL.md#sql-session-9-window-functions-2-top-n-per-group-and-medians) |  |
+| 8 | [pandas 9](practice_sessions/02_Pandas.md#pandas-session-9-shift-streaks-and-visits), [SQL 10](practice_sessions/01_SQL.md#sql-session-10-running-totals-and-moving-averages), [pandas 10](practice_sessions/02_Pandas.md#pandas-session-10-business-reports-from-several-tables), [SQL 11](practice_sessions/01_SQL.md#sql-session-11-lag-lead-and-growth) |  |
+| 9 | [pandas 11](practice_sessions/02_Pandas.md#pandas-session-11-an-unseen-file-on-the-clock), [SQL 12](practice_sessions/01_SQL.md#sql-session-12-dates-retention-and-cohorts) |  |
+| 10 | [SQL 13](practice_sessions/01_SQL.md#sql-session-13-streaks-and-gaps), [SQL 14](practice_sessions/01_SQL.md#sql-session-14-visits-overlaps-and-time-gaps) |  |
+| 11 | [SQL 15](practice_sessions/01_SQL.md#sql-session-15-funnels-and-product-metrics), [SQL 16](practice_sessions/01_SQL.md#sql-session-16-text-cleaning-and-pivots) |  |
+| 12 | [SQL 17](practice_sessions/01_SQL.md#sql-session-17-timed-set-payments-and-fintech) |  |
+| 13–16 | Redo what you got wrong, and the timed sets you haven't used in [Book 3, Part 12](../interviews/Book3_SQL/Book3_SQL_Part12.md) | |
 
-- [How to prepare, by NeetCode](https://blog.neetcode.io/p/prepare-coding-interviews): why learning patterns beats solving random problems. It links to a free roadmap with videos.
-- [Grind 75](https://www.techinterviewhandbook.org/grind75/): a question list you can filter by difficulty.
+If you are ahead or behind, keep the order and forget the week. The sessions marked for the long-term plan can wait until after the first move.
+
+**Other skills:** statistics, ML questions, generative AI, deployment and cases have [short sessions too](practice_sessions/05_Other_skills.md). They are optional, for after a tutor class or a project step.
+
+### DSA basics
+
+Six lessons between 21 January and 22 March, **theory first**, then a few easy questions on the same topic: lists and the cost of code, dictionaries and sets, strings, two pointers, stacks and queues, and binary search. Each lesson and each practice takes 45 minutes. They are all in [DSA basics](practice_sessions/06_DSA_basics.md).
+
+That is enough DSA for this move. The medium questions are in [DSA for later](practice_sessions/07_DSA_for_later.md), for the longer plan. When you get there, [NeetCode on how to prepare](https://blog.neetcode.io/p/prepare-coding-interviews) explains why learning patterns beats solving random problems.
 
 ### Generative AI
 
@@ -288,7 +291,7 @@ Two, with one short part after them, and an optional third. I checked the earlie
 
 ## Which project covers which skill
 
-**The two core projects cover every skill in the postings table except DSA, which the practice set covers.** ● means it is a main part, ○ means you use it lightly. P1 and P2 are the core projects, and E1 to E7 are the optional extras.
+**The two core projects cover every skill in the postings table except DSA, which the [DSA basics](practice_sessions/06_DSA_basics.md) cover.** ● means it is a main part, ○ means you use it lightly. P1 and P2 are the core projects, and E1 to E7 are the optional extras.
 
 | Skill | P1 | P2 | E1 | E2 | E3 | E4 | E5 | E6 | E7 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -352,7 +355,7 @@ If you can answer the last column aloud, without notes, you are ready for that s
 
 | Gap | Who asks | What to do |
 | --- | --- | --- |
-| DSA | Amazon, and online tests elsewhere | The [practice set](interview_practice/README.md) |
+| DSA | Amazon, and online tests elsewhere | The [DSA basics](practice_sessions/06_DSA_basics.md) for an easy test. Amazon needs the longer plan |
 | Leading people | Senior interviews | Only work can show this. Write it up as a work story |
 | Running a system for many real users | Senior interviews | Say what your project had: test traffic, one alarm set off on purpose, one release undone |
 | A test on real customers | Consumer companies | Project 2 designs a store test and checks it on real data, but nobody receives a treatment. Say so. [Extra 3](#extra-3-did-the-ad-work) uses a real one |
@@ -888,7 +891,7 @@ Referrals get you seen, but most hires still come from direct applications. In [
 You don't need the whole plan. Start when you can tick these:
 
 - [ ] Solve a medium window-function question in 15 minutes
-- [ ] Solve an easy array question in 15 minutes
+- [ ] The six DSA basics lessons are done, and you can solve an easy list question in 20 minutes
 - [ ] Project 1 is live, with scores on 50 questions
 - [ ] Project 1's agent works, and you can say what stops it
 - [ ] Explain Project 1 in 3 minutes, including what failed
@@ -898,12 +901,12 @@ You don't need the whole plan. Start when you can tick these:
 
 ## How the two plans fit together
 
-You don't do both at full speed. This plan takes the time until late July, and two hours of DSA a week keep the longer plan moving.
+You don't do both at full speed. This plan takes the time until late July. Its DSA is only the basics, so the longer plan's DSA starts after that.
 
 | Period | This plan | The longer plan |
 | --- | --- | --- |
-| 2 Jan – 25 Apr 2027 | Practice, projects and applying | 2 h of DSA a week |
-| 26 Apr – 25 Jul | Project 2, fine-tuning and interviews | DSA again, as time allows |
+| 2 Jan – 25 Apr 2027 | Practice, projects and applying | Only the DSA basics, 21 Jan to 22 Mar |
+| 26 Apr – 25 Jul | Project 2, fine-tuning and interviews | [DSA for later](practice_sessions/07_DSA_for_later.md), only if you have spare time |
 | 26 Jul until you join | Interviews, 2 h a week | The main plan |
 | First 3 months in the new job | | 6 h a week: DSA 4 h, reading 2 h |
 
@@ -911,8 +914,8 @@ You don't do both at full speed. This plan takes the time until late July, and t
 
 | From this plan | Replaces in the longer plan |
 | --- | --- |
-| Book 5, Parts 1–4 | DSA weeks 1–9 |
-| Book 3, Parts 1–8, plus timed sets | SQL weeks 1–14 |
+| The DSA basics | Nothing yet, but its DSA weeks 1 to 10 will feel easier |
+| The SQL and pandas sessions | SQL weeks 1–14 |
 | Project 2 as an API, or Extra 1 or 6 | The scoring API in weeks 1–6 |
 | Project 1 with its test questions | The RAG project in weeks 7–14, and part of LLM evaluation |
 | Docker, AWS, MLflow, release, monitoring and retraining | Most of weeks 15–24 |
@@ -920,18 +923,18 @@ You don't do both at full speed. This plan takes the time until late July, and t
 | Extra 5, if you build it | The data analyst agent in weeks 25–30 |
 | Extra 7, if you build it | The first steps of the longer plan's recommender |
 
-So when you go back to it, join the longer plan at its week 10 for coding practice and its week 15 for building, and skip what Project 2 already did.
+So when you go back to it, start the longer plan's DSA at its week 1, join its SQL and its building at week 15, and skip what Project 2 already did.
 
 **Then build its senior projects.** The skills that senior jobs want and this plan doesn't reach are in [three projects in the longer plan](data_science_job_plan.md#projects-after-the-hyderabad-plan), each with example repos: a recommender at scale, the data analyst agent, and a language model that you fine-tune and serve yourself.
 
 **What can wait until after the first move**
 
-- DSA from trees onward: heaps, graphs and dynamic programming
+- DSA past the basics: [29 sessions](practice_sessions/07_DSA_for_later.md), up to medium
 - Fine-tuning a larger language model with LoRA, and training large deep learning models
 - Long system design rounds
 - Applications to Microsoft, Google, Uber, Flipkart, Walmart and Amazon's applied scientist roles
 
-**What it costs:** the longer plan was due to end on 7 November 2027. With this move first it ends later, and how much later depends on your hours after July. In return you should have production AI work on your CV, which most of its target jobs ask for. About a year in the new job before the second move is a sensible aim.
+**What it costs:** the longer plan was due to end on 7 November 2027. With this move first it ends later, more so because its DSA now starts from the beginning. How much later depends on your hours after July. In return you should have production AI work on your CV, which most of its target jobs ask for. About a year in the new job before the second move is a sensible aim.
 
 ## The postings
 

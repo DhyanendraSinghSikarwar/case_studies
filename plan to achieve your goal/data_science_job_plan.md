@@ -113,6 +113,8 @@ You don't need all of LeetCode. [Book 5](../interviews/Book5_DSA) marks 153 ques
 | 25–26 | Backtracking and tries | [Part 12](../interviews/Book5_DSA/Book5_DSA_Part12.md) | 7 | Subsets, Permutations, Word Search |
 | 27–28 | Matrices and design problems | [Part 13](../interviews/Book5_DSA/Book5_DSA_Part13.md), [Part 14](../interviews/Book5_DSA/Book5_DSA_Part14.md) | 12 | Rotate Image, LRU Cache, Time Based Key-Value Store |
 
+The same topics cut into sessions, with LeetCode numbers and nothing hard: [DSA for later](practice_sessions/07_DSA_for_later.md). Do the six [DSA basics](practice_sessions/06_DSA_basics.md) lessons first.
+
 ### How to do each problem
 
 1. Try it for 25 minutes, talking aloud.
