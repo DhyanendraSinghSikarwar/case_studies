@@ -1,13 +1,13 @@
 # Plan: review the case studies, then make them explainable by Claude (voice or text)
 
-## Teaching plan (27 December 2026)
+## Teaching plan (28 December 2026)
 All content is divided into sessions, the most important first, with the basics before what depends on them. These files are the plan the tutors follow:
 
 | Tutor | Plan | Sessions |
 |---|---|---|
 | Case studies | [SESSIONS_case_studies.md](SESSIONS_case_studies.md) | 180, for all 154 cases |
-| Interviews, round 1 | [SESSIONS_interviews.md](SESSIONS_interviews.md) | 52, for the 231 most important questions, the first 94 before 28 March 2027 |
-| Interviews, round 2 | [SESSIONS_interviews_round2.md](SESSIONS_interviews_round2.md) | 236, for the other 839 three-star questions |
+| Interviews, round 1 | [SESSIONS_interviews.md](SESSIONS_interviews.md) | 52, for the 287 most important questions: every must-do question first, topic by topic, in sessions 1 to 34 |
+| Interviews, round 2 | [SESSIONS_interviews_round2.md](SESSIONS_interviews_round2.md) | 224, for the other 783 three-star questions |
 
 In each session the tutor explains in simple English, asks for the learner's approach or answer, fixes the gaps, and goes on only when the learner has understood. What isn't finished goes on in an added session. The learner's history and notes are kept in a private place, never here.
 

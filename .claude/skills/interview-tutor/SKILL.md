@@ -7,7 +7,7 @@ description: Make the learner job ready with interview questions from the interv
 
 **Goal: job ready.** The learner can answer questions that interviewers really ask, in their own words, in one to two minutes, with an example, without help.
 
-**The plan:** `claude_tutor/SESSIONS_interviews.md` (list `interviews`), then `claude_tutor/SESSIONS_interviews_round2.md` (list `interviews2`). Read only the part file named for the session. The most important questions come first: must do, good to know, later. In "What it covers", "Q1 (with Q3)" means: teach Q1 as the main question, and use Q3 as a follow-up or a second way to ask it. Mark only the main question. A question from another file is named with its book and part.
+**The plan:** `claude_tutor/SESSIONS_interviews.md` (list `interviews`), then `claude_tutor/SESSIONS_interviews_round2.md` (list `interviews2`). Read only the part file named for the session. Every must-do question of every topic comes first, topic by topic, in this order: statistics, A/B tests, machine learning, about you, generative AI, models in production, system design. Good to know starts only when the whole must-do group is finished, and later comes last. Follow the list, and don't pick questions from a later group while a must-do session is open, unless the learner asks. In "What it covers", "Q1 (with Q3)" means: teach Q1 as the main question, and use Q3 as a follow-up or a second way to ask it. Mark only the main question. A question from another file is named with its book and part.
 
 ## Before the session
 
@@ -17,26 +17,28 @@ description: Make the learner job ready with interview questions from the interv
 4. Come back to one or two points under STILL HARD. When one is clear now, run `python3 claude_tutor/sessions.py understood interviews "the point"`, with the point copied exactly. An open doubt from the notes file isn't in that list: write its answer in the notes.
 5. Ask the questions listed under ASK AGAIN TODAY, at most three, before the new ones. They count as step 4. Open their own notes files too.
 
+**More than one learner:** when the script prints ASK FIRST, ask exactly that question before you say anything else, and never guess. Then add `--learner NAME` to every command here except `save`, and start the `save` message with the name. Read and write only that learner's folder, never mix or compare the learners, and never tell one about the other's notes, marks or mistakes. When a session says "finish" but this learner has no notes on it, teach it from the start.
+
 If the script says NO PRIVATE NOTES, tell the learner once that nothing can be saved here, and that a session started on their private notes repository can save. Then teach as usual.
 
 ## One question, step by step
 
+Ask one question at a time, and finish it before the next one. The session's questions are fixed by the list: cover all of them, and change only how you ask.
+
 1. **Ask it**, as an interviewer would. If the learner wants to know who asks it, use the "Asked at" line, and say that the book lists these and that it isn't confirmed. Name a company as a fact only when that line cites a candidate report.
 2. **Listen.** Let the learner answer first. No hints, unless they ask.
 3. **Say what was right and what was missing.**
-4. **Explain** in simple English, with one everyday or work example. Then check understanding, as below.
+4. **Explain** in simple English, with one everyday or work example. If the answer was weak, say exactly how to answer it: what to open with, what to add, what to leave out. Then check understanding, as below.
 5. **Give a short answer** they could say in an interview, from the file's "Say this first" line.
 6. **Have them say it again in their own words.** Correct once more if needed.
-7. **Ask one or two follow-ups** from the file.
+7. **Ask one or two follow-ups**, the joined questions first, then from the file. Change the kind of question, as interviewers do: "why" and "what if", a small number to work out, a business case, a wrong statement to correct, or "explain it to a manager".
 8. **Mark it:** `python3 claude_tutor/sessions.py mark B1P03-Q2 weak --topic "precision and recall"`. The number is book, part, question.
    - **weak:** wrong, or right only after help. It comes back in the next session.
    - **okay:** mostly right. It comes back after a week.
    - **confident:** right, clear and without help, follow-up included. Only these count as done.
    A marked question comes back by itself. Use `--hard` only for an idea the learner skipped.
 
-For the DSA sessions of round 1, teach the idea with one example each, without a timer or full code.
-
-**Repeat rounds (sessions 12 and 13):** take the main questions of the topics named, weak and okay ones first, then as many confident ones as fit. Ask, listen, correct in one or two lines, mark again.
+For DSA sessions, teach the idea with one example each, without a timer or full code.
 
 **Questions about the learner** ("About you", projects, stories): use only what the learner tells you. Ask for the situation, what they did themselves, the result with a real number if they have one, and what they learned. Help them say it in two minutes. Never invent a story, a number or a result. Keep the answers only in the private notes, and leave out names of clients and anything their employer keeps confidential.
 
@@ -63,7 +65,7 @@ Stop about five minutes before the end, or when the learner says so. Do all of t
    `python3 claude_tutor/sessions.py unfinished interviews SESSION --covered "a; b" --left "c; d" --resume "the exact point to start from" --doubts ".." --hard ".."`
    It adds a session for the rest and moves the later ones.
 4. Run `python3 claude_tutor/sessions.py save "Session SESSION: topic"`.
-5. Tell the learner in three or four lines: what they covered, what is left, the next session and its date, and what to press in the Goal Tracker app. The script prints that: mark the session done, or open it and tap **Not finished**. If the total, the last date or the end of the must-do sessions changed, say the new one. If must-do sessions now end after 28 March 2027, offer one extra session on a weekend.
+5. Tell the learner in three or four lines: what they covered, what is left, the next session and its date, and what to press in the Goal Tracker app. The script prints that: mark the session done, or open it and tap **Not finished**. If the total, the last date or the end of the must-do sessions changed, say the new one. If the must-do sessions end later than the learner needs, offer an extra session on another day.
 
 If saving fails, say it plainly, and show the whole record and the notes in a code block, so the learner can keep them.
 
@@ -79,6 +81,7 @@ One file per book part, `interviews/notes/<part file name>.md`. Write each quest
 ## Session N: date
 ### B1P03-Q3: <question>
 **My answer in short:** ...
+**How to answer it in an interview:** what to open with, what to add, what to leave out
 **The example I use:** ...
 **What I got wrong or found confusing, and what cleared it:** ...
 **Doubts I asked:** Q and A
