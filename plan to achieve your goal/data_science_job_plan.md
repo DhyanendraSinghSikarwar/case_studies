@@ -1,6 +1,6 @@
 # Plan: senior data science and AI roles
 
-Updated 26 December 2026.
+Updated 28 December 2026.
 
 Aim for senior level at a large product company, with funded AI startups as a second route. Getting ready takes about 570 to 735 hours. This plan uses 660: 44 weeks at 15 hours a week, from 4 January to 7 November 2027.
 
@@ -12,6 +12,7 @@ Aim for senior level at a large product company, with funded AI startups as a se
 - [DSA, week by week](#dsa-week-by-week)
 - [SQL and pandas](#sql-and-pandas)
 - [Building](#building-four-projects-then-production-quality)
+- [Projects after the Hyderabad plan](#projects-after-the-hyderabad-plan)
 - [Interview rounds](#interview-rounds-weeks-23-to-44)
 - [Checkpoints](#checkpoints)
 - [How to apply](#how-to-apply)
@@ -65,7 +66,7 @@ This counts 24 postings: 18 on one recruiter's job board, and 6 at the large pro
 
 - **What you already have:** machine learning is in 14 of 24, and it is your strongest card.
 - **Deep learning matters more at the top.** The strongest match among the startup postings, a [Deep Learning Engineer role](https://jobs.weekday.works/alphakraft-deep-learning-engineer), is about training and fine-tuning models.
-- **Skip for now:** Spark (3 postings), Kubernetes in depth, and Power BI or Tableau practice.
+- **Spark (3 postings), Kubernetes and dashboards:** the [Hyderabad plan](hyderabad_first_move_plan.md) covers the basics. The [recommender project](#senior-project-1-a-recommender-at-scale) below takes Spark and Kubernetes further. Power BI or Tableau needs no more practice.
 
 ## Your week
 
@@ -149,6 +150,109 @@ Use public data only, never your employer's. Each project should have a live lin
 | 35–43 | Fine-tune a small open model to sort customer complaints | Compared with a paid API on quality, speed and cost | [Book 1, Part 8](../interviews/Book1_DS_ML/Book1_DS_ML_Part08.md), and Book 2, Parts 1 and 4 |
 
 The projects in your GenAI book can stand in for weeks 7–14 and 25–43.
+
+## Projects after the Hyderabad plan
+
+**Finish the [Hyderabad first move plan](hyderabad_first_move_plan.md) first, then build these three.** Its two projects already do the work of weeks 1 to 24 in the table above, so don't build the scoring API or the RBI assistant as well. These three cover the senior skills that it leaves out or only starts.
+
+| Senior skill | Postings (of 24) | What the Hyderabad plan gives you | Where you go further |
+| --- | --- | --- | --- |
+| AI agents that recover from failure | 10 | One agent with two tools | Senior project 2 |
+| LLM evaluation | 9 | 50 test questions, scored by one command | Senior project 2 |
+| Deep learning and fine-tuning | 9 (fine-tuning in 7) | One small transformer | Senior projects 1 and 3 |
+| LoRA, and serving your own language model | Part of the 7 above | Nothing | Senior project 3 |
+| ML system design at scale | 6 | A one-page design for each project | Senior project 1 |
+| Experiments and causal inference | 4 | A store test, designed but not run | Senior project 1, step 8 |
+| Spark on large data | 3 | Features on 4.85 million rows | Senior project 1 |
+| Recommendations and ranking | A main skill in the recommendations role | Nothing in its two main projects | Senior project 1 |
+| Feature stores, live events and Kubernetes | Not counted | One afternoon with Kubernetes | Senior project 1 |
+
+| Senior project | Weeks above | Hours |
+| --- | --- | --- |
+| 1. Recommender at scale | 15–24, in the time that the Hyderabad projects free up | 52.5 |
+| 2. Data analyst agent, with its evaluation | 25–34, as planned | 80 |
+| 3. Fine-tune and serve your own model | 35–43, as planned | 72 |
+
+**No project can cover these:** DSA and ML coding from scratch, which need the question lists here, and leading people, which only work can show. Speech and voice is the main skill in 2 of the 24 postings, and neither plan covers it. Leave those two roles out.
+
+Read the example repos the same way as in the [Hyderabad plan](hyderabad_first_move_plan.md#learn-from-github-then-build-your-own): study, close, then write your own. No licence means that you can read the code but not copy it. I downloaded each repo below in December 2026 and looked at its files, tests and licence. I didn't run them or repeat their results.
+
+### Senior project 1: a recommender at scale
+
+**The problem:** a shopper is looking at products right now. Choose ten more to show, in a fraction of a second, and keep working when a part of the system fails. Recommendations are on this plan's list of system design questions to start with. Here you build one, so that you can answer from experience.
+
+**Data:** [OTTO's shopping sessions](https://github.com/otto-de/recsys-dataset), 220 million clicks, carts and orders from a real online shop. The data is CC BY 4.0. Start with a 5% sample. Products are only numbers, so you can't use names, prices or pictures.
+
+| Step | What to do | Hours | Done when |
+| --- | --- | --- | --- |
+| 1 | Prepare the sessions with Spark, and recommend products often seen together as a baseline | 7.5 | You have a score on the last week, and can explain the slowest Spark step |
+| 2 | Train a two-tower model in PyTorch, and find 100 candidates with FAISS | 11.25 | It finds more of the right products than the baseline, or you can say why not |
+| 3 | Rank the candidates with LightGBM, using only what was known at that moment | 7.5 | A test proves that no feature uses the future |
+| 4 | Serve it with FastAPI and a feature store, with popular products as the fallback | 7.5 | You switch the feature store off, and it still answers |
+| 5 | Load test it, and find the slowest part | 3.75 | You know how many requests a second it takes, and the time of the slowest 1% |
+| 6 | Send live clicks through Kafka, so that the next request uses them | 3.75 | A click changes the next list |
+| 7 | Run two versions on Kubernetes, with 10% of traffic on the new one | 3.75 | You send all traffic back in one step |
+| 8 | Write the A/B test: what you measure, how many shoppers, and when to stop | 3.75 | One page, with the sample size worked out |
+| 9 | Write the design document, README and a 3-minute demo | 3.75 | You can present it in 45 minutes without notes |
+
+**Start from:** [Feast quickstart](https://docs.feast.dev/getting-started/quickstart) for step 4, and [Book 1, Part 7](../interviews/Book1_DS_ML/Book1_DS_ML_Part07.md) on recommenders. If you built [Extra 7](hyderabad_first_move_plan.md#extra-7-product-recommender), reuse its model code in steps 2 and 3.
+
+**Learn from these GitHub projects**
+
+| Project | What it really contains | Last change and licence | What yours should do differently |
+| --- | --- | --- | --- |
+| [Realtime ranker](https://github.com/emmanuelterah/realtime-ranker) | **Start here.** The strongest one I found: retrieval, ranking, a live feature store, Kafka, Kubernetes, load limits, fallbacks and 53 test files. It reports a target it missed and keeps it | Dec 2026. 100 or more commits. No licence, so read it, don't copy | It is very large. Yours does fewer things, and you can explain every line |
+| [Two-stage recommender](https://github.com/KaavinB/two-stage-recommender) | The closest to steps 1 to 4: Spark, a PyTorch two-tower model, FAISS, a ranker, MLflow and an API, on 31.8 million H&M purchases, with a live game | Dec 2026. 27 commits. No licence, so read it, don't copy | It has no live events and no Kubernetes |
+| [Recommendation engine, system design](https://github.com/shiva-shivanibokka/ML-System-Design-Recommendation-Engine) | Written for the interview question itself: a time limit for each stage, a Feast feature store, two models that compete for traffic, and a live demo | Oct 2026. 45 commits. MIT | It uses 3,533 films. Yours uses a real shop's events |
+| [Personalized recommender course](https://github.com/decodingai-magazine/personalized-recommender-course) | About 650 stars. Lessons that build the same two stages step by step, on H&M data | Apr 2026. MIT | It has no test files. Yours has tests and a load test |
+| [Recommenders](https://github.com/recommenders-team/recommenders) | About 22,000 stars. The standard library of methods and measures. Use it to check your scores | MIT | One method explained well, not ten |
+
+> Built a two-stage recommender on ____ million shopping events. Raised recall@20 from ____ to ____ against a co-purchase baseline, at ____ ms for the slowest 1% of requests under ____ requests a second. (Python, Spark, PyTorch, FAISS, LightGBM, Feast, Kafka, Kubernetes)
+
+**Likely interview questions:** Why two stages? What do you show a new shopper? How do training features and live features drift apart? What breaks first at ten times the traffic? Offline scores rose but orders didn't: why?
+
+### Senior project 2: the data analyst agent
+
+The full brief is [Extra 5 in the Hyderabad plan](hyderabad_first_move_plan.md#extra-5-sql-agent): the data, the steps and the limits. For a senior role, add these in weeks 31 to 34:
+
+- **A release gate:** a change that lowers the score can't go live.
+- **A failure set:** 30 unclear, impossible or unsafe questions, scored on their own.
+- **Cost for each correct answer,** for two models.
+
+**Learn from these GitHub projects**
+
+| Project | What to learn from it | Last change and licence |
+| --- | --- | --- |
+| [SQL agent evaluation](https://github.com/oladri-renuka/sql-agent-eval) | **Start here.** How to test each change on 1,534 questions, and to say when the gain is small | Oct 2026. No licence, so read it, don't copy |
+| [Semantic text-to-SQL agent](https://github.com/kolihhan/semantic-text2sql-agent) | Checking and repairing a query within a fixed limit | Nov 2026. No overall licence, so read it, don't copy |
+| [WrenAI](https://github.com/Canner/WrenAI) | About 18,500 stars. How a full product describes tables and business measures | Dec 2026. Several licences, by folder |
+| [Vanna](https://github.com/vanna-ai/vanna) | About 23,800 stars. Limits by user, and an activity log | Feb 2026. MIT. Closed to changes since March 2026 |
+| [Clearline](https://github.com/Attila-Hartmann/clearline) | How a drop in test scores blocks a release | Nov 2026. No licence, so read it, don't copy |
+
+### Senior project 3: fine-tune and serve your own model
+
+The Hyderabad plan compares TF-IDF, an LLM and one small transformer on bank complaints. Keep that data and those scores as your baseline. Weeks 35 to 43 then add:
+
+1. **LoRA on a small open language model,** trained on a free or rented GPU, with three different random starts.
+2. **A fair comparison** with the small transformer and the paid API, on quality, speed and cost. Expect that the small one may win, and report it if it does.
+3. **Serving with vLLM,** at full size and compressed, with speed and memory for each.
+4. **Unknown types:** what the model does with a complaint that fits none of its classes.
+5. **A model card:** what it is for, where it fails, and what it costs.
+
+**Start from:** [the PEFT guide to LoRA](https://huggingface.co/docs/peft/quicktour), then [serving LoRA models with vLLM](https://docs.vllm.ai/en/latest/features/lora/).
+
+**Learn from these GitHub projects**
+
+| Project | What it really contains | Last change and licence | What yours should do differently |
+| --- | --- | --- | --- |
+| [Finetune triage](https://github.com/Apurva12-crypto/finetune-triage) | **Start here.** The same comparison on short bank questions: TF-IDF 89.4%, LoRA models up to 92.9%, and a small transformer first at 93.95%. Also speed, cost, vLLM and unknown questions | Dec 2026. 13 commits. No licence, so read it, don't copy | It says its Docker image was never built. Yours runs, on long real complaints |
+| [QLoRA maintenance triage](https://github.com/dojedaro/qlora-maintenance-triage) | The most honest result: fine-tuning lifts a model from 51.8% to 83.0%, and TF-IDF still scores 84.9%. Good statistics and error analysis | Dec 2026. 19 commits. MIT | Add the paid API, and the cost of each |
+| [LoRA fine-tune pipeline](https://github.com/EquinoxWN/lora-finetune-pipeline) | "Fine-tune or just prompt?" answered with cost, on a laptop GPU. Clean code and 66 tests, by its own count | Nov 2026. 8 commits. MIT | Its serving part is still planned. Yours is served |
+| [LLM Engineer's Handbook](https://github.com/PacktPublishing/LLM-Engineers-Handbook) | About 5,500 stars. The code of a whole book: collecting data, fine-tuning, RAG, tests and release on AWS | Apr 2026. MIT | It is a large system with many paid parts. Take its AWS and pipeline design |
+
+> Fine-tuned a ____ parameter model with LoRA on ____ complaints and served it with vLLM. ____ F1 against ____ for a small transformer and ____ for a paid API, at ____ of the API's cost. (PyTorch, PEFT, vLLM, Docker)
+
+**Likely interview questions:** What does LoRA change inside the model? Why did the smaller model win, or lose? When is running your own model cheaper than an API? What did compressing it cost you in quality?
 
 ## Interview rounds, weeks 23 to 44
 
