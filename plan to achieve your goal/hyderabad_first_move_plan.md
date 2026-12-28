@@ -825,6 +825,8 @@ This is the optional third project: a data analyst agent. A store manager asks a
 
 About 30 minutes each Sunday. After each post, write three lines: the problem, what they tried, and how they measured it. These become your interview examples.
 
+**Want more?** The [tech blog reading list](tech_blog_reading_list.md) has 40 other posts by topic, from Zomato, Swiggy, PhonePe, Flipkart, Meesho, Zepto and global companies, for whenever you have time. Any of your tutors can go through a post with you: say "explain blog 2", or "explain the week 3 blog" for one from this table.
+
 | Week | Post | What it teaches |
 | --- | --- | --- |
 | 1 | Swiggy: [Hermes V3, a conversational AI analyst](https://bytes.swiggy.com/hermes-v3-building-swiggys-conversational-ai-analyst-a41057a2279d) * | Asking data questions in plain English. [InfoQ's report](https://www.infoq.com/news/2026/01/swiggy-hermes-conversational-ai) says accuracy rose from 54% to 93% |
