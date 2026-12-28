@@ -276,6 +276,8 @@ Two, with one short part after them, and an optional third. I checked the earlie
 
 **What changed on 28 December:** the skills that still had no project now sit inside these two, and each project has four or more GitHub projects to learn from.
 
+**Skills for more senior jobs** wait for the [three projects in the longer plan](data_science_job_plan.md#projects-after-the-hyderabad-plan). Finish this plan first.
+
 **Ideas I compared and left out**
 
 - **Credit default or churn model:** useful skills, but very common as portfolio projects, and small data gives you little to run in production.
@@ -914,8 +916,11 @@ You don't do both at full speed. This plan takes the time until late July, and t
 | Docker, AWS, MLflow, release, monitoring and retraining | Most of weeks 15–24 |
 | Project 1, part 2 | The first steps of the fine-tuning project: the data and the simple baseline |
 | Extra 5, if you build it | The data analyst agent in weeks 25–30 |
+| Extra 7, if you build it | The first steps of the longer plan's recommender |
 
 So when you go back to it, join the longer plan at its week 10 for coding practice and its week 15 for building, and skip what Project 2 already did.
+
+**Then build its senior projects.** The skills that senior jobs want and this plan doesn't reach are in [three projects in the longer plan](data_science_job_plan.md#projects-after-the-hyderabad-plan), each with example repos: a recommender at scale, the data analyst agent, and a language model that you fine-tune and serve yourself.
 
 **What can wait until after the first move**
 
