@@ -1,8 +1,8 @@
 # Hyderabad first move plan
 
-Updated 27 December 2026.
+Updated 28 December 2026.
 
-**Build two projects, not many.** Project 1 is a generative AI agent for card disputes, from 2 January to 28 March 2027. Then you start applying. Project 2 is a demand forecast with full MLOps, from 3 April to 20 June. A [third one](#extra-5-sql-agent) can wait until after that.
+**Build two projects, not many.** Project 1 is a generative AI agent for card disputes, from 2 January to 28 March 2027. Then you start applying. Project 2 is a demand forecast with full MLOps, from 3 April to 11 July. A short second part of Project 1, fine-tuning, ends on 25 July. Between them they use every technical skill in the postings that a project can show, and [this table](#explain-each-skill-from-your-projects) says how to explain each one. A [third project](#extra-5-sql-agent) can wait until after that.
 
 This is the near-term plan: a stronger data science or AI job in Hyderabad first, in fintech, banking or e-commerce, at 5 to 6 years of experience. The [longer plan](data_science_job_plan.md) for senior roles at large product companies stays as it is, and [this section](#how-the-two-plans-fit-together) shows how the two fit together.
 
@@ -53,11 +53,11 @@ This counts 24 Hyderabad postings from October to December 2026, each read in fu
 | SQL | 15 | Joins, CTEs and window functions, live | Both projects, and the practice set |
 | Statistics | 13 | Tests, intervals and sample size in plain words | Project 2 |
 | Cloud | 13 | One service running on AWS | Both projects |
-| Deep learning | 8 | The basics of PyTorch and transformers | Project 2, one small model |
+| Deep learning | 8 | The basics of PyTorch and transformers | Project 2, one small model, and Project 1, part 2 |
 | LLM evaluation | 8 | A test set that proves a change helped | Project 1 |
 | Automatic testing and release (CI/CD) | 7 | Tests on every push, then a release | Both projects |
-| Spark or Databricks | 7 | Basic PySpark DataFrames | Extra 4, optional |
-| Power BI, Tableau or another dashboard | 7 | One line on the CV is enough | Your work so far |
+| Spark or Databricks | 7 | Basic PySpark DataFrames | Project 2, step 4a |
+| Power BI, Tableau or another dashboard | 7 | One page that a manager can use | Project 2, step 11c, and your work so far |
 | A/B testing | 6 | Design a test and read an unclear result | Project 2, a store test |
 | Docker | 5 | Your own Dockerfile | Both projects |
 | Time series | 5 | A forecast compared with a simple baseline | Project 2 |
@@ -176,10 +176,13 @@ If you follow a weekly schedule of your own, keep its days and hours. The order 
 | 5–8 | 1 Feb – 28 Feb | SQL and pandas 4 to 5 h, DSA 2 h | Project 1: refusals, 40 test questions, fixing failures |
 | 9–12 | 1 Mar – 28 Mar | SQL and pandas 2 h, DSA 2 h, ML and statistics 2 h, CV 1 h | Project 1: Docker, AWS, the agent, write-up |
 | **13** | **From 29 Mar** | **Start applying** | |
-| 13–18 | 29 Mar – 9 May | Until week 16 the same, with applying 1 h. Then applying and what you missed | Project 2: SQL, model, MLflow, stock-out correction |
-| 19–24 | 10 May – 20 Jun | Applying, interviews and what you missed | Project 2: API, AWS, weekly retraining, release, store test |
+| 13–19 | 29 Mar – 16 May | Until week 16 the same, with applying 1 h. Then applying and what you missed | Project 2: SQL, model, Spark, MLflow, stock-out correction |
+| 20–27 | 17 May – 11 Jul | Applying, interviews and what you missed | Project 2: API, AWS, weekly retraining, release, store test, dashboard, Airflow and Kubernetes |
+| 28–29 | 12 Jul – 25 Jul | The same | Project 1, part 2: fine-tuning |
 
-Week 1 starts on Monday 4 January, and Project 1 starts on the weekend before it. Project hours: 65 for Project 1 and 60 for Project 2.
+Week 1 starts on Monday 4 January, and Project 1 starts on the weekend before it. Project hours: 65 for Project 1, 75 for Project 2 and 7.5 for the fine-tuning part.
+
+**The date you start applying has not moved.** Spark, the dashboard, Airflow, Kubernetes, ordering under limits and fine-tuning add 22.5 hours after it.
 
 Offers are most likely between late May and August. That is an estimate. Your notice period comes after that.
 
@@ -249,17 +252,18 @@ Easy first, then medium. Skip hard ones for this move.
 | 13–14 | Forecasting | Book 1, Part 6 | [Forecasting: Principles and Practice, in Python](https://otexts.com/fpppy/), free online |
 | 15–16 | Cases and mock interviews | [Book 6](../interviews/Book6_Scenarios), Parts 5, 7 and 9 | [Behavioural interviews](https://www.techinterviewhandbook.org/behavioral-interview/) |
 
-Spend one hour on the [PySpark DataFrame quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html) before applying to DBS, SEI, Amgen, Synchrony or Advance Auto Parts.
+The [PySpark DataFrame quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html) takes about an hour. Read it before Project 2's step 4a, or before applying to DBS, SEI, Amgen, Synchrony or Advance Auto Parts, whichever comes first.
 
 ## How many projects
 
-Two before June, and an optional third. I checked the earlier projects against the postings, and changed them so that you build fewer.
+Two, with one short part after them, and an optional third. I checked the earlier projects against the postings, and changed them so that you build fewer.
 
 | Project | Proves | Hours | When |
 | --- | --- | --- | --- |
 | 1. [Card dispute assistant](#project-1-card-dispute-assistant) | Generative AI, RAG, an agent, SQL, LLM evaluation, APIs, Docker, AWS | 65 | 2 Jan – 28 Mar |
-| 2. [Quick-commerce demand forecast](#project-2-quick-commerce-demand-forecast) | SQL, machine learning, PyTorch, statistics, MLflow, Docker, AWS, release, monitoring, retraining | 60 | 3 Apr – 20 Jun |
-| 3. [Data analyst agent](#extra-5-sql-agent), optional | Deeper agent work, on Project 2's database | 45 | After June |
+| 1, [part 2](#project-1-part-2-fine-tuning) | Fine-tuning, PyTorch, transformers | 7.5 | 12 – 25 Jul |
+| 2. [Quick-commerce demand forecast](#project-2-quick-commerce-demand-forecast) | SQL, machine learning, PyTorch, statistics, A/B test design, Spark, MLflow, Docker, AWS, release, monitoring, retraining, a dashboard, Airflow and Kubernetes at a basic level | 75 | 3 Apr – 11 Jul |
+| 3. [Data analyst agent](#extra-5-sql-agent), optional | Deeper agent work, on Project 2's database | 45 | After July |
 
 **What changed on 27 December, and why**
 
@@ -269,6 +273,8 @@ Two before June, and an optional third. I checked the earlier projects against t
 | Demand forecast | Kept, and made complete | It covers the most skills in one build, on real public data. It was missing experiment tracking, retraining, a release step and an experiment |
 | SQL agent | Kept as the third project, now on Project 2's data | You reuse work instead of starting again |
 | The other six extras | Optional | None covers as many skills as these. Do one only if a job you want needs it |
+
+**What changed on 28 December:** the skills that still had no project now sit inside these two, and each project has four or more GitHub projects to learn from.
 
 **Ideas I compared and left out**
 
@@ -280,7 +286,7 @@ Two before June, and an optional third. I checked the earlier projects against t
 
 ## Which project covers which skill
 
-**The two core projects cover every skill in the postings table except Spark, dashboards and DSA.** ● means it is a main part, ○ means you use it lightly. P1 and P2 are the core projects, and E1 to E7 are the optional extras.
+**The two core projects cover every skill in the postings table except DSA, which the practice set covers.** ● means it is a main part, ○ means you use it lightly. P1 and P2 are the core projects, and E1 to E7 are the optional extras.
 
 | Skill | P1 | P2 | E1 | E2 | E3 | E4 | E5 | E6 | E7 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -291,7 +297,8 @@ Two before June, and an optional third. I checked the earlier projects against t
 | SQL | ● | ● | | ● | | ○ | ● | ○ | |
 | pandas | ○ | ● | ○ | ● | ○ | ○ | | ● | ○ |
 | Machine learning | | ● | ● | | ○ | | | ● | ● |
-| Deep learning (PyTorch) | | ○ | | | | | | | ● |
+| Deep learning (PyTorch) | ● | ○ | | | | | | | ● |
+| Fine-tuning a small language model | ● | | | | | | | | |
 | Statistics | | ● | ○ | | ● | | | | |
 | A/B testing | | ● | | | ● | | | | |
 | Time series | | ● | | | | | | | |
@@ -300,8 +307,11 @@ Two before June, and an optional third. I checked the earlier projects against t
 | Experiment tracking and model versions (MLflow) | | ● | | | | | | | |
 | Monitoring | ● | ● | | | | | | ● | |
 | Drift and retraining | | ● | | | | | | ○ | |
-| Spark | | | | | | ● | | | |
-| Power BI or Tableau | | | | ● | | | | | |
+| Spark | | ○ | | | | ● | | | |
+| Dashboard (Power BI or Streamlit) | | ● | | ● | | | | | |
+| Airflow and Kubernetes | | ○ | | | | | | | |
+| Optimisation | | ○ | | | | | | | |
+| ML system design, on one page | ● | ● | | | | | ○ | | |
 | **Fintech:** disputes, rules and complaints | ● | | | | | | | | |
 | **Fintech:** fraud and rare events | | | ○ | | | | | ● | |
 | **Fintech:** credit risk, reason codes, fairness | | | ● | | | | | ○ | |
@@ -309,19 +319,44 @@ Two before June, and an optional third. I checked the earlier projects against t
 | **E-commerce:** ranking and recommendations | | | | | | | | | ● |
 | **E-commerce:** customer behaviour and retention | | | | ● | ○ | | | | ○ |
 
-**Not covered by the two core projects**
+### Explain each skill from your projects
+
+If you can answer the last column aloud, without notes, you are ready for that skill.
+
+| Skill | Where you build it | Explain this in the interview |
+| --- | --- | --- |
+| Python and tests | Step 1 of Project 1, then every step | How a test stopped a mistake from going live |
+| SQL and pandas | Project 1, step 3. Project 2, steps 1 and 3 | How a window function builds "sales in the last 7 days" without seeing the future |
+| Statistics and A/B testing | Project 2, steps 6 and 11b | How many stores you need, and why a false alarm rate near 5% is right |
+| Machine learning | Project 2, steps 2 to 6 | Why the model beats last week's sales, and where it doesn't |
+| Time series | Project 2, step 4 | Why you test on later dates and never on a random split |
+| Deep learning and PyTorch | Project 2, step 6b. Project 1, part 2 | What a training loop does, and when a small model is not worth it |
+| RAG | Project 1, steps 3 to 8 | Why keyword and embedding search together beat either one |
+| Agents | Project 1, step 16 | What the agent may do alone, and what stops it |
+| LLM evaluation | Project 1, steps 9 to 12 | How your 50 questions prove that a change helped |
+| Fine-tuning | Project 1, part 2 | When to fine-tune, when RAG is enough, and when a simple model wins |
+| APIs and Docker | Project 1, steps 1 and 13. Project 2, steps 7 and 8 | What is inside your container, and why |
+| AWS | Project 1, steps 14 and 15. Project 2, step 9 | Why Lambda, what it costs, and when you would leave it |
+| CI/CD and MLflow | Project 2, steps 4b and 10b | How a change reaches the live link, and how you go back |
+| Monitoring, drift and retraining | Project 1, step 15. Project 2, step 10 | What raises an alarm, and who decides on the new model |
+| Spark | Project 2, step 4a | What a partition and a shuffle are, and when pandas is enough |
+| Dashboard | Project 2, step 11c | Which decision the store manager makes from it |
+| Airflow and Kubernetes | Project 2, steps 14 and 15 | Why your project doesn't need them, and at what size it would |
+| Optimisation | Project 2, step 16 | What you maximise, and which limit costs the most |
+| ML system design | The one-page README of each project | The whole path from data to decision, in five minutes |
+| Business cases and stories | Both READMEs, and your [case studies](../ml_industry_case_studies) | The result in waste, sales or hours, not in model scores |
+
+### What a project can't honestly cover
 
 | Gap | Who asks | What to do |
 | --- | --- | --- |
-| Spark | DBS, SEI, JPMorgan's analytics role, Advance Auto Parts | [Extra 4](#extra-4-features-with-spark), 10 hours, on Project 2's data |
-| A test on real customers | Consumer companies | Project 2 designs a store test and checks it on real data, but nobody receives a treatment. Say so. [Extra 3](#extra-3-did-the-ad-work) uses a real one |
-| SAS | Some JPMorgan and Synchrony analytics roles, beside Python | Skip it. Apply where Python is accepted |
-| Snowflake | JPMorgan's analytics role and Blue Yonder | Your SQL carries over. Say you haven't used it |
-| Fine-tuning a language model | JPMorgan's applied AI role | Know when it beats RAG. Building it belongs to the longer plan, and Project 1's complaints can be its data |
-| Airflow and Kubernetes | Few of these postings | Project 2 uses GitHub Actions for its weekly job. Say what you would move to at a larger size |
-| Full optimisation and operations research | Blue Yonder, Advance Auto Parts | Project 2 turns a forecast into an order quantity. Read [reordering](../ml_industry_case_studies/qcommerce/36_qcommerce_replenishment_reorder_optimisation.md) for the rest |
 | DSA | Amazon, and online tests elsewhere | The [practice set](interview_practice/README.md) |
 | Leading people | Senior interviews | Only work can show this. Write it up as a work story |
+| Running a system for many real users | Senior interviews | Say what your project had: test traffic, one alarm set off on purpose, one release undone |
+| A test on real customers | Consumer companies | Project 2 designs a store test and checks it on real data, but nobody receives a treatment. Say so. [Extra 3](#extra-3-did-the-ad-work) uses a real one |
+| Airflow, Kubernetes and Spark at a large size | A few of these postings | You will have used each one on your own computer. Say "basic", never "experienced" |
+| Snowflake | JPMorgan's analytics role and Blue Yonder | Your SQL carries over. Say you haven't used it |
+| SAS | Some JPMorgan and Synchrony analytics roles, beside Python | Skip it. Apply where Python is accepted |
 
 ## Pitch it at 5 to 6 years
 
@@ -339,7 +374,7 @@ Don't present a project as job experience. Say that you built it to show a skill
 
 ## Learn from GitHub, then build your own
 
-Each project below has two or three GitHub projects worth studying. They are there to show what good looks like. Yours should use different data, or answer a different question.
+Projects 1, 2 and the optional third have four or more GitHub projects worth studying. The other extras have two or three. They are there to show what good looks like. Yours should use different data, or answer a different question.
 
 1. Read the README, and write down what a busy interviewer would remember.
 2. Run it if you can. Note what broke.
@@ -347,8 +382,9 @@ Each project below has two or three GitHub projects worth studying. They are the
 4. Add one thing it doesn't do.
 
 - **No licence means no copying.** You can read it, but the code stays the author's. With a licence such as MIT or Apache, credit what you reuse.
-- **How I chose them:** one well-known project where I found one, plus small finished projects that report honest results. Many of the small ones are new and have few or no stars, so I chose them for how complete they are.
-- **What I checked:** I read each README in December 2026. For the two core projects and Extra 5, I also downloaded the code and looked at its files, tests, licence and last change. I didn't run any of it or repeat the results.
+- **How I chose them:** each list mixes well-known projects, which show how good code is laid out, with small finished ones close to yours. Many of the small ones are new and have few or no stars, so I chose them for how complete they are.
+- **Start with the first one in each table,** and use the others for the part named beside them. Reading all of them first would cost you a month.
+- **What I checked:** I read each README in December 2026. For the two core projects and Extra 5, I also downloaded the code and looked at its files, tests, licence and last change. Star counts are from pages saved between October and December 2026. I didn't run any of it or repeat the results.
 
 <a id="project-1-drug-label-assistant"></a>
 
@@ -414,11 +450,13 @@ flowchart LR
 
 | Project | What it really contains | Last change and licence | What yours should do differently |
 | --- | --- | --- | --- |
-| [Complaint resolution assistant](https://github.com/nebullii/complaint-resolution-agent) | The closest match, on the same rules and complaints: search with section numbers, an agent with a person approving, an API, an audit log and four test files. The README reports honest results, such as a simple model beating an LLM at sorting complaints. No Dockerfile | Oct 2026. 4 commits. No licence, so read it, don't copy | It tests search on only 15 questions. Yours has 50, an SQL tool, refusals and a live link |
-| [Clearline](https://github.com/Attila-Hartmann/clearline) | The best to learn agents from: read-only tools, a person approves every reply, and a release is blocked when test scores drop. 31 test cases and a live demo | Nov 2026. 5 commits. No licence, so read it, don't copy | Its bank and customers are made up. Yours uses real rules and real complaints |
-| [Production agentic RAG course](https://github.com/jamwithai/production-agentic-rag-course) | About 10,000 stars. Keyword search first, then combined search, tracing and an agent, with 16 test files and Docker | Apr 2026. MIT | It searches research papers on your own computer. Yours is public and solves a bank's problem |
+| [RegRAG](https://github.com/djmoore-projects/regrag) | **Start here.** The same two rule sets, done very well: search with section numbers, 54 checked questions, a table showing what each change gained, refusals, tracing and Docker. It also writes down its own limits | Oct 2026. 11 commits. MIT | It only searches rules, and its scores for full answers are still missing. Yours adds complaints in SQL, an agent, a person approving, full answer scores and a live link on AWS |
+| [Agent service toolkit](https://github.com/JoshuaC215/agent-service-toolkit) | About 4,600 stars. How to run LangGraph agents as a real service: FastAPI, a chat page, saved conversations, waiting for a person, Docker, 28 test files and tests on every push | Dec 2026, still active. MIT | It is a starter kit with no business problem and no test questions. Learn its layout for steps 1, 13 and 16 |
+| [Production agentic RAG course](https://github.com/jamwithai/production-agentic-rag-course) | About 10,000 stars. Keyword search first, then combined search, tracing and an agent, with 16 test files, Docker and Airflow | Apr 2026. MIT | It searches research papers on your own computer. Yours is public and solves a bank's problem |
+| [Clearline](https://github.com/Attila-Hartmann/clearline) | The best to learn agent safety from: read-only tools, a person approves every reply, and a release is blocked when test scores drop. 31 test cases and a live demo | Nov 2026. 5 commits. No licence, so read it, don't copy | Its bank and customers are made up. Yours uses real rules and real complaints |
+| [Complaint resolution assistant](https://github.com/nebullii/complaint-resolution-agent) | The closest in idea, on the same rules and complaints: an agent with a person approving, an audit log and four test files. A simple model beats an LLM at sorting complaints, and it says so. No Dockerfile | Oct 2026. 4 commits. No licence, so read it, don't copy | It tests search on only 15 questions. Yours has 50, an SQL tool, refusals and a live link |
 
-I chose the first two for what the code does, not for fame. Clearline had no stars when I looked, and I couldn't read the count for the other.
+RegRAG is very close to your project, so close it before you write your own. It had one star and Clearline had none when I looked. I chose them for what the code does. None of these five runs on AWS, so for step 14 use [AWS's own FastAPI example](https://github.com/aws/aws-lambda-web-adapter/blob/main/examples/fastapi/README.md).
 
 **What the finished project must show**
 
@@ -440,6 +478,35 @@ I chose the first two for what the code does, not for fame. Clearline had no sta
 5. What stops it from changing data, or from obeying an instruction hidden in a complaint?
 6. What does one question cost, and how would you halve that?
 7. A rule changes tomorrow. What happens to your answers?
+
+<a id="project-1-part-2-fine-tuning"></a>
+
+### Project 1, part 2: fine-tuning
+
+Do this after Project 2, in weeks 28 and 29. It adds one feature: sort each complaint by type before the agent sees it. Few of these postings ask for fine-tuning, so it comes after you start applying. It is also your main PyTorch work. Use the complaint texts you saved in step 2.
+
+| Step | Week | What to do | Hours | Done when |
+| --- | --- | --- | --- | --- |
+| 18 | 28 | Sort complaint texts into five to seven types, using the regulator's own names. Split by date, then score TF-IDF with logistic regression, and an LLM with a good prompt | 2.5 | One table shows quality, cost and speed for both |
+| 19 | 28 | Fine-tune a small transformer in PyTorch, such as DistilBERT, on a free online GPU | 2.5 | You can explain the training loop, and show where it stopped improving |
+| 20 | 29 | Compare all three on the same later complaints, then use the winner in the assistant | 2.5 | You can say which one you would run, and why, even if the simplest wins |
+
+Customers choose these types themselves, so some are wrong. Read 50 by hand before you trust a score.
+
+**Start from:** [the Hugging Face guide to text classification](https://huggingface.co/docs/transformers/tasks/sequence_classification), which fine-tunes DistilBERT step by step.
+
+**Learn from these GitHub projects**
+
+| Project | What it really contains | Last change and licence | What yours should do differently |
+| --- | --- | --- | --- |
+| [Made With ML](https://github.com/GokuMohandas/Made-With-ML) | About 50,000 stars. Fine-tunes a transformer for text sorting in PyTorch, then tunes, tracks, tests and serves it. Its tests for data, code and model behaviour are the best part | Mar 2026. MIT | It trains across several machines. One free GPU is enough for yours |
+| [Text classifier API](https://github.com/tracy-ml/text-classifier-api) | Small and easy to read: TF-IDF against DistilBERT behind one API, with Docker and tests on every push | Jan 2026. 4 commits. Its README says MIT, but the licence file is missing | It sorts news. Yours sorts real complaints, and compares cost |
+
+The complaint resolution assistant above has a fine-tuning notebook on the same data too, but its result is still blank.
+
+> Fine-tuned a small transformer on ____ bank complaints. Scored ____ F1 against ____ for TF-IDF and ____ for an LLM, at ____ of the LLM's cost per text. (PyTorch, Hugging Face)
+
+**Likely interview questions:** When would you fine-tune and not use RAG? How did you know it was overfitting? What would change if you used LoRA on a larger model?
 
 ## Project 2: quick-commerce demand forecast
 
@@ -475,22 +542,29 @@ flowchart LR
 | 2 | 14 | Forecast "same as this day last week" on later dates | 3 | You have a baseline error and bias |
 | 3 | 15 | Build features with SQL window functions and pandas: past sales, averages, discount, holidays, weather | 5 | A test proves that no feature uses the future |
 | 4 | 15 | Train LightGBM, testing on several later date ranges | 4 | It beats the baseline |
-| 4b | 16 | Track every run with MLflow, and save the chosen model with a version number | 4 | You can name the live version, and the run it came from |
-| 5 | 17 | Estimate demand for sold-out hours from similar hours in stock | 4 | You can explain the method in two sentences |
-| 6 | 18 | Train again and compare, on days that were fully in stock | 3 | Error and bias, before and after |
-| 6b | 18 | Try one small PyTorch model on the same dates | 3 | You can say whether it is worth its extra cost |
-| 7 | 19 | Serve the live version with FastAPI, with tests | 4 | One request returns a 7-day forecast |
-| 8 | 19 | Write the Dockerfile | 2 | It runs from the container |
-| 9 | 20 | Deploy on AWS Lambda | 3 | A public link returns a forecast |
-| 10 | 21 | Write a weekly job that checks new data and drift, retrains, and changes the model only if the new one wins | 6 | It catches a change you make on purpose, and it refuses a worse model |
-| 10b | 22 | Release by itself: every push that passes the tests builds the container and deploys it | 3 | You went back to the last version in one step |
-| 11 | 22 | Turn the forecast into an order quantity, with waste and lost sales | 3 | Your assumptions are written down |
-| 11b | 23 | Design a store test for the new orders: which stores, how many and for how long | 5 | On past data with no change, your test raises a false alarm about 5% of the time |
-| 12 | 24 | Write the README, a chart and a 2-minute demo | 3 | It states the 90-day limit |
-| 13 | 24 | Fix the weak spots that interviews showed, in both projects | 2 | Both links work and both READMEs are current |
+| 4a | 16 | Build the same features again in PySpark, on your computer or on Databricks' free edition | 5 | They match the pandas version on every row, and you can say why one step was slow |
+| 4b | 17 | Track every run with MLflow, and save the chosen model with a version number | 4 | You can name the live version, and the run it came from |
+| 5 | 18 | Estimate demand for sold-out hours from similar hours in stock | 4 | You can explain the method in two sentences |
+| 6 | 19 | Train again and compare, on days that were fully in stock | 3 | Error and bias, before and after |
+| 6b | 19 | Try one small PyTorch model on the same dates | 3 | You can say whether it is worth its extra cost |
+| 7 | 20 | Serve the live version with FastAPI, with tests | 4 | One request returns a 7-day forecast |
+| 8 | 20 | Write the Dockerfile | 2 | It runs from the container |
+| 9 | 21 | Deploy on AWS Lambda | 3 | A public link returns a forecast |
+| 10 | 22 | Write a weekly job that checks new data and drift, retrains, and changes the model only if the new one wins | 6 | It catches a change you make on purpose, and it refuses a worse model |
+| 10b | 23 | Release by itself: every push that passes the tests builds the container and deploys it | 3 | You went back to the last version in one step |
+| 11 | 23 | Turn the forecast into an order quantity, with waste and lost sales | 3 | Your assumptions are written down |
+| 11b | 24 | Design a store test for the new orders: which stores, how many and for how long | 5 | On past data with no change, your test raises a false alarm about 5% of the time |
+| 11c | 25 | Build one dashboard page for the store manager, in Streamlit or Power BI: tomorrow's order, expected waste, and where the forecast was wrong last week | 2.5 | Someone else can name tomorrow's order in ten seconds |
+| 12 | 26 | Write the README, a chart and a 2-minute demo | 3 | It states the 90-day limit |
+| 13 | 26 | Fix the weak spots that interviews showed, in both projects | 2 | Both links work and both READMEs are current |
+| 14 | 26 | Run the weekly job as an Airflow pipeline on your computer, with Docker | 2.5 | One failed task retries by itself, and a failed data check stops the rest |
+| 15 | 27 | Run your container on a small Kubernetes cluster on your computer | 2.5 | You stop one copy, and it comes back without you |
+| 16 | 27 | Split a limited delivery van between items, with a linear programme | 2.5 | It earns more than sharing the space equally, and you can say what one more crate is worth |
 
 - **Keep the last four weeks aside.** Feed them to the weekly job one at a time, as if they were new. That is how you test retraining without a live shop.
 - **Tests run on every push from step 1,** as in Project 1.
+- **Steps 14 to 16 are a first look,** so that you can explain these tools from use. On the CV write "basic" beside Airflow and Kubernetes. The live project keeps its simpler weekly job, and knowing why is a good answer in itself.
+- **If you fall behind,** steps 14 to 16 can wait. Spark and the dashboard can't, because 7 of the 24 postings ask for each.
 - **Say the limit openly:** 90 days can't show yearly patterns such as festivals.
 - **Read first:** your own case studies on [demand forecasting](../ml_industry_case_studies/qcommerce/05_qcommerce_demand_forecasting.md), [stock-outs](../ml_industry_case_studies/qcommerce/08_qcommerce_stockout_phantom_inventory.md) and [reordering](../ml_industry_case_studies/qcommerce/36_qcommerce_replenishment_reorder_optimisation.md).
 
@@ -501,20 +575,27 @@ flowchart LR
 | [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) | The data. It loads in three lines of Python |
 | [DuckDB in Python](https://duckdb.org/docs/2.0/clients/python/overview) | Running SQL on it, on your computer |
 | [MLForecast walkthrough](https://nixtlaverse.nixtla.io/mlforecast/docs/getting-started/end_to_end_walkthrough.html) | The guide, from features to testing on past dates |
+| [PySpark DataFrame quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html), and [Databricks' free edition](https://docs.databricks.com/aws/en/getting-started/free-edition) | Step 4a |
 | [MLflow model registry tutorial](https://mlflow.org/docs/latest/ml/model-registry/tutorial/) | Step 4b |
 | [Release to Lambda from GitHub](https://docs.aws.amazon.com/lambda/latest/dg/deploying-github-actions.html) | Step 10b |
 | [Testing by area and time, DoorDash](https://careersatdoordash.com/blog/switchback-tests-and-randomized-experimentation-under-network-effects-at-doordash/) | Step 11b |
+| [Streamlit's first app](https://docs.streamlit.io/get-started/tutorials/create-an-app) | Step 11c |
+| [Airflow in Docker](https://airflow.apache.org/docs/apache-airflow/stable/howto/docker-compose/index.html). It needs at least 4 GB of free memory | Step 14 |
+| [kind quick start](https://kind.sigs.k8s.io/docs/user/quick-start/), a Kubernetes cluster inside Docker | Step 15 |
+| [Linear programming with OR-Tools](https://developers.google.com/optimization/lp/lp_example) | Step 16 |
 | [Dataset owner's baseline](https://github.com/Dingdong-Inc/frn-50k-baseline) (Apache 2.0) | How the owners recover hidden demand, for step 5 |
 
 **Learn from these GitHub projects**
 
 | Project | What it really contains | Last change and licence | What yours should do differently |
 | --- | --- | --- | --- |
-| [Retail demand forecasting, end to end](https://github.com/parikshit-airex-lab/retail-demand-forecasting) | The best example of the whole path: data checks, features in pandas, Spark and SQL that match, MLflow versions, an API, Docker, weekly retraining, drift reports and 40 tests, by its own count | Dec 2026. 18 commits. No licence, so read it, don't copy | Its data is clean and made for a contest. Yours handles sold-out items, runs on AWS and needs far fewer tools |
+| [Retail demand forecasting, end to end](https://github.com/parikshit-airex-lab/retail-demand-forecasting) | **Start here.** The best example of the whole path: data checks, features in pandas, Spark and SQL that match, MLflow versions, an API, Docker, weekly retraining with Airflow, drift reports and 40 tests, by its own count | Dec 2026. 18 commits. No licence, so read it, don't copy | Its data is clean and made for a contest. Yours handles sold-out items, runs on AWS and has a store test |
+| [Sales forecast MLOps at scale](https://github.com/jomariya23156/sales-forecast-mlops-at-scale) | About 90 stars. Store sales with Airflow, Spark, MLflow, FastAPI, a Streamlit page and Kubernetes, with a demo video. The one to open for steps 14 and 15 | Apr 2024. MIT | It has almost no tests, and its author calls it "quite large and heavy". Yours is small enough to explain fully |
+| [Energy forecasting, 7 lessons](https://github.com/iusztinpaul/energy-forecasting) | About 900 stars. A course that builds a daily forecast in separate pipelines, with data checks, an API, a forecast page, a monitoring page and automatic release | Apr 2024. MIT | It has no test files and runs on Google Cloud. Yours has tests and runs on AWS |
 | [Retail forecast project](https://github.com/Bhuvaneshwari-bhu/retail-forecast-project) | The closest to your tools: LightGBM, MLflow, AWS Lambda, and a scheduled GitHub job that checks drift, retrains and keeps the better model | Its job still runs daily, Dec 2026. No licence, so read it, don't copy | It has no tests, and its log shows a retrain every day on the same saved data. Yours should retrain only when it needs to |
-| [Retail sales and demand forecasting](https://github.com/Ugoddy/Retail-Demand-Forecasting) | The best business story: results in stock and lost sales, a clear README and a live dashboard on AWS | Dec 2026. 6 commits. No licence, so read it, don't copy | It has one test file and no model API. Yours adds both, and the store test |
+| [Retail sales and demand forecasting](https://github.com/Ugoddy/Retail-Demand-Forecasting) | The best business story: results in stock and lost sales, a clear README and a live dashboard on AWS. The one to open for step 11c | Dec 2026. 6 commits. No licence, so read it, don't copy | It has one test file and no model API. Yours adds both, and the store test |
 
-These are personal projects. The last two had no stars when I looked, and I couldn't read the count for the first.
+The two from 2024 use older versions of their tools, so learn the design from them and take the commands from the current guides above. The last two had no stars when I looked, and I couldn't read the count for the first.
 
 **What the finished project must show**
 
@@ -523,10 +604,11 @@ These are personal projects. The last two had no stars when I looked, and I coul
 - Testing on later dates only, never a random split
 - A record of one retraining that was accepted and one that was refused
 - What the result would mean for waste and lost sales, with your assumptions written down
+- One dashboard page, and a note on what you would change for 100 times more data
 
 **CV line to fill in**
 
-> Built and deployed a daily demand forecast for ____ store and product pairs in quick commerce. Cut error from ____% to ____% against a same-day-last-week baseline, and bias from ____% to ____% by correcting for stock-outs. Retrains weekly and releases only a better model. (Python, SQL, LightGBM, MLflow, FastAPI, Docker, GitHub Actions, AWS)
+> Built and deployed a daily demand forecast for ____ store and product pairs in quick commerce. Cut error from ____% to ____% against a same-day-last-week baseline, and bias from ____% to ____% by correcting for stock-outs. Retrains weekly and releases only a better model. (Python, SQL, PySpark, LightGBM, MLflow, FastAPI, Docker, GitHub Actions, AWS, Streamlit)
 
 **Likely interview questions**
 
@@ -537,6 +619,8 @@ These are personal projects. The last two had no stars when I looked, and I coul
 5. When do you retrain, and who decides that the new model goes live?
 6. The forecast is wrong on Monday morning. How do you find out, and how do you go back?
 7. Why test by store and not by customer? How many stores do you need?
+8. When would you move these features from pandas to Spark? What was slow, and why?
+9. Why does your weekly job not need Airflow or Kubernetes? When would it?
 
 ### Keep the projects your own
 
@@ -575,7 +659,7 @@ At 2 GB of memory and 5 seconds a question, the free Lambda allowance covers abo
 
 ## Extra projects for other skills
 
-**You don't need these to apply.** The two core projects cover most of what the postings ask for. Pick one only when a job you want needs that skill, or when you are ready for a third project, which is Extra 5.
+**You don't need these to apply.** The two core projects use every technical skill that these postings ask for often. Pick one only when a job you want needs that skill, or when you are ready for a third project, which is Extra 5.
 
 | Extra | Project | Skill it proves | Domain | Hours |
 | --- | --- | --- | --- | --- |
@@ -642,6 +726,8 @@ At 2 GB of memory and 5 seconds a question, the free Lambda allowance covers abo
 
 ### Extra 4: features with Spark
 
+**Project 2's step 4a is the short version of this.** Do the full one only for a job that leads with Spark or Databricks.
+
 - **Data:** the same [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K), 4.85 million rows, so you already know it.
 - **Guide:** [PySpark DataFrame quickstart](https://spark.apache.org/docs/latest/api/python/getting_started/quickstart_df.html) and [Spark SQL](https://spark.apache.org/docs/latest/sql-getting-started.html).
 - **Steps:** rebuild Project 2's features in PySpark on your computer, check that they match pandas, then time both.
@@ -678,6 +764,8 @@ This is the optional third project: a data analyst agent. A store manager asks a
 | Project | What it really contains | Last change and licence | What yours should do differently |
 | --- | --- | --- | --- |
 | [SQL agent evaluation](https://github.com/oladri-renuka/sql-agent-eval) | Tests every change on 1,534 questions, and checks whether the gain is real. Its score rose only from 63.6% to 66.6%, and it says so. Docker and tests on every push | Oct 2026. 1 commit. No licence, so read it, don't copy | Your own business tables, and cost per correct answer |
+| [WrenAI](https://github.com/Canner/WrenAI) | About 18,500 stars. A full product: it keeps the meaning of each business number in files, so that agents write the right SQL. Read how it describes tables and measures | Dec 2026, updated daily. Several licences, by folder | It is far too large to copy. Take one idea: write down what each column means |
+| [Vanna](https://github.com/vanna-ai/vanna) | About 23,800 stars. A well-known text-to-SQL library with limits by user, an activity log and a chat page | Feb 2026. MIT. Closed to changes since March 2026 | Learn the design, and don't build on it, because nobody maintains it now |
 | [Semantic text-to-SQL agent](https://github.com/kolihhan/semantic-text2sql-agent) | Checks each query before it runs, repairs it within a fixed limit, and reads only. 27 test files and an offline demo | Nov 2026. No licence for the whole project, so read it, don't copy | A list of questions it should refuse, and a live link |
 
 > Built an agent that turns questions into SQL. Raised correct answers from ____% to ____% on ____ questions, at ____ per question. (Python, LangGraph, SQL)
@@ -785,7 +873,7 @@ Referrals get you seen, but most hires still come from direct applications. In [
 ### Applying, from week 13
 
 1. **Weeks 13–14:** five applications a week. Begin with consulting and data services to get practice.
-2. **Weeks 15–24:** five to eight a week, half through referrals. Aim for three in fintech and banking, one in e-commerce or retail, and the rest in pharma, health and other large companies.
+2. **Weeks 15–29:** five to eight a week, half through referrals. Aim for three in fintech and banking, one in e-commerce or retail, and the rest in pharma, health and other large companies.
 3. **After every interview:** write down each question the same day, and practise the ones you missed.
 4. **After ten applications with no call:** fix the CV before you send more.
 5. **When a recruiter calls:** ask for the level, the rounds, whether there is a coding test, and what the team builds.
@@ -806,13 +894,13 @@ You don't need the whole plan. Start when you can tick these:
 
 ## How the two plans fit together
 
-You don't do both at full speed. This plan takes the time until June, and two hours of DSA a week keep the longer plan moving.
+You don't do both at full speed. This plan takes the time until late July, and two hours of DSA a week keep the longer plan moving.
 
 | Period | This plan | The longer plan |
 | --- | --- | --- |
 | 2 Jan – 25 Apr 2027 | Practice, projects and applying | 2 h of DSA a week |
-| 26 Apr – 20 Jun | Project 2 and interviews | DSA again, as time allows |
-| 21 Jun until you join | Interviews, 2 h a week | The main plan |
+| 26 Apr – 25 Jul | Project 2, fine-tuning and interviews | DSA again, as time allows |
+| 26 Jul until you join | Interviews, 2 h a week | The main plan |
 | First 3 months in the new job | | 6 h a week: DSA 4 h, reading 2 h |
 
 **What carries over**
@@ -824,6 +912,7 @@ You don't do both at full speed. This plan takes the time until June, and two ho
 | Project 2 as an API, or Extra 1 or 6 | The scoring API in weeks 1–6 |
 | Project 1 with its test questions | The RAG project in weeks 7–14, and part of LLM evaluation |
 | Docker, AWS, MLflow, release, monitoring and retraining | Most of weeks 15–24 |
+| Project 1, part 2 | The first steps of the fine-tuning project: the data and the simple baseline |
 | Extra 5, if you build it | The data analyst agent in weeks 25–30 |
 
 So when you go back to it, join the longer plan at its week 10 for coding practice and its week 15 for building, and skip what Project 2 already did.
@@ -831,11 +920,11 @@ So when you go back to it, join the longer plan at its week 10 for coding practi
 **What can wait until after the first move**
 
 - DSA from trees onward: heaps, graphs and dynamic programming
-- Fine-tuning, and training large deep learning models
+- Fine-tuning a larger language model with LoRA, and training large deep learning models
 - Long system design rounds
 - Applications to Microsoft, Google, Uber, Flipkart, Walmart and Amazon's applied scientist roles
 
-**What it costs:** the longer plan was due to end on 7 November 2027. With this move first it ends later, and how much later depends on your hours after June. In return you should have production AI work on your CV, which most of its target jobs ask for. About a year in the new job before the second move is a sensible aim.
+**What it costs:** the longer plan was due to end on 7 November 2027. With this move first it ends later, and how much later depends on your hours after July. In return you should have production AI work on your CV, which most of its target jobs ask for. About a year in the new job before the second move is a sensible aim.
 
 ## The postings
 
