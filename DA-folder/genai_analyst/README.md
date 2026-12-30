@@ -7,7 +7,7 @@ Each folder has a README with the question, the findings, the steps to run it an
 | Project | Question | Tools |
 |---|---|---|
 | [Customer message sorter](01_customer_message_sorter) | Can an AI sort a shop's chat messages by topic, and how far can it be trusted? | Python, prompts, scikit-learn, Excel |
-| Payments report writer (being added) | Can an AI write 36 state reports every quarter without one wrong number? | SQL (DuckDB), Python, prompts, Excel |
+| [Payments report writer](02_payments_report_writer) | Can an AI write 36 state reports every quarter without one wrong number? | SQL (DuckDB), Python, prompts, Excel |
 | [Handbook question assistant](03_handbook_question_assistant) | Can an AI answer from a handbook, show its source, and say "I don't know"? | Python, embeddings, RAG, prompts |
 
 **Where to start:** project 1. It is the easiest to explain, and the other two use the same way of calling the model.

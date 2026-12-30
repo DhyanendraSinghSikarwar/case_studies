@@ -1,0 +1,181 @@
+state,number,ai_said,true_value,right,wrong_direction
+Maharashtra,average_payment_rupees,10.3,1032.55,False,False
+Maharashtra,payments_change_from_last_quarter_percent,3.0,3.05,True,False
+Maharashtra,payments_change_from_last_year_percent,21.8,21.2,False,False
+Maharashtra,shop_share_percent,66.9,66.82,True,False
+Maharashtra,value_change_from_last_year_percent,-2.5,19.75,False,True
+Karnataka,average_payment_rupees,1137.3,1135.37,False,False
+Karnataka,payments_change_from_last_quarter_percent,5.6,5.61,True,False
+Karnataka,payments_change_from_last_year_percent,22.6,23.12,False,False
+Karnataka,shop_share_percent,67.5,67.48,True,False
+Karnataka,value_change_from_last_year_percent,1.8,22.81,False,False
+Telangana,average_payment_rupees,12773.8,1277.27,False,False
+Telangana,payments_change_from_last_quarter_percent,4.4,4.41,True,False
+Telangana,payments_change_from_last_year_percent,22.4,25.41,False,False
+Telangana,shop_share_percent,66.2,66.19,True,False
+Telangana,value_change_from_last_year_percent,0.8,23.47,False,False
+Uttar Pradesh,average_payment_rupees,9.99,1002.88,False,False
+Uttar Pradesh,payments_change_from_last_quarter_percent,2.11,2.07,True,False
+Uttar Pradesh,payments_change_from_last_year_percent,24.89,24.88,True,False
+Uttar Pradesh,shop_share_percent,63.48,63.36,True,False
+Uttar Pradesh,value_change_from_last_year_percent,14.58,16.51,False,False
+Andhra Pradesh,average_payment_rupees,1353.3,1361.99,False,False
+Andhra Pradesh,payments_change_from_last_quarter_percent,5.3,5.24,True,False
+Andhra Pradesh,payments_change_from_last_year_percent,26.5,26.51,True,False
+Andhra Pradesh,shop_share_percent,61.6,61.54,True,False
+Andhra Pradesh,value_change_from_last_year_percent,0.9,21.97,False,False
+Rajasthan,average_payment_rupees,1162.3,1164.08,False,False
+Rajasthan,payments_change_from_last_quarter_percent,6.4,6.38,True,False
+Rajasthan,payments_change_from_last_year_percent,8.3,16.9,False,False
+Rajasthan,shop_share_percent,64.9,64.92,True,False
+Rajasthan,value_change_from_last_year_percent,-0.6,13.81,False,True
+Madhya Pradesh,average_payment_rupees,1027.8,1028.04,True,False
+Madhya Pradesh,payments_change_from_last_quarter_percent,3.2,3.22,True,False
+Madhya Pradesh,payments_change_from_last_year_percent,19.0,19.04,True,False
+Madhya Pradesh,shop_share_percent,64.4,64.23,False,False
+Madhya Pradesh,value_change_from_last_year_percent,-2.2,15.47,False,True
+Bihar,average_payment_rupees,10.86,1077.89,False,False
+Bihar,payments_change_from_last_quarter_percent,-1.24,-1.26,True,False
+Bihar,payments_change_from_last_year_percent,25.28,25.29,True,False
+Bihar,shop_share_percent,57.88,57.9,True,False
+Bihar,value_change_from_last_year_percent,14.36,14.37,True,False
+West Bengal,average_payment_rupees,1.203,1195.86,False,False
+West Bengal,payments_change_from_last_quarter_percent,7.5,4.24,False,False
+West Bengal,payments_change_from_last_year_percent,21.1,21.04,True,False
+West Bengal,shop_share_percent,57.1,57.01,True,False
+West Bengal,value_change_from_last_year_percent,0.4,12.11,False,False
+Odisha,average_payment_rupees,1037.8,1037.53,True,False
+Odisha,payments_change_from_last_quarter_percent,-1.3,-1.26,True,False
+Odisha,payments_change_from_last_year_percent,14.4,14.43,True,False
+Odisha,shop_share_percent,61.4,61.42,True,False
+Odisha,value_change_from_last_year_percent,-7.0,12.46,False,True
+Gujarat,average_payment_rupees,1.084,1085.05,False,False
+Gujarat,payments_change_from_last_quarter_percent,13.5,11.75,False,False
+Gujarat,payments_change_from_last_year_percent,23.7,23.79,True,False
+Gujarat,shop_share_percent,65.1,65.11,True,False
+Gujarat,value_change_from_last_year_percent,17.6,21.5,False,False
+Delhi,average_payment_rupees,976.7,976.47,True,False
+Delhi,payments_change_from_last_quarter_percent,7.5,7.47,True,False
+Delhi,payments_change_from_last_year_percent,8.4,17.78,False,False
+Delhi,shop_share_percent,68.3,68.28,True,False
+Delhi,value_change_from_last_year_percent,11.6,10.76,False,False
+Haryana,average_payment_rupees,10.47,1048.79,False,False
+Haryana,payments_change_from_last_quarter_percent,8.3,8.26,True,False
+Haryana,payments_change_from_last_year_percent,20.9,20.99,True,False
+Haryana,shop_share_percent,68.2,68.27,True,False
+Haryana,value_change_from_last_year_percent,5.0,16.88,False,False
+Tamil Nadu,average_payment_rupees,1.211,1206.83,False,False
+Tamil Nadu,payments_change_from_last_quarter_percent,12.3,12.32,True,False
+Tamil Nadu,payments_change_from_last_year_percent,23.5,23.48,True,False
+Tamil Nadu,shop_share_percent,63.8,63.66,True,False
+Tamil Nadu,value_change_from_last_year_percent,11.3,19.8,False,False
+Jharkhand,average_payment_rupees,1022.0,1020.11,False,False
+Jharkhand,payments_change_from_last_quarter_percent,1.4,1.4,True,False
+Jharkhand,payments_change_from_last_year_percent,19.0,18.94,True,False
+Jharkhand,shop_share_percent,62.0,61.97,True,False
+Jharkhand,value_change_from_last_year_percent,-7.6,12.19,False,True
+Chhattisgarh,average_payment_rupees,9793.8,979.74,False,False
+Chhattisgarh,payments_change_from_last_quarter_percent,3.4,3.4,True,False
+Chhattisgarh,payments_change_from_last_year_percent,17.7,17.68,True,False
+Chhattisgarh,shop_share_percent,62.8,62.88,True,False
+Chhattisgarh,value_change_from_last_year_percent,-3.6,12.97,False,True
+Assam,average_payment_rupees,884.3,885.91,False,False
+Assam,payments_change_from_last_quarter_percent,5.4,5.13,False,False
+Assam,payments_change_from_last_year_percent,5.0,27.0,False,False
+Assam,shop_share_percent,58.2,58.44,False,False
+Assam,value_change_from_last_year_percent,0.4,15.06,False,False
+Kerala,average_payment_rupees,1113.3,1107.28,False,False
+Kerala,payments_change_from_last_quarter_percent,15.5,15.35,False,False
+Kerala,payments_change_from_last_year_percent,14.5,30.23,False,False
+Kerala,shop_share_percent,64.8,64.61,False,False
+Kerala,value_change_from_last_year_percent,13.6,24.92,False,False
+Punjab,average_payment_rupees,1220.8,1227.28,False,False
+Punjab,payments_change_from_last_quarter_percent,10.0,10.07,True,False
+Punjab,payments_change_from_last_year_percent,26.4,30.42,False,False
+Punjab,shop_share_percent,63.2,63.19,True,False
+Punjab,value_change_from_last_year_percent,4.7,25.34,False,False
+Uttarakhand,average_payment_rupees,9.65,968.5,False,False
+Uttarakhand,payments_change_from_last_quarter_percent,-1.0,-0.96,True,False
+Uttarakhand,payments_change_from_last_year_percent,23.7,23.75,True,False
+Uttarakhand,shop_share_percent,66.7,66.61,True,False
+Uttarakhand,value_change_from_last_year_percent,-3.7,19.52,False,True
+Jammu and Kashmir,average_payment_rupees,1046.7,1046.37,True,False
+Jammu and Kashmir,payments_change_from_last_quarter_percent,9.3,9.27,True,False
+Jammu and Kashmir,payments_change_from_last_year_percent,25.8,25.71,True,False
+Jammu and Kashmir,shop_share_percent,62.6,62.56,True,False
+Jammu and Kashmir,value_change_from_last_year_percent,7.1,21.03,False,False
+Himachal Pradesh,average_payment_rupees,1027.3,1029.87,False,False
+Himachal Pradesh,payments_change_from_last_quarter_percent,-1.1,-1.13,True,False
+Himachal Pradesh,payments_change_from_last_year_percent,19.4,22.69,False,False
+Himachal Pradesh,shop_share_percent,64.1,64.16,True,False
+Himachal Pradesh,value_change_from_last_year_percent,18.5,20.08,False,False
+Goa,average_payment_rupees,1193.3,1191.93,False,False
+Goa,payments_change_from_last_quarter_percent,0.96,0.95,True,False
+Goa,payments_change_from_last_year_percent,20.7,20.76,True,False
+Goa,shop_share_percent,67.8,67.83,True,False
+Goa,value_change_from_last_year_percent,-4.3,22.25,False,True
+Arunachal Pradesh,average_payment_rupees,10973.8,1094.96,False,False
+Arunachal Pradesh,payments_change_from_last_quarter_percent,18.6,18.56,True,False
+Arunachal Pradesh,payments_change_from_last_year_percent,21.6,32.59,False,False
+Arunachal Pradesh,shop_share_percent,6.3,63.13,False,False
+Arunachal Pradesh,value_change_from_last_year_percent,12.9,24.72,False,False
+Dadra and Nagar Haveli and Daman and Diu,average_payment_rupees,794.3,793.67,True,False
+Dadra and Nagar Haveli and Daman and Diu,payments_change_from_last_quarter_percent,6.7,6.91,False,False
+Dadra and Nagar Haveli and Daman and Diu,payments_change_from_last_year_percent,12.0,12.32,False,False
+Dadra and Nagar Haveli and Daman and Diu,shop_share_percent,68.8,68.66,True,False
+Dadra and Nagar Haveli and Daman and Diu,value_change_from_last_year_percent,5.9,13.61,False,False
+Chandigarh,average_payment_rupees,9748.5,974.43,False,False
+Chandigarh,payments_change_from_last_quarter_percent,9.5,9.57,True,False
+Chandigarh,payments_change_from_last_year_percent,10.8,24.35,False,False
+Chandigarh,shop_share_percent,70.8,70.86,True,False
+Chandigarh,value_change_from_last_year_percent,15.4,19.83,False,False
+Tripura,average_payment_rupees,11203.8,1121.63,False,False
+Tripura,payments_change_from_last_quarter_percent,11.6,11.57,True,False
+Tripura,payments_change_from_last_year_percent,22.7,22.69,True,False
+Tripura,shop_share_percent,57.0,57.02,True,False
+Tripura,value_change_from_last_year_percent,9.2,12.37,False,False
+Meghalaya,average_payment_rupees,10.3,1048.11,False,False
+Meghalaya,payments_change_from_last_quarter_percent,2.9,2.99,True,False
+Meghalaya,payments_change_from_last_year_percent,1.5,16.07,False,False
+Meghalaya,shop_share_percent,51.0,50.97,True,False
+Meghalaya,value_change_from_last_year_percent,-1.0,-5.66,False,False
+Puducherry,average_payment_rupees,1136.3,1136.37,True,False
+Puducherry,payments_change_from_last_quarter_percent,8.4,8.42,True,False
+Puducherry,payments_change_from_last_year_percent,21.8,21.8,True,False
+Puducherry,shop_share_percent,69.0,69.03,True,False
+Puducherry,value_change_from_last_year_percent,9.3,19.69,False,False
+Sikkim,average_payment_rupees,1123.3,1122.89,True,False
+Sikkim,payments_change_from_last_quarter_percent,0.01,0.01,True,False
+Sikkim,payments_change_from_last_year_percent,25.8,25.89,True,False
+Sikkim,shop_share_percent,58.0,58.08,True,False
+Sikkim,value_change_from_last_year_percent,-11.3,21.07,False,True
+Nagaland,average_payment_rupees,12.65,1265.23,False,False
+Nagaland,payments_change_from_last_quarter_percent,7.3,7.35,True,False
+Nagaland,payments_change_from_last_year_percent,18.6,18.65,True,False
+Nagaland,shop_share_percent,50.0,49.89,True,False
+Nagaland,value_change_from_last_year_percent,9.8,10.46,False,False
+Manipur,average_payment_rupees,15.1,1509.81,False,False
+Manipur,payments_change_from_last_quarter_percent,19.6,19.55,True,False
+Manipur,payments_change_from_last_year_percent,27.6,27.54,True,False
+Manipur,shop_share_percent,44.7,44.74,True,False
+Manipur,value_change_from_last_year_percent,16.4,16.37,True,False
+Ladakh,average_payment_rupees,15.6,1561.15,False,False
+Ladakh,payments_change_from_last_quarter_percent,7.1,17.88,False,False
+Ladakh,payments_change_from_last_year_percent,24.2,24.26,True,False
+Ladakh,shop_share_percent,57.1,57.1,True,False
+Ladakh,value_change_from_last_year_percent,13.6,20.63,False,False
+Andaman and Nicobar Islands,average_payment_rupees,1257.3,1254.26,False,False
+Andaman and Nicobar Islands,payments_change_from_last_quarter_percent,5.7,5.71,True,False
+Andaman and Nicobar Islands,payments_change_from_last_year_percent,13.8,21.75,False,False
+Andaman and Nicobar Islands,shop_share_percent,63.1,62.98,True,False
+Andaman and Nicobar Islands,value_change_from_last_year_percent,-1.6,16.94,False,True
+Mizoram,average_payment_rupees,1273.3,1268.3,False,False
+Mizoram,payments_change_from_last_quarter_percent,11.6,12.04,False,False
+Mizoram,payments_change_from_last_year_percent,18.7,31.28,False,False
+Mizoram,shop_share_percent,48.9,48.78,True,False
+Mizoram,value_change_from_last_year_percent,8.9,28.97,False,False
+Lakshadweep,average_payment_rupees,944.3,943.84,True,False
+Lakshadweep,payments_change_from_last_quarter_percent,5.4,5.48,True,False
+Lakshadweep,payments_change_from_last_year_percent,32.4,32.47,True,False
+Lakshadweep,shop_share_percent,66.5,66.48,True,False
+Lakshadweep,value_change_from_last_year_percent,-0.3,37.2,False,True

@@ -1,0 +1,815 @@
+mistake,state,sentence,found,problem
+one digit changed,Andaman and Nicobar Islands,"Andaman and Nicobar Islands made 82.2 lakh payments in July to September 2026, up 5.7% from the quarter before and up 21.7% from a year ago.",True,the number 82.2 lakh is not in the facts; 82.0 lakh is missing
+"wrong unit (crore, lakh)",Andaman and Nicobar Islands,"Andaman and Nicobar Islands made 82.0 crore payments in July to September 2026, up 5.7% from the quarter before and up 21.7% from a year ago.",True,the number 82.0 crore is not in the facts; 82.0 lakh is missing
+up and down exchanged,Andaman and Nicobar Islands,"Andaman and Nicobar Islands made 82.0 lakh payments in July to September 2026, down 5.7% from the quarter before and up 21.7% from a year ago.",True,the direction is wrong or mixed: it should say up for 5.7%
+a number left out,Andaman and Nicobar Islands,"Andaman and Nicobar Islands made payments in July to September 2026, up 5.7% from the quarter before and up 21.7% from a year ago.",True,82.0 lakh is missing
+change in the quarter and in the year exchanged,Andaman and Nicobar Islands,"Andaman and Nicobar Islands made 82.0 lakh payments in July to September 2026, up 21.7% from the quarter before and up 5.7% from a year ago.",True,it should say that 5.7% is against the quarter before; it should say that 21.7% is against the year before
+wrong months,Andaman and Nicobar Islands,"Andaman and Nicobar Islands made 82.0 lakh payments in April to June 2026, up 5.7% from the quarter before and up 21.7% from a year ago.",True,July to September 2026 is missing
+one digit changed,Andaman and Nicobar Islands,"The payments were worth ₹1,048 crore, up 16.9% from a year ago.",True,"the number ₹1,048 crore is not in the facts; ₹1,028 crore is missing"
+"wrong unit (crore, lakh)",Andaman and Nicobar Islands,"The payments were worth ₹1,028 lakh, up 16.9% from a year ago.",True,"the number ₹1,028 lakh is not in the facts; ₹1,028 crore is missing"
+up and down exchanged,Andaman and Nicobar Islands,"The payments were worth ₹1,028 crore, down 16.9% from a year ago.",True,the direction is wrong or mixed: it should say up for 16.9%
+a number left out,Andaman and Nicobar Islands,"The payments were worth, up 16.9% from a year ago.",True,"₹1,028 crore is missing"
+one digit changed,Andaman and Nicobar Islands,"The average payment fell from ₹1,306 a year ago to ₹1,252.",True,"the number ₹1,252 is not in the facts; ₹1,254 is missing"
+up and down exchanged,Andaman and Nicobar Islands,"The average payment rose from ₹1,306 a year ago to ₹1,254.",True,the direction is wrong or mixed: it should say down
+a number left out,Andaman and Nicobar Islands,"The average payment fell froma year ago to ₹1,254.",True,"₹1,306 is missing"
+this year and last year exchanged,Andaman and Nicobar Islands,"The average payment fell from ₹1,254 a year ago to ₹1,306.",True,"it should say that ₹1,306 was the number a year ago"
+one digit changed,Andaman and Nicobar Islands,"Shops received 63.0% of all payments, up from 32.2% a year ago.",True,the number 32.2% is not in the facts; 62.2% is missing
+up and down exchanged,Andaman and Nicobar Islands,"Shops received 63.0% of all payments, down from 62.2% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Andaman and Nicobar Islands,"Shops received of all payments, up from 62.2% a year ago.",True,63.0% is missing
+this year and last year exchanged,Andaman and Nicobar Islands,"Shops received 62.2% of all payments, up from 63.0% a year ago.",True,it should say that 62.2% was the number a year ago
+one digit changed,Andaman and Nicobar Islands,"South Andaman had the most payments, with 80.0% of the state's total, and North and Middle Andaman grew fastest, up 30.6% in a year.",True,the number 80.0% is not in the facts; 88.0% is missing
+up and down exchanged,Andaman and Nicobar Islands,"South Andaman had the most payments, with 88.0% of the state's total, and North and Middle Andaman grew fastest, down 30.6% in a year.",True,the direction is wrong or mixed: it should say up for 30.6%
+a number left out,Andaman and Nicobar Islands,"South Andaman had the most payments, with of the state's total, and North and Middle Andaman grew fastest, up 30.6% in a year.",True,88.0% is missing
+two districts exchanged,Andaman and Nicobar Islands,"North and Middle Andaman had the most payments, with 88.0% of the state's total, and South Andaman grew fastest, up 30.6% in a year.",True,88.0% belongs to South Andaman; 30.6% belongs to North and Middle Andaman
+a district of another state,Andaman and Nicobar Islands,"Hyderabad had the most payments, with 88.0% of the state's total, and North and Middle Andaman grew fastest, up 30.6% in a year.",True,South Andaman is missing; 88.0% belongs to South Andaman
+one digit changed,Andhra Pradesh,"Andhra Pradesh made 341.6 crore payments in July to September 2027, up 5.2% from the quarter before and up 26.5% from a year ago.",True,the number 2027 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Andhra Pradesh,"Andhra Pradesh made 341.6 lakh payments in July to September 2026, up 5.2% from the quarter before and up 26.5% from a year ago.",True,the number 341.6 lakh is not in the facts; 341.6 crore is missing
+up and down exchanged,Andhra Pradesh,"Andhra Pradesh made 341.6 crore payments in July to September 2026, down 5.2% from the quarter before and up 26.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 5.2%
+a number left out,Andhra Pradesh,"Andhra Pradesh made payments in July to September 2026, up 5.2% from the quarter before and up 26.5% from a year ago.",True,341.6 crore is missing
+change in the quarter and in the year exchanged,Andhra Pradesh,"Andhra Pradesh made 341.6 crore payments in July to September 2026, up 26.5% from the quarter before and up 5.2% from a year ago.",True,it should say that 5.2% is against the quarter before; it should say that 26.5% is against the year before
+wrong months,Andhra Pradesh,"Andhra Pradesh made 341.6 crore payments in April to June 2026, up 5.2% from the quarter before and up 26.5% from a year ago.",True,July to September 2026 is missing
+one digit changed,Andhra Pradesh,"The payments were worth ₹4.65 lakh crore, up 92.0% from a year ago.",True,the number 92.0% is not in the facts; 22.0% is missing
+"wrong unit (crore, lakh)",Andhra Pradesh,"The payments were worth ₹4.65 crore, up 22.0% from a year ago.",True,the number ₹4.65 crore is not in the facts; ₹4.65 lakh crore is missing
+up and down exchanged,Andhra Pradesh,"The payments were worth ₹4.65 lakh crore, down 22.0% from a year ago.",True,the direction is wrong or mixed: it should say up for 22.0%
+a number left out,Andhra Pradesh,"The payments were worth, up 22.0% from a year ago.",True,₹4.65 lakh crore is missing
+one digit changed,Andhra Pradesh,"The average payment fell from ₹9,413 a year ago to ₹1,362.",True,"the number ₹9,413 is not in the facts; ₹1,413 is missing"
+up and down exchanged,Andhra Pradesh,"The average payment rose from ₹1,413 a year ago to ₹1,362.",True,the direction is wrong or mixed: it should say down
+a number left out,Andhra Pradesh,"The average payment fell froma year ago to ₹1,362.",True,"₹1,413 is missing"
+this year and last year exchanged,Andhra Pradesh,"The average payment fell from ₹1,362 a year ago to ₹1,413.",True,"it should say that ₹1,413 was the number a year ago"
+one digit changed,Andhra Pradesh,"Shops received 61.9% of all payments, up from 58.3% a year ago.",True,the number 61.9% is not in the facts; 61.5% is missing
+up and down exchanged,Andhra Pradesh,"Shops received 61.5% of all payments, down from 58.3% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Andhra Pradesh,"Shops received of all payments, up from 58.3% a year ago.",True,61.5% is missing
+this year and last year exchanged,Andhra Pradesh,"Shops received 58.3% of all payments, up from 61.5% a year ago.",True,it should say that 58.3% was the number a year ago
+one digit changed,Andhra Pradesh,"Visakhapatnam had the most payments, with 5.5% of the state's total.",True,the number 5.5% is not in the facts; 9.5% is missing
+a number left out,Andhra Pradesh,"Visakhapatnam had the most payments, with of the state's total.",True,9.5% is missing
+a district of another state,Andhra Pradesh,"Hyderabad had the most payments, with 9.5% of the state's total.",True,Visakhapatnam is missing
+one digit changed,Arunachal Pradesh,"Arunachal Pradesh made 5.8 crore payments in July to September 2026, up 18.6% from the quarter before and up 32.6% from a year ago.",True,the number 5.8 crore is not in the facts; 4.8 crore is missing
+"wrong unit (crore, lakh)",Arunachal Pradesh,"Arunachal Pradesh made 4.8 lakh payments in July to September 2026, up 18.6% from the quarter before and up 32.6% from a year ago.",True,the number 4.8 lakh is not in the facts; 4.8 crore is missing
+up and down exchanged,Arunachal Pradesh,"Arunachal Pradesh made 4.8 crore payments in July to September 2026, down 18.6% from the quarter before and up 32.6% from a year ago.",True,the direction is wrong or mixed: it should say up for 18.6%
+a number left out,Arunachal Pradesh,"Arunachal Pradesh made payments in July to September 2026, up 18.6% from the quarter before and up 32.6% from a year ago.",True,4.8 crore is missing
+change in the quarter and in the year exchanged,Arunachal Pradesh,"Arunachal Pradesh made 4.8 crore payments in July to September 2026, up 32.6% from the quarter before and up 18.6% from a year ago.",True,it should say that 18.6% is against the quarter before; it should say that 32.6% is against the year before
+wrong months,Arunachal Pradesh,"Arunachal Pradesh made 4.8 crore payments in April to June 2026, up 18.6% from the quarter before and up 32.6% from a year ago.",True,July to September 2026 is missing
+one digit changed,Arunachal Pradesh,"The payments were worth ₹4,275 crore, up 24.7% from a year ago.",True,"the number ₹4,275 crore is not in the facts; ₹5,275 crore is missing"
+"wrong unit (crore, lakh)",Arunachal Pradesh,"The payments were worth ₹5,275 lakh, up 24.7% from a year ago.",True,"the number ₹5,275 lakh is not in the facts; ₹5,275 crore is missing"
+up and down exchanged,Arunachal Pradesh,"The payments were worth ₹5,275 crore, down 24.7% from a year ago.",True,the direction is wrong or mixed: it should say up for 24.7%
+a number left out,Arunachal Pradesh,"The payments were worth, up 24.7% from a year ago.",True,"₹5,275 crore is missing"
+one digit changed,Arunachal Pradesh,"The average payment fell from ₹8,164 a year ago to ₹1,095.",True,"the number ₹8,164 is not in the facts; ₹1,164 is missing"
+up and down exchanged,Arunachal Pradesh,"The average payment rose from ₹1,164 a year ago to ₹1,095.",True,the direction is wrong or mixed: it should say down
+a number left out,Arunachal Pradesh,"The average payment fell froma year ago to ₹1,095.",True,"₹1,164 is missing"
+this year and last year exchanged,Arunachal Pradesh,"The average payment fell from ₹1,095 a year ago to ₹1,164.",True,"it should say that ₹1,164 was the number a year ago"
+one digit changed,Arunachal Pradesh,"Shops received 63.1% of all payments, up from 58.1% a year ago.",True,the number 58.1% is not in the facts; 58.7% is missing
+up and down exchanged,Arunachal Pradesh,"Shops received 63.1% of all payments, down from 58.7% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Arunachal Pradesh,"Shops received of all payments, up from 58.7% a year ago.",True,63.1% is missing
+this year and last year exchanged,Arunachal Pradesh,"Shops received 58.7% of all payments, up from 63.1% a year ago.",True,it should say that 58.7% was the number a year ago
+one digit changed,Arunachal Pradesh,"Itanagar Capital Complex had the most payments, with 29.2% of the state's total, and Longding grew fastest, up 68.7% in a year.",True,the number 68.7% is not in the facts; 58.7% is missing
+up and down exchanged,Arunachal Pradesh,"Itanagar Capital Complex had the most payments, with 29.2% of the state's total, and Longding grew fastest, down 58.7% in a year.",True,the direction is wrong or mixed: it should say up for 58.7%
+a number left out,Arunachal Pradesh,"Itanagar Capital Complex had the most payments, with of the state's total, and Longding grew fastest, up 58.7% in a year.",True,29.2% is missing
+two districts exchanged,Arunachal Pradesh,"Longding had the most payments, with 29.2% of the state's total, and Itanagar Capital Complex grew fastest, up 58.7% in a year.",True,29.2% belongs to Itanagar Capital Complex; 58.7% belongs to Longding
+a district of another state,Arunachal Pradesh,"Hyderabad had the most payments, with 29.2% of the state's total, and Longding grew fastest, up 58.7% in a year.",True,Itanagar Capital Complex is missing; 29.2% belongs to Itanagar Capital Complex
+one digit changed,Assam,"Assam made 57.7 crore payments in July to September 2026, up 5.5% from the quarter before and up 27.0% from a year ago.",True,the number 5.5% is not in the facts; 5.1% is missing
+"wrong unit (crore, lakh)",Assam,"Assam made 57.7 lakh payments in July to September 2026, up 5.1% from the quarter before and up 27.0% from a year ago.",True,the number 57.7 lakh is not in the facts; 57.7 crore is missing
+up and down exchanged,Assam,"Assam made 57.7 crore payments in July to September 2026, down 5.1% from the quarter before and up 27.0% from a year ago.",True,the direction is wrong or mixed: it should say up for 5.1%
+a number left out,Assam,"Assam made payments in July to September 2026, up 5.1% from the quarter before and up 27.0% from a year ago.",True,57.7 crore is missing
+change in the quarter and in the year exchanged,Assam,"Assam made 57.7 crore payments in July to September 2026, up 27.0% from the quarter before and up 5.1% from a year ago.",True,it should say that 5.1% is against the quarter before; it should say that 27.0% is against the year before
+wrong months,Assam,"Assam made 57.7 crore payments in April to June 2026, up 5.1% from the quarter before and up 27.0% from a year ago.",True,July to September 2026 is missing
+one digit changed,Assam,"The payments were worth ₹51,142 crore, up 15.9% from a year ago.",True,the number 15.9% is not in the facts; 15.1% is missing
+"wrong unit (crore, lakh)",Assam,"The payments were worth ₹51,142 lakh, up 15.1% from a year ago.",True,"the number ₹51,142 lakh is not in the facts; ₹51,142 crore is missing"
+up and down exchanged,Assam,"The payments were worth ₹51,142 crore, down 15.1% from a year ago.",True,the direction is wrong or mixed: it should say up for 15.1%
+a number left out,Assam,"The payments were worth, up 15.1% from a year ago.",True,"₹51,142 crore is missing"
+one digit changed,Assam,The average payment fell from ₹978 a year ago to ₹826.,True,the number ₹826 is not in the facts; ₹886 is missing
+up and down exchanged,Assam,The average payment rose from ₹978 a year ago to ₹886.,True,the direction is wrong or mixed: it should say down
+a number left out,Assam,The average payment fell froma year ago to ₹886.,True,₹978 is missing
+this year and last year exchanged,Assam,The average payment fell from ₹886 a year ago to ₹978.,True,it should say that ₹978 was the number a year ago
+one digit changed,Assam,"Shops received 58.8% of all payments, up from 56.7% a year ago.",True,the number 58.8% is not in the facts; 58.4% is missing
+up and down exchanged,Assam,"Shops received 58.4% of all payments, down from 56.7% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Assam,"Shops received of all payments, up from 56.7% a year ago.",True,58.4% is missing
+this year and last year exchanged,Assam,"Shops received 56.7% of all payments, up from 58.4% a year ago.",True,it should say that 56.7% was the number a year ago
+one digit changed,Assam,"Kamrup Metropolitan had the most payments, with 15.3% of the state's total, and Morigaon grew fastest, up 39.1% in a year.",True,the number 39.1% is not in the facts; 39.7% is missing
+up and down exchanged,Assam,"Kamrup Metropolitan had the most payments, with 15.3% of the state's total, and Morigaon grew fastest, down 39.7% in a year.",True,the direction is wrong or mixed: it should say up for 39.7%
+a number left out,Assam,"Kamrup Metropolitan had the most payments, with of the state's total, and Morigaon grew fastest, up 39.7% in a year.",True,15.3% is missing
+two districts exchanged,Assam,"Morigaon had the most payments, with 15.3% of the state's total, and Kamrup Metropolitan grew fastest, up 39.7% in a year.",True,15.3% belongs to Kamrup Metropolitan; 39.7% belongs to Morigaon
+a district of another state,Assam,"Hyderabad had the most payments, with 15.3% of the state's total, and Morigaon grew fastest, up 39.7% in a year.",True,Kamrup Metropolitan is missing; 15.3% belongs to Kamrup Metropolitan
+one digit changed,Bihar,"Bihar made 226.0 crore payments in July to September 2026, down 1.3% from the quarter before and up 25.1% from a year ago.",True,the number 25.1% is not in the facts; 25.3% is missing
+"wrong unit (crore, lakh)",Bihar,"Bihar made 226.0 lakh payments in July to September 2026, down 1.3% from the quarter before and up 25.3% from a year ago.",True,the number 226.0 lakh is not in the facts; 226.0 crore is missing
+up and down exchanged,Bihar,"Bihar made 226.0 crore payments in July to September 2026, up 1.3% from the quarter before and up 25.3% from a year ago.",True,the direction is wrong or mixed: it should say down for 1.3%
+a number left out,Bihar,"Bihar made payments in July to September 2026, down 1.3% from the quarter before and up 25.3% from a year ago.",True,226.0 crore is missing
+change in the quarter and in the year exchanged,Bihar,"Bihar made 226.0 crore payments in July to September 2026, up 25.3% from the quarter before and down 1.3% from a year ago.",True,it should say that 1.3% is against the quarter before; it should say that 25.3% is against the year before
+wrong months,Bihar,"Bihar made 226.0 crore payments in April to June 2026, down 1.3% from the quarter before and up 25.3% from a year ago.",True,July to September 2026 is missing
+one digit changed,Bihar,"The payments were worth ₹2.45 lakh crore, up 14.4% from a year ago.",True,the number ₹2.45 lakh crore is not in the facts; ₹2.44 lakh crore is missing
+"wrong unit (crore, lakh)",Bihar,"The payments were worth ₹2.44 crore, up 14.4% from a year ago.",True,the number ₹2.44 crore is not in the facts; ₹2.44 lakh crore is missing
+up and down exchanged,Bihar,"The payments were worth ₹2.44 lakh crore, down 14.4% from a year ago.",True,the direction is wrong or mixed: it should say up for 14.4%
+a number left out,Bihar,"The payments were worth, up 14.4% from a year ago.",True,₹2.44 lakh crore is missing
+one digit changed,Bihar,"The average payment fell from ₹1,181 a year ago to ₹1,068.",True,"the number ₹1,068 is not in the facts; ₹1,078 is missing"
+up and down exchanged,Bihar,"The average payment rose from ₹1,181 a year ago to ₹1,078.",True,the direction is wrong or mixed: it should say down
+a number left out,Bihar,"The average payment fell froma year ago to ₹1,078.",True,"₹1,181 is missing"
+this year and last year exchanged,Bihar,"The average payment fell from ₹1,078 a year ago to ₹1,181.",True,"it should say that ₹1,181 was the number a year ago"
+one digit changed,Bihar,"Shops received 57.9% of all payments, up from 55.8% a year ago.",True,the number 55.8% is not in the facts; 55.6% is missing
+up and down exchanged,Bihar,"Shops received 57.9% of all payments, down from 55.6% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Bihar,"Shops received of all payments, up from 55.6% a year ago.",True,57.9% is missing
+this year and last year exchanged,Bihar,"Shops received 55.6% of all payments, up from 57.9% a year ago.",True,it should say that 55.6% was the number a year ago
+one digit changed,Bihar,"Patna had the most payments, with 16.6% of the state's total, and Pashchim Champaran grew fastest, up 29.7% in a year.",True,the number 16.6% is not in the facts; 11.6% is missing
+up and down exchanged,Bihar,"Patna had the most payments, with 11.6% of the state's total, and Pashchim Champaran grew fastest, down 29.7% in a year.",True,the direction is wrong or mixed: it should say up for 29.7%
+a number left out,Bihar,"Patna had the most payments, with of the state's total, and Pashchim Champaran grew fastest, up 29.7% in a year.",True,11.6% is missing
+two districts exchanged,Bihar,"Pashchim Champaran had the most payments, with 11.6% of the state's total, and Patna grew fastest, up 29.7% in a year.",True,11.6% belongs to Patna; 29.7% belongs to Pashchim Champaran
+a district of another state,Bihar,"Hyderabad had the most payments, with 11.6% of the state's total, and Pashchim Champaran grew fastest, up 29.7% in a year.",True,Patna is missing; 11.6% belongs to Patna
+one digit changed,Chandigarh,"Chandigarh made 2.4 crore payments in July to September 2026, up 9.6% from the quarter before and up 24.4% from a year ago.",True,the number 2.4 crore is not in the facts; 2.8 crore is missing
+"wrong unit (crore, lakh)",Chandigarh,"Chandigarh made 2.8 lakh payments in July to September 2026, up 9.6% from the quarter before and up 24.4% from a year ago.",True,the number 2.8 lakh is not in the facts; 2.8 crore is missing
+up and down exchanged,Chandigarh,"Chandigarh made 2.8 crore payments in July to September 2026, down 9.6% from the quarter before and up 24.4% from a year ago.",True,the direction is wrong or mixed: it should say up for 9.6%
+a number left out,Chandigarh,"Chandigarh made payments in July to September 2026, up 9.6% from the quarter before and up 24.4% from a year ago.",True,2.8 crore is missing
+change in the quarter and in the year exchanged,Chandigarh,"Chandigarh made 2.8 crore payments in July to September 2026, up 24.4% from the quarter before and up 9.6% from a year ago.",True,it should say that 9.6% is against the quarter before; it should say that 24.4% is against the year before
+wrong months,Chandigarh,"Chandigarh made 2.8 crore payments in April to June 2026, up 9.6% from the quarter before and up 24.4% from a year ago.",True,July to September 2026 is missing
+one digit changed,Chandigarh,"The payments were worth ₹2,684 crore, up 18.8% from a year ago.",True,the number 18.8% is not in the facts; 19.8% is missing
+"wrong unit (crore, lakh)",Chandigarh,"The payments were worth ₹2,684 lakh, up 19.8% from a year ago.",True,"the number ₹2,684 lakh is not in the facts; ₹2,684 crore is missing"
+up and down exchanged,Chandigarh,"The payments were worth ₹2,684 crore, down 19.8% from a year ago.",True,the direction is wrong or mixed: it should say up for 19.8%
+a number left out,Chandigarh,"The payments were worth, up 19.8% from a year ago.",True,"₹2,684 crore is missing"
+one digit changed,Chandigarh,"The average payment fell from ₹1,010 a year ago to ₹974.",True,"the number ₹1,010 is not in the facts; ₹1,011 is missing"
+up and down exchanged,Chandigarh,"The average payment rose from ₹1,011 a year ago to ₹974.",True,the direction is wrong or mixed: it should say down
+a number left out,Chandigarh,The average payment fell froma year ago to ₹974.,True,"₹1,011 is missing"
+this year and last year exchanged,Chandigarh,"The average payment fell from ₹974 a year ago to ₹1,011.",True,"it should say that ₹1,011 was the number a year ago"
+one digit changed,Chandigarh,"Shops received 70.9% of all payments, up from 70.4% a year ago.",True,the number 70.4% is not in the facts; 70.0% is missing
+up and down exchanged,Chandigarh,"Shops received 70.9% of all payments, down from 70.0% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Chandigarh,"Shops received of all payments, up from 70.0% a year ago.",True,70.9% is missing
+this year and last year exchanged,Chandigarh,"Shops received 70.0% of all payments, up from 70.9% a year ago.",True,it should say that 70.0% was the number a year ago
+one digit changed,Chandigarh,"Chandigarh had the most payments, with 105.0% of the state's total.",True,the number 105.0% is not in the facts; 100.0% is missing
+a number left out,Chandigarh,"Chandigarh had the most payments, with of the state's total.",True,100.0% is missing
+a district of another state,Chandigarh,"Hyderabad had the most payments, with 100.0% of the state's total.",True,Chandigarh is missing
+one digit changed,Chhattisgarh,"Chhattisgarh made 66.8 crore payments in July to September 2026, up 3.4% from the quarter before and up 97.7% from a year ago.",True,the number 97.7% is not in the facts; 17.7% is missing
+"wrong unit (crore, lakh)",Chhattisgarh,"Chhattisgarh made 66.8 lakh payments in July to September 2026, up 3.4% from the quarter before and up 17.7% from a year ago.",True,the number 66.8 lakh is not in the facts; 66.8 crore is missing
+up and down exchanged,Chhattisgarh,"Chhattisgarh made 66.8 crore payments in July to September 2026, down 3.4% from the quarter before and up 17.7% from a year ago.",True,the direction is wrong or mixed: it should say up for 3.4%
+a number left out,Chhattisgarh,"Chhattisgarh made payments in July to September 2026, up 3.4% from the quarter before and up 17.7% from a year ago.",True,66.8 crore is missing
+change in the quarter and in the year exchanged,Chhattisgarh,"Chhattisgarh made 66.8 crore payments in July to September 2026, up 17.7% from the quarter before and up 3.4% from a year ago.",True,it should say that 3.4% is against the quarter before; it should say that 17.7% is against the year before
+wrong months,Chhattisgarh,"Chhattisgarh made 66.8 crore payments in April to June 2026, up 3.4% from the quarter before and up 17.7% from a year ago.",True,July to September 2026 is missing
+one digit changed,Chhattisgarh,"The payments were worth ₹65,461 crore, up 14.0% from a year ago.",True,the number 14.0% is not in the facts; 13.0% is missing
+"wrong unit (crore, lakh)",Chhattisgarh,"The payments were worth ₹65,461 lakh, up 13.0% from a year ago.",True,"the number ₹65,461 lakh is not in the facts; ₹65,461 crore is missing"
+up and down exchanged,Chhattisgarh,"The payments were worth ₹65,461 crore, down 13.0% from a year ago.",True,the direction is wrong or mixed: it should say up for 13.0%
+a number left out,Chhattisgarh,"The payments were worth, up 13.0% from a year ago.",True,"₹65,461 crore is missing"
+one digit changed,Chhattisgarh,"The average payment fell from ₹1,025 a year ago to ₹980.",True,"the number ₹1,025 is not in the facts; ₹1,021 is missing"
+up and down exchanged,Chhattisgarh,"The average payment rose from ₹1,021 a year ago to ₹980.",True,the direction is wrong or mixed: it should say down
+a number left out,Chhattisgarh,The average payment fell froma year ago to ₹980.,True,"₹1,021 is missing"
+this year and last year exchanged,Chhattisgarh,"The average payment fell from ₹980 a year ago to ₹1,021.",True,"it should say that ₹1,021 was the number a year ago"
+one digit changed,Chhattisgarh,"Shops received 62.9% of all payments, up from 61.8% a year ago.",True,the number 61.8% is not in the facts; 61.1% is missing
+up and down exchanged,Chhattisgarh,"Shops received 62.9% of all payments, down from 61.1% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Chhattisgarh,"Shops received of all payments, up from 61.1% a year ago.",True,62.9% is missing
+this year and last year exchanged,Chhattisgarh,"Shops received 61.1% of all payments, up from 62.9% a year ago.",True,it should say that 61.1% was the number a year ago
+one digit changed,Chhattisgarh,"Raipur had the most payments, with 21.1% of the total, and Kabirdham grew fastest, up 55.6% in a year.",True,the number 55.6% is not in the facts; 25.6% is missing
+up and down exchanged,Chhattisgarh,"Raipur had the most payments, with 21.1% of the total, and Kabirdham grew fastest, down 25.6% in a year.",True,the direction is wrong or mixed: it should say up for 25.6%
+a number left out,Chhattisgarh,"Raipur had the most payments, with of the total, and Kabirdham grew fastest, up 25.6% in a year.",True,21.1% is missing
+two districts exchanged,Chhattisgarh,"Kabirdham had the most payments, with 21.1% of the total, and Raipur grew fastest, up 25.6% in a year.",True,21.1% belongs to Raipur; 25.6% belongs to Kabirdham
+a district of another state,Chhattisgarh,"Hyderabad had the most payments, with 21.1% of the total, and Kabirdham grew fastest, up 25.6% in a year.",True,Raipur is missing; 21.1% belongs to Raipur
+one digit changed,Dadra and Nagar Haveli and Daman and Diu,"Dadra and Nagar Haveli and Daman and Diu made 3.5 crore payments in July to September 2025, up 6.9% from the quarter before and up 12.3% from a year ago.",True,the number 2025 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Dadra and Nagar Haveli and Daman and Diu,"Dadra and Nagar Haveli and Daman and Diu made 3.5 lakh payments in July to September 2026, up 6.9% from the quarter before and up 12.3% from a year ago.",True,the number 3.5 lakh is not in the facts; 3.5 crore is missing
+up and down exchanged,Dadra and Nagar Haveli and Daman and Diu,"Dadra and Nagar Haveli and Daman and Diu made 3.5 crore payments in July to September 2026, down 6.9% from the quarter before and up 12.3% from a year ago.",True,the direction is wrong or mixed: it should say up for 6.9%
+a number left out,Dadra and Nagar Haveli and Daman and Diu,"Dadra and Nagar Haveli and Daman and Diu made payments in July to September 2026, up 6.9% from the quarter before and up 12.3% from a year ago.",True,3.5 crore is missing
+change in the quarter and in the year exchanged,Dadra and Nagar Haveli and Daman and Diu,"Dadra and Nagar Haveli and Daman and Diu made 3.5 crore payments in July to September 2026, up 12.3% from the quarter before and up 6.9% from a year ago.",True,it should say that 6.9% is against the quarter before; it should say that 12.3% is against the year before
+wrong months,Dadra and Nagar Haveli and Daman and Diu,"Dadra and Nagar Haveli and Daman and Diu made 3.5 crore payments in April to June 2026, up 6.9% from the quarter before and up 12.3% from a year ago.",True,July to September 2026 is missing
+one digit changed,Dadra and Nagar Haveli and Daman and Diu,"The payments were worth ₹2,803 crore, up 19.6% from a year ago.",True,the number 19.6% is not in the facts; 13.6% is missing
+"wrong unit (crore, lakh)",Dadra and Nagar Haveli and Daman and Diu,"The payments were worth ₹2,803 lakh, up 13.6% from a year ago.",True,"the number ₹2,803 lakh is not in the facts; ₹2,803 crore is missing"
+up and down exchanged,Dadra and Nagar Haveli and Daman and Diu,"The payments were worth ₹2,803 crore, down 13.6% from a year ago.",True,the direction is wrong or mixed: it should say up for 13.6%
+a number left out,Dadra and Nagar Haveli and Daman and Diu,"The payments were worth, up 13.6% from a year ago.",True,"₹2,803 crore is missing"
+one digit changed,Dadra and Nagar Haveli and Daman and Diu,The average payment rose from ₹585 a year ago to ₹794.,True,the number ₹585 is not in the facts; ₹785 is missing
+up and down exchanged,Dadra and Nagar Haveli and Daman and Diu,The average payment fell from ₹785 a year ago to ₹794.,True,the direction is wrong or mixed: it should say up
+a number left out,Dadra and Nagar Haveli and Daman and Diu,The average payment rose froma year ago to ₹794.,True,₹785 is missing
+this year and last year exchanged,Dadra and Nagar Haveli and Daman and Diu,The average payment rose from ₹794 a year ago to ₹785.,True,it should say that ₹785 was the number a year ago
+one digit changed,Dadra and Nagar Haveli and Daman and Diu,"Shops received 68.7% of all payments, up from 68.4% a year ago.",True,the number 68.4% is not in the facts; 68.5% is missing
+up and down exchanged,Dadra and Nagar Haveli and Daman and Diu,"Shops received 68.7% of all payments, down from 68.5% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Dadra and Nagar Haveli and Daman and Diu,"Shops received of all payments, up from 68.5% a year ago.",True,68.7% is missing
+this year and last year exchanged,Dadra and Nagar Haveli and Daman and Diu,"Shops received 68.5% of all payments, up from 68.7% a year ago.",True,it should say that 68.5% was the number a year ago
+one digit changed,Dadra and Nagar Haveli and Daman and Diu,"Dadra and Nagar Haveli had the most payments, with 94.6% of the state's total, and Diu grew fastest, up 21.0% in a year.",True,the number 94.6% is not in the facts; 64.6% is missing
+up and down exchanged,Dadra and Nagar Haveli and Daman and Diu,"Dadra and Nagar Haveli had the most payments, with 64.6% of the state's total, and Diu grew fastest, down 21.0% in a year.",True,the direction is wrong or mixed: it should say up for 21.0%
+a number left out,Dadra and Nagar Haveli and Daman and Diu,"Dadra and Nagar Haveli had the most payments, with of the state's total, and Diu grew fastest, up 21.0% in a year.",True,64.6% is missing
+two districts exchanged,Dadra and Nagar Haveli and Daman and Diu,"Diu had the most payments, with 64.6% of the state's total, and Dadra and Nagar Haveli grew fastest, up 21.0% in a year.",True,64.6% belongs to Dadra and Nagar Haveli; 21.0% belongs to Diu
+a district of another state,Dadra and Nagar Haveli and Daman and Diu,"Hyderabad had the most payments, with 64.6% of the state's total, and Diu grew fastest, up 21.0% in a year.",True,Dadra and Nagar Haveli is missing; 64.6% belongs to Dadra and Nagar Haveli
+one digit changed,Delhi,"Delhi made 125.9 crore payments in July to September 2026, up 4.5% from the quarter before and up 17.8% from a year ago.",True,the number 4.5% is not in the facts; 7.5% is missing
+"wrong unit (crore, lakh)",Delhi,"Delhi made 125.9 lakh payments in July to September 2026, up 7.5% from the quarter before and up 17.8% from a year ago.",True,the number 125.9 lakh is not in the facts; 125.9 crore is missing
+up and down exchanged,Delhi,"Delhi made 125.9 crore payments in July to September 2026, down 7.5% from the quarter before and up 17.8% from a year ago.",True,the direction is wrong or mixed: it should say up for 7.5%
+a number left out,Delhi,"Delhi made payments in July to September 2026, up 7.5% from the quarter before and up 17.8% from a year ago.",True,125.9 crore is missing
+change in the quarter and in the year exchanged,Delhi,"Delhi made 125.9 crore payments in July to September 2026, up 17.8% from the quarter before and up 7.5% from a year ago.",True,it should say that 7.5% is against the quarter before; it should say that 17.8% is against the year before
+wrong months,Delhi,"Delhi made 125.9 crore payments in April to June 2026, up 7.5% from the quarter before and up 17.8% from a year ago.",True,July to September 2026 is missing
+one digit changed,Delhi,"The payments were worth ₹1.21 lakh crore, up 10.8% from a year ago.",True,the number ₹1.21 lakh crore is not in the facts; ₹1.23 lakh crore is missing
+"wrong unit (crore, lakh)",Delhi,"The payments were worth ₹1.23 crore, up 10.8% from a year ago.",True,the number ₹1.23 crore is not in the facts; ₹1.23 lakh crore is missing
+up and down exchanged,Delhi,"The payments were worth ₹1.23 lakh crore, down 10.8% from a year ago.",True,the direction is wrong or mixed: it should say up for 10.8%
+a number left out,Delhi,"The payments were worth, up 10.8% from a year ago.",True,₹1.23 lakh crore is missing
+one digit changed,Delhi,"The average payment fell from ₹1,038 a year ago to ₹986.",True,the number ₹986 is not in the facts; ₹976 is missing
+up and down exchanged,Delhi,"The average payment rose from ₹1,038 a year ago to ₹976.",True,the direction is wrong or mixed: it should say down
+a number left out,Delhi,The average payment fell froma year ago to ₹976.,True,"₹1,038 is missing"
+this year and last year exchanged,Delhi,"The average payment fell from ₹976 a year ago to ₹1,038.",True,"it should say that ₹1,038 was the number a year ago"
+one digit changed,Delhi,"Shops received 68.3% of all payments, up from 76.8% a year ago.",True,the number 76.8% is not in the facts; 66.8% is missing
+up and down exchanged,Delhi,"Shops received 68.3% of all payments, down from 66.8% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Delhi,"Shops received of all payments, up from 66.8% a year ago.",True,68.3% is missing
+this year and last year exchanged,Delhi,"Shops received 66.8% of all payments, up from 68.3% a year ago.",True,it should say that 66.8% was the number a year ago
+one digit changed,Delhi,"South East had the most payments, with 19.6% of the state's total.",True,the number 19.6% is not in the facts; 12.6% is missing
+a number left out,Delhi,"South East had the most payments, with of the state's total.",True,12.6% is missing
+a district of another state,Delhi,"Hyderabad had the most payments, with 12.6% of the state's total.",True,South East is missing
+one digit changed,Goa,"Goa made 5.6 crore payments in July to September 2026, up 0.9% from the quarter before and up 20.1% from a year ago.",True,the number 20.1% is not in the facts; 20.8% is missing
+"wrong unit (crore, lakh)",Goa,"Goa made 5.6 lakh payments in July to September 2026, up 0.9% from the quarter before and up 20.8% from a year ago.",True,the number 5.6 lakh is not in the facts; 5.6 crore is missing
+up and down exchanged,Goa,"Goa made 5.6 crore payments in July to September 2026, down 0.9% from the quarter before and up 20.8% from a year ago.",True,the direction is wrong or mixed: it should say up for 0.9%
+a number left out,Goa,"Goa made payments in July to September 2026, up 0.9% from the quarter before and up 20.8% from a year ago.",True,5.6 crore is missing
+change in the quarter and in the year exchanged,Goa,"Goa made 5.6 crore payments in July to September 2026, up 20.8% from the quarter before and up 0.9% from a year ago.",True,it should say that 0.9% is against the quarter before; it should say that 20.8% is against the year before
+wrong months,Goa,"Goa made 5.6 crore payments in April to June 2026, up 0.9% from the quarter before and up 20.8% from a year ago.",True,July to September 2026 is missing
+one digit changed,Goa,"The payments were worth ₹6,543 crore, up 22.2% from a year ago.",True,"the number ₹6,543 crore is not in the facts; ₹6,643 crore is missing"
+"wrong unit (crore, lakh)",Goa,"The payments were worth ₹6,643 lakh, up 22.2% from a year ago.",True,"the number ₹6,643 lakh is not in the facts; ₹6,643 crore is missing"
+up and down exchanged,Goa,"The payments were worth ₹6,643 crore, down 22.2% from a year ago.",True,the direction is wrong or mixed: it should say up for 22.2%
+a number left out,Goa,"The payments were worth, up 22.2% from a year ago.",True,"₹6,643 crore is missing"
+one digit changed,Goa,"The average payment rose from ₹1,178 a year ago to ₹1,192.",True,"the number ₹1,178 is not in the facts; ₹1,177 is missing"
+up and down exchanged,Goa,"The average payment fell from ₹1,177 a year ago to ₹1,192.",True,the direction is wrong or mixed: it should say up
+a number left out,Goa,"The average payment rose froma year ago to ₹1,192.",True,"₹1,177 is missing"
+this year and last year exchanged,Goa,"The average payment rose from ₹1,192 a year ago to ₹1,177.",True,"it should say that ₹1,177 was the number a year ago"
+one digit changed,Goa,"Shops received 66.8% of all payments, up from 66.3% a year ago.",True,the number 66.8% is not in the facts; 67.8% is missing
+up and down exchanged,Goa,"Shops received 67.8% of all payments, down from 66.3% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Goa,"Shops received of all payments, up from 66.3% a year ago.",True,67.8% is missing
+this year and last year exchanged,Goa,"Shops received 66.3% of all payments, up from 67.8% a year ago.",True,it should say that 66.3% was the number a year ago
+one digit changed,Goa,"North Goa had the most payments, with 56.7% of the state's total.",True,the number 56.7% is not in the facts; 56.3% is missing
+a number left out,Goa,"North Goa had the most payments, with of the state's total.",True,56.3% is missing
+a district of another state,Goa,"Hyderabad had the most payments, with 56.3% of the state's total.",True,North Goa is missing
+one digit changed,Gujarat,"Gujarat made 129.4 crore payments in July to September 2016, up 11.8% from the quarter before and up 23.8% from a year ago.",True,the number 2016 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Gujarat,"Gujarat made 129.4 lakh payments in July to September 2026, up 11.8% from the quarter before and up 23.8% from a year ago.",True,the number 129.4 lakh is not in the facts; 129.4 crore is missing
+up and down exchanged,Gujarat,"Gujarat made 129.4 crore payments in July to September 2026, down 11.8% from the quarter before and up 23.8% from a year ago.",True,the direction is wrong or mixed: it should say up for 11.8%
+a number left out,Gujarat,"Gujarat made payments in July to September 2026, up 11.8% from the quarter before and up 23.8% from a year ago.",True,129.4 crore is missing
+change in the quarter and in the year exchanged,Gujarat,"Gujarat made 129.4 crore payments in July to September 2026, up 23.8% from the quarter before and up 11.8% from a year ago.",True,it should say that 11.8% is against the quarter before; it should say that 23.8% is against the year before
+wrong months,Gujarat,"Gujarat made 129.4 crore payments in April to June 2026, up 11.8% from the quarter before and up 23.8% from a year ago.",True,July to September 2026 is missing
+one digit changed,Gujarat,"The payments were worth ₹1.46 lakh crore, up 21.5% from a year ago.",True,the number ₹1.46 lakh crore is not in the facts; ₹1.40 lakh crore is missing
+"wrong unit (crore, lakh)",Gujarat,"The payments were worth ₹1.40 crore, up 21.5% from a year ago.",True,the number ₹1.40 crore is not in the facts; ₹1.40 lakh crore is missing
+up and down exchanged,Gujarat,"The payments were worth ₹1.40 lakh crore, down 21.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 21.5%
+a number left out,Gujarat,"The payments were worth, up 21.5% from a year ago.",True,₹1.40 lakh crore is missing
+one digit changed,Gujarat,"The average payment fell from ₹1,105 a year ago to ₹1,080.",True,"the number ₹1,080 is not in the facts; ₹1,085 is missing"
+up and down exchanged,Gujarat,"The average payment rose from ₹1,105 a year ago to ₹1,085.",True,the direction is wrong or mixed: it should say down
+a number left out,Gujarat,"The average payment fell froma year ago to ₹1,085.",True,"₹1,105 is missing"
+this year and last year exchanged,Gujarat,"The average payment fell from ₹1,085 a year ago to ₹1,105.",True,"it should say that ₹1,105 was the number a year ago"
+one digit changed,Gujarat,"Shops received 65.1% of all payments, down from 65.3% a year ago.",True,the number 65.3% is not in the facts; 65.4% is missing
+up and down exchanged,Gujarat,"Shops received 65.1% of all payments, up from 65.4% a year ago.",True,the direction is wrong or mixed: it should say down
+a number left out,Gujarat,"Shops received of all payments, down from 65.4% a year ago.",True,65.1% is missing
+this year and last year exchanged,Gujarat,"Shops received 65.4% of all payments, down from 65.1% a year ago.",True,it should say that 65.4% was the number a year ago
+one digit changed,Gujarat,"Ahmedabad had the most payments, with 22.2% of the state's total, and Jamnagar grew fastest, up 42.2% in a year.",True,the number 42.2% is not in the facts; 41.2% is missing
+up and down exchanged,Gujarat,"Ahmedabad had the most payments, with 22.2% of the state's total, and Jamnagar grew fastest, down 41.2% in a year.",True,the direction is wrong or mixed: it should say up for 41.2%
+a number left out,Gujarat,"Ahmedabad had the most payments, with of the state's total, and Jamnagar grew fastest, up 41.2% in a year.",True,22.2% is missing
+two districts exchanged,Gujarat,"Jamnagar had the most payments, with 22.2% of the state's total, and Ahmedabad grew fastest, up 41.2% in a year.",True,22.2% belongs to Ahmedabad; 41.2% belongs to Jamnagar
+a district of another state,Gujarat,"Hyderabad had the most payments, with 22.2% of the state's total, and Jamnagar grew fastest, up 41.2% in a year.",True,Ahmedabad is missing; 22.2% belongs to Ahmedabad
+one digit changed,Haryana,"Haryana made 122.4 crore payments in July to September 2016, up 8.3% from the quarter before and up 21.0% from a year ago.",True,the number 2016 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Haryana,"Haryana made 122.4 lakh payments in July to September 2026, up 8.3% from the quarter before and up 21.0% from a year ago.",True,the number 122.4 lakh is not in the facts; 122.4 crore is missing
+up and down exchanged,Haryana,"Haryana made 122.4 crore payments in July to September 2026, down 8.3% from the quarter before and up 21.0% from a year ago.",True,the direction is wrong or mixed: it should say up for 8.3%
+a number left out,Haryana,"Haryana made payments in July to September 2026, up 8.3% from the quarter before and up 21.0% from a year ago.",True,122.4 crore is missing
+change in the quarter and in the year exchanged,Haryana,"Haryana made 122.4 crore payments in July to September 2026, up 21.0% from the quarter before and up 8.3% from a year ago.",True,it should say that 8.3% is against the quarter before; it should say that 21.0% is against the year before
+wrong months,Haryana,"Haryana made 122.4 crore payments in April to June 2026, up 8.3% from the quarter before and up 21.0% from a year ago.",True,July to September 2026 is missing
+one digit changed,Haryana,"The payments were worth ₹1.18 lakh crore, up 16.9% from a year ago.",True,the number ₹1.18 lakh crore is not in the facts; ₹1.28 lakh crore is missing
+"wrong unit (crore, lakh)",Haryana,"The payments were worth ₹1.28 crore, up 16.9% from a year ago.",True,the number ₹1.28 crore is not in the facts; ₹1.28 lakh crore is missing
+up and down exchanged,Haryana,"The payments were worth ₹1.28 lakh crore, down 16.9% from a year ago.",True,the direction is wrong or mixed: it should say up for 16.9%
+a number left out,Haryana,"The payments were worth, up 16.9% from a year ago.",True,₹1.28 lakh crore is missing
+one digit changed,Haryana,"The average payment fell from ₹1,083 a year ago to ₹1,049.",True,"the number ₹1,083 is not in the facts; ₹1,086 is missing"
+up and down exchanged,Haryana,"The average payment rose from ₹1,086 a year ago to ₹1,049.",True,the direction is wrong or mixed: it should say down
+a number left out,Haryana,"The average payment fell froma year ago to ₹1,049.",True,"₹1,086 is missing"
+this year and last year exchanged,Haryana,"The average payment fell from ₹1,049 a year ago to ₹1,086.",True,"it should say that ₹1,086 was the number a year ago"
+one digit changed,Haryana,"Shops received 48.3% of all payments, up from 66.9% a year ago.",True,the number 48.3% is not in the facts; 68.3% is missing
+up and down exchanged,Haryana,"Shops received 68.3% of all payments, down from 66.9% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Haryana,"Shops received of all payments, up from 66.9% a year ago.",True,68.3% is missing
+this year and last year exchanged,Haryana,"Shops received 66.9% of all payments, up from 68.3% a year ago.",True,it should say that 66.9% was the number a year ago
+one digit changed,Haryana,"Gurugram had the most payments, with 35.5% of the state's total.",True,the number 35.5% is not in the facts; 36.5% is missing
+a number left out,Haryana,"Gurugram had the most payments, with of the state's total.",True,36.5% is missing
+a district of another state,Haryana,"Hyderabad had the most payments, with 36.5% of the state's total.",True,Gurugram is missing
+one digit changed,Himachal Pradesh,"Himachal Pradesh made 7.4 crore payments in July to September 2926, down 1.1% from the quarter before and up 22.7% from a year ago.",True,the number 2926 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Himachal Pradesh,"Himachal Pradesh made 7.4 lakh payments in July to September 2026, down 1.1% from the quarter before and up 22.7% from a year ago.",True,the number 7.4 lakh is not in the facts; 7.4 crore is missing
+up and down exchanged,Himachal Pradesh,"Himachal Pradesh made 7.4 crore payments in July to September 2026, up 1.1% from the quarter before and up 22.7% from a year ago.",True,the direction is wrong or mixed: it should say down for 1.1%
+a number left out,Himachal Pradesh,"Himachal Pradesh made payments in July to September 2026, down 1.1% from the quarter before and up 22.7% from a year ago.",True,7.4 crore is missing
+change in the quarter and in the year exchanged,Himachal Pradesh,"Himachal Pradesh made 7.4 crore payments in July to September 2026, up 22.7% from the quarter before and down 1.1% from a year ago.",True,it should say that 1.1% is against the quarter before; it should say that 22.7% is against the year before
+wrong months,Himachal Pradesh,"Himachal Pradesh made 7.4 crore payments in April to June 2026, down 1.1% from the quarter before and up 22.7% from a year ago.",True,July to September 2026 is missing
+one digit changed,Himachal Pradesh,"The payments were worth ₹7,620 crore, up 20.1% from a year ago.",True,"the number ₹7,620 crore is not in the facts; ₹7,622 crore is missing"
+"wrong unit (crore, lakh)",Himachal Pradesh,"The payments were worth ₹7,622 lakh, up 20.1% from a year ago.",True,"the number ₹7,622 lakh is not in the facts; ₹7,622 crore is missing"
+up and down exchanged,Himachal Pradesh,"The payments were worth ₹7,622 crore, down 20.1% from a year ago.",True,the direction is wrong or mixed: it should say up for 20.1%
+a number left out,Himachal Pradesh,"The payments were worth, up 20.1% from a year ago.",True,"₹7,622 crore is missing"
+one digit changed,Himachal Pradesh,"The average payment fell from ₹1,052 a year ago to ₹1,730.",True,"the number ₹1,730 is not in the facts; ₹1,030 is missing"
+up and down exchanged,Himachal Pradesh,"The average payment rose from ₹1,052 a year ago to ₹1,030.",True,the direction is wrong or mixed: it should say down
+a number left out,Himachal Pradesh,"The average payment fell froma year ago to ₹1,030.",True,"₹1,052 is missing"
+this year and last year exchanged,Himachal Pradesh,"The average payment fell from ₹1,030 a year ago to ₹1,052.",True,"it should say that ₹1,052 was the number a year ago"
+one digit changed,Himachal Pradesh,"Shops received 64.3% of all payments, down from 64.3% a year ago.",True,64.2% is missing; it should say that 64.3% was the number a year ago
+up and down exchanged,Himachal Pradesh,"Shops received 64.2% of all payments, up from 64.3% a year ago.",True,the direction is wrong or mixed: it should say down
+a number left out,Himachal Pradesh,"Shops received of all payments, down from 64.3% a year ago.",True,64.2% is missing
+this year and last year exchanged,Himachal Pradesh,"Shops received 64.3% of all payments, down from 64.2% a year ago.",True,it should say that 64.3% was the number a year ago
+one digit changed,Himachal Pradesh,"Solan had the most payments, with 26.4% of the total, and Lahaul and Spiti grew fastest, up 51.5% in a year.",True,the number 51.5% is not in the facts; 52.5% is missing
+up and down exchanged,Himachal Pradesh,"Solan had the most payments, with 26.4% of the total, and Lahaul and Spiti grew fastest, down 52.5% in a year.",True,the direction is wrong or mixed: it should say up for 52.5%
+a number left out,Himachal Pradesh,"Solan had the most payments, with of the total, and Lahaul and Spiti grew fastest, up 52.5% in a year.",True,26.4% is missing
+two districts exchanged,Himachal Pradesh,"Lahaul and Spiti had the most payments, with 26.4% of the total, and Solan grew fastest, up 52.5% in a year.",True,26.4% belongs to Solan; 52.5% belongs to Lahaul and Spiti
+a district of another state,Himachal Pradesh,"Hyderabad had the most payments, with 26.4% of the total, and Lahaul and Spiti grew fastest, up 52.5% in a year.",True,Solan is missing; 26.4% belongs to Solan
+one digit changed,Jammu and Kashmir,"Jammu and Kashmir made 20.5 crore payments in July to September 2026, up 9.3% from the quarter before and up 85.7% from a year ago.",True,the number 85.7% is not in the facts; 25.7% is missing
+"wrong unit (crore, lakh)",Jammu and Kashmir,"Jammu and Kashmir made 20.5 lakh payments in July to September 2026, up 9.3% from the quarter before and up 25.7% from a year ago.",True,the number 20.5 lakh is not in the facts; 20.5 crore is missing
+up and down exchanged,Jammu and Kashmir,"Jammu and Kashmir made 20.5 crore payments in July to September 2026, down 9.3% from the quarter before and up 25.7% from a year ago.",True,the direction is wrong or mixed: it should say up for 9.3%
+a number left out,Jammu and Kashmir,"Jammu and Kashmir made payments in July to September 2026, up 9.3% from the quarter before and up 25.7% from a year ago.",True,20.5 crore is missing
+change in the quarter and in the year exchanged,Jammu and Kashmir,"Jammu and Kashmir made 20.5 crore payments in July to September 2026, up 25.7% from the quarter before and up 9.3% from a year ago.",True,it should say that 9.3% is against the quarter before; it should say that 25.7% is against the year before
+wrong months,Jammu and Kashmir,"Jammu and Kashmir made 20.5 crore payments in April to June 2026, up 9.3% from the quarter before and up 25.7% from a year ago.",True,July to September 2026 is missing
+one digit changed,Jammu and Kashmir,"The payments were worth ₹21,467 crore, up 21.1% from a year ago.",True,the number 21.1% is not in the facts; 21.0% is missing
+"wrong unit (crore, lakh)",Jammu and Kashmir,"The payments were worth ₹21,467 lakh, up 21.0% from a year ago.",True,"the number ₹21,467 lakh is not in the facts; ₹21,467 crore is missing"
+up and down exchanged,Jammu and Kashmir,"The payments were worth ₹21,467 crore, down 21.0% from a year ago.",True,the direction is wrong or mixed: it should say up for 21.0%
+a number left out,Jammu and Kashmir,"The payments were worth, up 21.0% from a year ago.",True,"₹21,467 crore is missing"
+one digit changed,Jammu and Kashmir,"The average payment fell from ₹1,080 a year ago to ₹1,046.",True,"the number ₹1,080 is not in the facts; ₹1,087 is missing"
+up and down exchanged,Jammu and Kashmir,"The average payment rose from ₹1,087 a year ago to ₹1,046.",True,the direction is wrong or mixed: it should say down
+a number left out,Jammu and Kashmir,"The average payment fell froma year ago to ₹1,046.",True,"₹1,087 is missing"
+this year and last year exchanged,Jammu and Kashmir,"The average payment fell from ₹1,046 a year ago to ₹1,087.",True,"it should say that ₹1,087 was the number a year ago"
+one digit changed,Jammu and Kashmir,"Shops received 62.6% of all payments, up from 65.2% a year ago.",True,the number 65.2% is not in the facts; 62.2% is missing
+up and down exchanged,Jammu and Kashmir,"Shops received 62.6% of all payments, down from 62.2% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Jammu and Kashmir,"Shops received of all payments, up from 62.2% a year ago.",True,62.6% is missing
+this year and last year exchanged,Jammu and Kashmir,"Shops received 62.2% of all payments, up from 62.6% a year ago.",True,it should say that 62.2% was the number a year ago
+one digit changed,Jammu and Kashmir,"Jammu had the most payments, with 09.0% of the total, and Reasi grew fastest, up 36.2% in a year.",True,the number 09.0% is not in the facts; 19.0% is missing
+up and down exchanged,Jammu and Kashmir,"Jammu had the most payments, with 19.0% of the total, and Reasi grew fastest, down 36.2% in a year.",True,the direction is wrong or mixed: it should say up for 36.2%
+a number left out,Jammu and Kashmir,"Jammu had the most payments, with of the total, and Reasi grew fastest, up 36.2% in a year.",True,19.0% is missing
+two districts exchanged,Jammu and Kashmir,"Reasi had the most payments, with 19.0% of the total, and Jammu grew fastest, up 36.2% in a year.",True,19.0% belongs to Jammu; 36.2% belongs to Reasi
+a district of another state,Jammu and Kashmir,"Hyderabad had the most payments, with 19.0% of the total, and Reasi grew fastest, up 36.2% in a year.",True,Jammu is missing; 19.0% belongs to Jammu
+one digit changed,Jharkhand,"Jharkhand made 82.7 crore payments in July to September 2126, up 1.4% from the quarter before and up 18.9% from a year ago.",True,the number 2126 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Jharkhand,"Jharkhand made 82.7 lakh payments in July to September 2026, up 1.4% from the quarter before and up 18.9% from a year ago.",True,the number 82.7 lakh is not in the facts; 82.7 crore is missing
+up and down exchanged,Jharkhand,"Jharkhand made 82.7 crore payments in July to September 2026, down 1.4% from the quarter before and up 18.9% from a year ago.",True,the direction is wrong or mixed: it should say up for 1.4%
+a number left out,Jharkhand,"Jharkhand made payments in July to September 2026, up 1.4% from the quarter before and up 18.9% from a year ago.",True,82.7 crore is missing
+change in the quarter and in the year exchanged,Jharkhand,"Jharkhand made 82.7 crore payments in July to September 2026, up 18.9% from the quarter before and up 1.4% from a year ago.",True,it should say that 1.4% is against the quarter before; it should say that 18.9% is against the year before
+wrong months,Jharkhand,"Jharkhand made 82.7 crore payments in April to June 2026, up 1.4% from the quarter before and up 18.9% from a year ago.",True,July to September 2026 is missing
+one digit changed,Jharkhand,"The payments were worth ₹86,334 crore, up 12.2% from a year ago.",True,"the number ₹86,334 crore is not in the facts; ₹84,334 crore is missing"
+"wrong unit (crore, lakh)",Jharkhand,"The payments were worth ₹84,334 lakh, up 12.2% from a year ago.",True,"the number ₹84,334 lakh is not in the facts; ₹84,334 crore is missing"
+up and down exchanged,Jharkhand,"The payments were worth ₹84,334 crore, down 12.2% from a year ago.",True,the direction is wrong or mixed: it should say up for 12.2%
+a number left out,Jharkhand,"The payments were worth, up 12.2% from a year ago.",True,"₹84,334 crore is missing"
+one digit changed,Jharkhand,"The average payment fell from ₹9,081 a year ago to ₹1,020.",True,"the number ₹9,081 is not in the facts; ₹1,081 is missing"
+up and down exchanged,Jharkhand,"The average payment rose from ₹1,081 a year ago to ₹1,020.",True,the direction is wrong or mixed: it should say down
+a number left out,Jharkhand,"The average payment fell froma year ago to ₹1,020.",True,"₹1,081 is missing"
+this year and last year exchanged,Jharkhand,"The average payment fell from ₹1,020 a year ago to ₹1,081.",True,"it should say that ₹1,081 was the number a year ago"
+one digit changed,Jharkhand,"Shops received 12.0% of all payments, up from 59.7% a year ago.",True,the number 12.0% is not in the facts; 62.0% is missing
+up and down exchanged,Jharkhand,"Shops received 62.0% of all payments, down from 59.7% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Jharkhand,"Shops received of all payments, up from 59.7% a year ago.",True,62.0% is missing
+this year and last year exchanged,Jharkhand,"Shops received 59.7% of all payments, up from 62.0% a year ago.",True,it should say that 59.7% was the number a year ago
+one digit changed,Jharkhand,"Ranchi had the most payments, with 12.9% of the total, and Pakur grew fastest, up 27.9% in a year.",True,the number 12.9% is not in the facts; 17.9% is missing
+up and down exchanged,Jharkhand,"Ranchi had the most payments, with 17.9% of the total, and Pakur grew fastest, down 27.9% in a year.",True,the direction is wrong or mixed: it should say up for 27.9%
+a number left out,Jharkhand,"Ranchi had the most payments, with of the total, and Pakur grew fastest, up 27.9% in a year.",True,17.9% is missing
+two districts exchanged,Jharkhand,"Pakur had the most payments, with 17.9% of the total, and Ranchi grew fastest, up 27.9% in a year.",True,17.9% belongs to Ranchi; 27.9% belongs to Pakur
+a district of another state,Jharkhand,"Hyderabad had the most payments, with 17.9% of the total, and Pakur grew fastest, up 27.9% in a year.",True,Ranchi is missing; 17.9% belongs to Ranchi
+one digit changed,Karnataka,"Karnataka made 404.4 crore payments in July to September 2026, up 5.6% from the quarter before and up 23.1% from a year ago.",True,the number 404.4 crore is not in the facts; 474.4 crore is missing
+"wrong unit (crore, lakh)",Karnataka,"Karnataka made 474.4 lakh payments in July to September 2026, up 5.6% from the quarter before and up 23.1% from a year ago.",True,the number 474.4 lakh is not in the facts; 474.4 crore is missing
+up and down exchanged,Karnataka,"Karnataka made 474.4 crore payments in July to September 2026, down 5.6% from the quarter before and up 23.1% from a year ago.",True,the direction is wrong or mixed: it should say up for 5.6%
+a number left out,Karnataka,"Karnataka made payments in July to September 2026, up 5.6% from the quarter before and up 23.1% from a year ago.",True,474.4 crore is missing
+change in the quarter and in the year exchanged,Karnataka,"Karnataka made 474.4 crore payments in July to September 2026, up 23.1% from the quarter before and up 5.6% from a year ago.",True,it should say that 5.6% is against the quarter before; it should say that 23.1% is against the year before
+wrong months,Karnataka,"Karnataka made 474.4 crore payments in April to June 2026, up 5.6% from the quarter before and up 23.1% from a year ago.",True,July to September 2026 is missing
+one digit changed,Karnataka,"The payments were worth ₹5.34 lakh crore, up 22.8% from a year ago.",True,the number ₹5.34 lakh crore is not in the facts; ₹5.39 lakh crore is missing
+"wrong unit (crore, lakh)",Karnataka,"The payments were worth ₹5.39 crore, up 22.8% from a year ago.",True,the number ₹5.39 crore is not in the facts; ₹5.39 lakh crore is missing
+up and down exchanged,Karnataka,"The payments were worth ₹5.39 lakh crore, down 22.8% from a year ago.",True,the direction is wrong or mixed: it should say up for 22.8%
+a number left out,Karnataka,"The payments were worth, up 22.8% from a year ago.",True,₹5.39 lakh crore is missing
+one digit changed,Karnataka,"The average payment fell from ₹1,438 a year ago to ₹1,135.",True,"the number ₹1,438 is not in the facts; ₹1,138 is missing"
+up and down exchanged,Karnataka,"The average payment rose from ₹1,138 a year ago to ₹1,135.",True,the direction is wrong or mixed: it should say down
+a number left out,Karnataka,"The average payment fell froma year ago to ₹1,135.",True,"₹1,138 is missing"
+this year and last year exchanged,Karnataka,"The average payment fell from ₹1,135 a year ago to ₹1,138.",True,"it should say that ₹1,138 was the number a year ago"
+one digit changed,Karnataka,"Shops received 62.5% of all payments, up from 66.1% a year ago.",True,the number 62.5% is not in the facts; 67.5% is missing
+up and down exchanged,Karnataka,"Shops received 67.5% of all payments, down from 66.1% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Karnataka,"Shops received of all payments, up from 66.1% a year ago.",True,67.5% is missing
+this year and last year exchanged,Karnataka,"Shops received 66.1% of all payments, up from 67.5% a year ago.",True,it should say that 66.1% was the number a year ago
+one digit changed,Karnataka,"Bengaluru Urban had the most payments, with 48.1% of the state's total, and Chikkamagaluru grew fastest, up 34.9% in a year.",True,the number 34.9% is not in the facts; 31.9% is missing
+up and down exchanged,Karnataka,"Bengaluru Urban had the most payments, with 48.1% of the state's total, and Chikkamagaluru grew fastest, down 31.9% in a year.",True,the direction is wrong or mixed: it should say up for 31.9%
+a number left out,Karnataka,"Bengaluru Urban had the most payments, with of the state's total, and Chikkamagaluru grew fastest, up 31.9% in a year.",True,48.1% is missing
+two districts exchanged,Karnataka,"Chikkamagaluru had the most payments, with 48.1% of the state's total, and Bengaluru Urban grew fastest, up 31.9% in a year.",True,48.1% belongs to Bengaluru Urban; 31.9% belongs to Chikkamagaluru
+a district of another state,Karnataka,"Hyderabad had the most payments, with 48.1% of the state's total, and Chikkamagaluru grew fastest, up 31.9% in a year.",True,Bengaluru Urban is missing; 48.1% belongs to Bengaluru Urban
+one digit changed,Kerala,"Kerala made 34.0 crore payments in July to September 2026, up 15.3% from the quarter before and up 80.2% from a year ago.",True,the number 80.2% is not in the facts; 30.2% is missing
+"wrong unit (crore, lakh)",Kerala,"Kerala made 34.0 lakh payments in July to September 2026, up 15.3% from the quarter before and up 30.2% from a year ago.",True,the number 34.0 lakh is not in the facts; 34.0 crore is missing
+up and down exchanged,Kerala,"Kerala made 34.0 crore payments in July to September 2026, down 15.3% from the quarter before and up 30.2% from a year ago.",True,the direction is wrong or mixed: it should say up for 15.3%
+a number left out,Kerala,"Kerala made payments in July to September 2026, up 15.3% from the quarter before and up 30.2% from a year ago.",True,34.0 crore is missing
+change in the quarter and in the year exchanged,Kerala,"Kerala made 34.0 crore payments in July to September 2026, up 30.2% from the quarter before and up 15.3% from a year ago.",True,it should say that 15.3% is against the quarter before; it should say that 30.2% is against the year before
+wrong months,Kerala,"Kerala made 34.0 crore payments in April to June 2026, up 15.3% from the quarter before and up 30.2% from a year ago.",True,July to September 2026 is missing
+one digit changed,Kerala,"The payments were worth ₹37,631 crore, up 24.9% from a year ago.",True,"the number ₹37,631 crore is not in the facts; ₹37,633 crore is missing"
+"wrong unit (crore, lakh)",Kerala,"The payments were worth ₹37,633 lakh, up 24.9% from a year ago.",True,"the number ₹37,633 lakh is not in the facts; ₹37,633 crore is missing"
+up and down exchanged,Kerala,"The payments were worth ₹37,633 crore, down 24.9% from a year ago.",True,the direction is wrong or mixed: it should say up for 24.9%
+a number left out,Kerala,"The payments were worth, up 24.9% from a year ago.",True,"₹37,633 crore is missing"
+one digit changed,Kerala,"The average payment fell from ₹1,154 a year ago to ₹1,907.",True,"the number ₹1,907 is not in the facts; ₹1,107 is missing"
+up and down exchanged,Kerala,"The average payment rose from ₹1,154 a year ago to ₹1,107.",True,the direction is wrong or mixed: it should say down
+a number left out,Kerala,"The average payment fell froma year ago to ₹1,107.",True,"₹1,154 is missing"
+this year and last year exchanged,Kerala,"The average payment fell from ₹1,107 a year ago to ₹1,154.",True,"it should say that ₹1,154 was the number a year ago"
+one digit changed,Kerala,"Shops received 64.6% of all payments, up from 83.3% a year ago.",True,the number 83.3% is not in the facts; 63.3% is missing
+up and down exchanged,Kerala,"Shops received 64.6% of all payments, down from 63.3% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Kerala,"Shops received of all payments, up from 63.3% a year ago.",True,64.6% is missing
+this year and last year exchanged,Kerala,"Shops received 63.3% of all payments, up from 64.6% a year ago.",True,it should say that 63.3% was the number a year ago
+one digit changed,Kerala,"Ernakulam had the most payments, with 69.1% of the total, and Kasargod grew fastest, up 40.3% in a year.",True,the number 69.1% is not in the facts; 19.1% is missing
+up and down exchanged,Kerala,"Ernakulam had the most payments, with 19.1% of the total, and Kasargod grew fastest, down 40.3% in a year.",True,the direction is wrong or mixed: it should say up for 40.3%
+a number left out,Kerala,"Ernakulam had the most payments, with of the total, and Kasargod grew fastest, up 40.3% in a year.",True,19.1% is missing
+two districts exchanged,Kerala,"Kasargod had the most payments, with 19.1% of the total, and Ernakulam grew fastest, up 40.3% in a year.",True,19.1% belongs to Ernakulam; 40.3% belongs to Kasargod
+a district of another state,Kerala,"Hyderabad had the most payments, with 19.1% of the total, and Kasargod grew fastest, up 40.3% in a year.",True,Ernakulam is missing; 19.1% belongs to Ernakulam
+one digit changed,Ladakh,"Ladakh made 1.1 crore payments in July to September 2026, up 77.9% from the quarter before and up 24.3% from a year ago.",True,the number 77.9% is not in the facts; 17.9% is missing
+"wrong unit (crore, lakh)",Ladakh,"Ladakh made 1.1 lakh payments in July to September 2026, up 17.9% from the quarter before and up 24.3% from a year ago.",True,the number 1.1 lakh is not in the facts; 1.1 crore is missing
+up and down exchanged,Ladakh,"Ladakh made 1.1 crore payments in July to September 2026, down 17.9% from the quarter before and up 24.3% from a year ago.",True,the direction is wrong or mixed: it should say up for 17.9%
+a number left out,Ladakh,"Ladakh made payments in July to September 2026, up 17.9% from the quarter before and up 24.3% from a year ago.",True,1.1 crore is missing
+change in the quarter and in the year exchanged,Ladakh,"Ladakh made 1.1 crore payments in July to September 2026, up 24.3% from the quarter before and up 17.9% from a year ago.",True,it should say that 17.9% is against the quarter before; it should say that 24.3% is against the year before
+wrong months,Ladakh,"Ladakh made 1.1 crore payments in April to June 2026, up 17.9% from the quarter before and up 24.3% from a year ago.",True,July to September 2026 is missing
+one digit changed,Ladakh,"The payments were worth ₹1,708 crore, up 20.6% from a year ago.",True,"the number ₹1,708 crore is not in the facts; ₹1,704 crore is missing"
+"wrong unit (crore, lakh)",Ladakh,"The payments were worth ₹1,704 lakh, up 20.6% from a year ago.",True,"the number ₹1,704 lakh is not in the facts; ₹1,704 crore is missing"
+up and down exchanged,Ladakh,"The payments were worth ₹1,704 crore, down 20.6% from a year ago.",True,the direction is wrong or mixed: it should say up for 20.6%
+a number left out,Ladakh,"The payments were worth, up 20.6% from a year ago.",True,"₹1,704 crore is missing"
+one digit changed,Ladakh,"The average payment fell from ₹1,608 a year ago to ₹3,561.",True,"the number ₹3,561 is not in the facts; ₹1,561 is missing"
+up and down exchanged,Ladakh,"The average payment rose from ₹1,608 a year ago to ₹1,561.",True,the direction is wrong or mixed: it should say down
+a number left out,Ladakh,"The average payment fell froma year ago to ₹1,561.",True,"₹1,608 is missing"
+this year and last year exchanged,Ladakh,"The average payment fell from ₹1,561 a year ago to ₹1,608.",True,"it should say that ₹1,608 was the number a year ago"
+one digit changed,Ladakh,"Shops received 57.0% of all payments, up from 55.7% a year ago.",True,the number 57.0% is not in the facts; 57.1% is missing
+up and down exchanged,Ladakh,"Shops received 57.1% of all payments, down from 55.7% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Ladakh,"Shops received of all payments, up from 55.7% a year ago.",True,57.1% is missing
+this year and last year exchanged,Ladakh,"Shops received 55.7% of all payments, up from 57.1% a year ago.",True,it should say that 55.7% was the number a year ago
+one digit changed,Ladakh,"Leh Ladakh had the most payments, with 78.9% of the state's total, and Leh Ladakh grew fastest, up 24.8% in a year.",True,the number 78.9% is not in the facts; 71.9% is missing
+up and down exchanged,Ladakh,"Leh Ladakh had the most payments, with 71.9% of the state's total, and Leh Ladakh grew fastest, down 24.8% in a year.",True,the direction is wrong or mixed: it should say up for 24.8%
+a number left out,Ladakh,"Leh Ladakh had the most payments, with of the state's total, and Leh Ladakh grew fastest, up 24.8% in a year.",True,71.9% is missing
+a district of another state,Ladakh,"Hyderabad had the most payments, with 71.9% of the state's total, and Hyderabad grew fastest, up 24.8% in a year.",True,Leh Ladakh is missing; Leh Ladakh is missing
+one digit changed,Lakshadweep,"Lakshadweep made 7.9 lakh payments in July to September 2026, up 5.5% from the quarter before and up 32.5% from a year ago.",True,the number 7.9 lakh is not in the facts; 3.9 lakh is missing
+"wrong unit (crore, lakh)",Lakshadweep,"Lakshadweep made 3.9 crore payments in July to September 2026, up 5.5% from the quarter before and up 32.5% from a year ago.",True,the number 3.9 crore is not in the facts; 3.9 lakh is missing
+up and down exchanged,Lakshadweep,"Lakshadweep made 3.9 lakh payments in July to September 2026, down 5.5% from the quarter before and up 32.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 5.5%
+a number left out,Lakshadweep,"Lakshadweep made payments in July to September 2026, up 5.5% from the quarter before and up 32.5% from a year ago.",True,3.9 lakh is missing
+change in the quarter and in the year exchanged,Lakshadweep,"Lakshadweep made 3.9 lakh payments in July to September 2026, up 32.5% from the quarter before and up 5.5% from a year ago.",True,it should say that 5.5% is against the quarter before; it should say that 32.5% is against the year before
+wrong months,Lakshadweep,"Lakshadweep made 3.9 lakh payments in April to June 2026, up 5.5% from the quarter before and up 32.5% from a year ago.",True,July to September 2026 is missing
+one digit changed,Lakshadweep,"The payments were worth ₹07 crore, up 37.2% from a year ago.",True,the number ₹07 crore is not in the facts; ₹37 crore is missing
+"wrong unit (crore, lakh)",Lakshadweep,"The payments were worth ₹37 lakh, up 37.2% from a year ago.",True,the number ₹37 lakh is not in the facts; ₹37 crore is missing
+up and down exchanged,Lakshadweep,"The payments were worth ₹37 crore, down 37.2% from a year ago.",True,the direction is wrong or mixed: it should say up for 37.2%
+a number left out,Lakshadweep,"The payments were worth, up 37.2% from a year ago.",True,₹37 crore is missing
+one digit changed,Lakshadweep,The average payment rose from ₹921 a year ago to ₹944.,True,the number ₹921 is not in the facts; ₹911 is missing
+up and down exchanged,Lakshadweep,The average payment fell from ₹911 a year ago to ₹944.,True,the direction is wrong or mixed: it should say up
+a number left out,Lakshadweep,The average payment rose froma year ago to ₹944.,True,₹911 is missing
+this year and last year exchanged,Lakshadweep,The average payment rose from ₹944 a year ago to ₹911.,True,it should say that ₹911 was the number a year ago
+one digit changed,Lakshadweep,"Shops received 66.5% of all payments, down from 71.4% a year ago.",True,the number 71.4% is not in the facts; 71.1% is missing
+up and down exchanged,Lakshadweep,"Shops received 66.5% of all payments, up from 71.1% a year ago.",True,the direction is wrong or mixed: it should say down
+a number left out,Lakshadweep,"Shops received of all payments, down from 71.1% a year ago.",True,66.5% is missing
+this year and last year exchanged,Lakshadweep,"Shops received 71.1% of all payments, down from 66.5% a year ago.",True,it should say that 71.1% was the number a year ago
+one digit changed,Lakshadweep,"Lakshadweep had the most payments, with 100.9% of the state's total.",True,the number 100.9% is not in the facts; 100.0% is missing
+a number left out,Lakshadweep,"Lakshadweep had the most payments, with of the state's total.",True,100.0% is missing
+a district of another state,Lakshadweep,"Hyderabad had the most payments, with 100.0% of the state's total.",True,Lakshadweep is missing
+one digit changed,Madhya Pradesh,"Madhya Pradesh made 235.7 crore payments in July to September 2026, up 3.2% from the quarter before and up 89.0% from a year ago.",True,the number 89.0% is not in the facts; 19.0% is missing
+"wrong unit (crore, lakh)",Madhya Pradesh,"Madhya Pradesh made 235.7 lakh payments in July to September 2026, up 3.2% from the quarter before and up 19.0% from a year ago.",True,the number 235.7 lakh is not in the facts; 235.7 crore is missing
+up and down exchanged,Madhya Pradesh,"Madhya Pradesh made 235.7 crore payments in July to September 2026, down 3.2% from the quarter before and up 19.0% from a year ago.",True,the direction is wrong or mixed: it should say up for 3.2%
+a number left out,Madhya Pradesh,"Madhya Pradesh made payments in July to September 2026, up 3.2% from the quarter before and up 19.0% from a year ago.",True,235.7 crore is missing
+change in the quarter and in the year exchanged,Madhya Pradesh,"Madhya Pradesh made 235.7 crore payments in July to September 2026, up 19.0% from the quarter before and up 3.2% from a year ago.",True,it should say that 3.2% is against the quarter before; it should say that 19.0% is against the year before
+wrong months,Madhya Pradesh,"Madhya Pradesh made 235.7 crore payments in April to June 2026, up 3.2% from the quarter before and up 19.0% from a year ago.",True,July to September 2026 is missing
+one digit changed,Madhya Pradesh,"The payments were worth ₹2.42 lakh crore, up 19.5% from a year ago.",True,the number 19.5% is not in the facts; 15.5% is missing
+"wrong unit (crore, lakh)",Madhya Pradesh,"The payments were worth ₹2.42 crore, up 15.5% from a year ago.",True,the number ₹2.42 crore is not in the facts; ₹2.42 lakh crore is missing
+up and down exchanged,Madhya Pradesh,"The payments were worth ₹2.42 lakh crore, down 15.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 15.5%
+a number left out,Madhya Pradesh,"The payments were worth, up 15.5% from a year ago.",True,₹2.42 lakh crore is missing
+one digit changed,Madhya Pradesh,"The average payment fell from ₹1,060 a year ago to ₹1,022.",True,"the number ₹1,022 is not in the facts; ₹1,028 is missing"
+up and down exchanged,Madhya Pradesh,"The average payment rose from ₹1,060 a year ago to ₹1,028.",True,the direction is wrong or mixed: it should say down
+a number left out,Madhya Pradesh,"The average payment fell froma year ago to ₹1,028.",True,"₹1,060 is missing"
+this year and last year exchanged,Madhya Pradesh,"The average payment fell from ₹1,028 a year ago to ₹1,060.",True,"it should say that ₹1,060 was the number a year ago"
+one digit changed,Madhya Pradesh,"Shops received 64.2% of all payments, up from 63.8% a year ago.",True,the number 63.8% is not in the facts; 62.8% is missing
+up and down exchanged,Madhya Pradesh,"Shops received 64.2% of all payments, down from 62.8% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Madhya Pradesh,"Shops received of all payments, up from 62.8% a year ago.",True,64.2% is missing
+this year and last year exchanged,Madhya Pradesh,"Shops received 62.8% of all payments, up from 64.2% a year ago.",True,it should say that 62.8% was the number a year ago
+one digit changed,Madhya Pradesh,"Indore had the most payments, with 15.5% of the total, and Ujjain grew fastest, up 86.0% in a year.",True,the number 86.0% is not in the facts; 26.0% is missing
+up and down exchanged,Madhya Pradesh,"Indore had the most payments, with 15.5% of the total, and Ujjain grew fastest, down 26.0% in a year.",True,the direction is wrong or mixed: it should say up for 26.0%
+a number left out,Madhya Pradesh,"Indore had the most payments, with of the total, and Ujjain grew fastest, up 26.0% in a year.",True,15.5% is missing
+two districts exchanged,Madhya Pradesh,"Ujjain had the most payments, with 15.5% of the total, and Indore grew fastest, up 26.0% in a year.",True,15.5% belongs to Indore; 26.0% belongs to Ujjain
+a district of another state,Madhya Pradesh,"Hyderabad had the most payments, with 15.5% of the total, and Ujjain grew fastest, up 26.0% in a year.",True,Indore is missing; 15.5% belongs to Indore
+one digit changed,Maharashtra,"Maharashtra made 521.9 crore payments in July to September 2026, up 3.1% from the quarter before and up 91.2% from a year ago.",True,the number 91.2% is not in the facts; 21.2% is missing
+"wrong unit (crore, lakh)",Maharashtra,"Maharashtra made 521.9 lakh payments in July to September 2026, up 3.1% from the quarter before and up 21.2% from a year ago.",True,the number 521.9 lakh is not in the facts; 521.9 crore is missing
+up and down exchanged,Maharashtra,"Maharashtra made 521.9 crore payments in July to September 2026, down 3.1% from the quarter before and up 21.2% from a year ago.",True,the direction is wrong or mixed: it should say up for 3.1%
+a number left out,Maharashtra,"Maharashtra made payments in July to September 2026, up 3.1% from the quarter before and up 21.2% from a year ago.",True,521.9 crore is missing
+change in the quarter and in the year exchanged,Maharashtra,"Maharashtra made 521.9 crore payments in July to September 2026, up 21.2% from the quarter before and up 3.1% from a year ago.",True,it should say that 3.1% is against the quarter before; it should say that 21.2% is against the year before
+wrong months,Maharashtra,"Maharashtra made 521.9 crore payments in April to June 2026, up 3.1% from the quarter before and up 21.2% from a year ago.",True,July to September 2026 is missing
+one digit changed,Maharashtra,"The payments were worth ₹0.39 lakh crore, up 19.7% from a year ago.",True,the number ₹0.39 lakh crore is not in the facts; ₹5.39 lakh crore is missing
+"wrong unit (crore, lakh)",Maharashtra,"The payments were worth ₹5.39 crore, up 19.7% from a year ago.",True,the number ₹5.39 crore is not in the facts; ₹5.39 lakh crore is missing
+up and down exchanged,Maharashtra,"The payments were worth ₹5.39 lakh crore, down 19.7% from a year ago.",True,the direction is wrong or mixed: it should say up for 19.7%
+a number left out,Maharashtra,"The payments were worth, up 19.7% from a year ago.",True,₹5.39 lakh crore is missing
+one digit changed,Maharashtra,"The average payment fell from ₹1,085 a year ago to ₹1,033.",True,"the number ₹1,085 is not in the facts; ₹1,045 is missing"
+up and down exchanged,Maharashtra,"The average payment rose from ₹1,045 a year ago to ₹1,033.",True,the direction is wrong or mixed: it should say down
+a number left out,Maharashtra,"The average payment fell froma year ago to ₹1,033.",True,"₹1,045 is missing"
+this year and last year exchanged,Maharashtra,"The average payment fell from ₹1,033 a year ago to ₹1,045.",True,"it should say that ₹1,045 was the number a year ago"
+one digit changed,Maharashtra,"Shops received 16.8% of all payments, up from 65.7% a year ago.",True,the number 16.8% is not in the facts; 66.8% is missing
+up and down exchanged,Maharashtra,"Shops received 66.8% of all payments, down from 65.7% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Maharashtra,"Shops received of all payments, up from 65.7% a year ago.",True,66.8% is missing
+this year and last year exchanged,Maharashtra,"Shops received 65.7% of all payments, up from 66.8% a year ago.",True,it should say that 65.7% was the number a year ago
+one digit changed,Maharashtra,"Pune had the most payments, with 44.1% of the state's total, and Latur grew fastest, up 25.4% in a year.",True,the number 44.1% is not in the facts; 24.1% is missing
+up and down exchanged,Maharashtra,"Pune had the most payments, with 24.1% of the state's total, and Latur grew fastest, down 25.4% in a year.",True,the direction is wrong or mixed: it should say up for 25.4%
+a number left out,Maharashtra,"Pune had the most payments, with of the state's total, and Latur grew fastest, up 25.4% in a year.",True,24.1% is missing
+two districts exchanged,Maharashtra,"Latur had the most payments, with 24.1% of the state's total, and Pune grew fastest, up 25.4% in a year.",True,24.1% belongs to Pune; 25.4% belongs to Latur
+a district of another state,Maharashtra,"Hyderabad had the most payments, with 24.1% of the state's total, and Latur grew fastest, up 25.4% in a year.",True,Pune is missing; 24.1% belongs to Pune
+one digit changed,Manipur,"Manipur made 1.3 crore payments in July to September 2076, up 19.6% from the quarter before and up 27.5% from a year ago.",True,the number 2076 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Manipur,"Manipur made 1.3 lakh payments in July to September 2026, up 19.6% from the quarter before and up 27.5% from a year ago.",True,the number 1.3 lakh is not in the facts; 1.3 crore is missing
+up and down exchanged,Manipur,"Manipur made 1.3 crore payments in July to September 2026, down 19.6% from the quarter before and up 27.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 19.6%
+a number left out,Manipur,"Manipur made payments in July to September 2026, up 19.6% from the quarter before and up 27.5% from a year ago.",True,1.3 crore is missing
+change in the quarter and in the year exchanged,Manipur,"Manipur made 1.3 crore payments in July to September 2026, up 27.5% from the quarter before and up 19.6% from a year ago.",True,it should say that 19.6% is against the quarter before; it should say that 27.5% is against the year before
+wrong months,Manipur,"Manipur made 1.3 crore payments in April to June 2026, up 19.6% from the quarter before and up 27.5% from a year ago.",True,July to September 2026 is missing
+one digit changed,Manipur,"The payments were worth ₹1,888 crore, up 19.4% from a year ago.",True,the number 19.4% is not in the facts; 16.4% is missing
+"wrong unit (crore, lakh)",Manipur,"The payments were worth ₹1,888 lakh, up 16.4% from a year ago.",True,"the number ₹1,888 lakh is not in the facts; ₹1,888 crore is missing"
+up and down exchanged,Manipur,"The payments were worth ₹1,888 crore, down 16.4% from a year ago.",True,the direction is wrong or mixed: it should say up for 16.4%
+a number left out,Manipur,"The payments were worth, up 16.4% from a year ago.",True,"₹1,888 crore is missing"
+one digit changed,Manipur,"The average payment fell from ₹1,655 a year ago to ₹1,560.",True,"the number ₹1,560 is not in the facts; ₹1,510 is missing"
+up and down exchanged,Manipur,"The average payment rose from ₹1,655 a year ago to ₹1,510.",True,the direction is wrong or mixed: it should say down
+a number left out,Manipur,"The average payment fell froma year ago to ₹1,510.",True,"₹1,655 is missing"
+this year and last year exchanged,Manipur,"The average payment fell from ₹1,510 a year ago to ₹1,655.",True,"it should say that ₹1,655 was the number a year ago"
+one digit changed,Manipur,"Shops received 45.7% of all payments, up from 43.6% a year ago.",True,the number 45.7% is not in the facts; 44.7% is missing
+up and down exchanged,Manipur,"Shops received 44.7% of all payments, down from 43.6% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Manipur,"Shops received of all payments, up from 43.6% a year ago.",True,44.7% is missing
+this year and last year exchanged,Manipur,"Shops received 43.6% of all payments, up from 44.7% a year ago.",True,it should say that 43.6% was the number a year ago
+one digit changed,Manipur,"Imphal West had the most payments, with 30.5% of the state's total, and Churachandpur grew fastest, up 59.7% in a year.",True,the number 59.7% is not in the facts; 58.7% is missing
+up and down exchanged,Manipur,"Imphal West had the most payments, with 30.5% of the state's total, and Churachandpur grew fastest, down 58.7% in a year.",True,the direction is wrong or mixed: it should say up for 58.7%
+a number left out,Manipur,"Imphal West had the most payments, with of the state's total, and Churachandpur grew fastest, up 58.7% in a year.",True,30.5% is missing
+two districts exchanged,Manipur,"Churachandpur had the most payments, with 30.5% of the state's total, and Imphal West grew fastest, up 58.7% in a year.",True,30.5% belongs to Imphal West; 58.7% belongs to Churachandpur
+a district of another state,Manipur,"Hyderabad had the most payments, with 30.5% of the state's total, and Churachandpur grew fastest, up 58.7% in a year.",True,Imphal West is missing; 30.5% belongs to Imphal West
+one digit changed,Meghalaya,"Meghalaya made 2.3 crore payments in July to September 2026, up 3.0% from the quarter before and up 10.1% from a year ago.",True,the number 10.1% is not in the facts; 16.1% is missing
+"wrong unit (crore, lakh)",Meghalaya,"Meghalaya made 2.3 lakh payments in July to September 2026, up 3.0% from the quarter before and up 16.1% from a year ago.",True,the number 2.3 lakh is not in the facts; 2.3 crore is missing
+up and down exchanged,Meghalaya,"Meghalaya made 2.3 crore payments in July to September 2026, down 3.0% from the quarter before and up 16.1% from a year ago.",True,the direction is wrong or mixed: it should say up for 3.0%
+a number left out,Meghalaya,"Meghalaya made payments in July to September 2026, up 3.0% from the quarter before and up 16.1% from a year ago.",True,2.3 crore is missing
+change in the quarter and in the year exchanged,Meghalaya,"Meghalaya made 2.3 crore payments in July to September 2026, up 16.1% from the quarter before and up 3.0% from a year ago.",True,it should say that 3.0% is against the quarter before; it should say that 16.1% is against the year before
+wrong months,Meghalaya,"Meghalaya made 2.3 crore payments in April to June 2026, up 3.0% from the quarter before and up 16.1% from a year ago.",True,July to September 2026 is missing
+one digit changed,Meghalaya,"The payments were worth ₹2,418 crore, down 3.7% from a year ago.",True,the number 3.7% is not in the facts; 5.7% is missing
+"wrong unit (crore, lakh)",Meghalaya,"The payments were worth ₹2,418 lakh, down 5.7% from a year ago.",True,"the number ₹2,418 lakh is not in the facts; ₹2,418 crore is missing"
+up and down exchanged,Meghalaya,"The payments were worth ₹2,418 crore, up 5.7% from a year ago.",True,the direction is wrong or mixed: it should say down for 5.7%
+a number left out,Meghalaya,"The payments were worth, down 5.7% from a year ago.",True,"₹2,418 crore is missing"
+one digit changed,Meghalaya,"The average payment fell from ₹1,280 a year ago to ₹1,048.",True,"the number ₹1,280 is not in the facts; ₹1,290 is missing"
+up and down exchanged,Meghalaya,"The average payment rose from ₹1,290 a year ago to ₹1,048.",True,the direction is wrong or mixed: it should say down
+a number left out,Meghalaya,"The average payment fell froma year ago to ₹1,048.",True,"₹1,290 is missing"
+this year and last year exchanged,Meghalaya,"The average payment fell from ₹1,048 a year ago to ₹1,290.",True,"it should say that ₹1,290 was the number a year ago"
+one digit changed,Meghalaya,"Shops received 21.0% of all payments, down from 52.0% a year ago.",True,the number 21.0% is not in the facts; 51.0% is missing
+up and down exchanged,Meghalaya,"Shops received 51.0% of all payments, up from 52.0% a year ago.",True,the direction is wrong or mixed: it should say down
+a number left out,Meghalaya,"Shops received of all payments, down from 52.0% a year ago.",True,51.0% is missing
+this year and last year exchanged,Meghalaya,"Shops received 52.0% of all payments, down from 51.0% a year ago.",True,it should say that 52.0% was the number a year ago
+one digit changed,Meghalaya,"East Khasi Hills had the most payments, with 37.5% of the state's total, and West Jaintia Hills grew fastest, up 185.4% in a year.",True,the number 37.5% is not in the facts; 31.5% is missing
+up and down exchanged,Meghalaya,"East Khasi Hills had the most payments, with 31.5% of the state's total, and West Jaintia Hills grew fastest, down 185.4% in a year.",True,the direction is wrong or mixed: it should say up for 185.4%
+a number left out,Meghalaya,"East Khasi Hills had the most payments, with of the state's total, and West Jaintia Hills grew fastest, up 185.4% in a year.",True,31.5% is missing
+two districts exchanged,Meghalaya,"West Jaintia Hills had the most payments, with 31.5% of the state's total, and East Khasi Hills grew fastest, up 185.4% in a year.",True,31.5% belongs to East Khasi Hills; 185.4% belongs to West Jaintia Hills
+a district of another state,Meghalaya,"Hyderabad had the most payments, with 31.5% of the state's total, and West Jaintia Hills grew fastest, up 185.4% in a year.",True,East Khasi Hills is missing; 31.5% belongs to East Khasi Hills
+one digit changed,Mizoram,"Mizoram made 55.9 lakh payments in July to September 2026, up 12.0% from the quarter before and up 31.3% from a year ago.",True,the number 55.9 lakh is not in the facts; 51.9 lakh is missing
+"wrong unit (crore, lakh)",Mizoram,"Mizoram made 51.9 crore payments in July to September 2026, up 12.0% from the quarter before and up 31.3% from a year ago.",True,the number 51.9 crore is not in the facts; 51.9 lakh is missing
+up and down exchanged,Mizoram,"Mizoram made 51.9 lakh payments in July to September 2026, down 12.0% from the quarter before and up 31.3% from a year ago.",True,the direction is wrong or mixed: it should say up for 12.0%
+a number left out,Mizoram,"Mizoram made payments in July to September 2026, up 12.0% from the quarter before and up 31.3% from a year ago.",True,51.9 lakh is missing
+change in the quarter and in the year exchanged,Mizoram,"Mizoram made 51.9 lakh payments in July to September 2026, up 31.3% from the quarter before and up 12.0% from a year ago.",True,it should say that 12.0% is against the quarter before; it should say that 31.3% is against the year before
+wrong months,Mizoram,"Mizoram made 51.9 lakh payments in April to June 2026, up 12.0% from the quarter before and up 31.3% from a year ago.",True,July to September 2026 is missing
+one digit changed,Mizoram,"The payments were worth ₹658 crore, up 26.0% from a year ago.",True,the number 26.0% is not in the facts; 29.0% is missing
+"wrong unit (crore, lakh)",Mizoram,"The payments were worth ₹658 lakh, up 29.0% from a year ago.",True,the number ₹658 lakh is not in the facts; ₹658 crore is missing
+up and down exchanged,Mizoram,"The payments were worth ₹658 crore, down 29.0% from a year ago.",True,the direction is wrong or mixed: it should say up for 29.0%
+a number left out,Mizoram,"The payments were worth, up 29.0% from a year ago.",True,₹658 crore is missing
+one digit changed,Mizoram,"The average payment fell from ₹1,299 a year ago to ₹1,268.",True,"the number ₹1,299 is not in the facts; ₹1,291 is missing"
+up and down exchanged,Mizoram,"The average payment rose from ₹1,291 a year ago to ₹1,268.",True,the direction is wrong or mixed: it should say down
+a number left out,Mizoram,"The average payment fell froma year ago to ₹1,268.",True,"₹1,291 is missing"
+this year and last year exchanged,Mizoram,"The average payment fell from ₹1,268 a year ago to ₹1,291.",True,"it should say that ₹1,291 was the number a year ago"
+one digit changed,Mizoram,"Shops received 18.8% of all payments, down from 51.3% a year ago.",True,the number 18.8% is not in the facts; 48.8% is missing
+up and down exchanged,Mizoram,"Shops received 48.8% of all payments, up from 51.3% a year ago.",True,the direction is wrong or mixed: it should say down
+a number left out,Mizoram,"Shops received of all payments, down from 51.3% a year ago.",True,48.8% is missing
+this year and last year exchanged,Mizoram,"Shops received 51.3% of all payments, down from 48.8% a year ago.",True,it should say that 51.3% was the number a year ago
+one digit changed,Mizoram,"Aizawl had the most payments, with 54.0% of the state's total, and Aizawl grew fastest, up 44.7% in a year.",True,the number 54.0% is not in the facts; 54.1% is missing
+up and down exchanged,Mizoram,"Aizawl had the most payments, with 54.1% of the state's total, and Aizawl grew fastest, down 44.7% in a year.",True,the direction is wrong or mixed: it should say up for 44.7%
+a number left out,Mizoram,"Aizawl had the most payments, with of the state's total, and Aizawl grew fastest, up 44.7% in a year.",True,54.1% is missing
+a district of another state,Mizoram,"Hyderabad had the most payments, with 54.1% of the state's total, and Hyderabad grew fastest, up 44.7% in a year.",True,Aizawl is missing; Aizawl is missing
+one digit changed,Nagaland,"Nagaland made 1.3 crore payments in July to September 2026, up 7.4% from the quarter before and up 18.7% from a year ago.",True,the number 7.4% is not in the facts; 7.3% is missing
+"wrong unit (crore, lakh)",Nagaland,"Nagaland made 1.3 lakh payments in July to September 2026, up 7.3% from the quarter before and up 18.7% from a year ago.",True,the number 1.3 lakh is not in the facts; 1.3 crore is missing
+up and down exchanged,Nagaland,"Nagaland made 1.3 crore payments in July to September 2026, down 7.3% from the quarter before and up 18.7% from a year ago.",True,the direction is wrong or mixed: it should say up for 7.3%
+a number left out,Nagaland,"Nagaland made payments in July to September 2026, up 7.3% from the quarter before and up 18.7% from a year ago.",True,1.3 crore is missing
+change in the quarter and in the year exchanged,Nagaland,"Nagaland made 1.3 crore payments in July to September 2026, up 18.7% from the quarter before and up 7.3% from a year ago.",True,it should say that 7.3% is against the quarter before; it should say that 18.7% is against the year before
+wrong months,Nagaland,"Nagaland made 1.3 crore payments in April to June 2026, up 7.3% from the quarter before and up 18.7% from a year ago.",True,July to September 2026 is missing
+one digit changed,Nagaland,"The payments were worth ₹1,649 crore, up 10.5% from a year ago.",True,"the number ₹1,649 crore is not in the facts; ₹1,679 crore is missing"
+"wrong unit (crore, lakh)",Nagaland,"The payments were worth ₹1,679 lakh, up 10.5% from a year ago.",True,"the number ₹1,679 lakh is not in the facts; ₹1,679 crore is missing"
+up and down exchanged,Nagaland,"The payments were worth ₹1,679 crore, down 10.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 10.5%
+a number left out,Nagaland,"The payments were worth, up 10.5% from a year ago.",True,"₹1,679 crore is missing"
+one digit changed,Nagaland,"The average payment fell from ₹1,359 a year ago to ₹2,265.",True,"the number ₹2,265 is not in the facts; ₹1,265 is missing"
+up and down exchanged,Nagaland,"The average payment rose from ₹1,359 a year ago to ₹1,265.",True,the direction is wrong or mixed: it should say down
+a number left out,Nagaland,"The average payment fell froma year ago to ₹1,265.",True,"₹1,359 is missing"
+this year and last year exchanged,Nagaland,"The average payment fell from ₹1,265 a year ago to ₹1,359.",True,"it should say that ₹1,359 was the number a year ago"
+one digit changed,Nagaland,"Shops received 43.9% of all payments, down from 52.2% a year ago.",True,the number 43.9% is not in the facts; 49.9% is missing
+up and down exchanged,Nagaland,"Shops received 49.9% of all payments, up from 52.2% a year ago.",True,the direction is wrong or mixed: it should say down
+a number left out,Nagaland,"Shops received of all payments, down from 52.2% a year ago.",True,49.9% is missing
+this year and last year exchanged,Nagaland,"Shops received 52.2% of all payments, down from 49.9% a year ago.",True,it should say that 52.2% was the number a year ago
+one digit changed,Nagaland,"Dimapur had the most payments, with 41.9% of the state's total, and Mon grew fastest, up 36.6% in a year.",True,the number 41.9% is not in the facts; 41.6% is missing
+up and down exchanged,Nagaland,"Dimapur had the most payments, with 41.6% of the state's total, and Mon grew fastest, down 36.6% in a year.",True,the direction is wrong or mixed: it should say up for 36.6%
+a number left out,Nagaland,"Dimapur had the most payments, with of the state's total, and Mon grew fastest, up 36.6% in a year.",True,41.6% is missing
+two districts exchanged,Nagaland,"Mon had the most payments, with 41.6% of the state's total, and Dimapur grew fastest, up 36.6% in a year.",True,41.6% belongs to Dimapur; 36.6% belongs to Mon
+a district of another state,Nagaland,"Hyderabad had the most payments, with 41.6% of the state's total, and Mon grew fastest, up 36.6% in a year.",True,Dimapur is missing; 41.6% belongs to Dimapur
+one digit changed,Odisha,"Odisha made 150.4 crore payments in July to September 2726, down 1.3% from the quarter before and up 14.4% from a year ago.",True,the number 2726 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Odisha,"Odisha made 150.4 lakh payments in July to September 2026, down 1.3% from the quarter before and up 14.4% from a year ago.",True,the number 150.4 lakh is not in the facts; 150.4 crore is missing
+up and down exchanged,Odisha,"Odisha made 150.4 crore payments in July to September 2026, up 1.3% from the quarter before and up 14.4% from a year ago.",True,the direction is wrong or mixed: it should say down for 1.3%
+a number left out,Odisha,"Odisha made payments in July to September 2026, down 1.3% from the quarter before and up 14.4% from a year ago.",True,150.4 crore is missing
+change in the quarter and in the year exchanged,Odisha,"Odisha made 150.4 crore payments in July to September 2026, up 14.4% from the quarter before and down 1.3% from a year ago.",True,it should say that 1.3% is against the quarter before; it should say that 14.4% is against the year before
+wrong months,Odisha,"Odisha made 150.4 crore payments in April to June 2026, down 1.3% from the quarter before and up 14.4% from a year ago.",True,July to September 2026 is missing
+one digit changed,Odisha,"The payments were worth ₹1.06 lakh crore, up 12.5% from a year ago.",True,the number ₹1.06 lakh crore is not in the facts; ₹1.56 lakh crore is missing
+"wrong unit (crore, lakh)",Odisha,"The payments were worth ₹1.56 crore, up 12.5% from a year ago.",True,the number ₹1.56 crore is not in the facts; ₹1.56 lakh crore is missing
+up and down exchanged,Odisha,"The payments were worth ₹1.56 lakh crore, down 12.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 12.5%
+a number left out,Odisha,"The payments were worth, up 12.5% from a year ago.",True,₹1.56 lakh crore is missing
+one digit changed,Odisha,"The average payment fell from ₹1,756 a year ago to ₹1,038.",True,"the number ₹1,756 is not in the facts; ₹1,056 is missing"
+up and down exchanged,Odisha,"The average payment rose from ₹1,056 a year ago to ₹1,038.",True,the direction is wrong or mixed: it should say down
+a number left out,Odisha,"The average payment fell froma year ago to ₹1,038.",True,"₹1,056 is missing"
+this year and last year exchanged,Odisha,"The average payment fell from ₹1,038 a year ago to ₹1,056.",True,"it should say that ₹1,056 was the number a year ago"
+one digit changed,Odisha,"Shops received 61.4% of all payments, up from 55.8% a year ago.",True,the number 55.8% is not in the facts; 59.8% is missing
+up and down exchanged,Odisha,"Shops received 61.4% of all payments, down from 59.8% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Odisha,"Shops received of all payments, up from 59.8% a year ago.",True,61.4% is missing
+this year and last year exchanged,Odisha,"Shops received 59.8% of all payments, up from 61.4% a year ago.",True,it should say that 59.8% was the number a year ago
+one digit changed,Odisha,"Khordha had the most payments, with 20.6% of the state's total, and Puri grew fastest, up 20.9% in a year.",True,the number 20.9% is not in the facts; 20.0% is missing
+up and down exchanged,Odisha,"Khordha had the most payments, with 20.6% of the state's total, and Puri grew fastest, down 20.0% in a year.",True,the direction is wrong or mixed: it should say up for 20.0%
+a number left out,Odisha,"Khordha had the most payments, with of the state's total, and Puri grew fastest, up 20.0% in a year.",True,20.6% is missing
+two districts exchanged,Odisha,"Puri had the most payments, with 20.6% of the state's total, and Khordha grew fastest, up 20.0% in a year.",True,20.6% belongs to Khordha; 20.0% belongs to Puri
+a district of another state,Odisha,"Hyderabad had the most payments, with 20.6% of the state's total, and Puri grew fastest, up 20.0% in a year.",True,Khordha is missing; 20.6% belongs to Khordha
+one digit changed,Puducherry,"Puducherry made 2.2 crore payments in July to September 2026, up 8.3% from the quarter before and up 21.8% from a year ago.",True,the number 8.3% is not in the facts; 8.4% is missing
+"wrong unit (crore, lakh)",Puducherry,"Puducherry made 2.2 lakh payments in July to September 2026, up 8.4% from the quarter before and up 21.8% from a year ago.",True,the number 2.2 lakh is not in the facts; 2.2 crore is missing
+up and down exchanged,Puducherry,"Puducherry made 2.2 crore payments in July to September 2026, down 8.4% from the quarter before and up 21.8% from a year ago.",True,the direction is wrong or mixed: it should say up for 8.4%
+a number left out,Puducherry,"Puducherry made payments in July to September 2026, up 8.4% from the quarter before and up 21.8% from a year ago.",True,2.2 crore is missing
+change in the quarter and in the year exchanged,Puducherry,"Puducherry made 2.2 crore payments in July to September 2026, up 21.8% from the quarter before and up 8.4% from a year ago.",True,it should say that 8.4% is against the quarter before; it should say that 21.8% is against the year before
+wrong months,Puducherry,"Puducherry made 2.2 crore payments in April to June 2026, up 8.4% from the quarter before and up 21.8% from a year ago.",True,July to September 2026 is missing
+one digit changed,Puducherry,"The payments were worth ₹2,747 crore, up 19.7% from a year ago.",True,"the number ₹2,747 crore is not in the facts; ₹2,547 crore is missing"
+"wrong unit (crore, lakh)",Puducherry,"The payments were worth ₹2,547 lakh, up 19.7% from a year ago.",True,"the number ₹2,547 lakh is not in the facts; ₹2,547 crore is missing"
+up and down exchanged,Puducherry,"The payments were worth ₹2,547 crore, down 19.7% from a year ago.",True,the direction is wrong or mixed: it should say up for 19.7%
+a number left out,Puducherry,"The payments were worth, up 19.7% from a year ago.",True,"₹2,547 crore is missing"
+one digit changed,Puducherry,"The average payment fell from ₹3,156 a year ago to ₹1,136.",True,"the number ₹3,156 is not in the facts; ₹1,156 is missing"
+up and down exchanged,Puducherry,"The average payment rose from ₹1,156 a year ago to ₹1,136.",True,the direction is wrong or mixed: it should say down
+a number left out,Puducherry,"The average payment fell froma year ago to ₹1,136.",True,"₹1,156 is missing"
+this year and last year exchanged,Puducherry,"The average payment fell from ₹1,136 a year ago to ₹1,156.",True,"it should say that ₹1,156 was the number a year ago"
+one digit changed,Puducherry,"Shops received 62.0% of all payments, up from 67.4% a year ago.",True,the number 62.0% is not in the facts; 69.0% is missing
+up and down exchanged,Puducherry,"Shops received 69.0% of all payments, down from 67.4% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Puducherry,"Shops received of all payments, up from 67.4% a year ago.",True,69.0% is missing
+this year and last year exchanged,Puducherry,"Shops received 67.4% of all payments, up from 69.0% a year ago.",True,it should say that 67.4% was the number a year ago
+one digit changed,Puducherry,"Puducherry had the most payments, with 74.6% of the state's total, and Mahe grew fastest, up 37.1% in a year.",True,the number 74.6% is not in the facts; 75.6% is missing
+up and down exchanged,Puducherry,"Puducherry had the most payments, with 75.6% of the state's total, and Mahe grew fastest, down 37.1% in a year.",True,the direction is wrong or mixed: it should say up for 37.1%
+a number left out,Puducherry,"Puducherry had the most payments, with of the state's total, and Mahe grew fastest, up 37.1% in a year.",True,75.6% is missing
+two districts exchanged,Puducherry,"Mahe had the most payments, with 75.6% of the state's total, and Puducherry grew fastest, up 37.1% in a year.",True,75.6% belongs to Puducherry; 37.1% belongs to Mahe
+a district of another state,Puducherry,"Hyderabad had the most payments, with 75.6% of the state's total, and Mahe grew fastest, up 37.1% in a year.",True,Puducherry is missing; 75.6% belongs to Puducherry
+one digit changed,Punjab,"Punjab made 31.1 crore payments in July to September 7026, up 10.1% from the quarter before and up 30.4% from a year ago.",True,the number 7026 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Punjab,"Punjab made 31.1 lakh payments in July to September 2026, up 10.1% from the quarter before and up 30.4% from a year ago.",True,the number 31.1 lakh is not in the facts; 31.1 crore is missing
+up and down exchanged,Punjab,"Punjab made 31.1 crore payments in July to September 2026, down 10.1% from the quarter before and up 30.4% from a year ago.",True,the direction is wrong or mixed: it should say up for 10.1%
+a number left out,Punjab,"Punjab made payments in July to September 2026, up 10.1% from the quarter before and up 30.4% from a year ago.",True,31.1 crore is missing
+change in the quarter and in the year exchanged,Punjab,"Punjab made 31.1 crore payments in July to September 2026, up 30.4% from the quarter before and up 10.1% from a year ago.",True,it should say that 10.1% is against the quarter before; it should say that 30.4% is against the year before
+wrong months,Punjab,"Punjab made 31.1 crore payments in April to June 2026, up 10.1% from the quarter before and up 30.4% from a year ago.",True,July to September 2026 is missing
+one digit changed,Punjab,"The payments were worth ₹38,143 crore, up 15.3% from a year ago.",True,the number 15.3% is not in the facts; 25.3% is missing
+"wrong unit (crore, lakh)",Punjab,"The payments were worth ₹38,143 lakh, up 25.3% from a year ago.",True,"the number ₹38,143 lakh is not in the facts; ₹38,143 crore is missing"
+up and down exchanged,Punjab,"The payments were worth ₹38,143 crore, down 25.3% from a year ago.",True,the direction is wrong or mixed: it should say up for 25.3%
+a number left out,Punjab,"The payments were worth, up 25.3% from a year ago.",True,"₹38,143 crore is missing"
+one digit changed,Punjab,"The average payment fell from ₹1,277 a year ago to ₹7,227.",True,"the number ₹7,227 is not in the facts; ₹1,227 is missing"
+up and down exchanged,Punjab,"The average payment rose from ₹1,277 a year ago to ₹1,227.",True,the direction is wrong or mixed: it should say down
+a number left out,Punjab,"The average payment fell froma year ago to ₹1,227.",True,"₹1,277 is missing"
+this year and last year exchanged,Punjab,"The average payment fell from ₹1,227 a year ago to ₹1,277.",True,"it should say that ₹1,277 was the number a year ago"
+one digit changed,Punjab,"Shops received 63.8% of all payments, up from 61.8% a year ago.",True,the number 63.8% is not in the facts; 63.2% is missing
+up and down exchanged,Punjab,"Shops received 63.2% of all payments, down from 61.8% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Punjab,"Shops received of all payments, up from 61.8% a year ago.",True,63.2% is missing
+this year and last year exchanged,Punjab,"Shops received 61.8% of all payments, up from 63.2% a year ago.",True,it should say that 61.8% was the number a year ago
+one digit changed,Punjab,"Ludhiana had the most payments, with 72.4% of the state's total, and Tarn Taran grew fastest, up 40.8% in a year.",True,the number 72.4% is not in the facts; 22.4% is missing
+up and down exchanged,Punjab,"Ludhiana had the most payments, with 22.4% of the state's total, and Tarn Taran grew fastest, down 40.8% in a year.",True,the direction is wrong or mixed: it should say up for 40.8%
+a number left out,Punjab,"Ludhiana had the most payments, with of the state's total, and Tarn Taran grew fastest, up 40.8% in a year.",True,22.4% is missing
+two districts exchanged,Punjab,"Tarn Taran had the most payments, with 22.4% of the state's total, and Ludhiana grew fastest, up 40.8% in a year.",True,22.4% belongs to Ludhiana; 40.8% belongs to Tarn Taran
+a district of another state,Punjab,"Hyderabad had the most payments, with 22.4% of the state's total, and Tarn Taran grew fastest, up 40.8% in a year.",True,Ludhiana is missing; 22.4% belongs to Ludhiana
+one digit changed,Rajasthan,"Rajasthan made 271.4 crore payments in July to September 2026, up 6.4% from the quarter before and up 16.9% from a year ago.",True,the number 271.4 crore is not in the facts; 271.6 crore is missing
+"wrong unit (crore, lakh)",Rajasthan,"Rajasthan made 271.6 lakh payments in July to September 2026, up 6.4% from the quarter before and up 16.9% from a year ago.",True,the number 271.6 lakh is not in the facts; 271.6 crore is missing
+up and down exchanged,Rajasthan,"Rajasthan made 271.6 crore payments in July to September 2026, down 6.4% from the quarter before and up 16.9% from a year ago.",True,the direction is wrong or mixed: it should say up for 6.4%
+a number left out,Rajasthan,"Rajasthan made payments in July to September 2026, up 6.4% from the quarter before and up 16.9% from a year ago.",True,271.6 crore is missing
+change in the quarter and in the year exchanged,Rajasthan,"Rajasthan made 271.6 crore payments in July to September 2026, up 16.9% from the quarter before and up 6.4% from a year ago.",True,it should say that 6.4% is against the quarter before; it should say that 16.9% is against the year before
+wrong months,Rajasthan,"Rajasthan made 271.6 crore payments in April to June 2026, up 6.4% from the quarter before and up 16.9% from a year ago.",True,July to September 2026 is missing
+one digit changed,Rajasthan,"The payments were worth ₹3.06 lakh crore, up 13.8% from a year ago.",True,the number ₹3.06 lakh crore is not in the facts; ₹3.16 lakh crore is missing
+"wrong unit (crore, lakh)",Rajasthan,"The payments were worth ₹3.16 crore, up 13.8% from a year ago.",True,the number ₹3.16 crore is not in the facts; ₹3.16 lakh crore is missing
+up and down exchanged,Rajasthan,"The payments were worth ₹3.16 lakh crore, down 13.8% from a year ago.",True,the direction is wrong or mixed: it should say up for 13.8%
+a number left out,Rajasthan,"The payments were worth, up 13.8% from a year ago.",True,₹3.16 lakh crore is missing
+one digit changed,Rajasthan,"The average payment fell from ₹1,796 a year ago to ₹1,164.",True,"the number ₹1,796 is not in the facts; ₹1,196 is missing"
+up and down exchanged,Rajasthan,"The average payment rose from ₹1,196 a year ago to ₹1,164.",True,the direction is wrong or mixed: it should say down
+a number left out,Rajasthan,"The average payment fell froma year ago to ₹1,164.",True,"₹1,196 is missing"
+this year and last year exchanged,Rajasthan,"The average payment fell from ₹1,164 a year ago to ₹1,196.",True,"it should say that ₹1,196 was the number a year ago"
+one digit changed,Rajasthan,"Shops received 34.9% of all payments, up from 63.3% a year ago.",True,the number 34.9% is not in the facts; 64.9% is missing
+up and down exchanged,Rajasthan,"Shops received 64.9% of all payments, down from 63.3% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Rajasthan,"Shops received of all payments, up from 63.3% a year ago.",True,64.9% is missing
+this year and last year exchanged,Rajasthan,"Shops received 63.3% of all payments, up from 64.9% a year ago.",True,it should say that 63.3% was the number a year ago
+one digit changed,Rajasthan,"Jaipur had the most payments, with 95.2% of the state's total, and Dholpur grew fastest, up 28.3% in a year.",True,the number 95.2% is not in the facts; 25.2% is missing
+up and down exchanged,Rajasthan,"Jaipur had the most payments, with 25.2% of the state's total, and Dholpur grew fastest, down 28.3% in a year.",True,the direction is wrong or mixed: it should say up for 28.3%
+a number left out,Rajasthan,"Jaipur had the most payments, with of the state's total, and Dholpur grew fastest, up 28.3% in a year.",True,25.2% is missing
+two districts exchanged,Rajasthan,"Dholpur had the most payments, with 25.2% of the state's total, and Jaipur grew fastest, up 28.3% in a year.",True,25.2% belongs to Jaipur; 28.3% belongs to Dholpur
+a district of another state,Rajasthan,"Hyderabad had the most payments, with 25.2% of the state's total, and Dholpur grew fastest, up 28.3% in a year.",True,Jaipur is missing; 25.2% belongs to Jaipur
+one digit changed,Sikkim,"Sikkim made 1.5 crore payments in July to September 5026, flat 0.0% from the quarter before and up 25.9% from a year ago.",True,the number 5026 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Sikkim,"Sikkim made 1.5 lakh payments in July to September 2026, flat 0.0% from the quarter before and up 25.9% from a year ago.",True,the number 1.5 lakh is not in the facts; 1.5 crore is missing
+up and down exchanged,Sikkim,"Sikkim made 1.5 crore payments in July to September 2026, flat 0.0% from the quarter before and down 25.9% from a year ago.",True,the direction is wrong or mixed: it should say up for 25.9%
+a number left out,Sikkim,"Sikkim made payments in July to September 2026, flat 0.0% from the quarter before and up 25.9% from a year ago.",True,1.5 crore is missing
+change in the quarter and in the year exchanged,Sikkim,"Sikkim made 1.5 crore payments in July to September 2026, up 25.9% from the quarter before and flat 0.0% from a year ago.",True,it should say that 0.0% is against the quarter before; it should say that 25.9% is against the year before
+wrong months,Sikkim,"Sikkim made 1.5 crore payments in April to June 2026, flat 0.0% from the quarter before and up 25.9% from a year ago.",True,July to September 2026 is missing
+one digit changed,Sikkim,"The payments were worth ₹1,600 crore, up 21.1% from a year ago.",True,"the number ₹1,600 crore is not in the facts; ₹1,680 crore is missing"
+"wrong unit (crore, lakh)",Sikkim,"The payments were worth ₹1,680 lakh, up 21.1% from a year ago.",True,"the number ₹1,680 lakh is not in the facts; ₹1,680 crore is missing"
+up and down exchanged,Sikkim,"The payments were worth ₹1,680 crore, down 21.1% from a year ago.",True,the direction is wrong or mixed: it should say up for 21.1%
+a number left out,Sikkim,"The payments were worth, up 21.1% from a year ago.",True,"₹1,680 crore is missing"
+one digit changed,Sikkim,"The average payment fell from ₹1,168 a year ago to ₹1,143.",True,"the number ₹1,143 is not in the facts; ₹1,123 is missing"
+up and down exchanged,Sikkim,"The average payment rose from ₹1,168 a year ago to ₹1,123.",True,the direction is wrong or mixed: it should say down
+a number left out,Sikkim,"The average payment fell froma year ago to ₹1,123.",True,"₹1,168 is missing"
+this year and last year exchanged,Sikkim,"The average payment fell from ₹1,123 a year ago to ₹1,168.",True,"it should say that ₹1,168 was the number a year ago"
+one digit changed,Sikkim,"Shops received 58.1% of all payments, up from 56.0% a year ago.",True,the number 56.0% is not in the facts; 57.0% is missing
+up and down exchanged,Sikkim,"Shops received 58.1% of all payments, down from 57.0% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Sikkim,"Shops received of all payments, up from 57.0% a year ago.",True,58.1% is missing
+this year and last year exchanged,Sikkim,"Shops received 57.0% of all payments, up from 58.1% a year ago.",True,it should say that 57.0% was the number a year ago
+one digit changed,Sikkim,"Gangtok had the most payments, with 47.4% of the state's total, and Mangan grew fastest, up 35.8% in a year.",True,the number 47.4% is not in the facts; 45.4% is missing
+up and down exchanged,Sikkim,"Gangtok had the most payments, with 45.4% of the state's total, and Mangan grew fastest, down 35.8% in a year.",True,the direction is wrong or mixed: it should say up for 35.8%
+a number left out,Sikkim,"Gangtok had the most payments, with of the state's total, and Mangan grew fastest, up 35.8% in a year.",True,45.4% is missing
+two districts exchanged,Sikkim,"Mangan had the most payments, with 45.4% of the state's total, and Gangtok grew fastest, up 35.8% in a year.",True,45.4% belongs to Gangtok; 35.8% belongs to Mangan
+a district of another state,Sikkim,"Hyderabad had the most payments, with 45.4% of the state's total, and Mangan grew fastest, up 35.8% in a year.",True,Gangtok is missing; 45.4% belongs to Gangtok
+one digit changed,Tamil Nadu,"Tamil Nadu made 117.9 crore payments in July to September 8026, up 12.3% from the quarter before and up 23.5% from a year ago.",True,the number 8026 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Tamil Nadu,"Tamil Nadu made 117.9 lakh payments in July to September 2026, up 12.3% from the quarter before and up 23.5% from a year ago.",True,the number 117.9 lakh is not in the facts; 117.9 crore is missing
+up and down exchanged,Tamil Nadu,"Tamil Nadu made 117.9 crore payments in July to September 2026, down 12.3% from the quarter before and up 23.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 12.3%
+a number left out,Tamil Nadu,"Tamil Nadu made payments in July to September 2026, up 12.3% from the quarter before and up 23.5% from a year ago.",True,117.9 crore is missing
+change in the quarter and in the year exchanged,Tamil Nadu,"Tamil Nadu made 117.9 crore payments in July to September 2026, up 23.5% from the quarter before and up 12.3% from a year ago.",True,it should say that 12.3% is against the quarter before; it should say that 23.5% is against the year before
+wrong months,Tamil Nadu,"Tamil Nadu made 117.9 crore payments in April to June 2026, up 12.3% from the quarter before and up 23.5% from a year ago.",True,July to September 2026 is missing
+one digit changed,Tamil Nadu,"The payments were worth ₹1.41 lakh crore, up 19.8% from a year ago.",True,the number ₹1.41 lakh crore is not in the facts; ₹1.42 lakh crore is missing
+"wrong unit (crore, lakh)",Tamil Nadu,"The payments were worth ₹1.42 crore, up 19.8% from a year ago.",True,the number ₹1.42 crore is not in the facts; ₹1.42 lakh crore is missing
+up and down exchanged,Tamil Nadu,"The payments were worth ₹1.42 lakh crore, down 19.8% from a year ago.",True,the direction is wrong or mixed: it should say up for 19.8%
+a number left out,Tamil Nadu,"The payments were worth, up 19.8% from a year ago.",True,₹1.42 lakh crore is missing
+one digit changed,Tamil Nadu,"The average payment fell from ₹1,044 a year ago to ₹1,207.",True,"the number ₹1,044 is not in the facts; ₹1,244 is missing"
+up and down exchanged,Tamil Nadu,"The average payment rose from ₹1,244 a year ago to ₹1,207.",True,the direction is wrong or mixed: it should say down
+a number left out,Tamil Nadu,"The average payment fell froma year ago to ₹1,207.",True,"₹1,244 is missing"
+this year and last year exchanged,Tamil Nadu,"The average payment fell from ₹1,207 a year ago to ₹1,244.",True,"it should say that ₹1,244 was the number a year ago"
+one digit changed,Tamil Nadu,"Shops received 63.9% of all payments, up from 61.8% a year ago.",True,the number 63.9% is not in the facts; 63.7% is missing
+up and down exchanged,Tamil Nadu,"Shops received 63.7% of all payments, down from 61.8% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Tamil Nadu,"Shops received of all payments, up from 61.8% a year ago.",True,63.7% is missing
+this year and last year exchanged,Tamil Nadu,"Shops received 61.8% of all payments, up from 63.7% a year ago.",True,it should say that 61.8% was the number a year ago
+one digit changed,Tamil Nadu,"Chennai had the most payments, with 67.3% of the state's total, and Thanjavur grew fastest, up 30.8% in a year.",True,the number 67.3% is not in the facts; 17.3% is missing
+up and down exchanged,Tamil Nadu,"Chennai had the most payments, with 17.3% of the state's total, and Thanjavur grew fastest, down 30.8% in a year.",True,the direction is wrong or mixed: it should say up for 30.8%
+a number left out,Tamil Nadu,"Chennai had the most payments, with of the state's total, and Thanjavur grew fastest, up 30.8% in a year.",True,17.3% is missing
+two districts exchanged,Tamil Nadu,"Thanjavur had the most payments, with 17.3% of the state's total, and Chennai grew fastest, up 30.8% in a year.",True,17.3% belongs to Chennai; 30.8% belongs to Thanjavur
+a district of another state,Tamil Nadu,"Hyderabad had the most payments, with 17.3% of the state's total, and Thanjavur grew fastest, up 30.8% in a year.",True,Chennai is missing; 17.3% belongs to Chennai
+one digit changed,Telangana,"Telangana made 504.9 crore payments in July to September 2026, up 4.4% from the quarter before and up 25.4% from a year ago.",True,the number 504.9 crore is not in the facts; 404.9 crore is missing
+"wrong unit (crore, lakh)",Telangana,"Telangana made 404.9 lakh payments in July to September 2026, up 4.4% from the quarter before and up 25.4% from a year ago.",True,the number 404.9 lakh is not in the facts; 404.9 crore is missing
+up and down exchanged,Telangana,"Telangana made 404.9 crore payments in July to September 2026, down 4.4% from the quarter before and up 25.4% from a year ago.",True,the direction is wrong or mixed: it should say up for 4.4%
+a number left out,Telangana,"Telangana made payments in July to September 2026, up 4.4% from the quarter before and up 25.4% from a year ago.",True,404.9 crore is missing
+change in the quarter and in the year exchanged,Telangana,"Telangana made 404.9 crore payments in July to September 2026, up 25.4% from the quarter before and up 4.4% from a year ago.",True,it should say that 4.4% is against the quarter before; it should say that 25.4% is against the year before
+wrong months,Telangana,"Telangana made 404.9 crore payments in April to June 2026, up 4.4% from the quarter before and up 25.4% from a year ago.",True,July to September 2026 is missing
+one digit changed,Telangana,"The payments were worth ₹2.17 lakh crore, up 23.5% from a year ago.",True,the number ₹2.17 lakh crore is not in the facts; ₹5.17 lakh crore is missing
+"wrong unit (crore, lakh)",Telangana,"The payments were worth ₹5.17 crore, up 23.5% from a year ago.",True,the number ₹5.17 crore is not in the facts; ₹5.17 lakh crore is missing
+up and down exchanged,Telangana,"The payments were worth ₹5.17 lakh crore, down 23.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 23.5%
+a number left out,Telangana,"The payments were worth, up 23.5% from a year ago.",True,₹5.17 lakh crore is missing
+one digit changed,Telangana,"The average payment fell from ₹1,397 a year ago to ₹1,277.",True,"the number ₹1,397 is not in the facts; ₹1,297 is missing"
+up and down exchanged,Telangana,"The average payment rose from ₹1,297 a year ago to ₹1,277.",True,the direction is wrong or mixed: it should say down
+a number left out,Telangana,"The average payment fell froma year ago to ₹1,277.",True,"₹1,297 is missing"
+this year and last year exchanged,Telangana,"The average payment fell from ₹1,277 a year ago to ₹1,297.",True,"it should say that ₹1,297 was the number a year ago"
+one digit changed,Telangana,"Shops received 60.2% of all payments, up from 64.4% a year ago.",True,the number 60.2% is not in the facts; 66.2% is missing
+up and down exchanged,Telangana,"Shops received 66.2% of all payments, down from 64.4% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Telangana,"Shops received of all payments, up from 64.4% a year ago.",True,66.2% is missing
+this year and last year exchanged,Telangana,"Shops received 64.4% of all payments, up from 66.2% a year ago.",True,it should say that 64.4% was the number a year ago
+one digit changed,Telangana,"Rangareddy had the most payments, with 22.4% of the total, and Medak grew fastest, up 30.8% in a year.",True,the number 30.8% is not in the facts; 33.8% is missing
+up and down exchanged,Telangana,"Rangareddy had the most payments, with 22.4% of the total, and Medak grew fastest, down 33.8% in a year.",True,the direction is wrong or mixed: it should say up for 33.8%
+a number left out,Telangana,"Rangareddy had the most payments, with of the total, and Medak grew fastest, up 33.8% in a year.",True,22.4% is missing
+two districts exchanged,Telangana,"Medak had the most payments, with 22.4% of the total, and Rangareddy grew fastest, up 33.8% in a year.",True,22.4% belongs to Rangareddy; 33.8% belongs to Medak
+a district of another state,Telangana,"Hyderabad had the most payments, with 22.4% of the total, and Medak grew fastest, up 33.8% in a year.",True,Rangareddy is missing; 22.4% belongs to Rangareddy
+one digit changed,Tripura,"Tripura made 2.6 crore payments in July to September 4026, up 11.6% from the quarter before and up 22.7% from a year ago.",True,the number 4026 is not in the facts; July to September 2026 is missing
+"wrong unit (crore, lakh)",Tripura,"Tripura made 2.6 lakh payments in July to September 2026, up 11.6% from the quarter before and up 22.7% from a year ago.",True,the number 2.6 lakh is not in the facts; 2.6 crore is missing
+up and down exchanged,Tripura,"Tripura made 2.6 crore payments in July to September 2026, down 11.6% from the quarter before and up 22.7% from a year ago.",True,the direction is wrong or mixed: it should say up for 11.6%
+a number left out,Tripura,"Tripura made payments in July to September 2026, up 11.6% from the quarter before and up 22.7% from a year ago.",True,2.6 crore is missing
+change in the quarter and in the year exchanged,Tripura,"Tripura made 2.6 crore payments in July to September 2026, up 22.7% from the quarter before and up 11.6% from a year ago.",True,it should say that 11.6% is against the quarter before; it should say that 22.7% is against the year before
+wrong months,Tripura,"Tripura made 2.6 crore payments in April to June 2026, up 11.6% from the quarter before and up 22.7% from a year ago.",True,July to September 2026 is missing
+one digit changed,Tripura,"The payments were worth ₹2,864 crore, up 12.4% from a year ago.",True,"the number ₹2,864 crore is not in the facts; ₹2,861 crore is missing"
+"wrong unit (crore, lakh)",Tripura,"The payments were worth ₹2,861 lakh, up 12.4% from a year ago.",True,"the number ₹2,861 lakh is not in the facts; ₹2,861 crore is missing"
+up and down exchanged,Tripura,"The payments were worth ₹2,861 crore, down 12.4% from a year ago.",True,the direction is wrong or mixed: it should say up for 12.4%
+a number left out,Tripura,"The payments were worth, up 12.4% from a year ago.",True,"₹2,861 crore is missing"
+one digit changed,Tripura,"The average payment fell from ₹1,228 a year ago to ₹1,122.",True,"the number ₹1,228 is not in the facts; ₹1,225 is missing"
+up and down exchanged,Tripura,"The average payment rose from ₹1,225 a year ago to ₹1,122.",True,the direction is wrong or mixed: it should say down
+a number left out,Tripura,"The average payment fell froma year ago to ₹1,122.",True,"₹1,225 is missing"
+this year and last year exchanged,Tripura,"The average payment fell from ₹1,122 a year ago to ₹1,225.",True,"it should say that ₹1,225 was the number a year ago"
+one digit changed,Tripura,"Shops received 57.0% of all payments, down from 57.4% a year ago.",True,the number 57.4% is not in the facts; 57.2% is missing
+up and down exchanged,Tripura,"Shops received 57.0% of all payments, up from 57.2% a year ago.",True,the direction is wrong or mixed: it should say down
+a number left out,Tripura,"Shops received of all payments, down from 57.2% a year ago.",True,57.0% is missing
+this year and last year exchanged,Tripura,"Shops received 57.2% of all payments, down from 57.0% a year ago.",True,it should say that 57.2% was the number a year ago
+one digit changed,Tripura,"West Tripura had the most payments, with 42.7% of the state's total, and Unakoti grew fastest, up 97.7% in a year.",True,the number 97.7% is not in the facts; 27.7% is missing
+up and down exchanged,Tripura,"West Tripura had the most payments, with 42.7% of the state's total, and Unakoti grew fastest, down 27.7% in a year.",True,the direction is wrong or mixed: it should say up for 27.7%
+a number left out,Tripura,"West Tripura had the most payments, with of the state's total, and Unakoti grew fastest, up 27.7% in a year.",True,42.7% is missing
+two districts exchanged,Tripura,"Unakoti had the most payments, with 42.7% of the state's total, and West Tripura grew fastest, up 27.7% in a year.",True,42.7% belongs to West Tripura; 27.7% belongs to Unakoti
+a district of another state,Tripura,"Hyderabad had the most payments, with 42.7% of the state's total, and Unakoti grew fastest, up 27.7% in a year.",True,West Tripura is missing; 42.7% belongs to West Tripura
+one digit changed,Uttar Pradesh,"Uttar Pradesh made 374.1 crore payments in July to September 2026, up 2.1% from the quarter before and up 24.8% from a year ago.",True,the number 24.8% is not in the facts; 24.9% is missing
+"wrong unit (crore, lakh)",Uttar Pradesh,"Uttar Pradesh made 374.1 lakh payments in July to September 2026, up 2.1% from the quarter before and up 24.9% from a year ago.",True,the number 374.1 lakh is not in the facts; 374.1 crore is missing
+up and down exchanged,Uttar Pradesh,"Uttar Pradesh made 374.1 crore payments in July to September 2026, down 2.1% from the quarter before and up 24.9% from a year ago.",True,the direction is wrong or mixed: it should say up for 2.1%
+a number left out,Uttar Pradesh,"Uttar Pradesh made payments in July to September 2026, up 2.1% from the quarter before and up 24.9% from a year ago.",True,374.1 crore is missing
+change in the quarter and in the year exchanged,Uttar Pradesh,"Uttar Pradesh made 374.1 crore payments in July to September 2026, up 24.9% from the quarter before and up 2.1% from a year ago.",True,it should say that 2.1% is against the quarter before; it should say that 24.9% is against the year before
+wrong months,Uttar Pradesh,"Uttar Pradesh made 374.1 crore payments in April to June 2026, up 2.1% from the quarter before and up 24.9% from a year ago.",True,July to September 2026 is missing
+one digit changed,Uttar Pradesh,"The payments were worth ₹3.74 lakh crore, up 16.5% from a year ago.",True,the number ₹3.74 lakh crore is not in the facts; ₹3.75 lakh crore is missing
+"wrong unit (crore, lakh)",Uttar Pradesh,"The payments were worth ₹3.75 crore, up 16.5% from a year ago.",True,the number ₹3.75 crore is not in the facts; ₹3.75 lakh crore is missing
+up and down exchanged,Uttar Pradesh,"The payments were worth ₹3.75 lakh crore, down 16.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 16.5%
+a number left out,Uttar Pradesh,"The payments were worth, up 16.5% from a year ago.",True,₹3.75 lakh crore is missing
+one digit changed,Uttar Pradesh,"The average payment fell from ₹1,075 a year ago to ₹9,003.",True,"the number ₹9,003 is not in the facts; ₹1,003 is missing"
+up and down exchanged,Uttar Pradesh,"The average payment rose from ₹1,075 a year ago to ₹1,003.",True,the direction is wrong or mixed: it should say down
+a number left out,Uttar Pradesh,"The average payment fell froma year ago to ₹1,003.",True,"₹1,075 is missing"
+this year and last year exchanged,Uttar Pradesh,"The average payment fell from ₹1,003 a year ago to ₹1,075.",True,"it should say that ₹1,075 was the number a year ago"
+one digit changed,Uttar Pradesh,"Shops received 63.6% of all payments, up from 61.4% a year ago.",True,the number 63.6% is not in the facts; 63.4% is missing
+up and down exchanged,Uttar Pradesh,"Shops received 63.4% of all payments, down from 61.4% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Uttar Pradesh,"Shops received of all payments, up from 61.4% a year ago.",True,63.4% is missing
+this year and last year exchanged,Uttar Pradesh,"Shops received 61.4% of all payments, up from 63.4% a year ago.",True,it should say that 61.4% was the number a year ago
+one digit changed,Uttar Pradesh,"Gautambuddha Nagar had the most payments, with 18.4% of the state's total, and Kushinagar grew fastest, up 37.7% in a year.",True,the number 18.4% is not in the facts; 12.4% is missing
+up and down exchanged,Uttar Pradesh,"Gautambuddha Nagar had the most payments, with 12.4% of the state's total, and Kushinagar grew fastest, down 37.7% in a year.",True,the direction is wrong or mixed: it should say up for 37.7%
+a number left out,Uttar Pradesh,"Gautambuddha Nagar had the most payments, with of the state's total, and Kushinagar grew fastest, up 37.7% in a year.",True,12.4% is missing
+two districts exchanged,Uttar Pradesh,"Kushinagar had the most payments, with 12.4% of the state's total, and Gautambuddha Nagar grew fastest, up 37.7% in a year.",True,12.4% belongs to Gautambuddha Nagar; 37.7% belongs to Kushinagar
+a district of another state,Uttar Pradesh,"Hyderabad had the most payments, with 12.4% of the state's total, and Kushinagar grew fastest, up 37.7% in a year.",True,Gautambuddha Nagar is missing; 12.4% belongs to Gautambuddha Nagar
+one digit changed,Uttarakhand,"Uttarakhand made 34.5 crore payments in July to September 2026, down 1.0% from the quarter before and up 23.7% from a year ago.",True,the number 34.5 crore is not in the facts; 24.5 crore is missing
+"wrong unit (crore, lakh)",Uttarakhand,"Uttarakhand made 24.5 lakh payments in July to September 2026, down 1.0% from the quarter before and up 23.7% from a year ago.",True,the number 24.5 lakh is not in the facts; 24.5 crore is missing
+up and down exchanged,Uttarakhand,"Uttarakhand made 24.5 crore payments in July to September 2026, up 1.0% from the quarter before and up 23.7% from a year ago.",True,the direction is wrong or mixed: it should say down for 1.0%
+a number left out,Uttarakhand,"Uttarakhand made payments in July to September 2026, down 1.0% from the quarter before and up 23.7% from a year ago.",True,24.5 crore is missing
+change in the quarter and in the year exchanged,Uttarakhand,"Uttarakhand made 24.5 crore payments in July to September 2026, up 23.7% from the quarter before and down 1.0% from a year ago.",True,it should say that 1.0% is against the quarter before; it should say that 23.7% is against the year before
+wrong months,Uttarakhand,"Uttarakhand made 24.5 crore payments in April to June 2026, down 1.0% from the quarter before and up 23.7% from a year ago.",True,July to September 2026 is missing
+one digit changed,Uttarakhand,"The payments were worth ₹73,695 crore, up 19.5% from a year ago.",True,"the number ₹73,695 crore is not in the facts; ₹23,695 crore is missing"
+"wrong unit (crore, lakh)",Uttarakhand,"The payments were worth ₹23,695 lakh, up 19.5% from a year ago.",True,"the number ₹23,695 lakh is not in the facts; ₹23,695 crore is missing"
+up and down exchanged,Uttarakhand,"The payments were worth ₹23,695 crore, down 19.5% from a year ago.",True,the direction is wrong or mixed: it should say up for 19.5%
+a number left out,Uttarakhand,"The payments were worth, up 19.5% from a year ago.",True,"₹23,695 crore is missing"
+one digit changed,Uttarakhand,"The average payment fell from ₹1,003 a year ago to ₹928.",True,the number ₹928 is not in the facts; ₹968 is missing
+up and down exchanged,Uttarakhand,"The average payment rose from ₹1,003 a year ago to ₹968.",True,the direction is wrong or mixed: it should say down
+a number left out,Uttarakhand,The average payment fell froma year ago to ₹968.,True,"₹1,003 is missing"
+this year and last year exchanged,Uttarakhand,"The average payment fell from ₹968 a year ago to ₹1,003.",True,"it should say that ₹1,003 was the number a year ago"
+one digit changed,Uttarakhand,"Shops received 66.6% of all payments, up from 35.5% a year ago.",True,the number 35.5% is not in the facts; 65.5% is missing
+up and down exchanged,Uttarakhand,"Shops received 66.6% of all payments, down from 65.5% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,Uttarakhand,"Shops received of all payments, up from 65.5% a year ago.",True,66.6% is missing
+this year and last year exchanged,Uttarakhand,"Shops received 65.5% of all payments, up from 66.6% a year ago.",True,it should say that 65.5% was the number a year ago
+one digit changed,Uttarakhand,"Dehradun had the most payments, with 32.9% of the total, and Nainital grew fastest, up 27.1% in a year.",True,the number 32.9% is not in the facts; 32.2% is missing
+up and down exchanged,Uttarakhand,"Dehradun had the most payments, with 32.2% of the total, and Nainital grew fastest, down 27.1% in a year.",True,the direction is wrong or mixed: it should say up for 27.1%
+a number left out,Uttarakhand,"Dehradun had the most payments, with of the total, and Nainital grew fastest, up 27.1% in a year.",True,32.2% is missing
+two districts exchanged,Uttarakhand,"Nainital had the most payments, with 32.2% of the total, and Dehradun grew fastest, up 27.1% in a year.",True,32.2% belongs to Dehradun; 27.1% belongs to Nainital
+a district of another state,Uttarakhand,"Hyderabad had the most payments, with 32.2% of the total, and Nainital grew fastest, up 27.1% in a year.",True,Dehradun is missing; 32.2% belongs to Dehradun
+one digit changed,West Bengal,"West Bengal made 105.8 crore payments in July to September 2026, up 4.2% from the quarter before and up 21.0% from a year ago.",True,the number 105.8 crore is not in the facts; 185.8 crore is missing
+"wrong unit (crore, lakh)",West Bengal,"West Bengal made 185.8 lakh payments in July to September 2026, up 4.2% from the quarter before and up 21.0% from a year ago.",True,the number 185.8 lakh is not in the facts; 185.8 crore is missing
+up and down exchanged,West Bengal,"West Bengal made 185.8 crore payments in July to September 2026, down 4.2% from the quarter before and up 21.0% from a year ago.",True,the direction is wrong or mixed: it should say up for 4.2%
+a number left out,West Bengal,"West Bengal made payments in July to September 2026, up 4.2% from the quarter before and up 21.0% from a year ago.",True,185.8 crore is missing
+change in the quarter and in the year exchanged,West Bengal,"West Bengal made 185.8 crore payments in July to September 2026, up 21.0% from the quarter before and up 4.2% from a year ago.",True,it should say that 4.2% is against the quarter before; it should say that 21.0% is against the year before
+wrong months,West Bengal,"West Bengal made 185.8 crore payments in April to June 2026, up 4.2% from the quarter before and up 21.0% from a year ago.",True,July to September 2026 is missing
+one digit changed,West Bengal,"The payments were worth ₹2.20 lakh crore, up 12.1% from a year ago.",True,the number ₹2.20 lakh crore is not in the facts; ₹2.22 lakh crore is missing
+"wrong unit (crore, lakh)",West Bengal,"The payments were worth ₹2.22 crore, up 12.1% from a year ago.",True,the number ₹2.22 crore is not in the facts; ₹2.22 lakh crore is missing
+up and down exchanged,West Bengal,"The payments were worth ₹2.22 lakh crore, down 12.1% from a year ago.",True,the direction is wrong or mixed: it should say up for 12.1%
+a number left out,West Bengal,"The payments were worth, up 12.1% from a year ago.",True,₹2.22 lakh crore is missing
+one digit changed,West Bengal,"The average payment fell from ₹1,791 a year ago to ₹1,196.",True,"the number ₹1,791 is not in the facts; ₹1,291 is missing"
+up and down exchanged,West Bengal,"The average payment rose from ₹1,291 a year ago to ₹1,196.",True,the direction is wrong or mixed: it should say down
+a number left out,West Bengal,"The average payment fell froma year ago to ₹1,196.",True,"₹1,291 is missing"
+this year and last year exchanged,West Bengal,"The average payment fell from ₹1,196 a year ago to ₹1,291.",True,"it should say that ₹1,291 was the number a year ago"
+one digit changed,West Bengal,"Shops received 56.0% of all payments, up from 55.1% a year ago.",True,the number 56.0% is not in the facts; 57.0% is missing
+up and down exchanged,West Bengal,"Shops received 57.0% of all payments, down from 55.1% a year ago.",True,the direction is wrong or mixed: it should say up
+a number left out,West Bengal,"Shops received of all payments, up from 55.1% a year ago.",True,57.0% is missing
+this year and last year exchanged,West Bengal,"Shops received 55.1% of all payments, up from 57.0% a year ago.",True,it should say that 55.1% was the number a year ago
+one digit changed,West Bengal,"North Twenty Four Parganas had the most payments, with 15.9% of the state's total, and Darjeeling grew fastest, up 30.8% in a year.",True,the number 30.8% is not in the facts; 30.0% is missing
+up and down exchanged,West Bengal,"North Twenty Four Parganas had the most payments, with 15.9% of the state's total, and Darjeeling grew fastest, down 30.0% in a year.",True,the direction is wrong or mixed: it should say up for 30.0%
+a number left out,West Bengal,"North Twenty Four Parganas had the most payments, with of the state's total, and Darjeeling grew fastest, up 30.0% in a year.",True,15.9% is missing
+two districts exchanged,West Bengal,"Darjeeling had the most payments, with 15.9% of the state's total, and North Twenty Four Parganas grew fastest, up 30.0% in a year.",True,15.9% belongs to North Twenty Four Parganas; 30.0% belongs to Darjeeling
+a district of another state,West Bengal,"Hyderabad had the most payments, with 15.9% of the state's total, and Darjeeling grew fastest, up 30.0% in a year.",True,North Twenty Four Parganas is missing; 15.9% belongs to North Twenty Four Parganas

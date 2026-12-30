@@ -1,0 +1,6 @@
+check_name,result
+every state has every quarter,ok
+one row per state and quarter,ok
+shop + person + bill payments = all payments,ok
+districts add up to the state (payments),ok
+"districts add up to the state (rupees, within 0.001%)",ok

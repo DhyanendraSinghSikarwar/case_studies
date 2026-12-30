@@ -1,0 +1,41 @@
+id,part,question,can_answer,how,measure,place,quarter,top
+A01,practice,How many payments were made in Telangana in the latest quarter?,yes,one_number,payments,Telangana,2026-Q3,1
+A02,practice,Which state had the highest average payment in Q3 2026?,yes,highest,average_payment,all states,2026-Q3,1
+A03,practice,Why did payments fall in Bihar?,no,one_number,payments,India,2026-Q3,1
+A04,practice,"Top 5 states by total money paid, April to June 2025",yes,highest,value,all states,2025-Q2,5
+A05,practice,By how much did payments grow in Kerala over the last year?,yes,change_in_a_year,payments,Kerala,2026-Q3,1
+A06,practice,"How many registered users did Goa have at the start of 2024, in January to March?",yes,one_number,registered_users,Goa,2024-Q1,1
+A07,practice,What is Google Pay's share in Delhi?,no,one_number,payments,India,2026-Q3,1
+A08,practice,What part of payments in Assam goes to shops now?,yes,one_number,shop_share,Assam,2026-Q3,1
+A09,final,How much money was paid in Maharashtra in Q3 2026?,yes,one_number,value,Maharashtra,2026-Q3,1
+A10,final,"Number of transactions in Karnataka, October to December 2025",yes,one_number,payments,Karnataka,2025-Q4,1
+A11,final,What is the usual size of one payment in Tamil Nadu right now?,yes,one_number,average_payment,Tamil Nadu,2026-Q3,1
+A12,final,How many people had signed up in Uttar Pradesh by the second quarter of 2026?,yes,one_number,registered_users,Uttar Pradesh,2026-Q2,1
+A13,final,How many payments were made in the whole of India last quarter? I mean July to September 2026.,yes,one_number,payments,India,2026-Q3,1
+A14,final,Total value of payments in India in Q1 2020,yes,one_number,value,India,2020-Q1,1
+A15,final,What share of payments went to businesses in Gujarat in Q3 2025?,yes,one_number,shop_share,Gujarat,2025-Q3,1
+A16,final,avg payment size West Bengal 2023 Q4,yes,one_number,average_payment,West Bengal,2023-Q4,1
+A17,final,How fast did the money paid in Punjab grow in a year?,yes,change_in_a_year,value,Punjab,2026-Q3,1
+A18,final,Did the average payment in Meghalaya go up or down compared with last year?,yes,change_in_a_year,average_payment,Meghalaya,2026-Q3,1
+A19,final,"Growth in registered users in Ladakh, Q2 2026 against Q2 2025",yes,change_in_a_year,registered_users,Ladakh,2026-Q2,1
+A20,final,How much did payments in India grow in the year to Q3 2026?,yes,change_in_a_year,payments,India,2026-Q3,1
+A21,final,Year on year change in transactions for Odisha in January to March 2025,yes,change_in_a_year,payments,Odisha,2025-Q1,1
+A22,final,Did shops get a bigger part of the payments in Nagaland than a year ago?,yes,change_in_a_year,shop_share,Nagaland,2026-Q3,1
+A23,final,Which 3 states had the most payments?,yes,highest,payments,all states,2026-Q3,3
+A24,final,Which state has the fewest payments?,yes,lowest,payments,all states,2026-Q3,1
+A25,final,Name the ten states with the most registered users.,yes,highest,registered_users,all states,2026-Q3,10
+A26,final,Which 5 states have the smallest average payment?,yes,lowest,average_payment,all states,2026-Q3,5
+A27,final,Where do shops get the highest share of payments? Give me the top 4 states.,yes,highest,shop_share,all states,2026-Q3,4
+A28,final,Which state was number one by total value in Q4 2021?,yes,highest,value,all states,2021-Q4,1
+A29,final,"Lowest 3 states by share of payments to shops, Q3 2026",yes,lowest,shop_share,all states,2026-Q3,3
+A30,final,Which two states had the most money paid in July to September 2022?,yes,highest,value,all states,2022-Q3,2
+A31,final,Telangana lo payments enni? Latest quarter.,yes,one_number,payments,Telangana,2026-Q3,1
+A32,final,Rajasthan mein kitne registered users hain?,yes,one_number,registered_users,Rajasthan,2026-Q3,1
+A33,final,How many payments will be made in 2027?,no,one_number,payments,India,2026-Q3,1
+A34,final,Why is the average payment in Telangana going down?,no,one_number,payments,India,2026-Q3,1
+A35,final,How many payments failed in Bihar in Q3 2026?,no,one_number,payments,India,2026-Q3,1
+A36,final,Which age group pays the most in Kerala?,no,one_number,payments,India,2026-Q3,1
+A37,final,How many payments were made in Mumbai city?,no,one_number,payments,India,2026-Q3,1
+A38,final,What was the total value in Delhi in 2015?,no,one_number,payments,India,2026-Q3,1
+A39,final,Is PhonePe better than Paytm?,no,one_number,payments,India,2026-Q3,1
+A40,final,How many ATMs are there in Haryana?,no,one_number,payments,India,2026-Q3,1
