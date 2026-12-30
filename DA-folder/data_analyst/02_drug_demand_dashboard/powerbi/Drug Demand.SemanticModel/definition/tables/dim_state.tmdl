@@ -1,0 +1,42 @@
+table dim_state
+	lineageTag: 7eea2917-9ce5-50c8-942f-a872a9df5d57
+
+	column state_id
+		dataType: string
+		isKey
+		isHidden
+		lineageTag: a4f574c1-e9b5-5c03-9dd5-8e33f8609d7f
+		summarizeBy: none
+		sourceColumn: state_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 51a446a6-4bb9-56ea-8acc-d1666e065b4d
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 78af1d7f-a138-53f0-b2c0-7e6641a1ac3a
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_state = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_state.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"state_id", type text}, {"state", type text}, {"region", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

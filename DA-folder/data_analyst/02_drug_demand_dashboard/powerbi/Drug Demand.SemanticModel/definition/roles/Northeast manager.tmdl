@@ -1,0 +1,6 @@
+/// Sees only Northeast states on the state page
+role 'Northeast manager'
+	modelPermission: read
+
+	tablePermission dim_state = dim_state[region] = "Northeast"
+

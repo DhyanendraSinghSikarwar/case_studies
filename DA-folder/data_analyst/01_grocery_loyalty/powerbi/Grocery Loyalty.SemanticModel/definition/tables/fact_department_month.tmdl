@@ -1,0 +1,58 @@
+table fact_department_month
+	lineageTag: 54a36843-6159-533e-9cb7-18a54982b73b
+
+	/// Same money as Sales, split by department and month
+	measure 'Department sales' = SUM(fact_department_month[sales])
+		formatString: \$#,0
+		lineageTag: 5e775584-ed6b-5d0c-ab48-82254611136c
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 55614ec3-e5bc-5f90-8f12-9531ce85e96e
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column household_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 57af31ea-13f7-595a-ae30-0ef1199c9186
+		summarizeBy: none
+		sourceColumn: household_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: cb73c686-73fd-5a80-aaa3-edd047d10618
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: abd5971d-f139-5d6a-bd68-51477b277cad
+		summarizeBy: none
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_department_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_department_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"household_id", Int64.Type}, {"department", type text}, {"sales", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

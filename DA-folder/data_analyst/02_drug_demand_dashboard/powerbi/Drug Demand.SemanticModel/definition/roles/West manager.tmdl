@@ -1,0 +1,6 @@
+/// Sees only West states on the state page
+role 'West manager'
+	modelPermission: read
+
+	tablePermission dim_state = dim_state[region] = "West"
+

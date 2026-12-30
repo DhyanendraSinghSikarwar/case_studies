@@ -1,0 +1,5 @@
+part,faulty_period,tests,uneven_pct
+confirmatory,f,17836,0.5
+confirmatory,t,4905,70.1
+exploratory,f,3823,0.5
+exploratory,t,1050,70.0

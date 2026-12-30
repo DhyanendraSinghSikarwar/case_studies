@@ -1,0 +1,20 @@
+relationship a852811e-ca3a-51cd-a909-8aa3f663a9c1
+	fromColumn: fact_drug_year.year
+	toColumn: dim_year.year
+
+relationship 7da1df75-23af-5679-b213-e2fdb2c8af10
+	fromColumn: fact_drug_year.drug_id
+	toColumn: dim_drug.drug_id
+
+relationship e805d35c-2254-58ce-bedb-7b53622092dd
+	fromColumn: fact_state_drug_year.year
+	toColumn: dim_year.year
+
+relationship 494131f5-be70-561e-94a0-1c8ffd49d52f
+	fromColumn: fact_state_drug_year.drug_id
+	toColumn: dim_drug.drug_id
+
+relationship c63d0b74-54b2-57e3-a3d6-52d4fdb200e6
+	fromColumn: fact_state_drug_year.state_id
+	toColumn: dim_state.state_id
+

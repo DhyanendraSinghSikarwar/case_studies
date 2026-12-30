@@ -1,0 +1,2468 @@
+household_id,shopper_group,risk_status,spend_before,spend_last_8w,usual_gap,days_since_visit,age,income
+1,1. Best shoppers,4. Healthy,371.94,451.69,8.0,0,65+,35-49K
+2,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+3,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+4,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+5,"6. Light shoppers, drifting away",5. Not a regular,0,0,,59,Not given,Not given
+6,1. Best shoppers,4. Healthy,448.12,410.29,2.8,1,Not given,Not given
+7,3. Steady shoppers,4. Healthy,322.61,296.22,11.1,4,45-54,50-74K
+8,1. Best shoppers,4. Healthy,460.28,460.78,6.4,2,25-34,25-34K
+9,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+10,"6. Light shoppers, drifting away",5. Not a regular,0,0,,151,Not given,Not given
+11,"6. Light shoppers, drifting away",5. Not a regular,0,0,,237,Not given,Not given
+12,"6. Light shoppers, drifting away",5. Not a regular,0,0,,145,Not given,Not given
+13,1. Best shoppers,4. Healthy,827.79,1070.17,4.1,0,25-34,75-99K
+14,3. Steady shoppers,2. Medium risk,149.41,96.09,6.8,0,Not given,Not given
+15,"5. Light shoppers, seen lately",4. Healthy,111.30,112.73,12.5,4,Not given,Not given
+16,3. Steady shoppers,5. Not a regular,0,0,,1,45-54,50-74K
+17,3. Steady shoppers,4. Healthy,226.60,402.54,8.4,9,65+,Under 15K
+18,1. Best shoppers,4. Healthy,556.23,785.96,4.7,0,45-54,100-124K
+19,1. Best shoppers,2. Medium risk,1643.94,577.95,2.2,0,35-44,15-24K
+20,1. Best shoppers,4. Healthy,602.53,537.15,1.8,1,25-34,75-99K
+21,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+22,1. Best shoppers,4. Healthy,586.18,536.70,6.0,0,45-54,75-99K
+23,3. Steady shoppers,4. Healthy,92.70,239.07,6.4,1,Not given,Not given
+24,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+25,3. Steady shoppers,2. Medium risk,523.79,151.69,7.3,1,35-44,50-74K
+26,3. Steady shoppers,5. Not a regular,0,0,,7,Not given,Not given
+27,1. Best shoppers,4. Healthy,588.63,552.02,1.4,0,45-54,25-34K
+28,3. Steady shoppers,4. Healthy,196.91,209.21,5.5,8,Not given,Not given
+29,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+30,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+31,3. Steady shoppers,4. Healthy,493.65,662.22,9.1,8,35-44,35-49K
+32,3. Steady shoppers,2. Medium risk,477.62,169.60,8.4,3,Not given,Not given
+33,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+34,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+35,"6. Light shoppers, drifting away",2. Medium risk,111.22,18.84,13.5,12,Not given,Not given
+36,1. Best shoppers,2. Medium risk,738.35,450.46,3.3,1,Not given,Not given
+37,3. Steady shoppers,4. Healthy,149.59,317.76,11.5,2,Not given,Not given
+38,"6. Light shoppers, drifting away",5. Not a regular,0,0,,98,Not given,Not given
+39,3. Steady shoppers,4. Healthy,449.47,321.75,13.5,5,35-44,125-149K
+40,1. Best shoppers,4. Healthy,1032.14,1167.99,2.4,2,45-54,Under 15K
+41,3. Steady shoppers,4. Healthy,417.53,314.31,7.9,3,Not given,Not given
+42,3. Steady shoppers,4. Healthy,168.18,168.06,7.3,3,65+,50-74K
+43,3. Steady shoppers,5. Not a regular,0,0,,7,35-44,15-24K
+44,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+45,"6. Light shoppers, drifting away",5. Not a regular,0,0,,62,Not given,Not given
+46,1. Best shoppers,4. Healthy,821.03,1355.49,4.5,0,45-54,150-174K
+47,3. Steady shoppers,2. Medium risk,163.51,95.22,5.8,2,Not given,Not given
+48,"6. Light shoppers, drifting away",4. Healthy,65.01,79.27,10.2,10,19-24,35-49K
+49,1. Best shoppers,4. Healthy,514.20,463.36,6.7,0,35-44,35-49K
+50,"6. Light shoppers, drifting away",5. Not a regular,0,0,,70,Not given,Not given
+51,"4. Steady shoppers, not seen lately",1. High risk,296.35,157.57,8.2,21,Not given,Not given
+52,1. Best shoppers,4. Healthy,161.46,424.83,5.9,0,45-54,50-74K
+53,"6. Light shoppers, drifting away",4. Healthy,88.80,141.28,12.5,16,Not given,Not given
+54,"6. Light shoppers, drifting away",5. Not a regular,0,0,,154,Not given,Not given
+55,3. Steady shoppers,5. Not a regular,0,0,,1,65+,35-49K
+56,1. Best shoppers,4. Healthy,468.15,668.12,3.3,2,55-64,100-124K
+57,1. Best shoppers,2. Medium risk,415.55,253.21,4.9,3,45-54,35-49K
+58,1. Best shoppers,2. Medium risk,879.10,564.32,3.4,0,25-34,150-174K
+59,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+60,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+61,"6. Light shoppers, drifting away",5. Not a regular,0,0,,174,Not given,Not given
+62,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+63,"6. Light shoppers, drifting away",5. Not a regular,0,0,,34,Not given,Not given
+64,1. Best shoppers,4. Healthy,471.31,578.96,2.6,0,Not given,Not given
+65,3. Steady shoppers,2. Medium risk,308.96,204.96,5.6,4,Not given,Not given
+66,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+67,1. Best shoppers,4. Healthy,698.56,1353.70,3.7,2,45-54,Under 15K
+68,1. Best shoppers,4. Healthy,227.36,288.79,1.9,0,Not given,Not given
+69,1. Best shoppers,4. Healthy,418.02,603.82,3.3,3,Not given,Not given
+70,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+71,3. Steady shoppers,2. Medium risk,147.84,97.46,8.4,1,35-44,25-34K
+72,"2. Best shoppers, not seen lately",4. Healthy,692.09,557.13,7.4,8,Not given,Not given
+73,3. Steady shoppers,5. Not a regular,0,0,,0,Not given,Not given
+74,3. Steady shoppers,4. Healthy,88.19,120.69,6.5,3,65+,15-24K
+75,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+76,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+77,3. Steady shoppers,4. Healthy,251.13,600.40,8.9,7,35-44,100-124K
+78,1. Best shoppers,4. Healthy,396.19,338.82,2.8,1,55-64,25-34K
+79,"2. Best shoppers, not seen lately",4. Healthy,223.01,178.02,4.5,7,Not given,Not given
+80,3. Steady shoppers,4. Healthy,285.98,485.42,7.6,0,45-54,50-74K
+81,3. Steady shoppers,5. Not a regular,0,0,,16,Not given,Not given
+82,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+83,3. Steady shoppers,4. Healthy,50.34,128.63,6.8,4,Not given,Not given
+84,"6. Light shoppers, drifting away",4. Healthy,170.21,246.57,9.9,7,Not given,Not given
+85,1. Best shoppers,4. Healthy,66.42,143.29,4.0,0,25-34,35-49K
+86,3. Steady shoppers,5. Not a regular,0,0,,14,65+,35-49K
+87,"6. Light shoppers, drifting away",2. Medium risk,195.47,118.84,11.7,8,Not given,Not given
+88,1. Best shoppers,2. Medium risk,817.52,548.95,4.4,4,Not given,Not given
+89,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+90,"6. Light shoppers, drifting away",5. Not a regular,0,0,,65,Not given,Not given
+91,1. Best shoppers,4. Healthy,370.83,263.37,4.0,0,Not given,Not given
+92,"6. Light shoppers, drifting away",2. Medium risk,426.85,165.10,12.0,11,Not given,Not given
+93,"4. Steady shoppers, not seen lately",1. High risk,57.06,0,5.5,98,Not given,Not given
+94,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+95,1. Best shoppers,4. Healthy,474.55,592.10,3.2,2,Not given,Not given
+96,"6. Light shoppers, drifting away",5. Not a regular,0,0,,244,Not given,Not given
+97,1. Best shoppers,4. Healthy,355.07,315.71,4.8,0,45-54,75-99K
+98,1. Best shoppers,4. Healthy,510.89,665.85,3.9,2,35-44,35-49K
+99,1. Best shoppers,4. Healthy,618.19,553.40,3.2,4,Not given,Not given
+100,"6. Light shoppers, drifting away",5. Not a regular,0,0,,35,Not given,Not given
+101,1. Best shoppers,4. Healthy,440.21,932.84,4.8,0,45-54,Under 15K
+103,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+104,1. Best shoppers,4. Healthy,435.14,1424.89,5.0,3,35-44,35-49K
+105,3. Steady shoppers,2. Medium risk,269.07,161.24,5.5,3,25-34,Under 15K
+106,"5. Light shoppers, seen lately",4. Healthy,313.72,241.91,11.7,0,Not given,Not given
+107,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+108,3. Steady shoppers,2. Medium risk,277.59,98.45,12.7,3,Not given,Not given
+109,"2. Best shoppers, not seen lately",1. High risk,312.75,215.11,4.9,18,25-34,15-24K
+110,"2. Best shoppers, not seen lately",3. Watch,347.95,254.77,5.1,14,25-34,35-49K
+111,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+112,3. Steady shoppers,5. Not a regular,0,0,,7,Not given,Not given
+113,1. Best shoppers,4. Healthy,784.99,1568.59,4.6,1,35-44,125-149K
+114,3. Steady shoppers,4. Healthy,90.18,231.63,10.5,12,25-34,35-49K
+115,1. Best shoppers,4. Healthy,1207.55,1228.84,4.2,1,Not given,Not given
+116,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+117,3. Steady shoppers,4. Healthy,192.22,180.93,7.5,1,65+,35-49K
+118,3. Steady shoppers,4. Healthy,323.49,434.39,10.5,5,45-54,35-49K
+119,3. Steady shoppers,4. Healthy,318.18,402.47,8.4,0,45-54,125-149K
+120,"6. Light shoppers, drifting away",5. Not a regular,0,0,,187,Not given,Not given
+121,3. Steady shoppers,2. Medium risk,99.22,19.62,6.0,10,45-54,25-34K
+122,"6. Light shoppers, drifting away",2. Medium risk,103.58,54.45,9.6,18,Not given,Not given
+123,1. Best shoppers,2. Medium risk,254.29,157.63,4.4,2,45-54,35-49K
+124,"6. Light shoppers, drifting away",5. Not a regular,0,0,,52,Not given,Not given
+125,1. Best shoppers,4. Healthy,615.11,792.69,2.8,2,Not given,Not given
+126,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+127,1. Best shoppers,4. Healthy,577.96,526.79,3.5,0,45-54,25-34K
+128,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+129,"6. Light shoppers, drifting away",2. Medium risk,70.90,42.11,11.7,20,Not given,Not given
+130,"6. Light shoppers, drifting away",5. Not a regular,0,0,,319,Not given,Not given
+131,1. Best shoppers,4. Healthy,278.90,567.69,3.9,0,45-54,50-74K
+132,3. Steady shoppers,4. Healthy,126.15,133.52,6.6,10,Not given,Not given
+133,3. Steady shoppers,4. Healthy,346.54,317.56,8.0,8,45-54,Under 15K
+134,"4. Steady shoppers, not seen lately",3. Watch,500.83,470.72,9.2,23,55-64,25-34K
+135,"5. Light shoppers, seen lately",4. Healthy,59.92,80.11,9.2,2,Not given,Not given
+136,"4. Steady shoppers, not seen lately",1. High risk,88.94,60.13,7.6,30,45-54,50-74K
+137,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+138,3. Steady shoppers,4. Healthy,517.14,404.31,8.9,9,Not given,Not given
+139,3. Steady shoppers,4. Healthy,299.35,279.38,7.2,8,35-44,75-99K
+140,"4. Steady shoppers, not seen lately",1. High risk,73.71,20.23,8.3,24,Not given,Not given
+141,"6. Light shoppers, drifting away",5. Not a regular,0,0,,63,Not given,Not given
+142,3. Steady shoppers,4. Healthy,110.57,136.87,5.1,1,Not given,Not given
+143,"2. Best shoppers, not seen lately",5. Not a regular,0,0,,12,Not given,Not given
+144,"4. Steady shoppers, not seen lately",3. Watch,50.12,56.32,7.2,45,Not given,Not given
+145,"6. Light shoppers, drifting away",5. Not a regular,0,0,,32,Not given,Not given
+146,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+147,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+148,"6. Light shoppers, drifting away",2. Medium risk,342.83,199.44,12.7,11,Not given,Not given
+149,1. Best shoppers,4. Healthy,1116.44,1193.08,5.4,1,45-54,35-49K
+150,"6. Light shoppers, drifting away",5. Not a regular,0,0,,41,Not given,Not given
+151,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+152,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+153,"4. Steady shoppers, not seen lately",3. Watch,141.58,122.91,8.5,19,Not given,Not given
+154,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+155,3. Steady shoppers,2. Medium risk,157.26,109.48,13.9,1,35-44,50-74K
+156,1. Best shoppers,4. Healthy,207.91,210.64,2.2,1,Not given,Not given
+157,"2. Best shoppers, not seen lately",1. High risk,311.21,114.78,4.5,26,19-24,15-24K
+158,3. Steady shoppers,2. Medium risk,188.06,104.46,3.4,3,45-54,50-74K
+159,3. Steady shoppers,2. Medium risk,299.69,145.52,8.6,7,45-54,Under 15K
+160,"5. Light shoppers, seen lately",4. Healthy,90.74,181.04,13.1,1,Not given,Not given
+161,1. Best shoppers,4. Healthy,776.18,1221.23,2.5,1,19-24,75-99K
+162,3. Steady shoppers,4. Healthy,322.20,388.58,10.1,0,Not given,Not given
+163,"6. Light shoppers, drifting away",5. Not a regular,0,0,,73,Not given,Not given
+164,1. Best shoppers,4. Healthy,482.07,525.84,5.8,0,45-54,35-49K
+165,1. Best shoppers,4. Healthy,197.04,186.44,4.5,0,55-64,35-49K
+166,3. Steady shoppers,4. Healthy,317.18,418.80,5.6,0,25-34,50-74K
+167,"6. Light shoppers, drifting away",5. Not a regular,0,0,,42,Not given,Not given
+168,"6. Light shoppers, drifting away",5. Not a regular,0,0,,56,Not given,Not given
+169,"6. Light shoppers, drifting away",5. Not a regular,0,0,,42,Not given,Not given
+170,"4. Steady shoppers, not seen lately",1. High risk,374.92,81.85,11.0,31,25-34,100-124K
+171,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+172,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+173,"6. Light shoppers, drifting away",5. Not a regular,0,0,,255,Not given,Not given
+174,"6. Light shoppers, drifting away",5. Not a regular,0,0,,164,Not given,Not given
+175,"4. Steady shoppers, not seen lately",1. High risk,162.21,97.66,8.2,23,Not given,Not given
+176,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+177,"6. Light shoppers, drifting away",2. Medium risk,87.68,24.24,9.1,9,Not given,Not given
+178,1. Best shoppers,4. Healthy,565.55,602.88,4.1,0,25-34,25-34K
+179,"6. Light shoppers, drifting away",5. Not a regular,0,0,,127,Not given,Not given
+180,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+181,"6. Light shoppers, drifting away",5. Not a regular,0,0,,57,Not given,Not given
+182,"6. Light shoppers, drifting away",5. Not a regular,0,0,,23,Not given,Not given
+183,3. Steady shoppers,5. Not a regular,0,0,,0,Not given,Not given
+184,1. Best shoppers,4. Healthy,618.61,610.61,3.3,0,45-54,25-34K
+185,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+186,"6. Light shoppers, drifting away",5. Not a regular,0,0,,260,Not given,Not given
+187,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+188,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+189,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+190,"6. Light shoppers, drifting away",5. Not a regular,0,0,,54,Not given,Not given
+191,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+192,3. Steady shoppers,4. Healthy,294.22,276.11,7.3,9,45-54,35-49K
+193,3. Steady shoppers,4. Healthy,132.80,333.59,8.7,5,45-54,75-99K
+194,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+195,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,25,Not given,Not given
+196,1. Best shoppers,2. Medium risk,652.05,281.56,4.4,0,Not given,Not given
+197,3. Steady shoppers,2. Medium risk,481.21,325.39,9.9,15,Not given,Not given
+198,1. Best shoppers,4. Healthy,545.23,498.31,3.0,1,35-44,Under 15K
+199,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+200,3. Steady shoppers,3. Watch,107.98,460.60,3.8,10,Not given,Not given
+201,"5. Light shoppers, seen lately",4. Healthy,334.56,314.02,12.1,1,45-54,15-24K
+202,"6. Light shoppers, drifting away",5. Not a regular,0,0,,48,Not given,Not given
+203,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+204,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+205,1. Best shoppers,4. Healthy,677.26,551.90,5.7,0,Not given,Not given
+207,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+208,3. Steady shoppers,4. Healthy,182.23,364.61,5.9,10,45-54,50-74K
+209,1. Best shoppers,4. Healthy,402.93,795.08,5.1,3,45-54,25-34K
+210,1. Best shoppers,4. Healthy,359.62,351.95,4.6,0,Not given,Not given
+211,3. Steady shoppers,2. Medium risk,177.51,111.42,6.1,1,65+,35-49K
+212,3. Steady shoppers,2. Medium risk,341.31,151.41,6.3,4,35-44,Under 15K
+213,"6. Light shoppers, drifting away",5. Not a regular,0,0,,127,Not given,Not given
+214,3. Steady shoppers,2. Medium risk,353.85,235.28,7.0,7,55-64,Under 15K
+215,3. Steady shoppers,4. Healthy,214.09,151.84,4.5,2,Not given,Not given
+216,3. Steady shoppers,2. Medium risk,550.85,346.56,5.8,5,35-44,50-74K
+217,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+218,1. Best shoppers,4. Healthy,392.85,662.79,5.9,0,45-54,15-24K
+219,1. Best shoppers,4. Healthy,711.10,1151.57,3.0,1,55-64,150-174K
+220,3. Steady shoppers,4. Healthy,164.69,230.48,10.1,13,45-54,35-49K
+221,3. Steady shoppers,4. Healthy,335.67,329.95,7.9,2,65+,15-24K
+222,3. Steady shoppers,4. Healthy,303.93,270.39,8.0,2,35-44,35-49K
+223,"5. Light shoppers, seen lately",4. Healthy,74.35,117.47,10.0,0,Not given,Not given
+224,3. Steady shoppers,4. Healthy,230.35,219.19,9.6,4,Not given,Not given
+225,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+226,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+227,3. Steady shoppers,4. Healthy,149.63,133.49,4.7,0,Not given,Not given
+228,3. Steady shoppers,2. Medium risk,207.87,90.36,8.5,13,Not given,Not given
+229,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+230,1. Best shoppers,2. Medium risk,546.54,342.73,4.6,0,25-34,25-34K
+231,"6. Light shoppers, drifting away",5. Not a regular,0,0,,196,Not given,Not given
+232,1. Best shoppers,2. Medium risk,863.31,437.57,3.3,4,35-44,35-49K
+233,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+234,"6. Light shoppers, drifting away",5. Not a regular,0,0,,111,Not given,Not given
+235,1. Best shoppers,4. Healthy,915.13,880.84,5.0,1,35-44,250K+
+236,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+237,"6. Light shoppers, drifting away",5. Not a regular,0,0,,182,Not given,Not given
+238,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+239,1. Best shoppers,4. Healthy,379.99,454.51,2.8,3,45-54,50-74K
+240,"6. Light shoppers, drifting away",5. Not a regular,0,0,,215,Not given,Not given
+241,"6. Light shoppers, drifting away",5. Not a regular,0,0,,45,Not given,Not given
+242,3. Steady shoppers,2. Medium risk,464.46,297.60,9.9,1,45-54,75-99K
+243,1. Best shoppers,4. Healthy,518.92,701.54,3.6,4,65+,50-74K
+244,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+245,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+246,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+247,3. Steady shoppers,2. Medium risk,359.09,187.54,9.4,8,Not given,Not given
+248,3. Steady shoppers,2. Medium risk,929.53,483.40,12.6,5,35-44,125-149K
+249,"2. Best shoppers, not seen lately",4. Healthy,477.98,557.58,4.7,7,35-44,Under 15K
+250,1. Best shoppers,4. Healthy,990.82,820.12,4.5,3,45-54,75-99K
+251,3. Steady shoppers,4. Healthy,132.94,196.20,9.3,3,Not given,Not given
+252,"6. Light shoppers, drifting away",5. Not a regular,0,0,,199,Not given,Not given
+253,"2. Best shoppers, not seen lately",3. Watch,810.60,1135.66,3.0,7,45-54,Under 15K
+254,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+255,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+256,"2. Best shoppers, not seen lately",4. Healthy,864.53,683.71,6.8,11,25-34,50-74K
+257,3. Steady shoppers,2. Medium risk,385.55,229.66,6.6,5,25-34,25-34K
+258,1. Best shoppers,4. Healthy,110.16,94.38,3.7,3,Not given,Not given
+259,"6. Light shoppers, drifting away",2. Medium risk,158.72,64.26,9.8,10,Not given,Not given
+260,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+261,"6. Light shoppers, drifting away",5. Not a regular,0,0,,113,Not given,Not given
+262,1. Best shoppers,4. Healthy,103.35,265.15,4.9,0,Not given,Not given
+263,1. Best shoppers,4. Healthy,469.27,514.04,2.0,0,45-54,35-49K
+264,"6. Light shoppers, drifting away",2. Medium risk,136.01,88.61,10.9,20,45-54,75-99K
+265,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,42,Not given,Not given
+266,3. Steady shoppers,5. Not a regular,0,0,,16,Not given,Not given
+267,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+268,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+269,"6. Light shoppers, drifting away",4. Healthy,201.32,317.54,11.6,7,Not given,Not given
+270,"6. Light shoppers, drifting away",5. Not a regular,0,0,,32,Not given,Not given
+271,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+273,1. Best shoppers,4. Healthy,387.84,420.91,4.5,2,Not given,Not given
+274,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+275,1. Best shoppers,4. Healthy,533.62,630.09,2.6,0,Not given,Not given
+276,1. Best shoppers,4. Healthy,277.64,472.84,4.5,5,35-44,35-49K
+277,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+278,"4. Steady shoppers, not seen lately",1. High risk,134.39,28.43,9.0,20,Not given,Not given
+279,3. Steady shoppers,4. Healthy,138.56,162.71,12.7,4,Not given,Not given
+280,3. Steady shoppers,4. Healthy,76.20,249.12,6.6,9,Not given,Not given
+281,3. Steady shoppers,4. Healthy,84.55,91.05,9.2,12,35-44,50-74K
+282,3. Steady shoppers,4. Healthy,173.39,375.85,8.5,0,45-54,35-49K
+283,1. Best shoppers,2. Medium risk,1217.21,796.60,7.3,1,25-34,50-74K
+284,"6. Light shoppers, drifting away",5. Not a regular,0,0,,213,Not given,Not given
+285,1. Best shoppers,4. Healthy,307.01,497.99,4.6,0,Not given,Not given
+286,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+287,1. Best shoppers,4. Healthy,166.06,331.67,3.1,5,Not given,Not given
+288,"6. Light shoppers, drifting away",4. Healthy,92.03,172.99,10.4,12,Not given,Not given
+289,1. Best shoppers,4. Healthy,310.50,671.65,5.5,0,45-54,100-124K
+290,1. Best shoppers,4. Healthy,547.38,712.35,1.9,0,25-34,35-49K
+291,3. Steady shoppers,2. Medium risk,398.48,157.55,9.5,9,Not given,Not given
+292,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+293,3. Steady shoppers,4. Healthy,151.39,390.99,6.4,11,Not given,Not given
+294,1. Best shoppers,4. Healthy,250.52,519.57,3.3,0,25-34,50-74K
+295,"6. Light shoppers, drifting away",5. Not a regular,0,0,,203,Not given,Not given
+296,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+297,3. Steady shoppers,4. Healthy,595.87,896.73,8.4,0,Not given,Not given
+298,"6. Light shoppers, drifting away",5. Not a regular,0,0,,357,Not given,Not given
+299,"6. Light shoppers, drifting away",5. Not a regular,0,0,,108,Not given,Not given
+300,3. Steady shoppers,2. Medium risk,344.74,233.84,7.2,1,55-64,Under 15K
+301,1. Best shoppers,4. Healthy,597.87,686.01,7.2,1,35-44,35-49K
+302,3. Steady shoppers,4. Healthy,106.28,175.01,7.3,0,45-54,35-49K
+303,1. Best shoppers,2. Medium risk,619.87,373.82,3.4,4,Not given,Not given
+304,1. Best shoppers,4. Healthy,679.70,799.66,3.0,0,25-34,50-74K
+305,3. Steady shoppers,4. Healthy,292.63,336.63,5.9,2,Not given,Not given
+306,1. Best shoppers,4. Healthy,534.13,954.56,4.2,0,19-24,35-49K
+307,1. Best shoppers,4. Healthy,287.86,221.80,1.8,2,Not given,Not given
+308,3. Steady shoppers,4. Healthy,360.54,426.38,6.8,2,Not given,Not given
+309,"6. Light shoppers, drifting away",5. Not a regular,0,0,,24,25-34,75-99K
+310,"6. Light shoppers, drifting away",5. Not a regular,0,0,,98,Not given,Not given
+311,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+312,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,45,Not given,Not given
+314,3. Steady shoppers,5. Not a regular,0,0,,5,45-54,75-99K
+315,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+316,"5. Light shoppers, seen lately",4. Healthy,182.92,211.13,11.8,1,Not given,Not given
+317,3. Steady shoppers,2. Medium risk,502.33,221.44,11.5,7,45-54,75-99K
+318,"4. Steady shoppers, not seen lately",1. High risk,59.17,16.24,8.1,26,Not given,Not given
+319,3. Steady shoppers,4. Healthy,301.26,237.84,7.6,9,45-54,35-49K
+320,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+321,"2. Best shoppers, not seen lately",4. Healthy,300.26,576.61,6.3,8,45-54,100-124K
+322,"6. Light shoppers, drifting away",5. Not a regular,0,0,,33,Not given,Not given
+323,"6. Light shoppers, drifting away",5. Not a regular,0,0,,93,Not given,Not given
+324,1. Best shoppers,4. Healthy,492.53,356.37,7.1,0,45-54,50-74K
+325,3. Steady shoppers,4. Healthy,227.57,277.80,10.1,0,35-44,75-99K
+326,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+327,"6. Light shoppers, drifting away",5. Not a regular,0,0,,234,Not given,Not given
+328,1. Best shoppers,2. Medium risk,1617.64,941.50,3.3,2,Not given,Not given
+329,1. Best shoppers,4. Healthy,370.41,401.08,4.2,4,25-34,75-99K
+330,"2. Best shoppers, not seen lately",1. High risk,95.26,25.67,2.5,26,Not given,Not given
+331,"6. Light shoppers, drifting away",1. High risk,157.33,73.36,9.6,40,Not given,Not given
+332,1. Best shoppers,4. Healthy,302.76,821.37,6.4,2,35-44,125-149K
+333,"6. Light shoppers, drifting away",5. Not a regular,0,0,,70,Not given,Not given
+334,1. Best shoppers,2. Medium risk,287.25,155.68,2.3,2,45-54,Under 15K
+335,1. Best shoppers,4. Healthy,97.65,244.46,5.2,2,Not given,Not given
+336,"4. Steady shoppers, not seen lately",1. High risk,496.00,173.12,8.9,28,Not given,Not given
+337,"6. Light shoppers, drifting away",5. Not a regular,0,0,,32,Not given,Not given
+338,1. Best shoppers,4. Healthy,180.58,277.69,4.5,0,Not given,Not given
+339,"5. Light shoppers, seen lately",2. Medium risk,105.93,64.43,10.7,1,Not given,Not given
+340,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+341,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+342,3. Steady shoppers,2. Medium risk,228.45,151.61,12.7,10,Not given,Not given
+343,"5. Light shoppers, seen lately",4. Healthy,106.16,152.28,12.6,0,Not given,Not given
+344,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+345,1. Best shoppers,4. Healthy,925.91,768.11,3.7,4,Not given,Not given
+346,1. Best shoppers,2. Medium risk,1035.32,617.30,4.3,2,65+,50-74K
+347,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+348,1. Best shoppers,4. Healthy,337.23,604.19,5.1,1,Not given,Not given
+349,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+350,3. Steady shoppers,4. Healthy,189.62,417.79,9.8,7,45-54,50-74K
+351,1. Best shoppers,4. Healthy,671.65,649.90,2.6,1,45-54,50-74K
+353,1. Best shoppers,4. Healthy,455.78,733.31,4.9,5,45-54,150-174K
+354,1. Best shoppers,4. Healthy,487.82,878.98,5.0,0,25-34,35-49K
+355,"6. Light shoppers, drifting away",5. Not a regular,0,0,,278,Not given,Not given
+356,"2. Best shoppers, not seen lately",4. Healthy,219.50,188.06,4.4,7,Not given,Not given
+357,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+358,1. Best shoppers,4. Healthy,1211.69,888.60,2.0,0,35-44,50-74K
+360,"6. Light shoppers, drifting away",5. Not a regular,0,0,,41,Not given,Not given
+361,1. Best shoppers,4. Healthy,523.45,1081.10,3.9,3,45-54,50-74K
+362,3. Steady shoppers,4. Healthy,248.93,235.15,8.5,4,65+,50-74K
+363,"6. Light shoppers, drifting away",5. Not a regular,0,0,,68,Not given,Not given
+364,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+365,"2. Best shoppers, not seen lately",2. Medium risk,535.65,275.17,6.7,8,Not given,Not given
+366,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+367,1. Best shoppers,4. Healthy,476.34,842.34,6.8,2,55-64,50-74K
+368,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+369,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+370,"4. Steady shoppers, not seen lately",1. High risk,133.95,0,2.9,93,65+,50-74K
+371,1. Best shoppers,4. Healthy,1671.81,1974.02,3.8,1,35-44,75-99K
+372,"6. Light shoppers, drifting away",5. Not a regular,0,0,,153,Not given,Not given
+373,"6. Light shoppers, drifting away",5. Not a regular,0,0,,85,Not given,Not given
+374,1. Best shoppers,4. Healthy,302.36,516.91,5.2,1,Not given,Not given
+375,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+376,1. Best shoppers,4. Healthy,281.98,252.65,1.8,0,Not given,Not given
+377,3. Steady shoppers,4. Healthy,242.82,396.65,5.5,1,45-54,50-74K
+378,1. Best shoppers,4. Healthy,276.23,352.68,2.3,3,55-64,50-74K
+380,1. Best shoppers,4. Healthy,717.09,721.74,4.6,4,Not given,Not given
+381,3. Steady shoppers,2. Medium risk,426.85,181.33,9.2,0,25-34,35-49K
+382,"6. Light shoppers, drifting away",5. Not a regular,0,0,,54,Not given,Not given
+383,"2. Best shoppers, not seen lately",3. Watch,367.53,410.67,4.6,17,45-54,50-74K
+384,3. Steady shoppers,4. Healthy,587.07,610.09,9.0,1,Not given,Not given
+385,3. Steady shoppers,5. Not a regular,0,0,,7,25-34,50-74K
+386,1. Best shoppers,2. Medium risk,366.72,244.63,3.4,0,35-44,25-34K
+387,"2. Best shoppers, not seen lately",1. High risk,926.59,291.08,5.5,28,25-34,50-74K
+388,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+389,1. Best shoppers,4. Healthy,1152.13,1199.08,2.9,0,35-44,150-174K
+390,3. Steady shoppers,4. Healthy,112.67,158.33,6.9,2,45-54,25-34K
+391,"4. Steady shoppers, not seen lately",1. High risk,422.73,10.48,6.3,36,65+,25-34K
+392,1. Best shoppers,4. Healthy,1192.85,1342.58,5.6,3,35-44,250K+
+393,1. Best shoppers,4. Healthy,408.63,461.02,3.7,0,Not given,Not given
+394,3. Steady shoppers,4. Healthy,108.62,139.35,7.2,2,Not given,Not given
+395,3. Steady shoppers,5. Not a regular,0,0,,1,35-44,25-34K
+396,3. Steady shoppers,4. Healthy,89.28,350.63,5.7,0,Not given,Not given
+397,1. Best shoppers,4. Healthy,327.03,553.64,3.5,2,Not given,Not given
+398,3. Steady shoppers,3. Watch,64.37,89.10,5.7,12,Not given,Not given
+399,"6. Light shoppers, drifting away",5. Not a regular,0,0,,123,Not given,Not given
+400,1. Best shoppers,4. Healthy,1408.33,1746.10,2.9,0,35-44,150-174K
+401,3. Steady shoppers,4. Healthy,584.94,470.24,6.7,7,Not given,Not given
+402,3. Steady shoppers,4. Healthy,74.89,181.50,9.4,5,Not given,Not given
+403,"6. Light shoppers, drifting away",4. Healthy,90.11,82.02,11.6,7,Not given,Not given
+404,1. Best shoppers,2. Medium risk,401.22,229.43,3.4,2,25-34,25-34K
+405,3. Steady shoppers,4. Healthy,233.93,186.33,11.4,7,Not given,Not given
+406,"5. Light shoppers, seen lately",2. Medium risk,377.65,166.82,11.8,2,Not given,Not given
+407,"6. Light shoppers, drifting away",5. Not a regular,0,0,,40,Not given,Not given
+408,3. Steady shoppers,5. Not a regular,0,0,,9,Not given,Not given
+409,3. Steady shoppers,4. Healthy,242.31,287.13,5.9,8,19-24,25-34K
+410,3. Steady shoppers,3. Watch,171.40,121.96,3.9,12,55-64,35-49K
+411,1. Best shoppers,4. Healthy,794.94,882.70,5.2,2,35-44,Under 15K
+412,3. Steady shoppers,4. Healthy,167.11,213.04,6.3,7,65+,15-24K
+413,1. Best shoppers,4. Healthy,370.86,264.62,2.7,0,45-54,100-124K
+414,3. Steady shoppers,4. Healthy,201.43,149.16,5.5,3,Not given,Not given
+415,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+416,"6. Light shoppers, drifting away",5. Not a regular,0,0,,74,Not given,Not given
+417,3. Steady shoppers,4. Healthy,330.92,318.98,8.1,0,45-54,35-49K
+418,1. Best shoppers,4. Healthy,682.67,760.90,3.5,0,35-44,35-49K
+419,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+420,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+421,3. Steady shoppers,4. Healthy,267.58,236.08,6.1,1,Not given,Not given
+422,"6. Light shoppers, drifting away",5. Not a regular,0,0,,23,Not given,Not given
+423,"6. Light shoppers, drifting away",5. Not a regular,0,0,,59,Not given,Not given
+424,3. Steady shoppers,5. Not a regular,0,0,,3,Not given,Not given
+425,"2. Best shoppers, not seen lately",1. High risk,411.53,252.10,5.6,21,Not given,Not given
+426,1. Best shoppers,4. Healthy,492.58,482.44,3.9,4,45-54,50-74K
+427,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+428,"4. Steady shoppers, not seen lately",3. Watch,182.91,226.87,6.9,28,19-24,50-74K
+429,"6. Light shoppers, drifting away",5. Not a regular,0,0,,41,Not given,Not given
+430,3. Steady shoppers,4. Healthy,574.31,543.58,8.9,3,Not given,Not given
+431,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+432,1. Best shoppers,4. Healthy,177.13,251.04,2.8,3,19-24,25-34K
+433,"6. Light shoppers, drifting away",4. Healthy,51.59,71.16,12.7,9,Not given,Not given
+434,3. Steady shoppers,4. Healthy,226.93,336.50,5.9,0,35-44,15-24K
+435,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+436,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+437,"4. Steady shoppers, not seen lately",4. Healthy,169.20,324.73,12.4,23,25-34,50-74K
+438,1. Best shoppers,4. Healthy,716.31,610.10,7.3,1,35-44,50-74K
+439,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+440,"6. Light shoppers, drifting away",5. Not a regular,0,0,,160,Not given,Not given
+441,3. Steady shoppers,2. Medium risk,248.67,157.31,7.2,4,45-54,50-74K
+442,1. Best shoppers,2. Medium risk,437.31,296.09,3.4,0,25-34,15-24K
+443,3. Steady shoppers,4. Healthy,368.95,285.41,6.0,3,45-54,25-34K
+444,"6. Light shoppers, drifting away",5. Not a regular,0,0,,78,Not given,Not given
+445,"2. Best shoppers, not seen lately",1. High risk,116.32,40.90,3.3,12,Not given,Not given
+446,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+447,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+448,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+449,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+450,"5. Light shoppers, seen lately",4. Healthy,93.10,176.38,9.9,0,Not given,Not given
+451,"2. Best shoppers, not seen lately",4. Healthy,280.21,281.01,4.5,8,25-34,Under 15K
+452,"6. Light shoppers, drifting away",5. Not a regular,0,0,,119,Not given,Not given
+453,"6. Light shoppers, drifting away",5. Not a regular,0,0,,47,Not given,Not given
+454,1. Best shoppers,4. Healthy,497.84,715.11,2.6,1,55-64,35-49K
+455,"6. Light shoppers, drifting away",5. Not a regular,0,0,,84,Not given,Not given
+456,1. Best shoppers,4. Healthy,381.93,473.62,6.9,5,19-24,50-74K
+457,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+458,3. Steady shoppers,5. Not a regular,0,0,,14,55-64,35-49K
+459,3. Steady shoppers,4. Healthy,115.08,112.87,8.8,13,Not given,Not given
+460,"5. Light shoppers, seen lately",4. Healthy,84.50,66.64,8.0,1,65+,25-34K
+461,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+462,3. Steady shoppers,4. Healthy,130.06,143.73,7.4,10,65+,100-124K
+463,1. Best shoppers,4. Healthy,412.54,358.01,1.5,0,Not given,Not given
+464,1. Best shoppers,4. Healthy,123.39,370.87,5.1,2,65+,50-74K
+465,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+466,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+467,1. Best shoppers,4. Healthy,225.26,543.00,4.0,2,Not given,Not given
+468,1. Best shoppers,4. Healthy,455.45,826.94,2.3,1,Not given,Not given
+469,1. Best shoppers,4. Healthy,444.22,556.23,4.9,3,45-54,75-99K
+470,3. Steady shoppers,2. Medium risk,174.09,116.53,5.0,7,Not given,Not given
+471,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+472,"2. Best shoppers, not seen lately",1. High risk,423.36,0,7.5,57,Not given,Not given
+473,3. Steady shoppers,4. Healthy,328.14,240.52,12.7,7,45-54,50-74K
+474,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+475,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+476,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+477,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+478,"6. Light shoppers, drifting away",5. Not a regular,0,0,,26,Not given,Not given
+479,"5. Light shoppers, seen lately",2. Medium risk,132.26,54.00,10.7,0,Not given,Not given
+480,"6. Light shoppers, drifting away",4. Healthy,257.40,245.14,11.4,19,Not given,Not given
+481,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+482,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+483,3. Steady shoppers,4. Healthy,243.40,280.10,6.1,7,45-54,35-49K
+484,3. Steady shoppers,4. Healthy,295.05,486.90,5.9,7,25-34,15-24K
+485,3. Steady shoppers,4. Healthy,244.53,524.44,5.8,4,35-44,25-34K
+486,"6. Light shoppers, drifting away",5. Not a regular,0,0,,23,Not given,Not given
+487,"6. Light shoppers, drifting away",5. Not a regular,0,0,,46,Not given,Not given
+488,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+489,1. Best shoppers,4. Healthy,280.08,672.57,4.0,1,55-64,150-174K
+490,3. Steady shoppers,4. Healthy,296.36,317.37,10.1,5,35-44,75-99K
+491,3. Steady shoppers,4. Healthy,364.04,470.94,7.8,3,45-54,75-99K
+492,"2. Best shoppers, not seen lately",1. High risk,719.92,500.94,6.5,16,45-54,50-74K
+493,1. Best shoppers,4. Healthy,335.26,481.08,3.5,0,55-64,50-74K
+495,3. Steady shoppers,2. Medium risk,369.26,231.82,7.6,7,Not given,Not given
+496,"6. Light shoppers, drifting away",5. Not a regular,0,0,,30,Not given,Not given
+497,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+498,3. Steady shoppers,1. High risk,107.72,34.10,5.9,14,Not given,Not given
+499,"6. Light shoppers, drifting away",5. Not a regular,0,0,,104,Not given,Not given
+500,"6. Light shoppers, drifting away",5. Not a regular,0,0,,196,Not given,Not given
+501,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+502,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+503,1. Best shoppers,4. Healthy,552.01,427.45,4.3,0,Not given,Not given
+504,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+505,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+506,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+507,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+508,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+509,"6. Light shoppers, drifting away",5. Not a regular,0,0,,82,Not given,Not given
+510,1. Best shoppers,4. Healthy,662.70,629.50,2.6,0,35-44,250K+
+511,1. Best shoppers,4. Healthy,212.16,386.28,2.7,0,Not given,Not given
+513,1. Best shoppers,4. Healthy,1121.66,1019.07,4.5,4,45-54,75-99K
+514,3. Steady shoppers,4. Healthy,186.08,225.04,9.8,0,Not given,Not given
+515,3. Steady shoppers,5. Not a regular,0,0,,1,Not given,Not given
+516,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+517,3. Steady shoppers,2. Medium risk,508.24,228.30,6.9,2,Not given,Not given
+518,1. Best shoppers,4. Healthy,587.22,622.22,4.0,0,45-54,75-99K
+519,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+520,3. Steady shoppers,4. Healthy,123.12,135.11,8.3,5,Not given,Not given
+521,"5. Light shoppers, seen lately",4. Healthy,104.84,98.87,13.3,4,Not given,Not given
+522,"6. Light shoppers, drifting away",5. Not a regular,0,0,,158,Not given,Not given
+523,1. Best shoppers,4. Healthy,937.79,1058.31,2.5,2,65+,35-49K
+524,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+525,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+526,1. Best shoppers,4. Healthy,352.48,491.29,4.8,1,45-54,50-74K
+527,1. Best shoppers,4. Healthy,339.55,322.73,4.6,4,45-54,50-74K
+528,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+529,"6. Light shoppers, drifting away",5. Not a regular,0,0,,129,Not given,Not given
+530,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+531,"6. Light shoppers, drifting away",5. Not a regular,0,0,,53,Not given,Not given
+532,"6. Light shoppers, drifting away",5. Not a regular,0,0,,197,Not given,Not given
+533,"4. Steady shoppers, not seen lately",3. Watch,167.70,202.52,10.6,24,Not given,Not given
+534,3. Steady shoppers,4. Healthy,115.44,131.11,1.8,0,45-54,35-49K
+535,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+536,"5. Light shoppers, seen lately",2. Medium risk,154.72,15.85,10.3,2,Not given,Not given
+537,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+538,"2. Best shoppers, not seen lately",4. Healthy,506.24,640.00,9.2,7,Not given,Not given
+539,"5. Light shoppers, seen lately",4. Healthy,175.59,383.26,7.0,1,Not given,Not given
+540,3. Steady shoppers,4. Healthy,554.55,645.15,6.8,1,25-34,50-74K
+541,"6. Light shoppers, drifting away",2. Medium risk,217.53,63.48,12.0,20,Not given,Not given
+542,3. Steady shoppers,4. Healthy,124.40,290.06,6.9,1,25-34,35-49K
+543,3. Steady shoppers,4. Healthy,348.22,482.23,6.4,1,35-44,35-49K
+544,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,21,Not given,Not given
+545,3. Steady shoppers,2. Medium risk,289.00,162.64,12.1,2,Not given,Not given
+546,3. Steady shoppers,3. Watch,161.35,152.85,6.8,16,45-54,50-74K
+547,"6. Light shoppers, drifting away",1. High risk,96.05,27.78,12.1,46,Not given,Not given
+548,1. Best shoppers,2. Medium risk,294.28,197.84,7.6,2,35-44,75-99K
+549,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+550,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+551,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+552,"4. Steady shoppers, not seen lately",2. Medium risk,387.02,222.60,11.6,19,Not given,Not given
+553,1. Best shoppers,2. Medium risk,825.59,497.06,2.9,1,45-54,75-99K
+554,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+555,"6. Light shoppers, drifting away",5. Not a regular,0,0,,47,Not given,Not given
+556,"6. Light shoppers, drifting away",5. Not a regular,0,0,,242,Not given,Not given
+557,"6. Light shoppers, drifting away",5. Not a regular,0,0,,43,Not given,Not given
+558,"4. Steady shoppers, not seen lately",3. Watch,210.59,149.31,5.1,30,Not given,Not given
+559,"6. Light shoppers, drifting away",5. Not a regular,0,0,,160,Not given,Not given
+560,1. Best shoppers,4. Healthy,437.63,864.05,3.3,3,19-24,35-49K
+561,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+562,3. Steady shoppers,4. Healthy,260.54,516.77,8.7,3,Not given,Not given
+563,"6. Light shoppers, drifting away",3. Watch,84.75,126.07,12.7,27,Not given,Not given
+564,"5. Light shoppers, seen lately",4. Healthy,122.87,113.78,13.0,0,Not given,Not given
+565,"6. Light shoppers, drifting away",5. Not a regular,0,0,,58,Not given,Not given
+566,"6. Light shoppers, drifting away",5. Not a regular,0,0,,133,Not given,Not given
+567,1. Best shoppers,2. Medium risk,581.17,367.79,2.5,3,19-24,25-34K
+568,1. Best shoppers,2. Medium risk,1357.88,919.93,3.5,0,Not given,Not given
+569,"2. Best shoppers, not seen lately",1. High risk,345.49,207.39,7.7,26,35-44,250K+
+570,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+571,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+572,"6. Light shoppers, drifting away",5. Not a regular,0,0,,132,Not given,Not given
+573,"4. Steady shoppers, not seen lately",1. High risk,130.40,52.58,6.2,24,Not given,Not given
+574,1. Best shoppers,4. Healthy,684.44,829.74,5.7,1,35-44,75-99K
+575,1. Best shoppers,4. Healthy,902.64,905.72,2.4,0,35-44,50-74K
+576,"4. Steady shoppers, not seen lately",1. High risk,246.65,133.69,6.1,20,55-64,35-49K
+577,3. Steady shoppers,5. Not a regular,0,0,,3,Not given,Not given
+578,3. Steady shoppers,2. Medium risk,382.55,187.38,5.5,0,25-34,50-74K
+579,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+580,3. Steady shoppers,4. Healthy,105.67,135.46,7.1,1,Not given,Not given
+581,1. Best shoppers,4. Healthy,404.02,348.56,3.6,0,Not given,Not given
+582,3. Steady shoppers,4. Healthy,367.06,481.22,5.9,1,45-54,125-149K
+583,"2. Best shoppers, not seen lately",1. High risk,567.81,308.47,3.6,20,35-44,15-24K
+584,"6. Light shoppers, drifting away",5. Not a regular,0,0,,168,Not given,Not given
+585,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+586,1. Best shoppers,4. Healthy,603.52,579.28,4.3,0,19-24,35-49K
+587,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+588,1. Best shoppers,4. Healthy,753.14,717.85,3.5,1,35-44,50-74K
+589,"6. Light shoppers, drifting away",5. Not a regular,0,0,,54,Not given,Not given
+590,"6. Light shoppers, drifting away",4. Healthy,151.67,196.51,12.8,7,Not given,Not given
+591,1. Best shoppers,2. Medium risk,1058.40,434.10,2.5,0,Not given,Not given
+592,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+593,3. Steady shoppers,5. Not a regular,0,0,,3,35-44,35-49K
+594,3. Steady shoppers,5. Not a regular,0,0,,5,Not given,Not given
+595,1. Best shoppers,4. Healthy,144.58,217.92,4.5,4,25-34,35-49K
+596,3. Steady shoppers,4. Healthy,299.17,360.93,6.3,3,45-54,15-24K
+597,"4. Steady shoppers, not seen lately",3. Watch,413.85,551.24,8.5,21,19-24,Under 15K
+598,1. Best shoppers,4. Healthy,319.86,385.80,4.3,2,35-44,25-34K
+599,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+600,1. Best shoppers,4. Healthy,436.72,457.58,4.4,0,Not given,Not given
+601,"2. Best shoppers, not seen lately",2. Medium risk,413.66,190.17,9.3,14,35-44,100-124K
+602,3. Steady shoppers,4. Healthy,251.99,486.81,10.1,1,Not given,Not given
+603,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+604,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+605,1. Best shoppers,4. Healthy,508.26,623.37,6.2,3,25-34,75-99K
+606,3. Steady shoppers,4. Healthy,213.36,250.24,7.6,0,45-54,35-49K
+607,"6. Light shoppers, drifting away",5. Not a regular,0,0,,50,45-54,125-149K
+608,1. Best shoppers,4. Healthy,553.08,494.29,3.4,5,25-34,25-34K
+609,3. Steady shoppers,1. High risk,228.80,31.68,4.1,9,45-54,50-74K
+610,"6. Light shoppers, drifting away",5. Not a regular,0,0,,80,Not given,Not given
+611,"6. Light shoppers, drifting away",4. Healthy,193.71,283.36,9.9,7,Not given,Not given
+612,3. Steady shoppers,4. Healthy,398.68,466.93,5.7,0,Not given,Not given
+613,"6. Light shoppers, drifting away",5. Not a regular,0,0,,109,Not given,Not given
+614,1. Best shoppers,4. Healthy,317.41,283.20,4.6,2,35-44,15-24K
+615,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+616,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+617,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+618,1. Best shoppers,4. Healthy,556.00,529.04,2.2,1,Not given,Not given
+619,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+620,"6. Light shoppers, drifting away",5. Not a regular,0,0,,78,Not given,Not given
+621,1. Best shoppers,4. Healthy,378.69,326.99,4.5,1,45-54,35-49K
+622,1. Best shoppers,4. Healthy,257.58,194.13,4.1,0,35-44,15-24K
+623,3. Steady shoppers,4. Healthy,98.70,101.06,6.9,10,45-54,35-49K
+624,1. Best shoppers,4. Healthy,493.97,803.45,7.2,2,45-54,50-74K
+625,"6. Light shoppers, drifting away",5. Not a regular,0,0,,18,Not given,Not given
+626,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+627,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+628,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+629,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+630,1. Best shoppers,4. Healthy,401.55,681.77,5.0,3,35-44,35-49K
+631,1. Best shoppers,4. Healthy,548.29,981.42,1.9,0,65+,100-124K
+632,"4. Steady shoppers, not seen lately",1. High risk,317.52,143.35,9.5,44,Not given,Not given
+633,1. Best shoppers,4. Healthy,291.00,679.65,6.0,3,Not given,Not given
+634,"6. Light shoppers, drifting away",5. Not a regular,0,0,,180,Not given,Not given
+635,"6. Light shoppers, drifting away",5. Not a regular,0,0,,23,Not given,Not given
+636,1. Best shoppers,2. Medium risk,1063.01,614.27,3.0,2,Not given,Not given
+637,1. Best shoppers,2. Medium risk,380.24,193.78,4.8,1,Not given,Not given
+638,1. Best shoppers,4. Healthy,611.92,640.97,4.9,0,Not given,Not given
+639,"4. Steady shoppers, not seen lately",1. High risk,211.28,44.85,4.9,28,Not given,Not given
+640,"6. Light shoppers, drifting away",5. Not a regular,0,0,,176,Not given,Not given
+641,1. Best shoppers,4. Healthy,1228.72,1267.41,2.5,0,Not given,Not given
+642,"4. Steady shoppers, not seen lately",1. High risk,93.29,0,12.9,62,Not given,Not given
+643,"6. Light shoppers, drifting away",5. Not a regular,0,0,,37,Not given,Not given
+644,1. Best shoppers,4. Healthy,181.92,249.94,4.0,1,65+,75-99K
+645,"6. Light shoppers, drifting away",5. Not a regular,0,0,,107,Not given,Not given
+646,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+647,1. Best shoppers,4. Healthy,334.77,730.36,7.0,5,35-44,50-74K
+648,3. Steady shoppers,4. Healthy,224.87,215.15,8.8,1,Not given,Not given
+649,"6. Light shoppers, drifting away",5. Not a regular,0,0,,92,Not given,Not given
+650,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+651,"6. Light shoppers, drifting away",5. Not a regular,0,0,,118,Not given,Not given
+652,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+653,"2. Best shoppers, not seen lately",4. Healthy,704.16,997.72,4.8,7,Not given,Not given
+654,1. Best shoppers,4. Healthy,108.39,379.42,4.0,0,Not given,Not given
+655,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+656,"2. Best shoppers, not seen lately",3. Watch,621.01,467.73,7.2,18,Not given,Not given
+657,"6. Light shoppers, drifting away",5. Not a regular,0,0,,72,Not given,Not given
+658,"5. Light shoppers, seen lately",4. Healthy,94.00,94.31,13.3,1,Not given,Not given
+659,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+660,"2. Best shoppers, not seen lately",3. Watch,299.46,371.55,4.3,16,55-64,50-74K
+661,1. Best shoppers,4. Healthy,714.35,734.30,1.7,0,45-54,50-74K
+662,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+663,3. Steady shoppers,4. Healthy,225.24,275.66,6.5,2,Not given,Not given
+664,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+665,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+666,3. Steady shoppers,3. Watch,134.50,144.98,6.0,19,Not given,Not given
+667,3. Steady shoppers,4. Healthy,182.83,170.37,6.9,7,Not given,Not given
+668,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+669,"2. Best shoppers, not seen lately",1. High risk,579.53,388.38,5.9,18,Not given,Not given
+670,1. Best shoppers,2. Medium risk,496.09,345.57,4.0,2,55-64,35-49K
+671,3. Steady shoppers,4. Healthy,137.97,491.35,6.7,0,35-44,35-49K
+672,3. Steady shoppers,4. Healthy,146.07,250.37,7.0,1,35-44,25-34K
+673,"6. Light shoppers, drifting away",2. Medium risk,150.51,98.57,13.4,7,Not given,Not given
+674,"2. Best shoppers, not seen lately",2. Medium risk,831.09,385.26,5.9,7,Not given,Not given
+675,1. Best shoppers,4. Healthy,165.98,333.32,4.0,0,35-44,50-74K
+676,1. Best shoppers,4. Healthy,1011.71,975.46,1.8,1,Not given,Not given
+677,"6. Light shoppers, drifting away",5. Not a regular,0,0,,77,Not given,Not given
+678,"6. Light shoppers, drifting away",5. Not a regular,0,0,,105,Not given,Not given
+679,1. Best shoppers,4. Healthy,209.63,321.31,2.8,2,Not given,Not given
+680,3. Steady shoppers,4. Healthy,422.99,356.00,7.4,2,45-54,50-74K
+681,3. Steady shoppers,4. Healthy,207.28,212.34,12.3,7,Not given,Not given
+682,"4. Steady shoppers, not seen lately",1. High risk,355.86,0,2.5,80,65+,125-149K
+683,"6. Light shoppers, drifting away",5. Not a regular,0,0,,52,Not given,Not given
+684,3. Steady shoppers,5. Not a regular,0,0,,10,Not given,Not given
+685,1. Best shoppers,4. Healthy,549.33,514.26,2.8,0,35-44,Under 15K
+686,"6. Light shoppers, drifting away",5. Not a regular,0,0,,50,Not given,Not given
+687,3. Steady shoppers,4. Healthy,375.66,387.10,11.0,8,Not given,Not given
+688,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,22,35-44,125-149K
+689,"6. Light shoppers, drifting away",5. Not a regular,0,0,,261,Not given,Not given
+690,1. Best shoppers,4. Healthy,163.47,300.62,3.4,0,65+,15-24K
+691,3. Steady shoppers,5. Not a regular,0,0,,16,Not given,Not given
+692,3. Steady shoppers,2. Medium risk,411.71,282.88,5.6,9,65+,35-49K
+693,"2. Best shoppers, not seen lately",1. High risk,356.93,174.59,3.3,8,45-54,15-24K
+694,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+695,1. Best shoppers,4. Healthy,587.91,1003.73,3.5,0,35-44,35-49K
+696,1. Best shoppers,4. Healthy,1033.78,1191.51,2.6,1,35-44,50-74K
+697,"6. Light shoppers, drifting away",5. Not a regular,0,0,,31,Not given,Not given
+698,"6. Light shoppers, drifting away",4. Healthy,97.28,116.66,11.1,7,Not given,Not given
+699,"2. Best shoppers, not seen lately",4. Healthy,637.59,673.13,8.1,12,45-54,50-74K
+700,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+701,3. Steady shoppers,5. Not a regular,0,0,,2,Not given,Not given
+702,1. Best shoppers,4. Healthy,613.28,583.43,2.8,1,Not given,Not given
+703,"2. Best shoppers, not seen lately",4. Healthy,709.14,728.42,5.0,9,Not given,Not given
+704,"6. Light shoppers, drifting away",5. Not a regular,0,0,,125,Not given,Not given
+705,3. Steady shoppers,2. Medium risk,142.87,85.21,6.2,1,Not given,Not given
+706,3. Steady shoppers,4. Healthy,319.59,265.65,6.0,1,45-54,50-74K
+707,1. Best shoppers,4. Healthy,1309.72,1334.49,2.0,2,25-34,100-124K
+708,3. Steady shoppers,4. Healthy,158.85,270.30,11.0,10,35-44,100-124K
+709,1. Best shoppers,4. Healthy,182.94,560.26,4.9,5,Not given,Not given
+710,1. Best shoppers,4. Healthy,312.42,269.67,3.6,0,Not given,Not given
+711,"5. Light shoppers, seen lately",4. Healthy,75.26,98.40,12.5,0,Not given,Not given
+712,1. Best shoppers,4. Healthy,913.23,873.35,3.1,2,65+,50-74K
+713,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+714,1. Best shoppers,4. Healthy,376.74,535.69,2.7,2,55-64,15-24K
+715,1. Best shoppers,4. Healthy,314.35,307.85,5.1,1,55-64,15-24K
+716,3. Steady shoppers,2. Medium risk,103.52,33.74,8.3,15,45-54,75-99K
+717,"6. Light shoppers, drifting away",5. Not a regular,0,0,,23,Not given,Not given
+718,1. Best shoppers,4. Healthy,1477.19,1063.16,2.0,3,45-54,25-34K
+719,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+720,3. Steady shoppers,2. Medium risk,186.88,125.70,9.2,2,Not given,Not given
+721,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+722,1. Best shoppers,4. Healthy,569.24,706.78,5.3,0,35-44,50-74K
+723,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+724,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+725,1. Best shoppers,2. Medium risk,629.10,366.16,5.4,0,45-54,25-34K
+726,"4. Steady shoppers, not seen lately",1. High risk,233.95,5.18,6.9,52,Not given,Not given
+727,"2. Best shoppers, not seen lately",4. Healthy,357.28,360.30,7.3,13,Not given,Not given
+728,1. Best shoppers,4. Healthy,161.50,133.23,2.7,0,Not given,Not given
+729,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+730,3. Steady shoppers,4. Healthy,54.89,100.40,6.6,0,Not given,Not given
+731,"2. Best shoppers, not seen lately",5. Not a regular,0,0,,7,45-54,35-49K
+732,3. Steady shoppers,4. Healthy,496.53,479.39,7.4,1,55-64,75-99K
+733,3. Steady shoppers,4. Healthy,201.79,320.80,8.7,10,45-54,75-99K
+734,3. Steady shoppers,4. Healthy,80.16,165.38,8.3,16,Not given,Not given
+735,"5. Light shoppers, seen lately",2. Medium risk,149.80,91.93,9.0,4,Not given,Not given
+736,3. Steady shoppers,4. Healthy,424.94,809.16,10.0,4,Not given,Not given
+737,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+738,"4. Steady shoppers, not seen lately",1. High risk,272.49,73.51,8.9,36,Not given,Not given
+739,"6. Light shoppers, drifting away",5. Not a regular,0,0,,359,Not given,Not given
+740,1. Best shoppers,4. Healthy,505.30,666.74,5.1,4,45-54,175-199K
+741,3. Steady shoppers,4. Healthy,129.09,371.31,6.8,3,65+,50-74K
+742,1. Best shoppers,4. Healthy,94.07,183.86,2.6,4,35-44,15-24K
+743,3. Steady shoppers,4. Healthy,71.32,128.57,9.7,1,Not given,Not given
+744,1. Best shoppers,4. Healthy,568.04,571.94,4.4,0,Not given,Not given
+745,1. Best shoppers,4. Healthy,460.00,516.58,3.7,2,Not given,Not given
+746,"6. Light shoppers, drifting away",5. Not a regular,0,0,,61,Not given,Not given
+747,3. Steady shoppers,4. Healthy,66.22,117.46,5.2,0,Not given,Not given
+748,"4. Steady shoppers, not seen lately",1. High risk,89.58,56.85,6.0,47,45-54,Under 15K
+749,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,92,Not given,Not given
+750,"5. Light shoppers, seen lately",4. Healthy,158.93,165.29,9.9,3,Not given,Not given
+751,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+752,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,23,35-44,75-99K
+753,3. Steady shoppers,4. Healthy,168.76,463.87,13.9,0,45-54,75-99K
+754,"6. Light shoppers, drifting away",5. Not a regular,0,0,,25,Not given,Not given
+755,3. Steady shoppers,4. Healthy,145.02,223.31,7.4,5,35-44,50-74K
+756,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+757,3. Steady shoppers,5. Not a regular,0,0,,14,Not given,Not given
+758,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+759,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+760,"6. Light shoppers, drifting away",1. High risk,131.94,0,7.7,100,Not given,Not given
+761,"2. Best shoppers, not seen lately",3. Watch,1154.03,914.88,3.8,9,25-34,125-149K
+762,1. Best shoppers,4. Healthy,798.46,952.15,1.3,0,35-44,125-149K
+763,"6. Light shoppers, drifting away",5. Not a regular,0,0,,30,Not given,Not given
+764,3. Steady shoppers,4. Healthy,362.00,384.30,6.3,1,35-44,50-74K
+765,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+766,"2. Best shoppers, not seen lately",2. Medium risk,1118.48,598.98,5.7,7,45-54,150-174K
+767,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+768,1. Best shoppers,4. Healthy,558.94,686.32,1.8,0,35-44,50-74K
+769,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+770,3. Steady shoppers,5. Not a regular,0,0,,3,25-34,50-74K
+771,1. Best shoppers,1. High risk,1087.08,752.74,1.4,3,45-54,50-74K
+772,"6. Light shoppers, drifting away",5. Not a regular,0,0,,25,Not given,Not given
+773,"6. Light shoppers, drifting away",5. Not a regular,0,0,,25,Not given,Not given
+774,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+775,"6. Light shoppers, drifting away",5. Not a regular,0,0,,135,Not given,Not given
+776,"5. Light shoppers, seen lately",4. Healthy,171.24,172.04,9.9,4,Not given,Not given
+777,"4. Steady shoppers, not seen lately",1. High risk,639.62,286.35,5.3,20,Not given,Not given
+778,"6. Light shoppers, drifting away",5. Not a regular,0,0,,39,Not given,Not given
+779,3. Steady shoppers,4. Healthy,306.60,327.93,7.9,7,65+,125-149K
+780,"6. Light shoppers, drifting away",5. Not a regular,0,0,,212,Not given,Not given
+781,3. Steady shoppers,4. Healthy,180.90,363.61,10.5,1,Not given,Not given
+782,"6. Light shoppers, drifting away",4. Healthy,50.64,71.18,11.1,7,Not given,Not given
+783,"6. Light shoppers, drifting away",5. Not a regular,0,0,,62,Not given,Not given
+784,3. Steady shoppers,2. Medium risk,286.86,151.16,8.8,1,45-54,100-124K
+785,"5. Light shoppers, seen lately",4. Healthy,284.02,218.62,9.3,0,65+,75-99K
+786,"2. Best shoppers, not seen lately",4. Healthy,548.99,649.47,4.5,8,19-24,75-99K
+787,1. Best shoppers,4. Healthy,208.44,227.75,3.5,5,25-34,25-34K
+788,1. Best shoppers,2. Medium risk,516.04,349.00,4.5,0,25-34,Under 15K
+789,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+790,3. Steady shoppers,4. Healthy,512.07,477.59,8.4,8,45-54,50-74K
+791,"6. Light shoppers, drifting away",1. High risk,124.02,45.38,11.7,26,Not given,Not given
+792,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+793,3. Steady shoppers,4. Healthy,93.83,246.65,6.5,0,Not given,Not given
+794,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+795,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+796,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+797,3. Steady shoppers,2. Medium risk,415.54,157.87,6.5,3,25-34,75-99K
+798,3. Steady shoppers,4. Healthy,156.07,194.22,9.1,4,Not given,Not given
+799,"6. Light shoppers, drifting away",4. Healthy,107.13,150.37,11.9,12,Not given,Not given
+800,1. Best shoppers,4. Healthy,996.82,1087.04,1.8,1,25-34,35-49K
+801,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+802,"5. Light shoppers, seen lately",2. Medium risk,234.74,125.89,12.7,2,65+,35-49K
+803,3. Steady shoppers,4. Healthy,183.83,143.97,9.2,1,25-34,75-99K
+804,1. Best shoppers,4. Healthy,199.68,150.16,3.7,1,Not given,Not given
+805,1. Best shoppers,4. Healthy,678.04,484.83,3.1,0,Not given,Not given
+806,"2. Best shoppers, not seen lately",4. Healthy,350.78,612.26,5.9,8,35-44,75-99K
+807,3. Steady shoppers,4. Healthy,216.95,335.03,7.7,0,Not given,Not given
+808,1. Best shoppers,2. Medium risk,168.78,101.36,4.8,1,45-54,75-99K
+809,"5. Light shoppers, seen lately",2. Medium risk,91.31,43.29,11.7,0,Not given,Not given
+810,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+811,"6. Light shoppers, drifting away",5. Not a regular,0,0,,31,Not given,Not given
+812,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+813,"6. Light shoppers, drifting away",5. Not a regular,0,0,,43,Not given,Not given
+814,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+815,"6. Light shoppers, drifting away",5. Not a regular,0,0,,57,Not given,Not given
+816,3. Steady shoppers,2. Medium risk,343.55,168.89,8.1,3,25-34,50-74K
+817,1. Best shoppers,4. Healthy,345.23,499.83,4.0,0,35-44,150-174K
+818,"6. Light shoppers, drifting away",5. Not a regular,0,0,,32,Not given,Not given
+819,"6. Light shoppers, drifting away",5. Not a regular,0,0,,71,Not given,Not given
+820,3. Steady shoppers,4. Healthy,487.90,418.83,5.6,3,Not given,Not given
+821,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+822,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+823,3. Steady shoppers,4. Healthy,107.89,209.80,7.4,0,35-44,50-74K
+824,"5. Light shoppers, seen lately",4. Healthy,75.01,197.12,12.1,4,Not given,Not given
+825,"2. Best shoppers, not seen lately",1. High risk,814.46,466.13,4.8,14,45-54,175-199K
+826,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+827,"6. Light shoppers, drifting away",5. Not a regular,0,0,,59,Not given,Not given
+828,"6. Light shoppers, drifting away",5. Not a regular,0,0,,149,Not given,Not given
+829,"6. Light shoppers, drifting away",4. Healthy,235.56,298.25,12.1,13,Not given,Not given
+830,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+831,1. Best shoppers,4. Healthy,932.74,936.47,4.1,0,45-54,50-74K
+832,"6. Light shoppers, drifting away",5. Not a regular,0,0,,73,Not given,Not given
+833,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+834,"6. Light shoppers, drifting away",5. Not a regular,0,0,,55,Not given,Not given
+835,"6. Light shoppers, drifting away",5. Not a regular,0,0,,61,Not given,Not given
+836,"4. Steady shoppers, not seen lately",1. High risk,68.97,34.63,8.0,20,Not given,Not given
+837,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+838,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+839,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+840,1. Best shoppers,4. Healthy,1156.12,1552.41,3.0,0,35-44,75-99K
+841,3. Steady shoppers,2. Medium risk,548.31,242.59,6.4,2,Not given,Not given
+842,1. Best shoppers,4. Healthy,560.20,594.40,2.3,3,Not given,Not given
+843,3. Steady shoppers,4. Healthy,429.12,629.09,9.4,13,Not given,Not given
+844,"2. Best shoppers, not seen lately",3. Watch,560.12,405.88,5.0,16,45-54,200-249K
+845,1. Best shoppers,4. Healthy,206.96,313.38,5.9,0,19-24,50-74K
+846,"6. Light shoppers, drifting away",4. Healthy,206.14,177.00,10.8,8,Not given,Not given
+847,"5. Light shoppers, seen lately",4. Healthy,254.82,241.79,12.6,4,Not given,Not given
+848,"6. Light shoppers, drifting away",5. Not a regular,0,0,,23,Not given,Not given
+849,3. Steady shoppers,4. Healthy,324.54,551.40,10.9,13,Not given,Not given
+850,3. Steady shoppers,2. Medium risk,206.23,144.20,8.2,11,Not given,Not given
+851,"6. Light shoppers, drifting away",5. Not a regular,0,0,,276,Not given,Not given
+852,3. Steady shoppers,2. Medium risk,161.21,84.55,6.9,0,25-34,35-49K
+853,"2. Best shoppers, not seen lately",3. Watch,1046.60,788.18,1.5,9,25-34,175-199K
+854,"6. Light shoppers, drifting away",5. Not a regular,0,0,,32,Not given,Not given
+855,1. Best shoppers,4. Healthy,310.56,696.54,4.1,0,Not given,Not given
+856,"2. Best shoppers, not seen lately",4. Healthy,458.18,472.20,4.5,8,55-64,35-49K
+857,3. Steady shoppers,4. Healthy,303.62,454.10,13.2,13,65+,35-49K
+858,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+859,1. Best shoppers,4. Healthy,548.00,692.32,5.2,3,25-34,50-74K
+860,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+861,"6. Light shoppers, drifting away",5. Not a regular,0,0,,103,Not given,Not given
+862,3. Steady shoppers,2. Medium risk,335.55,67.12,7.3,14,Not given,Not given
+863,3. Steady shoppers,4. Healthy,270.13,378.74,5.5,1,45-54,15-24K
+864,1. Best shoppers,4. Healthy,700.77,937.31,5.9,0,35-44,15-24K
+865,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,35-44,75-99K
+866,1. Best shoppers,4. Healthy,355.05,658.73,5.9,0,45-54,15-24K
+867,"2. Best shoppers, not seen lately",4. Healthy,443.60,413.83,6.1,7,45-54,75-99K
+868,1. Best shoppers,4. Healthy,436.74,527.19,5.7,2,65+,35-49K
+869,3. Steady shoppers,4. Healthy,170.43,133.47,5.0,1,Not given,Not given
+870,"6. Light shoppers, drifting away",5. Not a regular,0,0,,231,Not given,Not given
+871,1. Best shoppers,2. Medium risk,1050.29,596.76,5.7,5,35-44,200-249K
+872,"6. Light shoppers, drifting away",5. Not a regular,0,0,,79,Not given,Not given
+873,3. Steady shoppers,4. Healthy,52.28,357.29,11.3,7,Not given,Not given
+874,"6. Light shoppers, drifting away",5. Not a regular,0,0,,92,Not given,Not given
+875,"6. Light shoppers, drifting away",4. Healthy,67.84,53.01,9.8,10,25-34,25-34K
+876,1. Best shoppers,4. Healthy,413.55,352.03,3.9,1,Not given,Not given
+877,"4. Steady shoppers, not seen lately",4. Healthy,287.73,260.48,11.8,21,Not given,Not given
+878,1. Best shoppers,4. Healthy,347.27,346.76,4.7,0,25-34,35-49K
+879,3. Steady shoppers,4. Healthy,327.93,276.69,5.3,0,35-44,50-74K
+880,"6. Light shoppers, drifting away",5. Not a regular,0,0,,45,Not given,Not given
+881,"2. Best shoppers, not seen lately",1. High risk,330.38,0,3.8,61,Not given,Not given
+882,1. Best shoppers,4. Healthy,271.84,401.26,3.9,0,45-54,50-74K
+883,"2. Best shoppers, not seen lately",1. High risk,1089.69,576.48,2.7,10,35-44,35-49K
+884,"6. Light shoppers, drifting away",5. Not a regular,0,0,,58,Not given,Not given
+885,3. Steady shoppers,5. Not a regular,0,0,,2,Not given,Not given
+886,1. Best shoppers,5. Not a regular,0,0,,0,35-44,100-124K
+887,"6. Light shoppers, drifting away",5. Not a regular,0,0,,35,Not given,Not given
+888,1. Best shoppers,4. Healthy,854.99,1091.28,7.6,5,25-34,150-174K
+889,1. Best shoppers,4. Healthy,934.44,971.74,4.9,2,25-34,50-74K
+890,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+891,"2. Best shoppers, not seen lately",2. Medium risk,717.13,483.70,6.8,8,Not given,Not given
+892,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+893,1. Best shoppers,4. Healthy,959.90,788.56,5.4,1,Not given,Not given
+894,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+895,1. Best shoppers,4. Healthy,708.86,885.62,4.4,1,45-54,150-174K
+896,"2. Best shoppers, not seen lately",2. Medium risk,384.72,219.54,6.9,9,Not given,Not given
+897,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+898,"2. Best shoppers, not seen lately",3. Watch,650.75,593.47,2.6,8,55-64,125-149K
+899,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+900,1. Best shoppers,4. Healthy,1082.87,1179.03,1.2,0,35-44,35-49K
+901,3. Steady shoppers,4. Healthy,373.46,268.38,9.9,5,Not given,Not given
+902,"6. Light shoppers, drifting away",5. Not a regular,0,0,,43,Not given,Not given
+903,3. Steady shoppers,2. Medium risk,337.23,22.77,9.3,7,35-44,35-49K
+904,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+905,"6. Light shoppers, drifting away",5. Not a regular,0,0,,45,Not given,Not given
+906,"2. Best shoppers, not seen lately",3. Watch,270.01,275.02,2.5,9,55-64,Under 15K
+907,3. Steady shoppers,4. Healthy,50.72,184.72,8.6,1,Not given,Not given
+908,"2. Best shoppers, not seen lately",4. Healthy,243.21,537.70,4.2,7,45-54,100-124K
+909,"2. Best shoppers, not seen lately",3. Watch,450.31,391.13,2.2,9,Not given,Not given
+910,"6. Light shoppers, drifting away",4. Healthy,82.63,526.52,11.9,7,Not given,Not given
+911,1. Best shoppers,2. Medium risk,605.81,381.89,8.5,1,25-34,125-149K
+912,"6. Light shoppers, drifting away",5. Not a regular,0,0,,33,Not given,Not given
+913,"6. Light shoppers, drifting away",2. Medium risk,114.32,40.95,10.8,9,Not given,Not given
+914,3. Steady shoppers,4. Healthy,239.02,263.05,10.6,1,45-54,15-24K
+915,3. Steady shoppers,4. Healthy,79.21,124.35,4.9,1,45-54,15-24K
+916,1. Best shoppers,4. Healthy,487.45,536.35,4.6,1,Not given,Not given
+917,"6. Light shoppers, drifting away",5. Not a regular,0,0,,81,Not given,Not given
+918,"6. Light shoppers, drifting away",5. Not a regular,0,0,,98,Not given,Not given
+919,3. Steady shoppers,5. Not a regular,0,0,,2,Not given,Not given
+920,1. Best shoppers,4. Healthy,920.89,718.95,3.4,0,45-54,35-49K
+921,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+922,3. Steady shoppers,4. Healthy,270.39,421.47,5.6,7,45-54,35-49K
+923,3. Steady shoppers,4. Healthy,155.97,217.47,7.9,0,Not given,Not given
+924,3. Steady shoppers,4. Healthy,193.65,223.56,8.7,5,Not given,Not given
+925,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+926,"2. Best shoppers, not seen lately",1. High risk,391.89,212.23,3.7,8,35-44,Under 15K
+927,"5. Light shoppers, seen lately",2. Medium risk,125.75,7.55,12.4,2,Not given,Not given
+928,3. Steady shoppers,4. Healthy,381.01,301.10,6.5,0,Not given,Not given
+929,1. Best shoppers,2. Medium risk,781.81,457.51,3.8,2,45-54,25-34K
+930,"6. Light shoppers, drifting away",5. Not a regular,0,0,,40,Not given,Not given
+931,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,31,Not given,Not given
+932,"2. Best shoppers, not seen lately",4. Healthy,440.17,837.23,6.0,7,19-24,15-24K
+933,3. Steady shoppers,4. Healthy,259.06,384.16,9.5,18,Not given,Not given
+934,1. Best shoppers,4. Healthy,1098.84,1155.55,4.3,0,45-54,Under 15K
+935,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+936,"2. Best shoppers, not seen lately",3. Watch,653.87,882.12,1.8,7,Not given,Not given
+937,"5. Light shoppers, seen lately",4. Healthy,226.28,168.96,10.2,1,Not given,Not given
+938,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+939,1. Best shoppers,4. Healthy,541.49,795.92,6.2,3,45-54,75-99K
+940,3. Steady shoppers,4. Healthy,64.37,139.79,9.4,8,Not given,Not given
+941,3. Steady shoppers,4. Healthy,64.96,77.81,7.3,0,19-24,200-249K
+942,"2. Best shoppers, not seen lately",1. High risk,987.24,384.51,2.5,13,Not given,Not given
+943,1. Best shoppers,2. Medium risk,345.00,83.13,5.0,0,Not given,Not given
+944,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+945,3. Steady shoppers,4. Healthy,133.42,587.05,13.2,7,Not given,Not given
+946,1. Best shoppers,4. Healthy,270.23,298.39,5.3,2,19-24,Under 15K
+947,3. Steady shoppers,4. Healthy,167.17,163.02,3.8,1,65+,35-49K
+948,"6. Light shoppers, drifting away",5. Not a regular,0,0,,277,Not given,Not given
+949,1. Best shoppers,4. Healthy,309.60,470.28,7.1,0,25-34,50-74K
+950,"4. Steady shoppers, not seen lately",1. High risk,210.44,127.10,10.4,39,Not given,Not given
+951,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+952,1. Best shoppers,2. Medium risk,281.30,124.80,5.4,4,Not given,Not given
+953,3. Steady shoppers,4. Healthy,119.06,856.11,7.0,3,Not given,Not given
+954,3. Steady shoppers,5. Not a regular,0,0,,3,Not given,Not given
+955,1. Best shoppers,4. Healthy,401.10,361.99,3.5,2,19-24,Under 15K
+956,"2. Best shoppers, not seen lately",3. Watch,564.28,583.72,1.6,7,45-54,50-74K
+957,1. Best shoppers,2. Medium risk,292.11,173.60,1.8,3,Not given,Not given
+958,"6. Light shoppers, drifting away",5. Not a regular,0,0,,132,Not given,Not given
+959,3. Steady shoppers,4. Healthy,244.87,244.74,9.7,3,Not given,Not given
+960,3. Steady shoppers,2. Medium risk,209.94,114.93,7.5,13,35-44,125-149K
+961,"4. Steady shoppers, not seen lately",1. High risk,260.50,113.06,10.1,27,Not given,Not given
+962,"6. Light shoppers, drifting away",2. Medium risk,245.56,82.90,11.2,8,Not given,Not given
+963,"6. Light shoppers, drifting away",5. Not a regular,0,0,,61,Not given,Not given
+964,3. Steady shoppers,2. Medium risk,259.07,78.21,8.3,5,Not given,Not given
+965,"6. Light shoppers, drifting away",5. Not a regular,0,0,,42,Not given,Not given
+966,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+967,"6. Light shoppers, drifting away",5. Not a regular,0,0,,139,Not given,Not given
+968,1. Best shoppers,4. Healthy,921.61,819.41,5.3,2,35-44,35-49K
+969,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+970,"6. Light shoppers, drifting away",5. Not a regular,0,0,,57,Not given,Not given
+971,"2. Best shoppers, not seen lately",4. Healthy,479.33,419.49,4.5,8,25-34,35-49K
+972,1. Best shoppers,4. Healthy,148.27,297.11,4.4,2,Not given,Not given
+973,"2. Best shoppers, not seen lately",4. Healthy,1398.88,1538.31,9.1,8,35-44,50-74K
+974,"6. Light shoppers, drifting away",5. Not a regular,0,0,,86,Not given,Not given
+975,"2. Best shoppers, not seen lately",1. High risk,359.40,163.78,4.6,11,Not given,Not given
+976,1. Best shoppers,4. Healthy,370.16,1271.45,8.2,3,25-34,200-249K
+977,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+978,3. Steady shoppers,4. Healthy,54.53,499.45,9.3,0,Not given,Not given
+979,1. Best shoppers,4. Healthy,963.78,1353.68,4.6,1,35-44,35-49K
+980,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+981,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,45-54,25-34K
+982,1. Best shoppers,4. Healthy,1400.27,1214.78,3.1,0,45-54,35-49K
+983,1. Best shoppers,4. Healthy,390.11,504.49,3.9,1,45-54,35-49K
+984,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+985,3. Steady shoppers,4. Healthy,239.46,286.85,6.3,4,Not given,Not given
+986,3. Steady shoppers,4. Healthy,155.97,128.69,7.9,4,25-34,35-49K
+987,3. Steady shoppers,2. Medium risk,350.88,110.52,8.5,1,Not given,Not given
+988,3. Steady shoppers,3. Watch,91.93,91.54,6.0,13,Not given,Not given
+989,1. Best shoppers,4. Healthy,258.93,382.03,4.5,0,Not given,Not given
+990,"6. Light shoppers, drifting away",5. Not a regular,0,0,,231,Not given,Not given
+991,"6. Light shoppers, drifting away",5. Not a regular,0,0,,41,Not given,Not given
+992,"5. Light shoppers, seen lately",4. Healthy,58.75,73.23,6.7,4,45-54,35-49K
+993,1. Best shoppers,4. Healthy,343.46,274.27,5.0,2,55-64,50-74K
+994,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+995,"6. Light shoppers, drifting away",5. Not a regular,0,0,,167,Not given,Not given
+996,3. Steady shoppers,2. Medium risk,361.09,139.61,5.5,0,55-64,25-34K
+997,"2. Best shoppers, not seen lately",2. Medium risk,531.83,139.18,8.5,14,45-54,75-99K
+998,1. Best shoppers,4. Healthy,550.08,513.61,3.6,5,Not given,Not given
+999,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+1000,1. Best shoppers,4. Healthy,315.70,301.14,4.7,0,Not given,Not given
+1001,1. Best shoppers,4. Healthy,707.74,578.13,8.1,3,45-54,50-74K
+1002,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1003,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,29,35-44,25-34K
+1004,1. Best shoppers,4. Healthy,285.35,260.06,3.0,1,25-34,15-24K
+1005,"2. Best shoppers, not seen lately",3. Watch,237.19,229.38,2.8,10,Not given,Not given
+1006,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+1007,3. Steady shoppers,2. Medium risk,60.99,24.53,5.7,11,Not given,Not given
+1008,"6. Light shoppers, drifting away",5. Not a regular,0,0,,26,Not given,Not given
+1009,"6. Light shoppers, drifting away",5. Not a regular,0,0,,63,Not given,Not given
+1010,3. Steady shoppers,4. Healthy,174.73,299.49,10.1,3,Not given,Not given
+1011,"2. Best shoppers, not seen lately",4. Healthy,276.59,197.50,5.0,7,Not given,Not given
+1012,"4. Steady shoppers, not seen lately",1. High risk,346.04,63.06,6.9,40,35-44,35-49K
+1013,"6. Light shoppers, drifting away",5. Not a regular,0,0,,59,Not given,Not given
+1014,1. Best shoppers,2. Medium risk,491.43,289.37,4.7,1,45-54,15-24K
+1015,3. Steady shoppers,2. Medium risk,388.82,92.19,7.6,9,45-54,50-74K
+1016,3. Steady shoppers,5. Not a regular,0,0,,17,Not given,Not given
+1017,1. Best shoppers,4. Healthy,307.01,743.60,9.8,0,Not given,Not given
+1018,3. Steady shoppers,4. Healthy,80.31,285.29,6.7,5,45-54,35-49K
+1019,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+1020,1. Best shoppers,4. Healthy,841.23,1258.15,4.1,0,45-54,25-34K
+1021,3. Steady shoppers,2. Medium risk,238.13,95.74,7.5,2,35-44,50-74K
+1022,"6. Light shoppers, drifting away",5. Not a regular,0,0,,68,Not given,Not given
+1023,"2. Best shoppers, not seen lately",3. Watch,2741.35,3431.04,2.3,7,Not given,Not given
+1024,"2. Best shoppers, not seen lately",2. Medium risk,743.22,332.28,5.2,10,25-34,Under 15K
+1025,"2. Best shoppers, not seen lately",4. Healthy,236.61,386.17,8.8,17,Not given,Not given
+1026,"6. Light shoppers, drifting away",5. Not a regular,0,0,,218,Not given,Not given
+1027,"6. Light shoppers, drifting away",5. Not a regular,0,0,,40,Not given,Not given
+1028,"6. Light shoppers, drifting away",5. Not a regular,0,0,,91,Not given,Not given
+1029,1. Best shoppers,4. Healthy,1038.52,833.82,3.8,0,Not given,Not given
+1030,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+1031,"4. Steady shoppers, not seen lately",1. High risk,136.22,0,2.8,95,35-44,75-99K
+1032,3. Steady shoppers,4. Healthy,75.29,127.47,7.0,12,Not given,Not given
+1033,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+1034,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+1035,"6. Light shoppers, drifting away",5. Not a regular,0,0,,242,Not given,Not given
+1036,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+1037,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+1038,"4. Steady shoppers, not seen lately",1. High risk,161.94,5.02,2.6,51,55-64,Under 15K
+1039,1. Best shoppers,4. Healthy,299.88,654.17,7.9,1,Not given,Not given
+1040,"2. Best shoppers, not seen lately",3. Watch,303.95,456.39,3.1,10,25-34,100-124K
+1041,1. Best shoppers,4. Healthy,438.02,807.64,2.9,1,25-34,35-49K
+1042,1. Best shoppers,4. Healthy,474.17,405.94,3.2,3,25-34,75-99K
+1043,"6. Light shoppers, drifting away",5. Not a regular,0,0,,106,Not given,Not given
+1044,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+1045,1. Best shoppers,4. Healthy,402.56,323.36,3.7,0,25-34,Under 15K
+1046,1. Best shoppers,2. Medium risk,435.08,298.10,4.0,1,Not given,Not given
+1047,3. Steady shoppers,4. Healthy,57.45,149.23,9.8,0,Not given,Not given
+1048,3. Steady shoppers,4. Healthy,136.83,182.80,5.1,2,Not given,Not given
+1049,"6. Light shoppers, drifting away",2. Medium risk,81.80,50.86,11.6,16,Not given,Not given
+1050,3. Steady shoppers,4. Healthy,137.22,599.28,8.1,7,Not given,Not given
+1051,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+1053,1. Best shoppers,4. Healthy,406.43,418.99,6.3,3,55-64,100-124K
+1054,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1055,"6. Light shoppers, drifting away",4. Healthy,50.55,129.83,9.8,8,Not given,Not given
+1056,3. Steady shoppers,2. Medium risk,756.84,133.74,12.0,2,Not given,Not given
+1057,1. Best shoppers,4. Healthy,715.97,598.47,3.6,1,35-44,50-74K
+1058,1. Best shoppers,2. Medium risk,168.68,111.59,1.8,3,Not given,Not given
+1059,"6. Light shoppers, drifting away",5. Not a regular,0,0,,94,Not given,Not given
+1060,3. Steady shoppers,2. Medium risk,571.02,89.98,12.5,8,35-44,35-49K
+1061,1. Best shoppers,4. Healthy,752.81,1043.82,5.2,0,Not given,Not given
+1062,3. Steady shoppers,2. Medium risk,107.95,39.92,3.3,4,65+,15-24K
+1063,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+1064,3. Steady shoppers,4. Healthy,89.75,333.50,13.0,8,Not given,Not given
+1065,"4. Steady shoppers, not seen lately",4. Healthy,425.22,347.78,12.1,20,Not given,Not given
+1066,1. Best shoppers,4. Healthy,250.28,191.39,2.8,2,35-44,25-34K
+1067,3. Steady shoppers,4. Healthy,658.17,681.22,12.0,10,Not given,Not given
+1068,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1069,3. Steady shoppers,2. Medium risk,507.26,261.30,9.8,0,25-34,35-49K
+1070,3. Steady shoppers,4. Healthy,227.24,236.27,6.4,5,35-44,50-74K
+1071,3. Steady shoppers,2. Medium risk,339.30,125.79,9.2,2,Not given,Not given
+1072,3. Steady shoppers,4. Healthy,118.70,308.13,10.9,1,Not given,Not given
+1073,1. Best shoppers,4. Healthy,288.96,287.65,5.0,0,Not given,Not given
+1074,"2. Best shoppers, not seen lately",4. Healthy,759.57,719.92,5.0,8,45-54,35-49K
+1075,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1076,3. Steady shoppers,2. Medium risk,350.66,188.40,9.6,1,25-34,35-49K
+1077,"5. Light shoppers, seen lately",4. Healthy,360.36,375.17,9.3,4,Not given,Not given
+1078,"2. Best shoppers, not seen lately",1. High risk,376.83,193.61,3.8,17,Not given,Not given
+1079,"6. Light shoppers, drifting away",5. Not a regular,0,0,,104,Not given,Not given
+1080,"5. Light shoppers, seen lately",4. Healthy,53.45,154.49,13.7,0,Not given,Not given
+1081,1. Best shoppers,4. Healthy,1068.91,989.15,5.5,1,55-64,75-99K
+1082,1. Best shoppers,4. Healthy,212.34,223.05,5.2,2,45-54,35-49K
+1083,"5. Light shoppers, seen lately",4. Healthy,120.54,208.90,11.8,0,Not given,Not given
+1084,1. Best shoppers,4. Healthy,105.37,128.62,4.3,0,25-34,35-49K
+1085,"2. Best shoppers, not seen lately",2. Medium risk,479.03,230.80,9.0,11,Not given,Not given
+1086,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1087,3. Steady shoppers,5. Not a regular,0,0,,19,Not given,Not given
+1088,3. Steady shoppers,4. Healthy,71.93,100.44,7.9,0,Not given,Not given
+1089,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1090,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+1091,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,22,45-54,75-99K
+1092,"6. Light shoppers, drifting away",4. Healthy,140.17,101.21,13.3,11,Not given,Not given
+1093,"6. Light shoppers, drifting away",5. Not a regular,0,0,,39,Not given,Not given
+1094,"2. Best shoppers, not seen lately",3. Watch,575.82,508.12,7.0,18,45-54,75-99K
+1095,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1096,"6. Light shoppers, drifting away",5. Not a regular,0,0,,35,Not given,Not given
+1097,"2. Best shoppers, not seen lately",1. High risk,705.04,378.05,6.0,24,Not given,Not given
+1098,1. Best shoppers,4. Healthy,856.65,763.19,2.3,0,Not given,Not given
+1099,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1100,"6. Light shoppers, drifting away",5. Not a regular,0,0,,18,Not given,Not given
+1101,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+1102,"6. Light shoppers, drifting away",4. Healthy,80.57,356.67,10.8,8,Not given,Not given
+1103,"2. Best shoppers, not seen lately",3. Watch,260.51,319.78,4.2,9,35-44,50-74K
+1104,1. Best shoppers,4. Healthy,211.57,291.30,5.4,5,Not given,Not given
+1106,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+1107,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1108,"6. Light shoppers, drifting away",5. Not a regular,0,0,,39,Not given,Not given
+1109,3. Steady shoppers,4. Healthy,102.54,329.14,7.9,0,Not given,Not given
+1110,1. Best shoppers,2. Medium risk,926.28,641.61,3.3,0,Not given,Not given
+1111,1. Best shoppers,4. Healthy,1767.13,1274.09,2.6,5,Not given,Not given
+1112,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+1113,1. Best shoppers,2. Medium risk,492.10,265.25,4.3,2,45-54,50-74K
+1114,"6. Light shoppers, drifting away",5. Not a regular,0,0,,31,Not given,Not given
+1115,"6. Light shoppers, drifting away",5. Not a regular,0,0,,58,Not given,Not given
+1116,"6. Light shoppers, drifting away",5. Not a regular,0,0,,26,Not given,Not given
+1117,"4. Steady shoppers, not seen lately",1. High risk,217.47,129.46,5.3,24,Not given,Not given
+1118,"6. Light shoppers, drifting away",5. Not a regular,0,0,,54,Not given,Not given
+1119,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1120,"6. Light shoppers, drifting away",1. High risk,105.46,40.27,10.3,25,35-44,Under 15K
+1121,3. Steady shoppers,4. Healthy,229.15,431.76,13.5,13,Not given,Not given
+1122,"6. Light shoppers, drifting away",5. Not a regular,0,0,,150,Not given,Not given
+1123,3. Steady shoppers,4. Healthy,310.16,348.46,10.5,11,55-64,15-24K
+1124,"4. Steady shoppers, not seen lately",1. High risk,296.92,98.48,11.3,25,Not given,Not given
+1125,3. Steady shoppers,5. Not a regular,0,0,,1,Not given,Not given
+1126,"6. Light shoppers, drifting away",5. Not a regular,0,0,,39,Not given,Not given
+1127,3. Steady shoppers,5. Not a regular,0,0,,12,Not given,Not given
+1128,1. Best shoppers,4. Healthy,201.37,476.29,4.2,2,25-34,75-99K
+1129,"5. Light shoppers, seen lately",4. Healthy,156.68,301.90,10.0,0,Not given,Not given
+1130,1. Best shoppers,4. Healthy,369.02,437.46,2.9,0,55-64,25-34K
+1131,3. Steady shoppers,4. Healthy,405.76,569.85,5.4,0,45-54,50-74K
+1132,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+1133,3. Steady shoppers,4. Healthy,142.81,227.60,5.8,0,Not given,Not given
+1134,3. Steady shoppers,2. Medium risk,643.46,222.44,10.8,11,Not given,Not given
+1135,"6. Light shoppers, drifting away",2. Medium risk,118.97,11.19,10.9,16,45-54,50-74K
+1136,"5. Light shoppers, seen lately",4. Healthy,130.21,230.12,12.2,3,Not given,Not given
+1137,3. Steady shoppers,4. Healthy,192.93,158.87,5.9,1,65+,35-49K
+1138,1. Best shoppers,2. Medium risk,545.74,152.77,3.4,2,35-44,15-24K
+1139,"2. Best shoppers, not seen lately",1. High risk,701.78,158.70,8.1,34,Not given,Not given
+1140,"6. Light shoppers, drifting away",4. Healthy,377.73,365.44,9.0,13,Not given,Not given
+1141,"6. Light shoppers, drifting away",4. Healthy,142.46,295.79,11.9,13,Not given,Not given
+1142,1. Best shoppers,4. Healthy,1231.91,1270.13,3.2,0,45-54,50-74K
+1143,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+1144,"6. Light shoppers, drifting away",5. Not a regular,0,0,,147,Not given,Not given
+1145,"2. Best shoppers, not seen lately",1. High risk,525.05,151.03,8.6,42,Not given,Not given
+1146,1. Best shoppers,4. Healthy,455.26,749.80,2.5,0,35-44,35-49K
+1147,"4. Steady shoppers, not seen lately",4. Healthy,544.52,450.72,12.5,21,19-24,25-34K
+1148,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+1149,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+1150,"6. Light shoppers, drifting away",5. Not a regular,0,0,,97,Not given,Not given
+1151,1. Best shoppers,4. Healthy,262.15,279.41,4.0,0,45-54,Under 15K
+1152,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1153,"6. Light shoppers, drifting away",5. Not a regular,0,0,,50,Not given,Not given
+1154,1. Best shoppers,2. Medium risk,536.75,191.74,5.3,1,45-54,35-49K
+1155,3. Steady shoppers,5. Not a regular,0,0,,1,Not given,Not given
+1156,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+1157,3. Steady shoppers,4. Healthy,169.45,215.49,7.6,3,Not given,Not given
+1158,1. Best shoppers,4. Healthy,149.14,327.48,3.3,0,45-54,15-24K
+1159,1. Best shoppers,4. Healthy,340.49,334.09,5.1,0,45-54,15-24K
+1160,3. Steady shoppers,4. Healthy,292.11,394.69,5.9,3,65+,35-49K
+1161,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+1162,"6. Light shoppers, drifting away",5. Not a regular,0,0,,216,Not given,Not given
+1163,3. Steady shoppers,4. Healthy,225.81,189.51,6.6,7,35-44,Under 15K
+1164,1. Best shoppers,4. Healthy,452.25,437.17,6.4,1,25-34,15-24K
+1165,"5. Light shoppers, seen lately",4. Healthy,74.48,231.44,12.8,3,Not given,Not given
+1166,1. Best shoppers,4. Healthy,752.09,679.53,2.6,1,45-54,125-149K
+1167,1. Best shoppers,4. Healthy,503.79,382.61,5.3,3,35-44,50-74K
+1168,3. Steady shoppers,4. Healthy,99.45,122.79,8.7,5,Not given,Not given
+1169,3. Steady shoppers,2. Medium risk,357.95,250.15,7.4,3,19-24,15-24K
+1170,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1171,"6. Light shoppers, drifting away",5. Not a regular,0,0,,24,Not given,Not given
+1172,1. Best shoppers,4. Healthy,474.15,709.03,4.1,0,25-34,50-74K
+1173,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1174,3. Steady shoppers,4. Healthy,281.93,238.95,5.8,0,25-34,Under 15K
+1175,"2. Best shoppers, not seen lately",3. Watch,308.30,295.49,6.7,19,25-34,50-74K
+1176,"6. Light shoppers, drifting away",5. Not a regular,0,0,,58,Not given,Not given
+1177,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1178,1. Best shoppers,4. Healthy,481.96,457.23,3.3,0,45-54,15-24K
+1179,"2. Best shoppers, not seen lately",4. Healthy,748.76,768.97,3.7,7,35-44,50-74K
+1180,1. Best shoppers,4. Healthy,175.86,255.92,6.1,2,Not given,Not given
+1181,3. Steady shoppers,4. Healthy,57.28,140.68,7.3,4,Not given,Not given
+1182,"5. Light shoppers, seen lately",4. Healthy,73.74,176.22,13.8,4,Not given,Not given
+1185,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1186,1. Best shoppers,4. Healthy,576.61,988.92,8.7,3,45-54,50-74K
+1187,1. Best shoppers,4. Healthy,359.54,419.09,4.1,0,Not given,Not given
+1188,1. Best shoppers,4. Healthy,440.54,540.74,5.3,0,45-54,35-49K
+1189,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1190,1. Best shoppers,4. Healthy,198.17,211.74,3.3,0,25-34,35-49K
+1191,3. Steady shoppers,3. Watch,133.73,288.09,6.3,17,Not given,Not given
+1192,"5. Light shoppers, seen lately",2. Medium risk,187.53,87.73,10.3,0,Not given,Not given
+1193,3. Steady shoppers,5. Not a regular,0,0,,2,Not given,Not given
+1194,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+1195,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+1196,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+1197,1. Best shoppers,4. Healthy,871.26,1208.90,5.5,2,35-44,150-174K
+1198,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1200,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+1201,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1202,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+1203,1. Best shoppers,4. Healthy,671.26,664.04,4.0,1,Not given,Not given
+1204,3. Steady shoppers,4. Healthy,108.83,141.48,11.0,12,Not given,Not given
+1205,"2. Best shoppers, not seen lately",3. Watch,294.40,346.99,5.0,10,Not given,Not given
+1206,1. Best shoppers,4. Healthy,374.00,386.63,3.1,1,Not given,Not given
+1207,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1208,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+1209,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+1210,"6. Light shoppers, drifting away",4. Healthy,74.09,73.28,12.5,15,Not given,Not given
+1211,1. Best shoppers,4. Healthy,508.60,848.63,6.4,0,Not given,Not given
+1212,"6. Light shoppers, drifting away",5. Not a regular,0,0,,355,Not given,Not given
+1213,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1214,"6. Light shoppers, drifting away",5. Not a regular,0,0,,109,Not given,Not given
+1215,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1216,1. Best shoppers,4. Healthy,138.95,129.28,4.9,1,Not given,Not given
+1217,3. Steady shoppers,5. Not a regular,0,0,,1,Not given,Not given
+1218,3. Steady shoppers,2. Medium risk,294.63,180.55,8.0,2,45-54,35-49K
+1219,"5. Light shoppers, seen lately",4. Healthy,70.09,73.60,6.2,3,19-24,15-24K
+1220,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+1221,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1222,1. Best shoppers,4. Healthy,393.20,327.19,4.2,2,45-54,15-24K
+1223,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+1224,3. Steady shoppers,4. Healthy,254.38,313.60,9.0,2,Not given,Not given
+1225,"5. Light shoppers, seen lately",4. Healthy,107.29,123.23,12.0,4,Not given,Not given
+1226,1. Best shoppers,4. Healthy,697.09,807.96,8.1,1,25-34,35-49K
+1227,"2. Best shoppers, not seen lately",1. High risk,367.50,168.46,7.0,22,Not given,Not given
+1228,1. Best shoppers,4. Healthy,778.89,1290.37,1.6,0,45-54,100-124K
+1229,1. Best shoppers,4. Healthy,1021.80,1298.99,2.7,0,55-64,150-174K
+1230,"6. Light shoppers, drifting away",5. Not a regular,0,0,,35,Not given,Not given
+1231,"6. Light shoppers, drifting away",4. Healthy,124.07,278.04,11.1,9,Not given,Not given
+1232,"6. Light shoppers, drifting away",5. Not a regular,0,0,,104,Not given,Not given
+1233,"6. Light shoppers, drifting away",5. Not a regular,0,0,,123,Not given,Not given
+1234,1. Best shoppers,2. Medium risk,746.62,247.39,5.7,1,45-54,35-49K
+1235,"6. Light shoppers, drifting away",5. Not a regular,0,0,,68,Not given,Not given
+1236,1. Best shoppers,4. Healthy,118.35,148.92,4.8,0,35-44,50-74K
+1237,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+1238,"6. Light shoppers, drifting away",5. Not a regular,0,0,,49,Not given,Not given
+1239,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+1240,1. Best shoppers,4. Healthy,762.53,1506.25,4.1,0,45-54,Under 15K
+1241,3. Steady shoppers,2. Medium risk,127.28,23.49,8.1,2,Not given,Not given
+1242,"6. Light shoppers, drifting away",5. Not a regular,0,0,,60,Not given,Not given
+1243,"6. Light shoppers, drifting away",5. Not a regular,0,0,,54,Not given,Not given
+1244,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1245,1. Best shoppers,4. Healthy,285.14,518.28,2.8,1,Not given,Not given
+1246,3. Steady shoppers,2. Medium risk,403.07,242.58,8.9,8,Not given,Not given
+1247,1. Best shoppers,4. Healthy,423.01,571.33,5.6,3,35-44,35-49K
+1248,"2. Best shoppers, not seen lately",2. Medium risk,358.69,233.59,5.5,10,45-54,50-74K
+1249,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+1250,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1251,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+1252,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1253,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+1254,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+1255,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+1256,"2. Best shoppers, not seen lately",4. Healthy,571.10,550.68,4.5,7,45-54,50-74K
+1257,"6. Light shoppers, drifting away",2. Medium risk,285.48,8.78,10.9,14,45-54,50-74K
+1258,1. Best shoppers,4. Healthy,196.77,285.36,2.9,3,45-54,75-99K
+1259,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1260,1. Best shoppers,4. Healthy,773.47,778.56,5.9,3,65+,50-74K
+1261,1. Best shoppers,4. Healthy,217.90,405.35,3.3,1,45-54,25-34K
+1262,"6. Light shoppers, drifting away",5. Not a regular,0,0,,241,Not given,Not given
+1263,"2. Best shoppers, not seen lately",1. High risk,344.89,45.44,6.1,38,25-34,15-24K
+1264,1. Best shoppers,4. Healthy,335.96,421.43,4.7,2,45-54,15-24K
+1265,"6. Light shoppers, drifting away",4. Healthy,121.53,102.09,10.7,17,Not given,Not given
+1266,3. Steady shoppers,4. Healthy,56.30,213.42,6.4,0,Not given,Not given
+1267,3. Steady shoppers,4. Healthy,172.92,184.09,8.7,3,25-34,75-99K
+1268,3. Steady shoppers,4. Healthy,261.14,244.94,11.1,8,35-44,Under 15K
+1269,3. Steady shoppers,4. Healthy,100.66,136.71,7.0,1,Not given,Not given
+1270,"4. Steady shoppers, not seen lately",1. High risk,654.24,299.32,8.6,33,45-54,15-24K
+1271,1. Best shoppers,4. Healthy,404.60,487.37,4.5,0,Not given,Not given
+1272,1. Best shoppers,4. Healthy,926.27,727.58,2.7,2,65+,35-49K
+1273,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+1274,1. Best shoppers,4. Healthy,720.51,1223.88,2.8,1,Not given,Not given
+1275,"6. Light shoppers, drifting away",5. Not a regular,0,0,,358,Not given,Not given
+1276,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1277,1. Best shoppers,4. Healthy,363.59,824.50,3.1,0,Not given,Not given
+1278,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+1279,"2. Best shoppers, not seen lately",4. Healthy,339.38,341.77,3.6,7,Not given,Not given
+1280,"6. Light shoppers, drifting away",5. Not a regular,0,0,,80,Not given,Not given
+1281,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1282,"2. Best shoppers, not seen lately",4. Healthy,153.03,478.17,3.7,7,Not given,Not given
+1283,"6. Light shoppers, drifting away",5. Not a regular,0,0,,18,Not given,Not given
+1284,1. Best shoppers,4. Healthy,353.73,419.69,3.5,0,Not given,Not given
+1285,1. Best shoppers,4. Healthy,723.34,535.88,4.9,4,25-34,25-34K
+1286,"6. Light shoppers, drifting away",5. Not a regular,0,0,,40,Not given,Not given
+1287,3. Steady shoppers,4. Healthy,148.52,257.38,7.6,2,Not given,Not given
+1288,3. Steady shoppers,5. Not a regular,0,0,,2,Not given,Not given
+1289,3. Steady shoppers,4. Healthy,112.05,194.89,1.6,1,Not given,Not given
+1290,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+1291,3. Steady shoppers,4. Healthy,344.88,403.38,5.8,4,55-64,35-49K
+1292,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1293,1. Best shoppers,4. Healthy,329.02,346.56,3.8,3,Not given,Not given
+1294,3. Steady shoppers,4. Healthy,103.91,644.21,12.8,5,Not given,Not given
+1295,3. Steady shoppers,4. Healthy,163.59,142.88,7.7,2,Not given,Not given
+1296,3. Steady shoppers,4. Healthy,233.59,199.51,8.2,2,65+,25-34K
+1297,1. Best shoppers,4. Healthy,405.98,502.94,4.4,0,35-44,75-99K
+1298,"5. Light shoppers, seen lately",4. Healthy,232.90,175.20,11.9,2,Not given,Not given
+1299,1. Best shoppers,4. Healthy,415.77,520.54,5.4,0,35-44,15-24K
+1300,3. Steady shoppers,4. Healthy,365.23,497.09,9.2,1,45-54,50-74K
+1301,"6. Light shoppers, drifting away",5. Not a regular,0,0,,70,Not given,Not given
+1302,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1303,1. Best shoppers,4. Healthy,435.82,914.29,4.6,0,Not given,Not given
+1304,3. Steady shoppers,5. Not a regular,0,0,,8,Not given,Not given
+1305,1. Best shoppers,4. Healthy,155.86,346.63,3.2,3,19-24,Under 15K
+1306,1. Best shoppers,4. Healthy,300.11,284.47,3.6,2,45-54,Under 15K
+1307,3. Steady shoppers,2. Medium risk,106.10,54.54,5.1,0,Not given,Not given
+1308,"6. Light shoppers, drifting away",5. Not a regular,0,0,,70,Not given,Not given
+1309,"6. Light shoppers, drifting away",5. Not a regular,0,0,,99,Not given,Not given
+1310,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+1311,"6. Light shoppers, drifting away",5. Not a regular,0,0,,41,Not given,Not given
+1312,3. Steady shoppers,2. Medium risk,294.03,28.25,8.7,7,Not given,Not given
+1313,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1314,1. Best shoppers,4. Healthy,645.45,992.10,2.6,0,Not given,Not given
+1315,"6. Light shoppers, drifting away",5. Not a regular,0,0,,25,Not given,Not given
+1316,3. Steady shoppers,4. Healthy,330.51,353.81,12.2,3,55-64,35-49K
+1317,1. Best shoppers,2. Medium risk,168.26,115.48,4.1,3,Not given,Not given
+1318,1. Best shoppers,4. Healthy,406.19,754.68,8.3,1,65+,50-74K
+1319,"6. Light shoppers, drifting away",5. Not a regular,0,0,,25,Not given,Not given
+1320,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+1321,3. Steady shoppers,4. Healthy,196.61,144.42,3.3,0,19-24,35-49K
+1322,"6. Light shoppers, drifting away",5. Not a regular,0,0,,183,Not given,Not given
+1323,"6. Light shoppers, drifting away",5. Not a regular,0,0,,87,Not given,Not given
+1324,"4. Steady shoppers, not seen lately",4. Healthy,236.06,458.45,13.3,20,Not given,Not given
+1325,3. Steady shoppers,4. Healthy,456.19,456.27,8.9,1,Not given,Not given
+1326,1. Best shoppers,4. Healthy,941.69,803.72,2.8,1,45-54,Under 15K
+1327,"6. Light shoppers, drifting away",5. Not a regular,0,0,,240,Not given,Not given
+1328,3. Steady shoppers,4. Healthy,122.27,374.02,8.9,9,Not given,Not given
+1329,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1330,"6. Light shoppers, drifting away",4. Healthy,105.86,100.04,9.6,10,Not given,Not given
+1331,3. Steady shoppers,4. Healthy,101.67,126.61,9.7,3,Not given,Not given
+1332,3. Steady shoppers,4. Healthy,139.05,257.03,11.4,0,Not given,Not given
+1333,1. Best shoppers,2. Medium risk,937.83,623.48,4.6,1,45-54,125-149K
+1334,"6. Light shoppers, drifting away",1. High risk,155.57,51.70,8.1,42,Not given,Not given
+1335,"6. Light shoppers, drifting away",5. Not a regular,0,0,,18,Not given,Not given
+1336,1. Best shoppers,4. Healthy,497.14,543.39,6.3,0,Not given,Not given
+1337,1. Best shoppers,2. Medium risk,1098.35,763.14,3.1,1,45-54,50-74K
+1338,3. Steady shoppers,2. Medium risk,458.64,248.17,2.3,2,Not given,Not given
+1339,"6. Light shoppers, drifting away",5. Not a regular,0,0,,41,Not given,Not given
+1340,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1341,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1342,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1343,"6. Light shoppers, drifting away",5. Not a regular,0,0,,237,Not given,Not given
+1344,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+1345,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1346,3. Steady shoppers,2. Medium risk,348.70,29.29,7.7,7,Not given,Not given
+1347,3. Steady shoppers,4. Healthy,107.15,621.79,6.8,7,Not given,Not given
+1348,"6. Light shoppers, drifting away",5. Not a regular,0,0,,23,Not given,Not given
+1349,"2. Best shoppers, not seen lately",1. High risk,507.49,173.49,3.6,33,Not given,Not given
+1350,3. Steady shoppers,4. Healthy,310.11,350.37,10.1,1,Not given,Not given
+1351,"6. Light shoppers, drifting away",4. Healthy,66.62,77.48,10.4,8,Not given,Not given
+1352,"2. Best shoppers, not seen lately",1. High risk,449.81,279.23,6.4,15,35-44,75-99K
+1353,1. Best shoppers,4. Healthy,348.33,261.02,4.6,1,Not given,Not given
+1354,3. Steady shoppers,4. Healthy,288.25,321.36,7.5,2,65+,15-24K
+1355,"6. Light shoppers, drifting away",5. Not a regular,0,0,,43,Not given,Not given
+1356,3. Steady shoppers,2. Medium risk,165.37,34.49,7.9,12,Not given,Not given
+1357,3. Steady shoppers,4. Healthy,219.81,286.02,9.6,2,55-64,25-34K
+1358,3. Steady shoppers,4. Healthy,322.62,557.12,2.7,1,Not given,Not given
+1359,"4. Steady shoppers, not seen lately",3. Watch,101.91,83.82,7.0,33,Not given,Not given
+1360,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+1361,"6. Light shoppers, drifting away",5. Not a regular,0,0,,176,Not given,Not given
+1362,"5. Light shoppers, seen lately",4. Healthy,102.12,193.26,9.9,0,Not given,Not given
+1363,"4. Steady shoppers, not seen lately",3. Watch,397.38,449.19,6.5,28,25-34,15-24K
+1364,1. Best shoppers,4. Healthy,277.54,194.70,4.7,0,65+,100-124K
+1365,"6. Light shoppers, drifting away",5. Not a regular,0,0,,260,Not given,Not given
+1366,1. Best shoppers,4. Healthy,655.98,499.73,2.9,0,Not given,Not given
+1367,1. Best shoppers,4. Healthy,900.46,1063.15,2.9,0,35-44,75-99K
+1368,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+1369,3. Steady shoppers,4. Healthy,188.89,314.45,7.4,0,25-34,Under 15K
+1370,1. Best shoppers,4. Healthy,676.92,832.90,7.8,0,65+,25-34K
+1371,"6. Light shoppers, drifting away",5. Not a regular,0,0,,118,Not given,Not given
+1372,"6. Light shoppers, drifting away",5. Not a regular,0,0,,53,Not given,Not given
+1373,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+1374,3. Steady shoppers,4. Healthy,180.21,126.65,6.4,1,Not given,Not given
+1375,3. Steady shoppers,2. Medium risk,199.71,106.93,5.6,11,Not given,Not given
+1376,1. Best shoppers,4. Healthy,457.85,788.25,5.3,0,55-64,50-74K
+1377,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+1378,1. Best shoppers,4. Healthy,620.98,575.65,6.0,0,25-34,100-124K
+1379,1. Best shoppers,4. Healthy,1200.27,1228.78,1.8,0,Not given,Not given
+1380,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+1381,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+1382,3. Steady shoppers,4. Healthy,112.65,88.58,6.7,2,45-54,50-74K
+1383,3. Steady shoppers,4. Healthy,228.90,296.68,5.5,5,Not given,Not given
+1384,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1385,3. Steady shoppers,4. Healthy,450.03,512.95,9.9,7,Not given,Not given
+1386,"6. Light shoppers, drifting away",5. Not a regular,0,0,,225,Not given,Not given
+1387,"5. Light shoppers, seen lately",4. Healthy,108.50,303.49,10.2,2,Not given,Not given
+1388,"2. Best shoppers, not seen lately",4. Healthy,341.33,365.34,6.6,8,35-44,100-124K
+1389,3. Steady shoppers,5. Not a regular,0,0,,5,65+,100-124K
+1390,"2. Best shoppers, not seen lately",1. High risk,566.19,197.75,2.8,13,Not given,Not given
+1391,"2. Best shoppers, not seen lately",2. Medium risk,626.96,303.69,6.6,7,45-54,50-74K
+1392,3. Steady shoppers,3. Watch,51.84,39.21,8.9,18,Not given,Not given
+1393,"2. Best shoppers, not seen lately",3. Watch,580.58,689.96,3.3,11,35-44,150-174K
+1394,1. Best shoppers,2. Medium risk,513.12,347.20,4.0,5,45-54,50-74K
+1395,"5. Light shoppers, seen lately",4. Healthy,181.77,315.07,11.9,1,Not given,Not given
+1396,"2. Best shoppers, not seen lately",3. Watch,126.39,173.82,3.3,28,65+,125-149K
+1397,1. Best shoppers,4. Healthy,474.20,887.81,2.7,1,45-54,35-49K
+1398,"6. Light shoppers, drifting away",5. Not a regular,0,0,,43,Not given,Not given
+1399,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+1400,"6. Light shoppers, drifting away",5. Not a regular,0,0,,26,Not given,Not given
+1401,"6. Light shoppers, drifting away",4. Healthy,78.52,73.37,11.6,12,Not given,Not given
+1402,3. Steady shoppers,5. Not a regular,0,0,,0,55-64,15-24K
+1403,"4. Steady shoppers, not seen lately",1. High risk,88.05,0,8.3,57,Not given,Not given
+1404,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+1405,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1406,3. Steady shoppers,4. Healthy,145.29,497.02,6.9,1,Not given,Not given
+1407,3. Steady shoppers,4. Healthy,557.30,538.78,12.0,1,Not given,Not given
+1408,"6. Light shoppers, drifting away",1. High risk,62.66,17.91,8.1,52,Not given,Not given
+1409,"2. Best shoppers, not seen lately",4. Healthy,382.49,275.25,7.2,11,Not given,Not given
+1410,"6. Light shoppers, drifting away",5. Not a regular,0,0,,45,Not given,Not given
+1411,"6. Light shoppers, drifting away",5. Not a regular,0,0,,206,Not given,Not given
+1412,"2. Best shoppers, not seen lately",2. Medium risk,522.48,284.89,7.3,7,45-54,50-74K
+1413,"6. Light shoppers, drifting away",5. Not a regular,0,0,,24,Not given,Not given
+1414,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+1415,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1416,"6. Light shoppers, drifting away",5. Not a regular,0,0,,43,Not given,Not given
+1417,3. Steady shoppers,4. Healthy,464.54,533.09,7.6,2,Not given,Not given
+1418,3. Steady shoppers,2. Medium risk,355.27,146.53,9.3,3,25-34,35-49K
+1419,1. Best shoppers,4. Healthy,444.88,435.03,1.9,0,35-44,35-49K
+1420,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,25,Not given,Not given
+1421,1. Best shoppers,4. Healthy,297.58,305.37,3.6,1,35-44,50-74K
+1422,"6. Light shoppers, drifting away",5. Not a regular,0,0,,36,Not given,Not given
+1423,3. Steady shoppers,2. Medium risk,236.65,126.93,5.2,0,45-54,15-24K
+1424,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+1425,3. Steady shoppers,4. Healthy,239.99,293.17,6.7,3,19-24,50-74K
+1426,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1427,3. Steady shoppers,4. Healthy,389.64,627.62,12.9,8,Not given,Not given
+1428,1. Best shoppers,2. Medium risk,726.14,444.60,4.1,3,55-64,35-49K
+1429,"5. Light shoppers, seen lately",4. Healthy,76.69,60.71,7.9,5,45-54,35-49K
+1430,1. Best shoppers,4. Healthy,1278.68,1449.55,3.6,1,35-44,35-49K
+1431,1. Best shoppers,2. Medium risk,401.01,94.48,4.7,0,Not given,Not given
+1432,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+1433,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1434,1. Best shoppers,4. Healthy,300.01,429.28,2.9,2,Not given,Not given
+1435,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+1436,"6. Light shoppers, drifting away",5. Not a regular,0,0,,53,Not given,Not given
+1437,1. Best shoppers,4. Healthy,190.83,425.47,8.9,0,25-34,15-24K
+1438,3. Steady shoppers,5. Not a regular,0,0,,8,45-54,Under 15K
+1439,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+1440,3. Steady shoppers,4. Healthy,172.37,202.69,7.6,4,Not given,Not given
+1441,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+1442,"6. Light shoppers, drifting away",5. Not a regular,0,0,,128,Not given,Not given
+1443,3. Steady shoppers,4. Healthy,185.13,135.68,6.7,2,35-44,150-174K
+1444,"6. Light shoppers, drifting away",5. Not a regular,0,0,,30,Not given,Not given
+1445,1. Best shoppers,4. Healthy,505.02,618.33,3.3,5,35-44,Under 15K
+1446,3. Steady shoppers,5. Not a regular,0,0,,1,Not given,Not given
+1447,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+1448,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,117,Not given,Not given
+1449,"6. Light shoppers, drifting away",5. Not a regular,0,0,,24,Not given,Not given
+1450,"6. Light shoppers, drifting away",5. Not a regular,0,0,,63,Not given,Not given
+1451,1. Best shoppers,4. Healthy,597.57,614.78,2.9,3,45-54,125-149K
+1452,1. Best shoppers,4. Healthy,149.61,307.45,2.3,0,45-54,25-34K
+1453,1. Best shoppers,4. Healthy,1660.87,2394.93,1.3,0,45-54,125-149K
+1454,1. Best shoppers,4. Healthy,327.64,819.28,3.9,0,65+,75-99K
+1456,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+1457,3. Steady shoppers,5. Not a regular,0,0,,1,Not given,Not given
+1458,3. Steady shoppers,4. Healthy,299.10,367.68,6.0,1,Not given,Not given
+1459,1. Best shoppers,4. Healthy,128.71,773.68,7.3,0,Not given,Not given
+1460,3. Steady shoppers,4. Healthy,151.98,114.19,13.4,7,Not given,Not given
+1461,1. Best shoppers,4. Healthy,555.35,1163.16,3.6,0,35-44,25-34K
+1462,1. Best shoppers,4. Healthy,421.05,804.76,5.2,0,25-34,50-74K
+1463,3. Steady shoppers,4. Healthy,68.13,170.17,9.3,9,Not given,Not given
+1464,3. Steady shoppers,2. Medium risk,203.42,117.18,9.5,14,Not given,Not given
+1465,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+1466,"6. Light shoppers, drifting away",5. Not a regular,0,0,,65,Not given,Not given
+1467,1. Best shoppers,4. Healthy,338.88,336.60,1.2,1,35-44,50-74K
+1468,"4. Steady shoppers, not seen lately",1. High risk,228.24,0,6.1,81,65+,75-99K
+1469,"6. Light shoppers, drifting away",5. Not a regular,0,0,,99,Not given,Not given
+1470,3. Steady shoppers,4. Healthy,202.75,236.47,5.8,5,45-54,35-49K
+1471,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1472,"6. Light shoppers, drifting away",5. Not a regular,0,0,,232,Not given,Not given
+1473,1. Best shoppers,4. Healthy,468.62,561.59,5.3,0,Not given,Not given
+1474,3. Steady shoppers,2. Medium risk,524.49,186.77,6.4,7,35-44,50-74K
+1475,1. Best shoppers,4. Healthy,1251.70,1328.91,2.7,0,25-34,50-74K
+1476,1. Best shoppers,4. Healthy,381.75,550.34,3.0,1,Not given,Not given
+1477,"6. Light shoppers, drifting away",5. Not a regular,0,0,,50,Not given,Not given
+1478,"6. Light shoppers, drifting away",5. Not a regular,0,0,,136,Not given,Not given
+1479,1. Best shoppers,4. Healthy,762.67,1200.81,1.5,0,45-54,15-24K
+1480,"6. Light shoppers, drifting away",5. Not a regular,0,0,,33,Not given,Not given
+1481,1. Best shoppers,4. Healthy,517.90,458.00,3.9,0,19-24,35-49K
+1482,"6. Light shoppers, drifting away",5. Not a regular,0,0,,54,Not given,Not given
+1483,1. Best shoppers,2. Medium risk,588.60,249.20,8.6,2,19-24,Under 15K
+1484,3. Steady shoppers,4. Healthy,301.78,288.36,5.4,3,19-24,35-49K
+1485,"6. Light shoppers, drifting away",2. Medium risk,82.58,56.39,13.1,7,35-44,50-74K
+1486,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+1487,"5. Light shoppers, seen lately",4. Healthy,247.35,335.47,12.0,1,Not given,Not given
+1488,3. Steady shoppers,4. Healthy,244.72,507.90,8.1,7,25-34,50-74K
+1489,1. Best shoppers,4. Healthy,1429.03,1856.74,1.6,0,Not given,Not given
+1490,1. Best shoppers,4. Healthy,445.96,435.20,3.5,0,Not given,Not given
+1491,1. Best shoppers,4. Healthy,492.91,586.35,2.6,2,65+,35-49K
+1492,3. Steady shoppers,4. Healthy,89.40,104.77,7.3,0,65+,15-24K
+1493,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1494,3. Steady shoppers,4. Healthy,132.64,221.28,12.4,1,65+,25-34K
+1495,3. Steady shoppers,4. Healthy,168.71,179.06,4.2,2,Not given,Not given
+1496,"6. Light shoppers, drifting away",5. Not a regular,0,0,,169,Not given,Not given
+1497,"6. Light shoppers, drifting away",5. Not a regular,0,0,,53,Not given,Not given
+1498,"6. Light shoppers, drifting away",5. Not a regular,0,0,,36,Not given,Not given
+1499,3. Steady shoppers,4. Healthy,236.68,200.65,7.1,7,55-64,15-24K
+1500,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+1501,1. Best shoppers,4. Healthy,533.97,1011.11,4.1,1,Not given,Not given
+1502,"6. Light shoppers, drifting away",5. Not a regular,0,0,,25,Not given,Not given
+1503,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1505,1. Best shoppers,2. Medium risk,564.43,341.92,6.4,1,45-54,25-34K
+1506,1. Best shoppers,4. Healthy,171.82,177.43,5.2,2,Not given,Not given
+1507,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1508,"5. Light shoppers, seen lately",4. Healthy,119.56,118.08,11.4,2,Not given,Not given
+1509,1. Best shoppers,4. Healthy,414.97,512.65,4.0,0,45-54,50-74K
+1510,1. Best shoppers,4. Healthy,967.46,1068.47,1.2,0,Not given,Not given
+1511,1. Best shoppers,4. Healthy,191.60,692.55,5.0,0,Not given,Not given
+1512,"6. Light shoppers, drifting away",5. Not a regular,0,0,,34,Not given,Not given
+1513,"6. Light shoppers, drifting away",1. High risk,103.34,42.85,11.1,23,Not given,Not given
+1514,"4. Steady shoppers, not seen lately",3. Watch,223.95,227.01,10.0,22,Not given,Not given
+1515,3. Steady shoppers,5. Not a regular,0,0,,3,Not given,Not given
+1516,"6. Light shoppers, drifting away",5. Not a regular,0,0,,152,Not given,Not given
+1517,"2. Best shoppers, not seen lately",4. Healthy,452.55,467.07,4.8,7,45-54,50-74K
+1518,"6. Light shoppers, drifting away",5. Not a regular,0,0,,24,Not given,Not given
+1519,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1520,3. Steady shoppers,4. Healthy,230.83,181.67,7.6,0,Not given,Not given
+1521,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+1522,"6. Light shoppers, drifting away",4. Healthy,69.36,163.29,13.2,16,Not given,Not given
+1523,"6. Light shoppers, drifting away",5. Not a regular,0,0,,217,Not given,Not given
+1524,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,28,45-54,35-49K
+1525,3. Steady shoppers,4. Healthy,321.43,297.70,10.0,0,Not given,Not given
+1526,1. Best shoppers,4. Healthy,251.18,225.45,3.2,4,Not given,Not given
+1527,1. Best shoppers,2. Medium risk,1406.01,753.27,3.3,0,25-34,50-74K
+1528,1. Best shoppers,4. Healthy,568.64,917.28,4.0,0,35-44,125-149K
+1529,"2. Best shoppers, not seen lately",1. High risk,703.80,448.52,3.8,9,45-54,50-74K
+1530,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+1531,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+1532,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+1533,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+1534,1. Best shoppers,4. Healthy,852.11,687.76,2.5,0,25-34,75-99K
+1535,1. Best shoppers,4. Healthy,853.83,622.64,3.0,0,Not given,Not given
+1536,1. Best shoppers,4. Healthy,342.79,453.65,6.5,4,45-54,50-74K
+1537,3. Steady shoppers,2. Medium risk,201.25,124.49,8.0,0,19-24,35-49K
+1538,"6. Light shoppers, drifting away",5. Not a regular,0,0,,311,Not given,Not given
+1539,"6. Light shoppers, drifting away",5. Not a regular,0,0,,42,Not given,Not given
+1540,1. Best shoppers,2. Medium risk,452.64,190.22,4.2,0,45-54,15-24K
+1541,"2. Best shoppers, not seen lately",4. Healthy,984.01,805.74,6.6,7,35-44,50-74K
+1542,3. Steady shoppers,4. Healthy,90.31,173.74,6.1,8,Not given,Not given
+1543,"5. Light shoppers, seen lately",4. Healthy,103.60,99.34,13.9,0,Not given,Not given
+1544,"6. Light shoppers, drifting away",5. Not a regular,0,0,,102,Not given,Not given
+1545,1. Best shoppers,4. Healthy,356.93,288.42,3.3,3,45-54,35-49K
+1546,1. Best shoppers,4. Healthy,261.91,604.67,8.0,2,Not given,Not given
+1547,3. Steady shoppers,2. Medium risk,340.66,181.10,2.6,0,Not given,Not given
+1548,"6. Light shoppers, drifting away",4. Healthy,103.45,381.66,13.2,7,Not given,Not given
+1549,3. Steady shoppers,4. Healthy,153.59,157.27,4.4,0,45-54,15-24K
+1550,3. Steady shoppers,4. Healthy,292.46,295.65,1.6,0,Not given,Not given
+1552,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1553,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+1554,"6. Light shoppers, drifting away",5. Not a regular,0,0,,118,Not given,Not given
+1555,3. Steady shoppers,5. Not a regular,0,0,,0,Not given,Not given
+1556,1. Best shoppers,4. Healthy,349.37,516.91,5.3,3,45-54,35-49K
+1557,"2. Best shoppers, not seen lately",2. Medium risk,331.28,197.31,4.7,9,25-34,100-124K
+1558,1. Best shoppers,4. Healthy,322.12,546.56,5.1,1,Not given,Not given
+1559,3. Steady shoppers,4. Healthy,83.52,134.64,12.0,7,Not given,Not given
+1560,"5. Light shoppers, seen lately",4. Healthy,196.93,282.52,10.1,1,Not given,Not given
+1561,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+1562,"6. Light shoppers, drifting away",1. High risk,291.54,0,13.3,63,Not given,Not given
+1563,1. Best shoppers,4. Healthy,446.17,614.60,6.5,0,45-54,75-99K
+1564,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+1565,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1566,1. Best shoppers,4. Healthy,974.43,1851.35,2.1,0,35-44,75-99K
+1567,1. Best shoppers,2. Medium risk,236.65,150.27,3.9,4,45-54,15-24K
+1568,1. Best shoppers,4. Healthy,310.02,657.93,7.9,0,55-64,35-49K
+1569,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+1570,3. Steady shoppers,4. Healthy,212.71,369.39,11.3,11,Not given,Not given
+1571,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+1572,"6. Light shoppers, drifting away",2. Medium risk,285.95,146.74,12.1,7,35-44,75-99K
+1573,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+1574,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,26,Not given,Not given
+1575,3. Steady shoppers,4. Healthy,130.70,147.99,9.6,9,Not given,Not given
+1576,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1577,3. Steady shoppers,4. Healthy,245.20,229.72,9.1,7,Not given,Not given
+1578,3. Steady shoppers,4. Healthy,126.66,293.92,8.8,0,45-54,15-24K
+1579,1. Best shoppers,3. Watch,976.78,775.79,1.7,4,Not given,Not given
+1580,1. Best shoppers,4. Healthy,162.64,344.14,2.6,0,19-24,50-74K
+1581,"6. Light shoppers, drifting away",4. Healthy,264.67,186.53,9.8,10,Not given,Not given
+1582,"6. Light shoppers, drifting away",5. Not a regular,0,0,,47,Not given,Not given
+1583,"6. Light shoppers, drifting away",5. Not a regular,0,0,,58,Not given,Not given
+1584,1. Best shoppers,4. Healthy,531.22,523.39,2.6,0,Not given,Not given
+1585,1. Best shoppers,4. Healthy,1250.34,965.99,4.8,2,45-54,150-174K
+1586,"5. Light shoppers, seen lately",4. Healthy,147.67,173.47,12.0,3,Not given,Not given
+1587,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+1588,1. Best shoppers,4. Healthy,352.48,279.75,3.4,0,35-44,50-74K
+1589,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+1590,"2. Best shoppers, not seen lately",2. Medium risk,887.09,273.54,7.1,13,Not given,Not given
+1591,1. Best shoppers,4. Healthy,452.27,591.80,7.2,5,25-34,25-34K
+1592,3. Steady shoppers,4. Healthy,115.00,673.80,13.1,0,Not given,Not given
+1593,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+1594,3. Steady shoppers,2. Medium risk,471.14,246.59,7.4,3,Not given,Not given
+1595,3. Steady shoppers,4. Healthy,87.24,335.98,6.7,1,45-54,50-74K
+1596,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+1597,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+1598,1. Best shoppers,4. Healthy,187.66,1637.54,2.2,0,Not given,Not given
+1599,"2. Best shoppers, not seen lately",2. Medium risk,759.01,404.08,5.2,7,Not given,Not given
+1600,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+1601,"6. Light shoppers, drifting away",5. Not a regular,0,0,,171,Not given,Not given
+1602,"2. Best shoppers, not seen lately",4. Healthy,500.72,461.94,4.1,7,Not given,Not given
+1603,"6. Light shoppers, drifting away",5. Not a regular,0,0,,79,Not given,Not given
+1604,3. Steady shoppers,4. Healthy,88.79,76.92,3.9,1,35-44,35-49K
+1605,"5. Light shoppers, seen lately",4. Healthy,54.16,67.07,10.4,1,Not given,Not given
+1606,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+1607,3. Steady shoppers,4. Healthy,108.96,193.74,6.4,0,Not given,Not given
+1608,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1609,1. Best shoppers,4. Healthy,2109.74,2191.12,2.4,0,45-54,125-149K
+1610,"6. Light shoppers, drifting away",5. Not a regular,0,0,,183,Not given,Not given
+1611,"6. Light shoppers, drifting away",5. Not a regular,0,0,,35,Not given,Not given
+1612,1. Best shoppers,4. Healthy,638.98,494.55,8.0,0,Not given,Not given
+1613,1. Best shoppers,4. Healthy,601.07,661.12,4.8,0,Not given,Not given
+1614,"6. Light shoppers, drifting away",5. Not a regular,0,0,,35,Not given,Not given
+1615,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1616,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+1617,"4. Steady shoppers, not seen lately",1. High risk,286.55,0,9.8,58,Not given,Not given
+1618,3. Steady shoppers,4. Healthy,442.44,340.09,7.7,15,35-44,75-99K
+1619,1. Best shoppers,4. Healthy,373.12,262.47,3.8,5,Not given,Not given
+1620,1. Best shoppers,4. Healthy,807.21,832.82,2.3,0,Not given,Not given
+1621,3. Steady shoppers,4. Healthy,381.24,536.06,7.9,0,Not given,Not given
+1622,3. Steady shoppers,4. Healthy,289.03,478.31,8.4,2,Not given,Not given
+1623,"2. Best shoppers, not seen lately",2. Medium risk,728.57,311.13,4.8,7,Not given,Not given
+1624,3. Steady shoppers,2. Medium risk,288.34,173.38,6.6,13,Not given,Not given
+1625,"6. Light shoppers, drifting away",4. Healthy,86.56,181.30,13.8,19,Not given,Not given
+1626,"6. Light shoppers, drifting away",5. Not a regular,0,0,,209,Not given,Not given
+1627,3. Steady shoppers,4. Healthy,402.84,390.41,7.4,4,25-34,35-49K
+1629,"6. Light shoppers, drifting away",5. Not a regular,0,0,,25,Not given,Not given
+1630,1. Best shoppers,4. Healthy,946.15,814.80,3.6,0,Not given,Not given
+1631,1. Best shoppers,2. Medium risk,882.90,609.29,2.3,0,19-24,Under 15K
+1632,"6. Light shoppers, drifting away",1. High risk,150.25,0,11.6,72,Not given,Not given
+1633,1. Best shoppers,4. Healthy,836.93,999.09,4.2,0,45-54,50-74K
+1634,3. Steady shoppers,5. Not a regular,0,0,,1,25-34,35-49K
+1635,"6. Light shoppers, drifting away",5. Not a regular,0,0,,43,Not given,Not given
+1636,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1637,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+1638,"6. Light shoppers, drifting away",4. Healthy,55.69,44.84,12.5,10,Not given,Not given
+1639,3. Steady shoppers,4. Healthy,120.80,310.05,6.9,0,Not given,Not given
+1640,3. Steady shoppers,5. Not a regular,0,0,,4,Not given,Not given
+1641,"6. Light shoppers, drifting away",5. Not a regular,0,0,,76,Not given,Not given
+1642,3. Steady shoppers,2. Medium risk,175.51,120.51,6.3,0,Not given,Not given
+1643,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+1644,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1645,"6. Light shoppers, drifting away",5. Not a regular,0,0,,323,Not given,Not given
+1646,"6. Light shoppers, drifting away",1. High risk,144.77,0,12.2,78,Not given,Not given
+1647,"6. Light shoppers, drifting away",5. Not a regular,0,0,,24,Not given,Not given
+1648,1. Best shoppers,2. Medium risk,461.50,244.79,7.3,0,35-44,15-24K
+1649,"6. Light shoppers, drifting away",4. Healthy,80.79,252.36,12.6,17,35-44,150-174K
+1650,3. Steady shoppers,2. Medium risk,304.89,141.38,5.7,0,45-54,75-99K
+1651,3. Steady shoppers,4. Healthy,224.65,417.66,8.1,7,Not given,Not given
+1652,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+1653,1. Best shoppers,4. Healthy,1490.59,1899.21,1.7,1,35-44,Under 15K
+1654,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+1655,"6. Light shoppers, drifting away",5. Not a regular,0,0,,75,Not given,Not given
+1656,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+1657,"6. Light shoppers, drifting away",5. Not a regular,0,0,,36,Not given,Not given
+1658,"5. Light shoppers, seen lately",2. Medium risk,256.87,147.37,13.2,0,Not given,Not given
+1659,"2. Best shoppers, not seen lately",3. Watch,444.30,378.55,3.7,16,Not given,Not given
+1660,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+1661,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+1662,"2. Best shoppers, not seen lately",1. High risk,938.40,516.12,7.7,16,35-44,150-174K
+1663,3. Steady shoppers,1. High risk,108.83,59.40,4.5,14,Not given,Not given
+1664,3. Steady shoppers,2. Medium risk,626.10,426.74,7.3,0,Not given,Not given
+1665,"5. Light shoppers, seen lately",4. Healthy,129.31,138.93,9.7,1,Not given,Not given
+1666,"4. Steady shoppers, not seen lately",1. High risk,115.77,5.99,6.5,52,Not given,Not given
+1667,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1668,3. Steady shoppers,4. Healthy,227.45,280.60,8.1,2,Not given,Not given
+1669,"6. Light shoppers, drifting away",5. Not a regular,0,0,,42,Not given,Not given
+1670,"6. Light shoppers, drifting away",5. Not a regular,0,0,,102,Not given,Not given
+1671,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+1672,"5. Light shoppers, seen lately",2. Medium risk,218.97,149.91,11.3,1,Not given,Not given
+1673,3. Steady shoppers,5. Not a regular,0,0,,15,Not given,Not given
+1674,"6. Light shoppers, drifting away",5. Not a regular,0,0,,230,Not given,Not given
+1675,"2. Best shoppers, not seen lately",1. High risk,439.06,142.49,5.9,16,Not given,Not given
+1676,1. Best shoppers,4. Healthy,139.09,912.65,7.2,1,35-44,75-99K
+1677,1. Best shoppers,4. Healthy,1065.51,1184.43,3.8,3,45-54,75-99K
+1678,"6. Light shoppers, drifting away",5. Not a regular,0,0,,52,45-54,75-99K
+1679,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1680,"4. Steady shoppers, not seen lately",1. High risk,399.43,18.22,8.6,38,25-34,15-24K
+1681,3. Steady shoppers,2. Medium risk,288.96,165.97,8.4,5,Not given,Not given
+1682,"6. Light shoppers, drifting away",5. Not a regular,0,0,,61,Not given,Not given
+1683,3. Steady shoppers,4. Healthy,195.65,249.40,9.1,7,Not given,Not given
+1684,"5. Light shoppers, seen lately",4. Healthy,57.40,72.34,9.0,4,Not given,Not given
+1685,3. Steady shoppers,5. Not a regular,0,0,,2,Not given,Not given
+1686,3. Steady shoppers,4. Healthy,102.05,159.74,6.4,2,45-54,15-24K
+1687,3. Steady shoppers,4. Healthy,208.89,313.67,6.2,8,Not given,Not given
+1688,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+1689,3. Steady shoppers,4. Healthy,290.18,318.20,5.6,1,45-54,50-74K
+1690,"6. Light shoppers, drifting away",4. Healthy,157.05,261.74,13.5,10,Not given,Not given
+1691,3. Steady shoppers,4. Healthy,159.01,348.29,12.8,1,Not given,Not given
+1692,3. Steady shoppers,4. Healthy,84.07,222.01,5.3,4,35-44,50-74K
+1693,1. Best shoppers,4. Healthy,412.58,1068.80,4.3,1,25-34,35-49K
+1694,1. Best shoppers,4. Healthy,658.55,702.22,5.3,5,35-44,15-24K
+1695,"5. Light shoppers, seen lately",2. Medium risk,93.64,16.93,6.0,3,35-44,25-34K
+1696,3. Steady shoppers,2. Medium risk,320.28,105.73,9.1,15,45-54,50-74K
+1697,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+1698,3. Steady shoppers,5. Not a regular,0,0,,1,Not given,Not given
+1699,"6. Light shoppers, drifting away",5. Not a regular,0,0,,30,Not given,Not given
+1700,"6. Light shoppers, drifting away",5. Not a regular,0,0,,27,Not given,Not given
+1701,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1702,3. Steady shoppers,5. Not a regular,0,0,,0,Not given,Not given
+1703,1. Best shoppers,4. Healthy,736.49,601.48,2.8,1,Not given,Not given
+1704,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1705,3. Steady shoppers,2. Medium risk,294.00,106.84,4.1,8,Not given,Not given
+1706,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1707,1. Best shoppers,4. Healthy,360.88,447.68,1.8,0,35-44,25-34K
+1708,3. Steady shoppers,4. Healthy,369.00,364.29,12.6,0,45-54,25-34K
+1709,3. Steady shoppers,4. Healthy,133.42,113.19,7.6,14,25-34,35-49K
+1710,1. Best shoppers,2. Medium risk,992.70,390.28,4.7,1,35-44,150-174K
+1711,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1712,"6. Light shoppers, drifting away",5. Not a regular,0,0,,30,Not given,Not given
+1713,3. Steady shoppers,5. Not a regular,0,0,,9,Not given,Not given
+1714,"6. Light shoppers, drifting away",5. Not a regular,0,0,,120,Not given,Not given
+1715,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1716,3. Steady shoppers,4. Healthy,68.34,133.51,5.4,1,Not given,Not given
+1717,3. Steady shoppers,4. Healthy,102.11,295.55,7.5,1,Not given,Not given
+1718,"6. Light shoppers, drifting away",2. Medium risk,201.12,46.34,11.0,19,Not given,Not given
+1719,"5. Light shoppers, seen lately",4. Healthy,108.02,438.40,11.5,0,Not given,Not given
+1720,1. Best shoppers,4. Healthy,389.38,717.33,4.5,5,45-54,50-74K
+1721,"6. Light shoppers, drifting away",1. High risk,99.10,25.87,14.0,39,Not given,Not given
+1722,1. Best shoppers,4. Healthy,556.76,548.76,4.4,4,45-54,15-24K
+1723,"2. Best shoppers, not seen lately",3. Watch,453.98,367.52,7.3,15,Not given,Not given
+1724,"6. Light shoppers, drifting away",4. Healthy,159.54,172.44,9.3,8,Not given,Not given
+1725,"6. Light shoppers, drifting away",5. Not a regular,0,0,,77,Not given,Not given
+1726,1. Best shoppers,4. Healthy,719.95,949.61,5.7,2,55-64,75-99K
+1728,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1729,"5. Light shoppers, seen lately",4. Healthy,91.66,70.46,13.4,2,Not given,Not given
+1730,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1731,3. Steady shoppers,4. Healthy,217.09,445.96,14.0,3,Not given,Not given
+1732,3. Steady shoppers,4. Healthy,346.86,334.16,6.6,7,Not given,Not given
+1733,"6. Light shoppers, drifting away",1. High risk,305.35,204.52,10.4,28,Not given,Not given
+1734,"6. Light shoppers, drifting away",5. Not a regular,0,0,,25,Not given,Not given
+1735,3. Steady shoppers,4. Healthy,290.33,757.57,6.8,1,Not given,Not given
+1736,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+1737,"5. Light shoppers, seen lately",4. Healthy,93.39,106.26,8.3,1,Not given,Not given
+1738,"5. Light shoppers, seen lately",2. Medium risk,194.83,116.17,10.4,4,Not given,Not given
+1739,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1740,1. Best shoppers,4. Healthy,1271.22,1007.49,1.7,2,19-24,250K+
+1741,"6. Light shoppers, drifting away",5. Not a regular,0,0,,39,Not given,Not given
+1742,1. Best shoppers,4. Healthy,179.60,140.38,2.2,2,Not given,Not given
+1743,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1744,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1745,3. Steady shoppers,1. High risk,57.27,13.97,5.4,14,45-54,Under 15K
+1746,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,26,Not given,Not given
+1747,3. Steady shoppers,4. Healthy,112.07,238.71,12.1,7,Not given,Not given
+1748,1. Best shoppers,4. Healthy,633.42,508.92,3.0,4,45-54,35-49K
+1749,3. Steady shoppers,4. Healthy,180.37,375.58,6.0,7,55-64,35-49K
+1750,"6. Light shoppers, drifting away",5. Not a regular,0,0,,61,Not given,Not given
+1751,1. Best shoppers,4. Healthy,366.31,388.29,3.3,0,25-34,15-24K
+1752,1. Best shoppers,2. Medium risk,784.74,474.43,4.5,1,Not given,Not given
+1753,"2. Best shoppers, not seen lately",3. Watch,353.87,310.09,1.9,11,45-54,35-49K
+1754,1. Best shoppers,4. Healthy,295.21,273.76,4.0,3,Not given,Not given
+1755,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1756,"6. Light shoppers, drifting away",5. Not a regular,0,0,,94,Not given,Not given
+1757,"6. Light shoppers, drifting away",5. Not a regular,0,0,,195,Not given,Not given
+1758,3. Steady shoppers,4. Healthy,150.11,323.07,6.7,0,Not given,Not given
+1759,"2. Best shoppers, not seen lately",3. Watch,362.79,297.48,3.4,7,35-44,35-49K
+1760,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1761,3. Steady shoppers,5. Not a regular,0,0,,10,Not given,Not given
+1762,"2. Best shoppers, not seen lately",3. Watch,967.08,1080.93,3.4,13,45-54,125-149K
+1763,"2. Best shoppers, not seen lately",4. Healthy,318.59,375.83,3.5,7,Not given,Not given
+1764,1. Best shoppers,4. Healthy,1502.66,1808.06,5.3,2,45-54,75-99K
+1765,"2. Best shoppers, not seen lately",2. Medium risk,353.47,214.03,8.3,7,45-54,35-49K
+1766,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+1767,1. Best shoppers,2. Medium risk,335.21,180.98,2.7,3,Not given,Not given
+1768,3. Steady shoppers,4. Healthy,66.98,186.51,8.2,10,Not given,Not given
+1769,1. Best shoppers,4. Healthy,827.13,613.66,5.2,0,Not given,Not given
+1770,1. Best shoppers,4. Healthy,305.64,236.30,3.1,0,Not given,Not given
+1771,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1772,"6. Light shoppers, drifting away",3. Watch,80.74,76.38,9.3,28,Not given,Not given
+1773,3. Steady shoppers,1. High risk,255.96,154.09,9.3,19,Not given,Not given
+1774,3. Steady shoppers,4. Healthy,308.80,510.50,11.8,0,Not given,Not given
+1775,"2. Best shoppers, not seen lately",1. High risk,992.30,573.82,3.8,13,45-54,75-99K
+1776,1. Best shoppers,4. Healthy,76.17,61.08,5.4,0,Not given,Not given
+1777,3. Steady shoppers,2. Medium risk,187.50,62.34,7.7,3,Not given,Not given
+1778,"2. Best shoppers, not seen lately",4. Healthy,419.45,383.36,6.1,10,25-34,35-49K
+1779,3. Steady shoppers,2. Medium risk,530.71,151.65,6.7,10,65+,75-99K
+1780,"6. Light shoppers, drifting away",5. Not a regular,0,0,,42,Not given,Not given
+1781,3. Steady shoppers,1. High risk,258.51,49.76,8.8,19,Not given,Not given
+1782,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,Not given,Not given
+1783,3. Steady shoppers,4. Healthy,422.84,388.24,11.6,0,Not given,Not given
+1784,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1785,3. Steady shoppers,4. Healthy,113.54,304.03,7.0,3,25-34,35-49K
+1786,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1787,"6. Light shoppers, drifting away",5. Not a regular,0,0,,73,Not given,Not given
+1788,1. Best shoppers,4. Healthy,862.39,947.32,4.9,2,35-44,75-99K
+1789,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+1790,3. Steady shoppers,2. Medium risk,275.03,152.04,12.1,10,Not given,Not given
+1791,1. Best shoppers,2. Medium risk,306.20,192.59,5.1,2,45-54,100-124K
+1792,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1793,"4. Steady shoppers, not seen lately",1. High risk,182.59,0,12.6,58,Not given,Not given
+1794,3. Steady shoppers,4. Healthy,267.56,341.63,9.0,0,Not given,Not given
+1795,1. Best shoppers,4. Healthy,966.06,841.54,1.3,0,45-54,25-34K
+1796,3. Steady shoppers,2. Medium risk,511.25,163.14,12.7,2,19-24,35-49K
+1797,1. Best shoppers,4. Healthy,703.48,611.10,6.1,2,65+,Under 15K
+1798,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,34,Not given,Not given
+1799,"6. Light shoppers, drifting away",5. Not a regular,0,0,,54,Not given,Not given
+1800,"6. Light shoppers, drifting away",5. Not a regular,0,0,,7,35-44,175-199K
+1801,"6. Light shoppers, drifting away",4. Healthy,124.11,96.24,13.2,13,Not given,Not given
+1802,3. Steady shoppers,4. Healthy,642.03,594.24,12.1,18,45-54,150-174K
+1803,1. Best shoppers,4. Healthy,721.52,873.19,3.4,2,19-24,50-74K
+1804,1. Best shoppers,4. Healthy,534.49,672.55,3.1,3,65+,35-49K
+1805,"5. Light shoppers, seen lately",2. Medium risk,52.82,28.82,13.0,0,Not given,Not given
+1806,1. Best shoppers,2. Medium risk,453.30,245.36,5.0,3,Not given,Not given
+1807,"2. Best shoppers, not seen lately",1. High risk,706.96,455.94,3.3,10,Not given,Not given
+1808,3. Steady shoppers,3. Watch,57.39,129.65,7.8,16,Not given,Not given
+1809,"6. Light shoppers, drifting away",4. Healthy,192.68,172.46,10.5,10,Not given,Not given
+1810,"2. Best shoppers, not seen lately",3. Watch,323.32,361.03,3.3,7,Not given,Not given
+1811,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+1812,3. Steady shoppers,2. Medium risk,267.12,177.19,6.2,1,45-54,50-74K
+1813,"6. Light shoppers, drifting away",5. Not a regular,0,0,,45,Not given,Not given
+1814,3. Steady shoppers,2. Medium risk,354.31,52.33,11.8,17,65+,150-174K
+1815,1. Best shoppers,4. Healthy,747.92,652.88,7.4,1,45-54,25-34K
+1816,1. Best shoppers,4. Healthy,160.84,400.31,4.6,2,19-24,Under 15K
+1817,"6. Light shoppers, drifting away",4. Healthy,129.68,241.74,11.5,7,Not given,Not given
+1818,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+1819,"6. Light shoppers, drifting away",4. Healthy,128.17,128.75,9.9,8,Not given,Not given
+1820,"2. Best shoppers, not seen lately",2. Medium risk,414.89,137.18,6.4,8,45-54,150-174K
+1821,1. Best shoppers,4. Healthy,751.99,550.80,4.1,1,Not given,Not given
+1822,"2. Best shoppers, not seen lately",1. High risk,201.25,64.60,4.4,17,55-64,35-49K
+1823,1. Best shoppers,4. Healthy,1011.02,1210.13,2.3,1,45-54,75-99K
+1824,"2. Best shoppers, not seen lately",3. Watch,279.08,223.34,4.6,15,Not given,Not given
+1825,"6. Light shoppers, drifting away",5. Not a regular,0,0,,56,Not given,Not given
+1826,3. Steady shoppers,4. Healthy,57.90,168.26,6.3,3,Not given,Not given
+1827,"5. Light shoppers, seen lately",4. Healthy,91.88,101.47,8.9,5,Not given,Not given
+1828,"6. Light shoppers, drifting away",5. Not a regular,0,0,,79,Not given,Not given
+1829,"2. Best shoppers, not seen lately",3. Watch,290.89,478.18,2.4,9,65+,75-99K
+1831,1. Best shoppers,4. Healthy,630.51,551.24,5.0,0,55-64,75-99K
+1832,"6. Light shoppers, drifting away",4. Healthy,68.97,120.01,10.6,12,Not given,Not given
+1833,3. Steady shoppers,2. Medium risk,324.03,119.85,7.4,1,25-34,25-34K
+1834,"2. Best shoppers, not seen lately",1. High risk,153.25,56.10,5.1,17,45-54,125-149K
+1835,1. Best shoppers,4. Healthy,869.32,656.06,3.0,1,Not given,Not given
+1836,"6. Light shoppers, drifting away",3. Watch,93.96,245.16,9.7,22,Not given,Not given
+1837,1. Best shoppers,4. Healthy,794.92,1123.71,3.8,1,Not given,Not given
+1838,"6. Light shoppers, drifting away",5. Not a regular,0,0,,42,Not given,Not given
+1839,3. Steady shoppers,4. Healthy,287.35,222.83,5.7,1,Not given,Not given
+1840,"6. Light shoppers, drifting away",5. Not a regular,0,0,,92,Not given,Not given
+1841,3. Steady shoppers,5. Not a regular,0,0,,3,45-54,35-49K
+1842,"6. Light shoppers, drifting away",5. Not a regular,0,0,,63,Not given,Not given
+1843,"6. Light shoppers, drifting away",4. Healthy,105.92,125.71,12.8,16,Not given,Not given
+1844,"4. Steady shoppers, not seen lately",1. High risk,212.84,97.25,7.0,26,45-54,250K+
+1845,1. Best shoppers,4. Healthy,756.40,1005.95,5.1,0,45-54,175-199K
+1846,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1847,3. Steady shoppers,4. Healthy,178.46,228.05,6.7,3,45-54,175-199K
+1848,3. Steady shoppers,4. Healthy,513.63,766.35,10.3,1,45-54,75-99K
+1849,"2. Best shoppers, not seen lately",3. Watch,169.93,312.59,4.1,12,Not given,Not given
+1850,"2. Best shoppers, not seen lately",3. Watch,303.95,433.13,3.6,12,65+,75-99K
+1851,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+1852,1. Best shoppers,4. Healthy,72.98,290.96,5.0,1,Not given,Not given
+1853,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+1854,1. Best shoppers,4. Healthy,455.28,786.54,3.8,4,Not given,Not given
+1855,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+1856,1. Best shoppers,4. Healthy,324.73,463.52,2.0,0,Not given,Not given
+1857,3. Steady shoppers,2. Medium risk,123.35,37.55,8.1,3,Not given,Not given
+1858,3. Steady shoppers,4. Healthy,235.10,210.95,9.0,10,25-34,150-174K
+1859,"6. Light shoppers, drifting away",5. Not a regular,0,0,,50,Not given,Not given
+1860,"6. Light shoppers, drifting away",3. Watch,69.99,52.22,7.9,20,Not given,Not given
+1861,3. Steady shoppers,2. Medium risk,174.48,119.78,6.2,9,25-34,15-24K
+1862,3. Steady shoppers,5. Not a regular,0,0,,7,Not given,Not given
+1863,"6. Light shoppers, drifting away",5. Not a regular,0,0,,180,Not given,Not given
+1864,"2. Best shoppers, not seen lately",1. High risk,1855.20,1182.36,5.0,15,45-54,125-149K
+1865,1. Best shoppers,4. Healthy,501.66,407.37,4.3,0,45-54,50-74K
+1866,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1867,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1868,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+1869,3. Steady shoppers,4. Healthy,223.78,240.43,6.4,1,19-24,35-49K
+1870,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+1871,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+1872,1. Best shoppers,2. Medium risk,302.32,154.32,5.1,0,Not given,Not given
+1873,"2. Best shoppers, not seen lately",4. Healthy,470.43,403.64,4.6,8,35-44,15-24K
+1874,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+1875,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+1877,"5. Light shoppers, seen lately",2. Medium risk,355.75,128.19,12.4,0,Not given,Not given
+1878,"6. Light shoppers, drifting away",5. Not a regular,0,0,,99,Not given,Not given
+1879,1. Best shoppers,4. Healthy,351.14,480.59,2.4,1,65+,35-49K
+1880,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1881,3. Steady shoppers,1. High risk,182.72,82.88,5.4,17,Not given,Not given
+1882,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+1883,3. Steady shoppers,4. Healthy,103.50,129.79,7.7,10,Not given,Not given
+1884,"5. Light shoppers, seen lately",2. Medium risk,75.21,30.45,12.2,4,Not given,Not given
+1885,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1886,"6. Light shoppers, drifting away",5. Not a regular,0,0,,252,Not given,Not given
+1887,3. Steady shoppers,1. High risk,118.01,66.04,5.1,14,Not given,Not given
+1888,"6. Light shoppers, drifting away",5. Not a regular,0,0,,126,Not given,Not given
+1889,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1890,"5. Light shoppers, seen lately",2. Medium risk,237.27,81.51,10.4,2,Not given,Not given
+1891,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+1892,"2. Best shoppers, not seen lately",1. High risk,324.08,200.91,3.1,10,35-44,35-49K
+1893,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+1894,3. Steady shoppers,4. Healthy,248.75,198.53,14.0,1,35-44,100-124K
+1895,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+1896,3. Steady shoppers,4. Healthy,353.17,350.50,5.8,2,45-54,50-74K
+1898,"6. Light shoppers, drifting away",5. Not a regular,0,0,,36,Not given,Not given
+1899,1. Best shoppers,4. Healthy,1139.42,1141.14,9.8,0,25-34,25-34K
+1900,3. Steady shoppers,4. Healthy,1169.34,1248.98,8.7,9,Not given,Not given
+1901,1. Best shoppers,4. Healthy,607.10,967.59,2.0,0,45-54,35-49K
+1902,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+1903,"6. Light shoppers, drifting away",5. Not a regular,0,0,,30,Not given,Not given
+1904,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+1905,3. Steady shoppers,2. Medium risk,113.12,49.02,8.6,0,Not given,Not given
+1906,1. Best shoppers,4. Healthy,652.55,1101.10,4.9,0,Not given,Not given
+1907,1. Best shoppers,4. Healthy,362.48,1008.64,2.9,0,25-34,50-74K
+1908,"6. Light shoppers, drifting away",1. High risk,104.82,0,7.3,61,Not given,Not given
+1909,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1910,"6. Light shoppers, drifting away",5. Not a regular,0,0,,35,Not given,Not given
+1911,3. Steady shoppers,5. Not a regular,0,0,,0,35-44,50-74K
+1912,3. Steady shoppers,4. Healthy,92.59,148.76,9.5,1,Not given,Not given
+1913,"6. Light shoppers, drifting away",5. Not a regular,0,0,,59,Not given,Not given
+1914,1. Best shoppers,4. Healthy,341.46,346.81,5.2,1,55-64,75-99K
+1915,"6. Light shoppers, drifting away",5. Not a regular,0,0,,127,Not given,Not given
+1916,"2. Best shoppers, not seen lately",3. Watch,187.81,150.66,4.8,14,Not given,Not given
+1917,1. Best shoppers,4. Healthy,413.50,556.36,2.9,0,65+,15-24K
+1918,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+1919,3. Steady shoppers,4. Healthy,411.21,402.54,9.9,1,35-44,35-49K
+1920,3. Steady shoppers,4. Healthy,107.24,163.11,7.0,1,55-64,50-74K
+1921,3. Steady shoppers,4. Healthy,99.48,223.97,4.6,2,35-44,35-49K
+1922,3. Steady shoppers,4. Healthy,464.80,338.41,6.4,5,Not given,Not given
+1923,3. Steady shoppers,4. Healthy,213.71,471.12,5.6,8,19-24,35-49K
+1924,1. Best shoppers,3. Watch,295.16,441.28,3.1,7,Not given,Not given
+1925,3. Steady shoppers,3. Watch,111.45,105.93,7.9,18,Not given,Not given
+1926,3. Steady shoppers,4. Healthy,167.74,210.24,9.7,11,25-34,35-49K
+1927,1. Best shoppers,4. Healthy,85.93,718.06,7.6,7,19-24,Under 15K
+1928,3. Steady shoppers,4. Healthy,156.25,125.59,6.7,4,35-44,75-99K
+1929,3. Steady shoppers,2. Medium risk,457.19,304.29,13.5,8,35-44,25-34K
+1930,3. Steady shoppers,5. Not a regular,0,0,,1,Not given,Not given
+1931,3. Steady shoppers,2. Medium risk,291.77,94.08,6.5,9,45-54,50-74K
+1932,3. Steady shoppers,2. Medium risk,56.40,18.95,8.1,10,Not given,Not given
+1933,"5. Light shoppers, seen lately",4. Healthy,122.85,117.65,10.9,3,Not given,Not given
+1934,"6. Light shoppers, drifting away",5. Not a regular,0,0,,100,Not given,Not given
+1935,1. Best shoppers,4. Healthy,883.63,1331.26,6.7,1,55-64,150-174K
+1936,1. Best shoppers,3. Watch,150.85,366.79,3.1,7,Not given,Not given
+1937,1. Best shoppers,4. Healthy,476.85,697.57,5.1,1,45-54,50-74K
+1938,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+1939,3. Steady shoppers,4. Healthy,358.52,469.76,11.4,19,35-44,50-74K
+1940,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+1941,3. Steady shoppers,4. Healthy,50.38,43.14,5.1,10,Not given,Not given
+1942,"2. Best shoppers, not seen lately",3. Watch,520.74,589.91,4.5,11,Not given,Not given
+1943,1. Best shoppers,4. Healthy,146.78,265.88,4.5,2,Not given,Not given
+1944,1. Best shoppers,4. Healthy,952.88,1113.63,5.6,7,25-34,125-149K
+1945,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+1946,3. Steady shoppers,4. Healthy,343.09,307.06,12.6,7,25-34,75-99K
+1947,1. Best shoppers,4. Healthy,628.93,814.91,6.4,0,Not given,Not given
+1948,3. Steady shoppers,4. Healthy,238.06,217.55,5.6,0,35-44,50-74K
+1949,3. Steady shoppers,4. Healthy,75.23,386.88,8.7,14,45-54,Under 15K
+1950,"6. Light shoppers, drifting away",5. Not a regular,0,0,,30,Not given,Not given
+1951,"6. Light shoppers, drifting away",5. Not a regular,0,0,,47,Not given,Not given
+1952,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1953,3. Steady shoppers,5. Not a regular,0,0,,3,45-54,50-74K
+1954,1. Best shoppers,4. Healthy,154.90,258.52,4.5,5,Not given,Not given
+1955,"2. Best shoppers, not seen lately",3. Watch,849.12,742.13,6.5,15,25-34,35-49K
+1956,"5. Light shoppers, seen lately",4. Healthy,137.63,654.74,12.9,2,Not given,Not given
+1957,"4. Steady shoppers, not seen lately",4. Healthy,170.33,345.33,13.7,21,Not given,Not given
+1958,"6. Light shoppers, drifting away",5. Not a regular,0,0,,25,Not given,Not given
+1959,"2. Best shoppers, not seen lately",1. High risk,389.21,0,4.6,64,Not given,Not given
+1960,3. Steady shoppers,4. Healthy,153.04,252.77,10.5,9,Not given,Not given
+1961,"5. Light shoppers, seen lately",4. Healthy,131.25,152.85,9.9,3,Not given,Not given
+1962,1. Best shoppers,2. Medium risk,519.62,292.33,5.3,2,65+,25-34K
+1963,"6. Light shoppers, drifting away",5. Not a regular,0,0,,49,Not given,Not given
+1964,3. Steady shoppers,4. Healthy,165.99,136.35,9.6,2,65+,Under 15K
+1965,1. Best shoppers,4. Healthy,199.37,254.20,4.8,1,25-34,50-74K
+1966,1. Best shoppers,4. Healthy,702.99,649.57,4.6,1,Not given,Not given
+1967,3. Steady shoppers,4. Healthy,194.90,214.44,8.6,2,Not given,Not given
+1968,3. Steady shoppers,4. Healthy,157.70,191.69,8.2,1,Not given,Not given
+1969,1. Best shoppers,4. Healthy,223.70,326.65,2.9,1,Not given,Not given
+1970,3. Steady shoppers,2. Medium risk,273.83,32.21,8.9,0,Not given,Not given
+1971,3. Steady shoppers,5. Not a regular,0,0,,8,Not given,Not given
+1972,3. Steady shoppers,4. Healthy,99.96,143.70,7.6,12,Not given,Not given
+1973,"6. Light shoppers, drifting away",5. Not a regular,0,0,,63,Not given,Not given
+1974,"2. Best shoppers, not seen lately",5. Not a regular,0,0,,139,Not given,Not given
+1975,1. Best shoppers,4. Healthy,1443.90,1585.92,2.4,0,35-44,75-99K
+1976,"2. Best shoppers, not seen lately",4. Healthy,93.17,258.02,4.8,9,25-34,50-74K
+1977,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+1978,"6. Light shoppers, drifting away",3. Watch,76.35,61.90,9.9,24,Not given,Not given
+1979,"5. Light shoppers, seen lately",4. Healthy,62.94,56.63,7.7,1,45-54,150-174K
+1980,3. Steady shoppers,5. Not a regular,0,0,,1,55-64,50-74K
+1981,3. Steady shoppers,4. Healthy,167.96,138.07,7.2,0,Not given,Not given
+1982,3. Steady shoppers,4. Healthy,436.34,351.27,5.8,9,25-34,100-124K
+1983,"6. Light shoppers, drifting away",5. Not a regular,0,0,,43,Not given,Not given
+1984,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+1985,1. Best shoppers,4. Healthy,976.46,962.33,4.6,0,25-34,50-74K
+1986,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+1987,3. Steady shoppers,4. Healthy,352.09,250.39,7.5,11,Not given,Not given
+1988,1. Best shoppers,4. Healthy,752.34,708.62,6.6,2,Not given,Not given
+1989,"2. Best shoppers, not seen lately",3. Watch,221.86,264.25,4.2,13,65+,15-24K
+1990,3. Steady shoppers,4. Healthy,433.57,364.15,6.4,0,35-44,125-149K
+1991,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+1992,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+1993,3. Steady shoppers,5. Not a regular,0,0,,0,Not given,Not given
+1994,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+1995,"2. Best shoppers, not seen lately",4. Healthy,1492.41,1840.87,4.7,8,25-34,25-34K
+1996,3. Steady shoppers,4. Healthy,101.67,245.30,5.6,0,Not given,Not given
+1997,3. Steady shoppers,4. Healthy,64.03,439.24,11.7,1,25-34,50-74K
+1998,1. Best shoppers,2. Medium risk,131.45,91.38,2.4,1,Not given,Not given
+1999,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2000,"6. Light shoppers, drifting away",2. Medium risk,83.67,20.94,11.4,12,Not given,Not given
+2001,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+2002,3. Steady shoppers,4. Healthy,342.95,319.42,12.4,9,35-44,35-49K
+2003,"6. Light shoppers, drifting away",4. Healthy,257.59,252.89,12.7,13,Not given,Not given
+2004,1. Best shoppers,4. Healthy,701.32,1051.27,2.9,0,45-54,50-74K
+2005,"5. Light shoppers, seen lately",2. Medium risk,190.04,93.88,10.8,0,Not given,Not given
+2006,3. Steady shoppers,4. Healthy,458.18,671.70,8.5,7,45-54,Under 15K
+2007,1. Best shoppers,4. Healthy,726.91,857.08,5.3,1,45-54,50-74K
+2008,3. Steady shoppers,4. Healthy,175.98,261.85,8.7,0,Not given,Not given
+2009,"6. Light shoppers, drifting away",5. Not a regular,0,0,,333,Not given,Not given
+2010,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+2011,3. Steady shoppers,4. Healthy,101.25,131.00,5.8,1,45-54,75-99K
+2012,1. Best shoppers,4. Healthy,641.34,1026.14,3.2,1,45-54,25-34K
+2013,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,33,19-24,25-34K
+2014,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+2015,1. Best shoppers,4. Healthy,667.03,550.45,5.2,1,Not given,Not given
+2016,3. Steady shoppers,5. Not a regular,0,0,,0,Not given,Not given
+2017,1. Best shoppers,4. Healthy,697.84,605.31,5.2,1,45-54,75-99K
+2018,1. Best shoppers,4. Healthy,474.43,786.46,4.4,0,45-54,50-74K
+2019,1. Best shoppers,4. Healthy,123.02,1044.89,2.1,1,Not given,Not given
+2020,1. Best shoppers,4. Healthy,819.34,709.91,3.0,0,35-44,100-124K
+2021,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+2022,1. Best shoppers,4. Healthy,1104.57,994.11,7.4,0,Not given,Not given
+2023,3. Steady shoppers,4. Healthy,129.94,343.62,5.7,0,45-54,35-49K
+2024,3. Steady shoppers,4. Healthy,476.27,379.87,10.3,1,25-34,125-149K
+2025,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+2026,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+2027,"2. Best shoppers, not seen lately",5. Not a regular,0,0,,42,Not given,Not given
+2028,3. Steady shoppers,4. Healthy,149.48,132.81,8.3,5,Not given,Not given
+2029,3. Steady shoppers,2. Medium risk,301.77,98.46,8.7,12,Not given,Not given
+2030,3. Steady shoppers,4. Healthy,377.13,317.31,6.5,0,35-44,75-99K
+2031,"6. Light shoppers, drifting away",5. Not a regular,0,0,,300,Not given,Not given
+2032,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+2033,"4. Steady shoppers, not seen lately",1. High risk,229.85,153.28,5.6,37,Not given,Not given
+2034,1. Best shoppers,4. Healthy,308.91,333.44,5.1,2,Not given,Not given
+2035,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+2036,3. Steady shoppers,4. Healthy,455.27,914.84,11.3,5,Not given,Not given
+2037,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2038,"5. Light shoppers, seen lately",4. Healthy,119.69,123.20,10.0,4,Not given,Not given
+2040,1. Best shoppers,1. High risk,84.58,31.82,3.1,7,25-34,25-34K
+2041,1. Best shoppers,4. Healthy,924.88,716.45,4.2,1,35-44,35-49K
+2042,3. Steady shoppers,5. Not a regular,0,0,,11,Not given,Not given
+2043,3. Steady shoppers,4. Healthy,212.98,228.25,9.9,7,Not given,Not given
+2044,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2045,"6. Light shoppers, drifting away",5. Not a regular,0,0,,52,Not given,Not given
+2046,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+2047,3. Steady shoppers,5. Not a regular,0,0,,12,Not given,Not given
+2048,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+2049,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+2050,3. Steady shoppers,2. Medium risk,289.57,201.72,6.5,1,35-44,25-34K
+2051,"6. Light shoppers, drifting away",5. Not a regular,0,0,,187,Not given,Not given
+2052,"6. Light shoppers, drifting away",5. Not a regular,0,0,,57,Not given,Not given
+2053,1. Best shoppers,4. Healthy,280.84,318.19,4.1,3,45-54,15-24K
+2054,"6. Light shoppers, drifting away",5. Not a regular,0,0,,67,Not given,Not given
+2055,1. Best shoppers,4. Healthy,177.06,330.03,3.7,0,Not given,Not given
+2056,3. Steady shoppers,4. Healthy,194.32,226.00,8.8,0,Not given,Not given
+2057,3. Steady shoppers,2. Medium risk,415.26,135.25,6.3,2,35-44,35-49K
+2058,1. Best shoppers,4. Healthy,454.32,697.48,4.8,1,25-34,125-149K
+2059,"6. Light shoppers, drifting away",5. Not a regular,0,0,,65,Not given,Not given
+2060,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+2061,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2062,3. Steady shoppers,2. Medium risk,223.64,112.23,5.9,1,25-34,25-34K
+2063,"4. Steady shoppers, not seen lately",1. High risk,238.67,163.98,9.5,30,55-64,75-99K
+2064,1. Best shoppers,4. Healthy,670.48,613.28,2.4,1,19-24,50-74K
+2065,3. Steady shoppers,2. Medium risk,430.79,278.27,7.3,0,Not given,Not given
+2066,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,72,Not given,Not given
+2068,3. Steady shoppers,4. Healthy,231.53,246.54,5.6,0,55-64,50-74K
+2069,3. Steady shoppers,2. Medium risk,191.22,93.20,9.3,7,35-44,15-24K
+2070,1. Best shoppers,4. Healthy,861.11,1015.56,1.9,1,45-54,50-74K
+2071,1. Best shoppers,3. Watch,172.55,142.08,2.9,7,Not given,Not given
+2073,"6. Light shoppers, drifting away",5. Not a regular,0,0,,66,Not given,Not given
+2074,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2075,1. Best shoppers,2. Medium risk,668.90,238.24,4.4,1,Not given,Not given
+2076,1. Best shoppers,4. Healthy,144.66,510.41,4.2,1,25-34,100-124K
+2077,"4. Steady shoppers, not seen lately",3. Watch,153.05,185.94,9.2,21,Not given,Not given
+2078,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2079,"4. Steady shoppers, not seen lately",3. Watch,114.63,248.49,7.9,23,Not given,Not given
+2080,3. Steady shoppers,5. Not a regular,0,0,,4,Not given,Not given
+2081,"6. Light shoppers, drifting away",5. Not a regular,0,0,,64,Not given,Not given
+2082,1. Best shoppers,4. Healthy,328.78,360.34,4.7,0,45-54,Under 15K
+2083,1. Best shoppers,4. Healthy,606.86,860.83,2.3,0,Not given,Not given
+2084,1. Best shoppers,2. Medium risk,490.40,253.48,5.5,0,55-64,125-149K
+2085,1. Best shoppers,4. Healthy,1151.46,973.95,2.7,3,35-44,35-49K
+2086,1. Best shoppers,4. Healthy,1071.43,875.33,1.7,0,45-54,25-34K
+2087,1. Best shoppers,4. Healthy,659.94,679.34,3.7,0,45-54,100-124K
+2088,1. Best shoppers,4. Healthy,712.91,687.90,5.9,4,25-34,35-49K
+2089,"6. Light shoppers, drifting away",5. Not a regular,0,0,,23,Not given,Not given
+2090,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+2091,"6. Light shoppers, drifting away",5. Not a regular,0,0,,70,Not given,Not given
+2092,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,89,35-44,Under 15K
+2093,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+2094,3. Steady shoppers,4. Healthy,357.00,262.05,8.0,0,45-54,50-74K
+2095,"4. Steady shoppers, not seen lately",1. High risk,528.45,142.91,6.2,30,Not given,Not given
+2096,"6. Light shoppers, drifting away",5. Not a regular,0,0,,58,Not given,Not given
+2097,1. Best shoppers,2. Medium risk,436.50,165.43,4.5,3,35-44,15-24K
+2098,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+2099,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+2100,3. Steady shoppers,4. Healthy,223.61,418.50,8.9,0,65+,35-49K
+2101,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+2102,3. Steady shoppers,4. Healthy,432.36,640.26,6.1,1,55-64,175-199K
+2103,"6. Light shoppers, drifting away",5. Not a regular,0,0,,87,Not given,Not given
+2104,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+2105,"6. Light shoppers, drifting away",5. Not a regular,0,0,,123,Not given,Not given
+2106,"6. Light shoppers, drifting away",5. Not a regular,0,0,,157,Not given,Not given
+2107,"4. Steady shoppers, not seen lately",1. High risk,467.97,232.18,6.5,22,35-44,75-99K
+2108,1. Best shoppers,2. Medium risk,148.13,86.77,5.2,0,Not given,Not given
+2109,1. Best shoppers,4. Healthy,272.28,215.14,4.6,4,Not given,Not given
+2110,1. Best shoppers,4. Healthy,988.48,1218.76,4.1,1,35-44,125-149K
+2111,3. Steady shoppers,2. Medium risk,210.14,111.21,6.8,0,45-54,75-99K
+2112,"2. Best shoppers, not seen lately",3. Watch,457.67,403.49,5.6,14,45-54,35-49K
+2113,"4. Steady shoppers, not seen lately",1. High risk,420.56,258.41,7.9,28,Not given,Not given
+2114,1. Best shoppers,2. Medium risk,339.14,104.06,5.0,3,Not given,Not given
+2115,1. Best shoppers,4. Healthy,671.79,990.53,3.3,0,35-44,150-174K
+2116,1. Best shoppers,4. Healthy,754.50,565.99,4.6,1,35-44,75-99K
+2117,3. Steady shoppers,4. Healthy,82.31,121.37,9.9,4,Not given,Not given
+2118,"6. Light shoppers, drifting away",5. Not a regular,0,0,,57,Not given,Not given
+2119,3. Steady shoppers,5. Not a regular,0,0,,0,25-34,50-74K
+2120,3. Steady shoppers,4. Healthy,206.72,369.47,10.9,13,Not given,Not given
+2121,"2. Best shoppers, not seen lately",2. Medium risk,550.78,377.30,6.1,8,55-64,35-49K
+2122,"6. Light shoppers, drifting away",5. Not a regular,0,0,,14,Not given,Not given
+2123,1. Best shoppers,4. Healthy,485.13,588.76,9.0,2,45-54,75-99K
+2124,1. Best shoppers,4. Healthy,481.33,486.73,4.7,3,25-34,50-74K
+2125,1. Best shoppers,4. Healthy,437.03,627.94,4.9,0,Not given,Not given
+2126,1. Best shoppers,2. Medium risk,461.58,252.97,5.0,7,Not given,Not given
+2127,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+2128,"6. Light shoppers, drifting away",5. Not a regular,0,0,,136,Not given,Not given
+2129,1. Best shoppers,4. Healthy,545.21,700.76,4.9,5,25-34,35-49K
+2130,"2. Best shoppers, not seen lately",4. Healthy,871.09,1303.29,7.0,12,25-34,50-74K
+2131,3. Steady shoppers,2. Medium risk,277.49,99.14,6.4,2,Not given,Not given
+2132,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2133,1. Best shoppers,4. Healthy,452.43,781.74,5.0,1,55-64,100-124K
+2134,1. Best shoppers,4. Healthy,817.31,967.92,8.7,2,35-44,35-49K
+2135,"6. Light shoppers, drifting away",5. Not a regular,0,0,,37,Not given,Not given
+2136,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2137,1. Best shoppers,2. Medium risk,268.79,182.38,3.9,0,Not given,Not given
+2138,3. Steady shoppers,4. Healthy,90.71,152.51,9.6,16,Not given,Not given
+2139,1. Best shoppers,4. Healthy,182.25,198.45,2.2,1,Not given,Not given
+2140,3. Steady shoppers,2. Medium risk,446.20,282.01,6.4,4,65+,15-24K
+2141,1. Best shoppers,4. Healthy,198.70,494.05,7.7,7,Not given,Not given
+2142,1. Best shoppers,4. Healthy,665.21,640.43,7.7,2,Not given,Not given
+2143,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+2144,3. Steady shoppers,2. Medium risk,462.08,287.01,9.8,7,Not given,Not given
+2145,"6. Light shoppers, drifting away",5. Not a regular,0,0,,58,Not given,Not given
+2146,"6. Light shoppers, drifting away",5. Not a regular,0,0,,40,Not given,Not given
+2147,1. Best shoppers,2. Medium risk,822.34,525.34,8.0,1,25-34,75-99K
+2148,3. Steady shoppers,2. Medium risk,266.71,170.03,5.9,11,55-64,35-49K
+2149,3. Steady shoppers,4. Healthy,270.04,283.73,7.2,7,Not given,Not given
+2150,"6. Light shoppers, drifting away",5. Not a regular,0,0,,58,Not given,Not given
+2151,"6. Light shoppers, drifting away",5. Not a regular,0,0,,39,Not given,Not given
+2152,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+2153,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+2154,1. Best shoppers,4. Healthy,214.86,301.89,4.1,0,45-54,35-49K
+2155,"6. Light shoppers, drifting away",5. Not a regular,0,0,,69,Not given,Not given
+2156,"2. Best shoppers, not seen lately",4. Healthy,376.67,397.77,7.8,14,45-54,50-74K
+2157,"6. Light shoppers, drifting away",5. Not a regular,0,0,,51,Not given,Not given
+2158,3. Steady shoppers,4. Healthy,94.51,346.45,9.8,0,25-34,50-74K
+2159,3. Steady shoppers,2. Medium risk,164.03,113.06,8.5,2,Not given,Not given
+2160,3. Steady shoppers,2. Medium risk,117.45,78.44,8.9,8,Not given,Not given
+2161,"5. Light shoppers, seen lately",4. Healthy,303.97,435.73,6.1,4,Not given,Not given
+2162,1. Best shoppers,4. Healthy,1425.11,1968.70,5.1,1,45-54,75-99K
+2163,"6. Light shoppers, drifting away",5. Not a regular,0,0,,18,Not given,Not given
+2164,"6. Light shoppers, drifting away",5. Not a regular,0,0,,249,Not given,Not given
+2165,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+2166,"6. Light shoppers, drifting away",5. Not a regular,0,0,,142,Not given,Not given
+2167,"6. Light shoppers, drifting away",5. Not a regular,0,0,,76,Not given,Not given
+2168,1. Best shoppers,4. Healthy,366.61,490.70,3.6,0,35-44,50-74K
+2169,"6. Light shoppers, drifting away",5. Not a regular,0,0,,22,Not given,Not given
+2170,1. Best shoppers,4. Healthy,576.84,412.83,2.8,0,Not given,Not given
+2171,1. Best shoppers,4. Healthy,536.50,483.00,6.2,1,Not given,Not given
+2172,3. Steady shoppers,4. Healthy,284.32,461.27,5.5,0,25-34,100-124K
+2173,3. Steady shoppers,2. Medium risk,626.16,230.12,6.9,0,25-34,35-49K
+2174,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+2175,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+2176,"4. Steady shoppers, not seen lately",1. High risk,88.94,0,5.7,67,Not given,Not given
+2177,"6. Light shoppers, drifting away",5. Not a regular,0,0,,41,Not given,Not given
+2178,"2. Best shoppers, not seen lately",1. High risk,86.43,27.29,3.7,39,Not given,Not given
+2179,"6. Light shoppers, drifting away",2. Medium risk,304.75,56.71,13.4,8,45-54,35-49K
+2180,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+2181,1. Best shoppers,4. Healthy,1070.79,1024.02,9.6,3,55-64,100-124K
+2182,3. Steady shoppers,2. Medium risk,115.15,39.62,9.4,8,45-54,75-99K
+2183,1. Best shoppers,2. Medium risk,470.90,276.50,4.7,1,65+,25-34K
+2184,"2. Best shoppers, not seen lately",4. Healthy,83.82,240.89,5.0,8,25-34,50-74K
+2185,3. Steady shoppers,4. Healthy,347.16,285.51,11.3,8,25-34,125-149K
+2186,"2. Best shoppers, not seen lately",3. Watch,562.10,700.46,4.9,10,35-44,25-34K
+2187,3. Steady shoppers,5. Not a regular,0,0,,19,Not given,Not given
+2188,1. Best shoppers,4. Healthy,317.78,316.57,5.0,4,65+,35-49K
+2189,3. Steady shoppers,4. Healthy,85.76,113.54,9.1,2,Not given,Not given
+2190,1. Best shoppers,4. Healthy,566.36,654.99,4.0,0,35-44,50-74K
+2191,"6. Light shoppers, drifting away",5. Not a regular,0,0,,39,Not given,Not given
+2192,"6. Light shoppers, drifting away",5. Not a regular,0,0,,28,Not given,Not given
+2193,1. Best shoppers,2. Medium risk,511.43,323.52,8.3,0,25-34,50-74K
+2194,1. Best shoppers,4. Healthy,498.81,612.84,2.3,0,55-64,25-34K
+2195,3. Steady shoppers,5. Not a regular,0,0,,0,Not given,Not given
+2196,3. Steady shoppers,4. Healthy,80.97,72.88,9.8,2,Not given,Not given
+2197,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+2198,1. Best shoppers,4. Healthy,768.81,681.30,2.5,0,35-44,25-34K
+2199,1. Best shoppers,4. Healthy,255.61,233.92,5.5,5,19-24,50-74K
+2200,1. Best shoppers,4. Healthy,727.45,591.96,4.5,1,45-54,Under 15K
+2202,"6. Light shoppers, drifting away",5. Not a regular,0,0,,26,Not given,Not given
+2203,"2. Best shoppers, not seen lately",1. High risk,616.46,63.79,7.9,33,45-54,50-74K
+2204,3. Steady shoppers,4. Healthy,82.60,119.31,4.6,5,Not given,Not given
+2205,"6. Light shoppers, drifting away",2. Medium risk,111.37,53.07,12.1,23,Not given,Not given
+2206,"6. Light shoppers, drifting away",5. Not a regular,0,0,,29,Not given,Not given
+2207,1. Best shoppers,4. Healthy,355.65,307.86,2.8,3,Not given,Not given
+2208,1. Best shoppers,4. Healthy,122.78,108.23,5.7,7,35-44,50-74K
+2209,1. Best shoppers,4. Healthy,524.61,801.67,4.1,0,25-34,35-49K
+2210,3. Steady shoppers,5. Not a regular,0,0,,0,Not given,Not given
+2211,3. Steady shoppers,4. Healthy,80.78,320.02,8.6,0,Not given,Not given
+2212,"6. Light shoppers, drifting away",5. Not a regular,0,0,,185,Not given,Not given
+2213,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+2214,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+2215,"2. Best shoppers, not seen lately",1. High risk,252.14,126.16,5.2,11,Not given,Not given
+2216,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2217,1. Best shoppers,4. Healthy,363.46,264.88,3.9,0,35-44,15-24K
+2218,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2219,"6. Light shoppers, drifting away",5. Not a regular,0,0,,231,Not given,Not given
+2220,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2221,1. Best shoppers,4. Healthy,197.81,141.39,5.2,2,65+,35-49K
+2222,3. Steady shoppers,5. Not a regular,0,0,,13,Not given,Not given
+2223,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2224,3. Steady shoppers,4. Healthy,275.13,306.90,6.4,1,19-24,250K+
+2225,3. Steady shoppers,4. Healthy,291.93,215.24,7.3,2,Not given,Not given
+2226,"2. Best shoppers, not seen lately",1. High risk,792.98,518.60,1.4,21,Not given,Not given
+2227,1. Best shoppers,2. Medium risk,262.10,96.41,4.2,7,Not given,Not given
+2228,"2. Best shoppers, not seen lately",5. Not a regular,0,0,,148,Not given,Not given
+2229,3. Steady shoppers,4. Healthy,522.39,805.84,10.2,3,Not given,Not given
+2230,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+2231,3. Steady shoppers,4. Healthy,355.02,376.87,10.7,11,35-44,200-249K
+2232,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+2233,1. Best shoppers,4. Healthy,601.01,876.48,3.5,0,25-34,150-174K
+2234,1. Best shoppers,4. Healthy,795.09,990.78,4.1,0,65+,Under 15K
+2235,3. Steady shoppers,2. Medium risk,410.65,212.91,7.3,2,45-54,175-199K
+2236,"2. Best shoppers, not seen lately",1. High risk,91.57,58.42,3.7,14,Not given,Not given
+2237,1. Best shoppers,4. Healthy,348.73,623.63,4.8,0,45-54,50-74K
+2238,1. Best shoppers,4. Healthy,455.03,435.38,3.5,0,Not given,Not given
+2239,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,25,Not given,Not given
+2240,1. Best shoppers,4. Healthy,322.51,453.24,4.7,0,Not given,Not given
+2241,3. Steady shoppers,4. Healthy,80.71,73.18,8.3,5,Not given,Not given
+2242,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+2243,3. Steady shoppers,4. Healthy,408.92,594.96,11.6,13,45-54,50-74K
+2244,1. Best shoppers,4. Healthy,121.39,446.90,3.2,1,Not given,Not given
+2245,3. Steady shoppers,4. Healthy,339.34,409.98,6.3,4,Not given,Not given
+2246,"6. Light shoppers, drifting away",5. Not a regular,0,0,,197,Not given,Not given
+2247,3. Steady shoppers,4. Healthy,429.88,447.08,9.8,0,Not given,Not given
+2248,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+2249,"6. Light shoppers, drifting away",5. Not a regular,0,0,,343,Not given,Not given
+2250,3. Steady shoppers,2. Medium risk,168.39,78.86,12.5,9,35-44,75-99K
+2251,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+2252,1. Best shoppers,4. Healthy,726.73,1101.42,2.6,0,45-54,50-74K
+2253,"6. Light shoppers, drifting away",5. Not a regular,0,0,,43,Not given,Not given
+2254,"4. Steady shoppers, not seen lately",1. High risk,68.67,0,6.3,80,19-24,35-49K
+2255,"6. Light shoppers, drifting away",5. Not a regular,0,0,,70,Not given,Not given
+2256,"6. Light shoppers, drifting away",5. Not a regular,0,0,,31,Not given,Not given
+2257,"6. Light shoppers, drifting away",4. Healthy,65.93,87.51,11.7,13,Not given,Not given
+2258,"6. Light shoppers, drifting away",5. Not a regular,0,0,,23,Not given,Not given
+2260,3. Steady shoppers,2. Medium risk,445.10,160.29,10.4,3,45-54,25-34K
+2261,1. Best shoppers,4. Healthy,1101.61,1005.35,2.7,0,Not given,Not given
+2262,3. Steady shoppers,4. Healthy,68.72,185.87,5.7,0,Not given,Not given
+2263,1. Best shoppers,2. Medium risk,421.68,173.23,2.9,1,Not given,Not given
+2264,1. Best shoppers,3. Watch,1706.44,1701.08,2.3,7,45-54,250K+
+2266,1. Best shoppers,4. Healthy,725.33,630.04,4.5,1,25-34,35-49K
+2267,"5. Light shoppers, seen lately",4. Healthy,418.01,316.18,12.2,3,Not given,Not given
+2268,"6. Light shoppers, drifting away",5. Not a regular,0,0,,57,Not given,Not given
+2269,1. Best shoppers,4. Healthy,258.77,327.46,3.4,0,55-64,35-49K
+2270,1. Best shoppers,4. Healthy,271.82,392.41,2.8,1,Not given,Not given
+2271,"6. Light shoppers, drifting away",1. High risk,52.49,0,9.5,60,Not given,Not given
+2272,3. Steady shoppers,4. Healthy,334.67,402.02,4.2,7,65+,25-34K
+2273,"6. Light shoppers, drifting away",5. Not a regular,0,0,,21,Not given,Not given
+2274,3. Steady shoppers,4. Healthy,373.51,848.24,12.9,0,Not given,Not given
+2275,1. Best shoppers,4. Healthy,417.37,491.30,4.3,0,Not given,Not given
+2276,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+2277,"2. Best shoppers, not seen lately",5. Not a regular,0,0,,16,Not given,Not given
+2278,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+2279,3. Steady shoppers,4. Healthy,173.42,228.98,8.9,0,25-34,50-74K
+2280,1. Best shoppers,4. Healthy,965.44,1022.50,4.0,2,35-44,15-24K
+2281,1. Best shoppers,4. Healthy,814.56,1377.53,4.8,3,Not given,Not given
+2282,3. Steady shoppers,2. Medium risk,139.02,50.68,8.9,5,55-64,175-199K
+2283,"6. Light shoppers, drifting away",5. Not a regular,0,0,,55,Not given,Not given
+2284,1. Best shoppers,4. Healthy,1892.38,1558.43,2.7,0,45-54,250K+
+2285,"5. Light shoppers, seen lately",4. Healthy,237.30,313.73,11.3,3,Not given,Not given
+2286,"6. Light shoppers, drifting away",5. Not a regular,0,0,,24,Not given,Not given
+2287,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+2288,3. Steady shoppers,5. Not a regular,0,0,,7,Not given,Not given
+2289,3. Steady shoppers,4. Healthy,334.26,384.31,7.4,1,Not given,Not given
+2290,"5. Light shoppers, seen lately",2. Medium risk,115.84,72.21,10.1,2,Not given,Not given
+2291,"6. Light shoppers, drifting away",4. Healthy,58.40,63.28,9.0,8,Not given,Not given
+2292,3. Steady shoppers,2. Medium risk,219.40,107.58,2.8,3,45-54,35-49K
+2293,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,36,Not given,Not given
+2294,1. Best shoppers,4. Healthy,124.45,250.29,7.2,4,45-54,25-34K
+2295,3. Steady shoppers,2. Medium risk,349.74,162.99,10.6,7,35-44,35-49K
+2296,1. Best shoppers,4. Healthy,1208.91,1233.71,2.8,0,35-44,125-149K
+2297,"6. Light shoppers, drifting away",2. Medium risk,106.23,42.18,12.0,10,Not given,Not given
+2298,3. Steady shoppers,4. Healthy,187.11,407.14,7.6,2,65+,50-74K
+2299,"4. Steady shoppers, not seen lately",3. Watch,98.42,109.90,11.1,27,Not given,Not given
+2300,"2. Best shoppers, not seen lately",3. Watch,572.90,547.94,5.0,14,45-54,50-74K
+2301,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,21,Not given,Not given
+2302,3. Steady shoppers,4. Healthy,176.25,159.45,9.1,3,35-44,35-49K
+2303,3. Steady shoppers,4. Healthy,95.25,129.48,9.7,2,Not given,Not given
+2304,"6. Light shoppers, drifting away",5. Not a regular,0,0,,74,Not given,Not given
+2305,"2. Best shoppers, not seen lately",4. Healthy,454.83,452.47,6.8,8,45-54,50-74K
+2306,"6. Light shoppers, drifting away",5. Not a regular,0,0,,308,Not given,Not given
+2307,1. Best shoppers,4. Healthy,411.93,539.55,4.5,2,45-54,75-99K
+2308,"6. Light shoppers, drifting away",5. Not a regular,0,0,,90,Not given,Not given
+2309,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+2310,3. Steady shoppers,4. Healthy,73.60,168.46,8.6,12,Not given,Not given
+2311,"6. Light shoppers, drifting away",5. Not a regular,0,0,,24,Not given,Not given
+2312,"2. Best shoppers, not seen lately",3. Watch,1350.70,1473.61,2.2,9,45-54,250K+
+2313,"6. Light shoppers, drifting away",5. Not a regular,0,0,,38,Not given,Not given
+2314,1. Best shoppers,4. Healthy,372.72,548.92,7.6,0,45-54,125-149K
+2316,"6. Light shoppers, drifting away",5. Not a regular,0,0,,72,Not given,Not given
+2317,1. Best shoppers,4. Healthy,474.06,1335.78,5.3,3,35-44,50-74K
+2318,"2. Best shoppers, not seen lately",3. Watch,179.70,135.64,3.0,27,19-24,Under 15K
+2319,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+2320,"6. Light shoppers, drifting away",5. Not a regular,0,0,,15,Not given,Not given
+2321,"6. Light shoppers, drifting away",5. Not a regular,0,0,,35,Not given,Not given
+2322,1. Best shoppers,4. Healthy,2099.58,1915.92,2.9,1,45-54,175-199K
+2323,"6. Light shoppers, drifting away",5. Not a regular,0,0,,100,Not given,Not given
+2324,1. Best shoppers,4. Healthy,284.69,476.82,4.8,1,35-44,50-74K
+2326,"6. Light shoppers, drifting away",4. Healthy,157.01,313.81,11.4,9,Not given,Not given
+2327,"6. Light shoppers, drifting away",5. Not a regular,0,0,,83,Not given,Not given
+2328,1. Best shoppers,4. Healthy,641.10,1267.00,4.9,4,45-54,250K+
+2329,"4. Steady shoppers, not seen lately",1. High risk,85.54,0,8.2,68,Not given,Not given
+2330,3. Steady shoppers,5. Not a regular,0,0,,0,45-54,50-74K
+2331,3. Steady shoppers,4. Healthy,319.87,280.95,10.5,5,35-44,35-49K
+2332,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+2333,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+2334,1. Best shoppers,4. Healthy,1229.42,1118.67,2.4,3,35-44,50-74K
+2335,3. Steady shoppers,2. Medium risk,400.06,208.41,12.3,1,Not given,Not given
+2336,3. Steady shoppers,4. Healthy,138.76,240.56,8.5,11,Not given,Not given
+2337,1. Best shoppers,4. Healthy,538.56,530.05,1.3,0,65+,Under 15K
+2338,3. Steady shoppers,4. Healthy,201.68,255.56,8.6,9,Not given,Not given
+2340,3. Steady shoppers,3. Watch,190.91,207.19,5.1,17,Not given,Not given
+2341,1. Best shoppers,2. Medium risk,443.32,184.10,2.8,5,45-54,50-74K
+2342,1. Best shoppers,4. Healthy,326.02,507.05,4.8,0,55-64,100-124K
+2343,1. Best shoppers,4. Healthy,262.43,413.88,3.9,0,19-24,50-74K
+2344,3. Steady shoppers,5. Not a regular,0,0,,2,Not given,Not given
+2345,3. Steady shoppers,4. Healthy,122.48,616.11,8.7,0,Not given,Not given
+2346,"6. Light shoppers, drifting away",5. Not a regular,0,0,,10,Not given,Not given
+2347,3. Steady shoppers,4. Healthy,362.87,295.86,8.0,4,45-54,35-49K
+2348,"6. Light shoppers, drifting away",5. Not a regular,0,0,,19,Not given,Not given
+2349,"5. Light shoppers, seen lately",4. Healthy,162.24,183.63,11.3,4,Not given,Not given
+2350,"6. Light shoppers, drifting away",5. Not a regular,0,0,,176,Not given,Not given
+2351,1. Best shoppers,4. Healthy,1286.00,1611.71,2.8,1,45-54,75-99K
+2352,"6. Light shoppers, drifting away",2. Medium risk,120.58,60.72,10.1,20,Not given,Not given
+2353,"6. Light shoppers, drifting away",5. Not a regular,0,0,,41,Not given,Not given
+2354,1. Best shoppers,4. Healthy,348.24,325.16,9.7,3,Not given,Not given
+2355,"6. Light shoppers, drifting away",5. Not a regular,0,0,,44,Not given,Not given
+2356,"6. Light shoppers, drifting away",5. Not a regular,0,0,,32,Not given,Not given
+2357,"6. Light shoppers, drifting away",5. Not a regular,0,0,,30,Not given,Not given
+2358,3. Steady shoppers,4. Healthy,264.44,223.29,8.4,4,Not given,Not given
+2359,1. Best shoppers,2. Medium risk,221.02,144.01,4.2,7,45-54,25-34K
+2360,1. Best shoppers,4. Healthy,613.75,493.57,3.1,1,25-34,50-74K
+2361,"2. Best shoppers, not seen lately",4. Healthy,314.23,380.50,6.3,8,25-34,35-49K
+2362,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2363,"6. Light shoppers, drifting away",4. Healthy,60.10,112.34,13.4,8,Not given,Not given
+2364,1. Best shoppers,4. Healthy,603.83,733.66,5.2,4,45-54,25-34K
+2366,1. Best shoppers,2. Medium risk,441.76,277.91,4.6,2,Not given,Not given
+2367,1. Best shoppers,4. Healthy,147.67,134.46,4.7,7,45-54,Under 15K
+2368,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2369,3. Steady shoppers,4. Healthy,216.59,228.41,10.4,0,Not given,Not given
+2370,1. Best shoppers,4. Healthy,461.84,359.27,4.6,5,25-34,Under 15K
+2371,"4. Steady shoppers, not seen lately",3. Watch,80.99,69.81,8.2,23,Not given,Not given
+2372,3. Steady shoppers,4. Healthy,279.63,345.20,8.8,8,Not given,Not given
+2373,"4. Steady shoppers, not seen lately",1. High risk,214.24,0,4.7,64,Not given,Not given
+2374,1. Best shoppers,4. Healthy,724.05,750.55,7.9,3,45-54,150-174K
+2375,1. Best shoppers,4. Healthy,365.28,336.06,4.4,2,Not given,Not given
+2376,1. Best shoppers,4. Healthy,350.91,623.17,4.5,0,45-54,35-49K
+2377,"5. Light shoppers, seen lately",4. Healthy,116.57,83.77,9.2,2,Not given,Not given
+2378,1. Best shoppers,4. Healthy,1203.46,1127.39,3.5,2,25-34,50-74K
+2379,"6. Light shoppers, drifting away",5. Not a regular,0,0,,13,Not given,Not given
+2380,1. Best shoppers,4. Healthy,478.22,455.17,3.9,2,45-54,50-74K
+2381,3. Steady shoppers,4. Healthy,198.17,175.92,9.5,0,Not given,Not given
+2382,"6. Light shoppers, drifting away",5. Not a regular,0,0,,47,Not given,Not given
+2383,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2384,"6. Light shoppers, drifting away",5. Not a regular,0,0,,205,Not given,Not given
+2385,"2. Best shoppers, not seen lately",1. High risk,391.06,20.75,2.4,15,Not given,Not given
+2386,"5. Light shoppers, seen lately",5. Not a regular,0,0,,3,Not given,Not given
+2387,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+2388,"6. Light shoppers, drifting away",4. Healthy,220.35,197.48,10.7,21,Not given,Not given
+2389,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2390,"6. Light shoppers, drifting away",2. Medium risk,198.98,16.68,13.5,25,25-34,50-74K
+2391,"6. Light shoppers, drifting away",1. High risk,51.58,35.61,10.3,42,Not given,Not given
+2392,"6. Light shoppers, drifting away",5. Not a regular,0,0,,12,Not given,Not given
+2393,3. Steady shoppers,2. Medium risk,434.55,290.18,10.5,0,35-44,75-99K
+2394,"6. Light shoppers, drifting away",5. Not a regular,0,0,,18,Not given,Not given
+2395,1. Best shoppers,4. Healthy,309.32,263.38,3.5,4,Not given,Not given
+2396,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+2397,"6. Light shoppers, drifting away",1. High risk,367.48,166.75,4.5,33,65+,125-149K
+2398,3. Steady shoppers,2. Medium risk,342.99,66.18,6.7,4,Not given,Not given
+2399,"6. Light shoppers, drifting away",5. Not a regular,0,0,,202,Not given,Not given
+2400,1. Best shoppers,4. Healthy,777.79,1071.84,4.1,1,35-44,25-34K
+2401,3. Steady shoppers,4. Healthy,62.86,53.09,8.6,12,Not given,Not given
+2402,"6. Light shoppers, drifting away",5. Not a regular,0,0,,17,Not given,Not given
+2403,"6. Light shoppers, drifting away",5. Not a regular,0,0,,46,Not given,Not given
+2404,"5. Light shoppers, seen lately",5. Not a regular,0,0,,2,Not given,Not given
+2405,3. Steady shoppers,2. Medium risk,335.44,208.10,5.9,8,25-34,15-24K
+2406,1. Best shoppers,4. Healthy,425.23,565.02,4.6,1,25-34,125-149K
+2407,1. Best shoppers,4. Healthy,526.77,616.34,4.3,3,45-54,100-124K
+2408,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2409,"6. Light shoppers, drifting away",5. Not a regular,0,0,,151,Not given,Not given
+2410,3. Steady shoppers,2. Medium risk,355.50,116.36,11.5,8,Not given,Not given
+2411,"4. Steady shoppers, not seen lately",1. High risk,122.34,0,7.6,65,65+,Under 15K
+2412,1. Best shoppers,4. Healthy,1046.04,963.66,2.8,3,Not given,Not given
+2413,"6. Light shoppers, drifting away",5. Not a regular,0,0,,31,Not given,Not given
+2414,"6. Light shoppers, drifting away",5. Not a regular,0,0,,49,Not given,Not given
+2415,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2416,1. Best shoppers,2. Medium risk,436.33,263.45,5.6,4,Not given,Not given
+2417,"6. Light shoppers, drifting away",5. Not a regular,0,0,,225,Not given,Not given
+2418,3. Steady shoppers,4. Healthy,262.30,202.20,5.0,1,Not given,Not given
+2419,"6. Light shoppers, drifting away",1. High risk,66.63,18.91,11.2,44,Not given,Not given
+2420,3. Steady shoppers,4. Healthy,379.66,606.43,11.2,0,45-54,15-24K
+2421,1. Best shoppers,4. Healthy,689.74,974.58,8.9,0,45-54,150-174K
+2422,"6. Light shoppers, drifting away",5. Not a regular,0,0,,208,Not given,Not given
+2423,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,26,Not given,Not given
+2424,3. Steady shoppers,2. Medium risk,423.97,271.68,6.3,8,Not given,Not given
+2425,3. Steady shoppers,2. Medium risk,80.32,45.01,11.2,8,Not given,Not given
+2426,3. Steady shoppers,4. Healthy,216.04,169.12,5.9,9,19-24,Under 15K
+2427,1. Best shoppers,4. Healthy,524.47,621.78,2.9,0,35-44,50-74K
+2428,"6. Light shoppers, drifting away",5. Not a regular,0,0,,20,Not given,Not given
+2429,"6. Light shoppers, drifting away",5. Not a regular,0,0,,34,Not given,Not given
+2430,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+2431,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+2432,1. Best shoppers,4. Healthy,287.20,274.38,2.6,3,19-24,35-49K
+2433,"6. Light shoppers, drifting away",5. Not a regular,0,0,,31,Not given,Not given
+2434,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+2435,3. Steady shoppers,5. Not a regular,0,0,,1,45-54,50-74K
+2436,"6. Light shoppers, drifting away",5. Not a regular,0,0,,52,Not given,Not given
+2437,3. Steady shoppers,2. Medium risk,650.37,394.54,10.2,17,35-44,125-149K
+2438,1. Best shoppers,4. Healthy,232.17,357.71,4.1,4,Not given,Not given
+2439,"6. Light shoppers, drifting away",5. Not a regular,0,0,,24,Not given,Not given
+2440,3. Steady shoppers,4. Healthy,391.88,291.53,6.4,3,Not given,Not given
+2441,3. Steady shoppers,4. Healthy,123.16,113.57,6.7,4,Not given,Not given
+2442,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+2443,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,195,Not given,Not given
+2445,1. Best shoppers,4. Healthy,441.98,497.14,5.4,0,45-54,35-49K
+2446,1. Best shoppers,4. Healthy,397.48,381.42,5.3,1,35-44,125-149K
+2447,1. Best shoppers,4. Healthy,355.32,516.12,6.4,4,35-44,25-34K
+2448,1. Best shoppers,4. Healthy,610.42,735.79,4.3,0,45-54,50-74K
+2449,1. Best shoppers,4. Healthy,756.52,763.97,2.8,5,35-44,175-199K
+2450,3. Steady shoppers,4. Healthy,207.18,460.76,10.1,7,Not given,Not given
+2451,1. Best shoppers,4. Healthy,662.05,1274.22,3.5,2,Not given,Not given
+2452,3. Steady shoppers,2. Medium risk,446.10,274.57,7.6,0,Not given,Not given
+2453,3. Steady shoppers,4. Healthy,263.19,797.55,6.2,0,45-54,50-74K
+2454,"6. Light shoppers, drifting away",5. Not a regular,0,0,,9,Not given,Not given
+2455,"2. Best shoppers, not seen lately",4. Healthy,390.24,626.90,5.6,9,45-54,25-34K
+2456,3. Steady shoppers,2. Medium risk,105.25,24.26,9.5,12,Not given,Not given
+2457,3. Steady shoppers,4. Healthy,166.67,116.87,9.3,9,Not given,Not given
+2458,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2459,1. Best shoppers,4. Healthy,937.16,1034.24,1.6,1,Not given,Not given
+2460,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+2461,"6. Light shoppers, drifting away",5. Not a regular,0,0,,11,Not given,Not given
+2462,1. Best shoppers,4. Healthy,497.86,1709.61,3.9,0,Not given,Not given
+2463,"6. Light shoppers, drifting away",5. Not a regular,0,0,,154,Not given,Not given
+2464,"6. Light shoppers, drifting away",5. Not a regular,0,0,,34,Not given,Not given
+2465,3. Steady shoppers,4. Healthy,197.37,150.83,5.4,0,65+,15-24K
+2466,3. Steady shoppers,2. Medium risk,517.39,77.71,5.9,2,Not given,Not given
+2467,1. Best shoppers,4. Healthy,1404.39,1281.22,2.1,0,35-44,75-99K
+2468,3. Steady shoppers,2. Medium risk,78.37,49.92,5.8,1,Not given,Not given
+2469,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+2470,"6. Light shoppers, drifting away",3. Watch,53.64,94.91,8.4,20,Not given,Not given
+2471,"5. Light shoppers, seen lately",5. Not a regular,0,0,,0,Not given,Not given
+2472,"5. Light shoppers, seen lately",5. Not a regular,0,0,,7,Not given,Not given
+2473,"6. Light shoppers, drifting away",5. Not a regular,0,0,,46,Not given,Not given
+2474,"5. Light shoppers, seen lately",5. Not a regular,0,0,,1,Not given,Not given
+2475,1. Best shoppers,4. Healthy,464.98,723.99,4.8,0,Not given,Not given
+2476,"6. Light shoppers, drifting away",5. Not a regular,0,0,,167,Not given,Not given
+2477,"6. Light shoppers, drifting away",5. Not a regular,0,0,,16,Not given,Not given
+2478,3. Steady shoppers,4. Healthy,133.97,218.86,5.6,7,Not given,Not given
+2479,1. Best shoppers,4. Healthy,1419.94,1432.64,5.7,0,25-34,150-174K
+2480,"6. Light shoppers, drifting away",1. High risk,51.72,0,11.9,105,Not given,Not given
+2481,3. Steady shoppers,4. Healthy,224.90,611.63,5.8,1,Not given,Not given
+2482,"6. Light shoppers, drifting away",5. Not a regular,0,0,,8,Not given,Not given
+2483,3. Steady shoppers,4. Healthy,335.88,264.24,5.5,0,45-54,75-99K
+2484,"2. Best shoppers, not seen lately",4. Healthy,315.39,656.78,6.8,9,Not given,Not given
+2485,3. Steady shoppers,5. Not a regular,0,0,,17,Not given,Not given
+2486,3. Steady shoppers,4. Healthy,282.78,356.12,7.3,0,35-44,25-34K
+2487,"6. Light shoppers, drifting away",5. Not a regular,0,0,,86,Not given,Not given
+2488,1. Best shoppers,2. Medium risk,773.64,401.50,6.4,1,45-54,35-49K
+2489,1. Best shoppers,2. Medium risk,708.45,94.53,5.1,4,35-44,50-74K
+2490,"5. Light shoppers, seen lately",5. Not a regular,0,0,,4,Not given,Not given
+2491,"6. Light shoppers, drifting away",5. Not a regular,0,0,,79,Not given,Not given
+2492,3. Steady shoppers,4. Healthy,227.22,188.94,12.3,18,Not given,Not given
+2493,"4. Steady shoppers, not seen lately",5. Not a regular,0,0,,106,Not given,Not given
+2494,3. Steady shoppers,5. Not a regular,0,0,,2,35-44,50-74K
+2495,"5. Light shoppers, seen lately",5. Not a regular,0,0,,5,Not given,Not given
+2496,3. Steady shoppers,4. Healthy,408.17,346.86,11.8,15,45-54,75-99K
+2497,1. Best shoppers,4. Healthy,267.03,834.41,3.4,1,45-54,35-49K
+2498,1. Best shoppers,4. Healthy,302.00,265.32,3.3,3,25-34,50-74K
+2499,3. Steady shoppers,2. Medium risk,537.36,317.90,9.1,8,25-34,Under 15K
+2500,1. Best shoppers,4. Healthy,507.18,500.78,6.3,0,Not given,Not given

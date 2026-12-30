@@ -1,0 +1,20 @@
+relationship 7b2ae160-16cb-5af1-ae1f-8fbb3e97882d
+	fromColumn: fact_visits.date
+	toColumn: dim_date.date
+
+relationship e8b2cc0a-1e2f-5b81-9515-9c985e9c3e4c
+	fromColumn: fact_department_month.date
+	toColumn: dim_date.date
+
+relationship c1ce1313-c969-5a87-b77a-f32c21a0f261
+	fromColumn: fact_visits.household_id
+	toColumn: dim_shopper.household_id
+
+relationship e1fce186-68fe-5dbf-82b9-f32d8bf95b94
+	fromColumn: fact_department_month.household_id
+	toColumn: dim_shopper.household_id
+
+relationship 5051b8a5-529d-5ac8-9c5d-c4419335845d
+	fromColumn: fact_coupon_test.household_id
+	toColumn: dim_shopper.household_id
+

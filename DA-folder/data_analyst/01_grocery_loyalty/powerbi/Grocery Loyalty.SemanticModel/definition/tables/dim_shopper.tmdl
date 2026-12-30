@@ -1,0 +1,112 @@
+table dim_shopper
+	lineageTag: 742503a7-2b7d-57d8-b3ba-565cf12a816f
+
+	/// Shoppers with 10 or more visit days, a usual gap of 14 days or less and $50 or more in the earlier 8 weeks
+	measure 'Regular shoppers' = CALCULATE(COUNTROWS(dim_shopper), dim_shopper[risk_status] <> "5. Not a regular")
+		formatString: #,0
+		lineageTag: 50a1191e-e33f-55ac-b619-46023a49f475
+
+	/// High and medium risk on 31 Dec 2017
+	measure 'At-risk shoppers' = CALCULATE(COUNTROWS(dim_shopper), dim_shopper[risk_status] IN {"1. High risk", "2. Medium risk"})
+		formatString: #,0
+		lineageTag: f5a025a0-f33f-5e44-878f-e36ba962b3a0
+
+	measure 'At-risk %' = DIVIDE([At-risk shoppers], [Regular shoppers])
+		formatString: 0.0%
+		lineageTag: f78e3e75-3719-594b-b450-e9ea753f5bef
+
+	/// How much less at-risk shoppers spent in the last 8 weeks than in the 8 weeks before
+	measure 'Drop in spend' = CALCULATE(SUM(dim_shopper[spend_before]) - SUM(dim_shopper[spend_last_8w]), dim_shopper[risk_status] IN {"1. High risk", "2. Medium risk"})
+		formatString: \$#,0
+		lineageTag: 0b2ccd0e-5227-59f3-9359-cc3216f3ad70
+
+	column household_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 1ab9af42-b202-5587-948e-0df901589d21
+		summarizeBy: none
+		sourceColumn: household_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column shopper_group
+		dataType: string
+		lineageTag: cd946e96-8b12-5e4b-b810-96c4dd13d11e
+		summarizeBy: none
+		sourceColumn: shopper_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column risk_status
+		dataType: string
+		lineageTag: fe007f30-026e-5ca9-b078-13fce6042a9f
+		summarizeBy: none
+		sourceColumn: risk_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_before
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: ca4d88f1-d663-54a0-b11b-a6e048b3f64b
+		summarizeBy: none
+		sourceColumn: spend_before
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_last_8w
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 40d961f3-dc56-56a2-94dc-169bca67fcb1
+		summarizeBy: none
+		sourceColumn: spend_last_8w
+
+		annotation SummarizationSetBy = Automatic
+
+	column usual_gap
+		dataType: double
+		formatString: 0.0
+		lineageTag: 10b1caf7-8cd3-517d-a971-2617024a602a
+		summarizeBy: none
+		sourceColumn: usual_gap
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_visit
+		dataType: int64
+		formatString: 0
+		lineageTag: 99896ae5-04f5-5c9f-a570-79d3c5196ed4
+		summarizeBy: none
+		sourceColumn: days_since_visit
+
+		annotation SummarizationSetBy = Automatic
+
+	column age
+		dataType: string
+		lineageTag: 223d36e2-c755-5ff2-97ce-ad15143e01d4
+		summarizeBy: none
+		sourceColumn: age
+
+		annotation SummarizationSetBy = Automatic
+
+	column income
+		dataType: string
+		lineageTag: 98bbb21f-930e-5a87-a32a-329202d182e4
+		summarizeBy: none
+		sourceColumn: income
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_shopper = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_shopper.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"household_id", Int64.Type}, {"shopper_group", type text}, {"risk_status", type text}, {"spend_before", type number}, {"spend_last_8w", type number}, {"usual_gap", type number}, {"days_since_visit", Int64.Type}, {"age", type text}, {"income", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

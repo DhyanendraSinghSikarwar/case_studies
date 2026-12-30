@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Grocery Loyalty"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4fa3716d-28e1-52a9-8f5c-83eaea7dcae2"
+  }
+}

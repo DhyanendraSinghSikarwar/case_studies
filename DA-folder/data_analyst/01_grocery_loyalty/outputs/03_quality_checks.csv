@@ -1,0 +1,15 @@
+no,check_name,found,what_it_means
+1,Rows in transactions,1469307,"Expected 1,469,307 (stated by the data package)"
+2,Shoppers with at least one purchase,2469,All loyalty card holders
+3,Same product twice in one basket,0,Zero means basket + product is a safe key
+4,Baskets that belong to two shoppers,0,Zero is correct
+5,Lines with no quantity and no sale value,8840,Empty lines. Removed in step 4
+6,Lines whose product is not in the product file,4836,Shown as Unknown product
+7,Petrol lines,14697,Quantity is not in items (thousands per line). Kept apart from groceries
+8,Largest quantity on one petrol line,89638,Shows why quantity cannot be summed blindly
+9,Largest quantity on one other line,144,Reasonable for a shop
+10,Lines dated after 31 Dec 2017,534,A few hours of 1 Jan 2018. Removed so that the year has 12 full months
+11,Repeated rows in coupons,4872,"Would double count in a join, so coupons is never joined to sales"
+12,Redemptions by a shopper who was not sent the campaign,0,Zero is correct
+13,Redemptions outside the campaign dates,0,Zero is correct
+14,Shoppers with age and income details,801,"About a third, so no result here is split by age for all shoppers"

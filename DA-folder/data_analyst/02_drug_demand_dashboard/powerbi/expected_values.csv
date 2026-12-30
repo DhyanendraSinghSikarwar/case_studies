@@ -1,0 +1,17 @@
+measure,filter,expected value
+Spend,Year = 2024,$288.67bn
+Spend growth %,Year = 2024,4.7%
+Claims,Year = 2024,"1,711,657,015"
+Cost per claim,Year = 2024,$168.65
+Spend,Year = 2020,$194.09bn
+From more prescriptions,no filter,$60.55bn
+From cost per claim,no filter,$2.68bn
+From new medicines,no filter,$31.34bn
+Change since 2020,no filter,$94.58bn
+Rank by spend,"Year = 2024, Medicine = Ozempic",2
+Share of spend %,"Year = 2024, Medicine = Ozempic",4.5%
+From more prescriptions,Medicine = Ozempic,$11.30bn
+State spend 2024,no filter,$50.85bn
+State growth since 2020 %,State = Washington,278%
+State cost per claim 2024,State = Washington,"$1,140"
+State spend 2024,View as role South manager,$21.03bn

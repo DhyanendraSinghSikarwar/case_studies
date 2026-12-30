@@ -1,0 +1,52 @@
+state,region,spend_2020_mn,spend_2024_mn,spend_growth_pct,claims_growth_pct,cost_per_claim_2020,cost_per_claim_2024,pct_of_growth_from_more_claims,pct_of_growth_from_new_medicines
+Washington,West,210,792,278,229,994,1140,79,13
+Oregon,West,120,440,267,238,1014,1100,83,12
+Rhode Island,Northeast,40,142,257,210,823,949,86,10
+Colorado,West,145,517,256,209,997,1147,75,20
+Arkansas,South,139,495,256,209,845,973,70,25
+Utah,West,82,288,252,207,966,1105,68,25
+Idaho,West,67,233,250,205,949,1088,71,21
+Michigan,Midwest,544,1828,236,190,985,1143,72,21
+Oklahoma,South,205,681,232,184,897,1051,70,26
+Wisconsin,Midwest,250,806,222,177,962,1120,78,15
+Arizona,West,274,880,221,177,1051,1220,75,17
+New Hampshire,Northeast,54,174,220,172,1004,1181,69,20
+District of Columbia,South,28,89,218,182,1017,1146,81,15
+Minnesota,Midwest,203,642,216,192,1054,1142,82,14
+Louisiana,South,320,1011,216,163,861,1036,61,32
+Georgia,South,553,1746,216,169,947,1111,69,24
+Florida,South,1119,3538,216,171,971,1132,73,21
+Nevada,West,125,392,213,164,1055,1250,66,22
+Maine,Northeast,74,232,212,190,1097,1178,84,14
+Illinois,Midwest,573,1766,208,166,967,1119,78,16
+Virginia,South,350,1078,208,166,972,1125,77,15
+Massachusetts,Northeast,359,1096,205,170,966,1094,78,16
+Alabama,South,355,1072,202,165,931,1058,64,30
+Alaska,West,25,74,202,174,1086,1197,76,19
+Nebraska,Midwest,86,258,201,165,848,963,74,21
+Iowa,Midwest,154,457,198,158,878,1013,75,18
+Missouri,Midwest,358,1056,195,142,856,1044,68,22
+Indiana,Midwest,436,1269,191,151,977,1135,67,26
+Maryland,South,257,739,188,162,1087,1192,79,18
+Mississippi,South,212,607,186,138,852,1024,69,21
+South Carolina,South,351,996,183,141,958,1125,65,25
+New Mexico,West,89,251,182,145,980,1126,73,18
+Ohio,Midwest,708,1981,180,135,910,1082,73,18
+Kansas,Midwest,148,412,179,147,890,1005,71,24
+Texas,South,1531,4274,179,146,1033,1174,70,23
+Tennessee,South,452,1258,178,141,940,1084,68,25
+Montana,West,43,119,178,150,939,1042,81,16
+Vermont,Northeast,30,82,177,160,1075,1144,83,13
+South Dakota,Midwest,40,111,177,141,866,996,70,25
+North Carolina,South,672,1854,176,135,929,1090,70,20
+North Dakota,Midwest,38,104,175,156,920,988,82,17
+Kentucky,South,352,968,175,135,890,1043,68,24
+West Virginia,South,162,438,171,135,994,1148,70,25
+Connecticut,Northeast,261,707,171,135,1018,1179,75,19
+Wyoming,West,20,52,167,140,941,1045,73,23
+California,West,1797,4666,160,135,910,1007,82,14
+Delaware,South,73,189,159,126,1120,1284,75,17
+Pennsylvania,Northeast,915,2352,157,118,892,1049,73,17
+Hawaii,West,85,214,151,123,1154,1303,78,13
+New Jersey,Northeast,588,1434,144,107,953,1124,71,20
+New York,Northeast,1639,3987,143,100,895,1086,70,18

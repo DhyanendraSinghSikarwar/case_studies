@@ -1,0 +1,6 @@
+/// Folder that holds the CSV files. Change this first: Transform data > Edit parameters. Keep the last backslash.
+expression DataFolder = "C:\Projects\02_drug_demand_dashboard\powerbi\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 59ef45fc-0f9f-5148-8add-979b9e297edd
+
+	annotation PBI_ResultType = Text
+

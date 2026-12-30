@@ -1,0 +1,21 @@
+list,drug,spend_2020_bn,spend_2024_bn,change_bn,more_prescriptions_bn,cost_per_claim_bn,new_medicine_bn
+Grew most,Ozempic,1.46,12.97,11.51,11.30,0.21,0.00
+Grew most,Eliquis,9.94,20.77,10.84,7.06,3.78,0.00
+Grew most,Jardiance,2.38,11.44,9.06,8.23,0.83,0.00
+Grew most,Mounjaro,0.00,6.34,6.34,0.00,0.00,6.34
+Grew most,Farxiga,0.74,5.29,4.55,4.29,0.26,0.00
+Grew most,Trelegy Ellipta,1.49,5.29,3.81,3.40,0.41,0.00
+Grew most,Entresto,1.20,4.02,2.82,2.20,0.62,0.00
+Grew most,Lenalidomide,0.00,2.64,2.64,0.00,0.00,2.64
+Grew most,Vyndamax,0.25,2.83,2.58,2.40,0.18,0.00
+Grew most,Stelara,1.11,3.38,2.27,1.82,0.45,0.00
+Fell most,Lantus Solostar,2.66,0.70,-1.96,0.35,-2.31,0.00
+Fell most,Levemir Flextouch,1.55,0.00,-1.55,-0.97,-0.58,0.00
+Fell most,Novolog Flexpen,1.84,0.32,-1.53,-0.40,-1.12,0.00
+Fell most,Symbicort,1.98,0.60,-1.38,-0.84,-0.54,0.00
+Fell most,Victoza 3-Pak,1.55,0.20,-1.34,-1.12,-0.22,0.00
+Fell most,Latuda,1.32,0.04,-1.28,-1.33,0.06,0.00
+Fell most,Revlimid,5.36,4.18,-1.18,-1.52,0.34,0.00
+Fell most,Advair Diskus,1.16,0.07,-1.09,-0.76,-0.33,0.00
+Fell most,Lantus,1.06,0.14,-0.92,-0.25,-0.67,0.00
+Fell most,Tecfidera,1.05,0.16,-0.89,-0.90,0.00,0.00

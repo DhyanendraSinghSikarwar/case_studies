@@ -1,0 +1,84 @@
+table fact_headline
+	lineageTag: 78c91d97-dbe8-5dbd-8ca0-a2474c05a216
+
+	measure 'People shown' = SUM(fact_headline[impressions])
+		formatString: #,0
+		lineageTag: 5c4d0748-f9fd-5509-a338-7bcfffd9a9ad
+
+	measure 'Headline clicks' = SUM(fact_headline[clicks])
+		formatString: #,0
+		lineageTag: d0722f7a-b45e-501a-a7da-17dd4136a292
+
+	/// Clicks divided by people shown. Never an average of single rates
+	measure 'Click rate' = DIVIDE([Headline clicks], [People shown])
+		formatString: 0.00%
+		lineageTag: 453c18ea-c59e-5f22-8f1c-e186f9df4852
+
+	column test_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 12bad506-02ab-5d5e-8573-c7aba1a99455
+		summarizeBy: none
+		sourceColumn: test_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column headline
+		dataType: string
+		lineageTag: 99b99458-3f67-53ee-abfa-bd4b72ef1228
+		summarizeBy: none
+		sourceColumn: headline
+
+		annotation SummarizationSetBy = Automatic
+
+	column impressions
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 971b7bf7-916a-5372-93e4-fe86080ddbfd
+		summarizeBy: none
+		sourceColumn: impressions
+
+		annotation SummarizationSetBy = Automatic
+
+	column clicks
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: ac69cf3c-b850-5d53-a674-e561bf13bd53
+		summarizeBy: none
+		sourceColumn: clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_in_test
+		dataType: int64
+		formatString: 0
+		lineageTag: 8094e73b-7218-5a14-ae7e-3ff1646837c0
+		summarizeBy: none
+		sourceColumn: rank_in_test
+
+		annotation SummarizationSetBy = Automatic
+
+	column editors_pick
+		dataType: int64
+		formatString: 0
+		lineageTag: 37c5eade-b586-507f-b110-fcf57308c2b4
+		summarizeBy: none
+		sourceColumn: editors_pick
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_headline = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_headline.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"test_no", Int64.Type}, {"headline", type text}, {"impressions", Int64.Type}, {"clicks", Int64.Type}, {"rank_in_test", Int64.Type}, {"editors_pick", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

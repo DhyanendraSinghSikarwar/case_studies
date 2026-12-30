@@ -1,0 +1,13 @@
+measure,filter,expected value
+Tests,no filter,"8,227"
+Tests with a real difference,no filter,"3,777"
+Real difference %,no filter,45.9%
+Different before correction,no filter,"4,415"
+Click rate,no filter,1.13%
+Picks,no filter,"1,215"
+Pick was the top headline %,no filter,74.9%
+Blind guess %,no filter,25.6%
+Clearly better %,no filter,35.6%
+Pick was the top headline %,Result = Real difference,82.9%
+Tests,Year = 2014,"6,121"
+Click rate,Year = 2014,1.10%

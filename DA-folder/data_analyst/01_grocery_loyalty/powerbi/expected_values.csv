@@ -1,0 +1,17 @@
+measure,filter,expected value
+Sales,no filter,"$4,210,212"
+Department sales,no filter,"$4,210,212"
+Shoppers,no filter,"2,467"
+Baskets,no filter,"141,240"
+Spend per basket,no filter,$29.81
+Sales,Month = Dec,"$393,140"
+Sales change %,Month = Dec,10.2%
+Regular shoppers,no filter,"1,479"
+At-risk shoppers,no filter,395
+At-risk %,no filter,26.7%
+Drop in spend,no filter,"$77,540"
+Sales share %,Shopper group = 1. Best shoppers,52.7%
+Spend kept %,"Spend band = 1, Mailed",83.3%
+Spend kept %,"Spend band = 1, Not mailed",78.8%
+Spend kept %,"Spend band = 4, Mailed",65.6%
+Spend kept %,"Spend band = 4, Not mailed",51.2%

@@ -1,0 +1,58 @@
+table dim_drug
+	lineageTag: 99dc3b38-39de-5fec-a85e-c41f30c853b9
+
+	column drug_id
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		lineageTag: ea20bd4a-74f9-5e54-a48c-4c2f1f82622a
+		summarizeBy: none
+		sourceColumn: drug_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug
+		dataType: string
+		lineageTag: 8545d8ce-d899-59d6-be47-e945c8f3a79d
+		summarizeBy: none
+		sourceColumn: drug
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand
+		dataType: string
+		lineageTag: 235a47a1-dffd-567e-843a-1eca5dd70663
+		summarizeBy: none
+		sourceColumn: brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column generic
+		dataType: string
+		lineageTag: 9665de1d-caee-5f61-81cc-6843bb13d0d7
+		summarizeBy: none
+		sourceColumn: generic
+
+		annotation SummarizationSetBy = Automatic
+
+	column diabetes_group
+		dataType: string
+		lineageTag: 0d960dfd-14d9-5875-a3f5-74f4d925415c
+		summarizeBy: none
+		sourceColumn: diabetes_group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_drug = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_drug.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"drug_id", Int64.Type}, {"drug", type text}, {"brand", type text}, {"generic", type text}, {"diabetes_group", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

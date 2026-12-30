@@ -1,0 +1,106 @@
+table fact_state_drug_year
+	lineageTag: bf5f3ad9-fa2f-5be7-8be0-363fd6956b21
+
+	/// Newer diabetes medicines only
+	measure 'State spend' = SUM(fact_state_drug_year[spend])
+		formatString: \$#,0.00,,,"bn"
+		lineageTag: a20826ff-6d41-5b5c-9527-f62eb7e6a7f3
+
+	/// Newer diabetes medicines only
+	measure 'State claims' = SUM(fact_state_drug_year[claims])
+		formatString: #,0
+		lineageTag: 5613b7c6-531d-5574-ad27-7a354b88e95e
+
+	measure 'State cost per claim' = DIVIDE([State spend], [State claims])
+		formatString: \$#,0
+		lineageTag: 0d8154c9-655f-53cd-a1d7-8f05629203f9
+
+	measure 'State growth since 2020 %' =
+			VAR spendStart = CALCULATE([State spend], dim_year[year] = 2020)
+			VAR spendEnd = CALCULATE([State spend], dim_year[year] = 2024)
+			RETURN DIVIDE(spendEnd - spendStart, spendStart)
+		formatString: 0%
+		lineageTag: 09f54740-d6cd-59fd-b507-955888417b21
+
+	measure 'State spend 2024' = CALCULATE([State spend], dim_year[year] = 2024)
+		formatString: \$#,0.00,,,"bn"
+		lineageTag: fec1a39c-5dde-562c-a99e-e67d5a734005
+
+	measure 'State cost per claim 2024' = CALCULATE([State cost per claim], dim_year[year] = 2024)
+		formatString: \$#,0
+		lineageTag: db4bc36d-7e82-579a-8283-f7dc0497b4a8
+
+	/// Same split as the national one, inside the chosen states
+	measure 'State from more prescriptions' =
+			SUMX(
+			    VALUES(dim_drug[drug_id]),
+			    VAR claimsStart = CALCULATE([State claims], dim_year[year] = 2020) + 0
+			    VAR claimsEnd = CALCULATE([State claims], dim_year[year] = 2024) + 0
+			    VAR spendStart = CALCULATE([State spend], dim_year[year] = 2020) + 0
+			    VAR spendEnd = CALCULATE([State spend], dim_year[year] = 2024) + 0
+			    RETURN IF(claimsStart > 0 && claimsEnd > 0, (claimsEnd - claimsStart) * (DIVIDE(spendStart, claimsStart) + DIVIDE(spendEnd, claimsEnd)) / 2)
+			)
+		formatString: \$#,0.00,,,"bn"
+		lineageTag: de56617d-7b6e-5411-a022-d95c06e5eb06
+
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c7a0414-aac8-538f-b93b-d6dd670286e1
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_id
+		dataType: string
+		isHidden
+		lineageTag: f1c58531-32e8-5662-a979-c93e40618049
+		summarizeBy: none
+		sourceColumn: state_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 468f10a5-ac3d-5970-b7ed-3182987ee232
+		summarizeBy: none
+		sourceColumn: drug_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column claims
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 1226b887-fae6-5dc1-b3e4-36ae71069844
+		summarizeBy: none
+		sourceColumn: claims
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend
+		dataType: double
+		isHidden
+		formatString: \$#,0
+		lineageTag: 8267ccc8-20b8-5a92-a7de-132d53a1c523
+		summarizeBy: none
+		sourceColumn: spend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_state_drug_year = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_state_drug_year.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"state_id", type text}, {"drug_id", Int64.Type}, {"claims", Int64.Type}, {"spend", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

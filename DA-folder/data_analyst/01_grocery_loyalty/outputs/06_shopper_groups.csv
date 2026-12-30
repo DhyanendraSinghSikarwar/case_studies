@@ -1,0 +1,7 @@
+shopper_group,shoppers,shoppers_pct,sales,sales_pct,avg_spend,avg_visit_days,avg_days_since_visit
+1. Best shoppers,586,23.8,2218161,52.7,3785,100.6,1.4
+"2. Best shoppers, not seen lately",153,6.2,521850,12.4,3411,81.2,15.5
+3. Steady shoppers,579,23.5,869234,20.6,1501,46.7,4.8
+"4. Steady shoppers, not seen lately",93,3.8,136546,3.2,1468,39.9,40.7
+"5. Light shoppers, seen lately",266,10.8,144694,3.4,544,21.5,2.1
+"6. Light shoppers, drifting away",790,32.0,319727,7.6,405,14.6,54.5

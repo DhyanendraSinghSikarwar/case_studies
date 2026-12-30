@@ -1,0 +1,39 @@
+POWER QUERY: read the whole folder of monthly files into Excel's data model
+===========================================================================
+Why: Excel does it all again with one Refresh when a new month arrives, and the data model has no 1,048,576 row limit
+(there are 997,034 clean rows now, so a normal sheet would be full in about 3 months).
+
+Steps
+1. Excel (Windows): Data > Get Data > From Other Sources > Blank Query.
+2. Home > Advanced Editor. Delete what is there and paste the code below.
+3. Change the folder on the first line to where data\raw\monthly sits on your computer.
+4. Close & Load To... > Only Create Connection > tick "Add this data to the Data Model".
+5. Insert > PivotTable > From Data Model. Rows: Circle. Values: Connections, Unbilled.
+6. Compare with outputs\02_month.csv. For Nov 2026 you should see 8,942,966 connections and 664,512 unbilled.
+   Clean rows in total: 997,034. If you get 999,729, the "Repeats removed" step is missing.
+
+This code has not been run in Excel yet. Step 6 is how you make sure it works.
+
+---- copy from here ----
+let
+    FolderPath = "C:\Projects\03_hyderabad_electricity\data\raw\monthly",
+    Files = Table.SelectRows(Folder.Files(FolderPath), each Text.Lower([Extension]) = ".csv"),
+    ReadOne = (content as binary) as table =>
+        Table.PromoteHeaders(Csv.Document(content, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+    WithTables = Table.AddColumn(Files, "Data", each ReadOne([Content])),
+    WithMonth = Table.AddColumn(WithTables, "Month", each Date.FromText("1 " & Text.BeforeDelimiter([Name], "."), [Culture = "en-US"]), type date),
+    Kept = Table.SelectColumns(WithMonth, {"Month", "Data"}),
+    Expanded = Table.ExpandTableColumn(Kept, "Data",
+        {"circle", "division", "subdivision", "section", "area", "catdesc", "catcode", "totservices", "billdservices", "units", "load"}),
+    RepeatsRemoved = Table.Distinct(Expanded),
+    Typed = Table.TransformColumnTypes(RepeatsRemoved,
+        {{"totservices", Int64.Type}, {"billdservices", type number}, {"units", type number}, {"load", type number}}, "en-US"),
+    BlankIsZero = Table.ReplaceValue(Typed, null, 0, Replacer.ReplaceValue, {"billdservices"}),
+    Renamed = Table.RenameColumns(BlankIsZero, {{"circle", "Circle"}, {"section", "Section"}, {"totservices", "Connections"}, {"billdservices", "Billed"}, {"units", "Units"}}),
+    WithUnbilled = Table.AddColumn(Renamed, "Unbilled", each [Connections] - [Billed], Int64.Type)
+in
+    WithUnbilled
+---- copy to here ----
+
+Measure to add in the data model (Power Pivot > Measures > New Measure):
+Unbilled % := DIVIDE(SUM(Homes[Unbilled]), SUM(Homes[Connections]))        (Homes = the name you give the query)

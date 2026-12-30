@@ -1,0 +1,106 @@
+table dim_test
+	lineageTag: e7dc22d3-89bf-5042-8d2a-5e33a4e3dc01
+
+	/// Fair headline tests
+	measure Tests = COUNTROWS(dim_test)
+		formatString: #,0
+		lineageTag: 3a5c9bba-9369-5a71-80a5-677cd67a5bbe
+
+	/// After correcting for testing thousands at once
+	measure 'Tests with a real difference' = CALCULATE([Tests], dim_test[result] = "Real difference")
+		formatString: #,0
+		lineageTag: 34f27b7b-2d31-56ec-a6c1-7b6c3b38f610
+
+	measure 'Real difference %' = DIVIDE([Tests with a real difference], [Tests])
+		formatString: 0.0%
+		lineageTag: e94a511b-8b9f-5516-aba3-a2440678ed85
+
+	/// Shows how many would have been called real without the correction
+	measure 'Different before correction' = CALCULATE([Tests], dim_test[p_value] < 0.05)
+		formatString: #,0
+		lineageTag: 8dfacd81-8919-5258-a9a5-7b8db73ce2dc
+
+	column test_no
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 101f933c-0567-5a2a-bea0-b66383f73c35
+		summarizeBy: none
+		sourceColumn: test_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 441a343b-421f-5025-837d-198bced431bb
+		summarizeBy: none
+		sourceColumn: test_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column versions
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f658eb6-c1a7-592b-a959-755881bcea91
+		summarizeBy: none
+		sourceColumn: versions
+
+		annotation SummarizationSetBy = Automatic
+
+	column people
+		dataType: int64
+		formatString: #,0
+		lineageTag: f52f5906-fcf2-529b-bf78-51c6748e08af
+		summarizeBy: none
+		sourceColumn: people
+
+		annotation SummarizationSetBy = Automatic
+
+	column clicks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1c5382a7-84a4-5c59-a814-d6980199404a
+		summarizeBy: none
+		sourceColumn: clicks
+
+		annotation SummarizationSetBy = Automatic
+
+	column p_value
+		dataType: double
+		formatString: 0.0000
+		lineageTag: f15f126a-b7ab-55eb-9602-bf641e0e38dc
+		summarizeBy: none
+		sourceColumn: p_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column result
+		dataType: string
+		lineageTag: 403469b9-f28a-5e45-8b63-3e77b9f11bd0
+		summarizeBy: none
+		sourceColumn: result
+
+		annotation SummarizationSetBy = Automatic
+
+	column editors_chose
+		dataType: string
+		lineageTag: ab2e146f-57d0-59bb-ba30-fbfb47b0a661
+		summarizeBy: none
+		sourceColumn: editors_chose
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_test = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_test.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"test_no", Int64.Type}, {"test_date", type date}, {"versions", Int64.Type}, {"people", Int64.Type}, {"clicks", Int64.Type}, {"p_value", type number}, {"result", type text}, {"editors_chose", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,100 @@
+table fact_coupon_test
+	lineageTag: 55a773eb-3b00-5bda-bc83-4ca92459247b
+
+	/// Spend in the 8 weeks after the mailing as a share of the earlier 8 weeks
+	measure 'Spend kept %' = DIVIDE(SUM(fact_coupon_test[spend_next_8w]), SUM(fact_coupon_test[spend_before]))
+		formatString: 0.0%
+		lineageTag: 9cf0a863-d1d1-5f6d-a954-c87aaa907e62
+
+	measure 'Used the coupon %' = DIVIDE(SUM(fact_coupon_test[used_coupon]), COUNTROWS(fact_coupon_test))
+		formatString: 0.0%
+		lineageTag: 46e5c614-0617-5136-92ee-d76cb6dcb957
+
+	column campaign_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f898f833-365c-5678-a573-c1f27c3a19e8
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column household_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c6f685fb-b182-5d15-a52a-750ef4bef50c
+		summarizeBy: none
+		sourceColumn: household_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column mailed
+		dataType: string
+		lineageTag: 61e6febc-39a8-52e6-9afd-39ee5cabbe08
+		summarizeBy: none
+		sourceColumn: mailed
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_band
+		dataType: int64
+		formatString: 0
+		lineageTag: 5695d929-1328-5c73-a5f2-6845ff8d1577
+		summarizeBy: none
+		sourceColumn: spend_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_before
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 37afd896-921e-5c4a-b70f-2fb209523f98
+		summarizeBy: none
+		sourceColumn: spend_before
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_last_8w
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 56914dfb-82e8-51d3-8327-09e5dfe927f4
+		summarizeBy: none
+		sourceColumn: spend_last_8w
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_next_8w
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 2e46c4b4-1525-5723-bf4c-35a18540924c
+		summarizeBy: none
+		sourceColumn: spend_next_8w
+
+		annotation SummarizationSetBy = Automatic
+
+	column used_coupon
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 147640ca-e777-57d0-a27f-c71eeb749683
+		summarizeBy: none
+		sourceColumn: used_coupon
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_coupon_test = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_coupon_test.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"campaign_id", Int64.Type}, {"household_id", Int64.Type}, {"mailed", type text}, {"spend_band", Int64.Type}, {"spend_before", type number}, {"spend_last_8w", type number}, {"spend_next_8w", type number}, {"used_coupon", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

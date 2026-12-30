@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Drug Demand"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f44b7b1-0d70-5134-bcb2-6574e412db53"
+  }
+}

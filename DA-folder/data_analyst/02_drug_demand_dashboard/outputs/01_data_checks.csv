@@ -1,0 +1,11 @@
+check,value,what it means
+Rows in the CMS file,14536.0,
+Rows kept (Overall rows only),3625.0,One per drug
+"2024 spend, Overall rows, $bn",288.67,Correct total
+"2024 spend if every row is added, $bn",577.34,Exactly double. This is the trap
+"2020 spend in this file, $bn",194.09,Too low: the file lists only drugs still sold in 2024
+"2020 spend in the CMS file published earlier, $bn",198.65,Used as the true 2020 total
+Patient counts hidden by CMS,544.0,"10 patients or fewer. Left blank, not set to zero"
+"Ozempic 2024 claims, sum of 51 states",10368143.0,
+"Ozempic 2024 claims, same states in a second copy of the CMS file",10368143.0,Must match the line above
+"Ozempic 2024 claims, national file",10417182.0,"A little higher: also counts Puerto Rico, territories and unknown"

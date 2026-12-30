@@ -1,0 +1,111 @@
+table fact_visits
+	lineageTag: b443cc9c-204a-5fd4-9cbd-45ad88ba5f13
+
+	/// Grocery sales, petrol left out
+	measure Sales = SUM(fact_visits[sales])
+		formatString: \$#,0
+		lineageTag: 76ee13c4-d3a9-5ad1-a189-e2dc4223e7cc
+
+	/// Shoppers who bought something in the period chosen
+	measure Shoppers = DISTINCTCOUNT(fact_visits[household_id])
+		formatString: #,0
+		lineageTag: c59df355-37cd-5abe-9829-a67dc284238b
+
+	measure Baskets = SUM(fact_visits[baskets])
+		formatString: #,0
+		lineageTag: 5475f2ca-62c7-52f3-9428-cc9e3f8cae08
+
+	measure 'Spend per basket' = DIVIDE([Sales], [Baskets])
+		formatString: \$#,0.00
+		lineageTag: 6b216399-d894-5a70-a206-a9e4c73e44a9
+
+	measure 'Spend per shopper' = DIVIDE([Sales], [Shoppers])
+		formatString: \$#,0.00
+		lineageTag: fa35f0c2-a763-5d42-b60e-6de465e8eebf
+
+	measure 'Sales last month' = CALCULATE([Sales], DATEADD(dim_date[date], -1, MONTH))
+		formatString: \$#,0
+		lineageTag: 487775f6-09fb-5bfe-9ff6-d89c89b090b4
+
+	/// Compared with the month before. Use it with month on the axis
+	measure 'Sales change %' = DIVIDE([Sales] - [Sales last month], [Sales last month])
+		formatString: 0.0%
+		lineageTag: 6c1d26b8-16f1-5cfb-9985-2ab16f5a81c0
+
+	/// Share of the shoppers currently selected
+	measure 'Sales share %' = DIVIDE([Sales], CALCULATE([Sales], ALLSELECTED(dim_shopper)))
+		formatString: 0.0%
+		lineageTag: 86d9d728-4bd2-56f7-bd1b-c51b81d05b1e
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 502dce44-4ff7-58a6-915c-28279cbe54b2
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column household_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b5879002-d1e0-5216-9759-3ea97429aed7
+		summarizeBy: none
+		sourceColumn: household_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column baskets
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a8d11848-dfbd-529e-9ad8-92889cf43a75
+		summarizeBy: none
+		sourceColumn: baskets
+
+		annotation SummarizationSetBy = Automatic
+
+	column sales
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 45ae65e0-eda9-5c78-8aec-d489bcceb6cb
+		summarizeBy: none
+		sourceColumn: sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_discount
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 1ccb5e8b-0b30-5310-96fa-5786d1128a6c
+		summarizeBy: none
+		sourceColumn: loyalty_discount
+
+		annotation SummarizationSetBy = Automatic
+
+	column coupon_discount
+		dataType: double
+		isHidden
+		formatString: \$#,0.00
+		lineageTag: 815b20e5-b8be-59f4-836b-5d6d496ba606
+		summarizeBy: none
+		sourceColumn: coupon_discount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_visits = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_visits.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"household_id", Int64.Type}, {"baskets", Int64.Type}, {"sales", type number}, {"loyalty_discount", type number}, {"coupon_discount", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

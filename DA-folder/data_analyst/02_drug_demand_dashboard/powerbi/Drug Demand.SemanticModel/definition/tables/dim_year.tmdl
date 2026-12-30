@@ -1,0 +1,25 @@
+table dim_year
+	lineageTag: 3129c73f-7823-5f55-bf61-f04136092bfc
+
+	column year
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: ac35b403-c62e-56c9-b64e-c0bd6cfa41c7
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_year = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_year.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

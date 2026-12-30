@@ -1,0 +1,12 @@
+relationship 1c5d062c-8d36-50e0-af06-44a4bed4354f
+	fromColumn: fact_headline.test_no
+	toColumn: dim_test.test_no
+
+relationship bfbd058d-537f-5c2a-bbd7-272eb8a3662b
+	fromColumn: fact_pick.test_no
+	toColumn: dim_test.test_no
+
+relationship 06a84e1b-02e8-5849-a0a5-bc139beb99b4
+	fromColumn: dim_test.test_date
+	toColumn: dim_date.date
+

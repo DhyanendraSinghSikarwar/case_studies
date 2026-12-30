@@ -1,0 +1,143 @@
+table fact_drug_year
+	lineageTag: c327d3da-1f69-5822-9dc3-969996ea398b
+
+	/// Gross drug cost before rebates
+	measure Spend = SUM(fact_drug_year[spend])
+		formatString: \$#,0.00,,,"bn"
+		lineageTag: a7f7dddf-41b2-5179-9bbc-2820689f9691
+
+	/// Prescriptions filled, including refills
+	measure Claims = SUM(fact_drug_year[claims])
+		formatString: #,0
+		lineageTag: f2aef060-6fd1-51f0-81cd-fd3444e98e45
+
+	measure 'Cost per claim' = DIVIDE([Spend], [Claims])
+		formatString: \$#,0.00
+		lineageTag: bc995124-512b-53b1-9495-333271c2d713
+
+	measure 'Spend last year' =
+			VAR thisYear = MAX(dim_year[year])
+			RETURN CALCULATE([Spend], REMOVEFILTERS(dim_year), dim_year[year] = thisYear - 1)
+		formatString: \$#,0.00,,,"bn"
+		lineageTag: 9f0d39b0-d101-5284-ac69-f7aeda939eb2
+
+	/// Compared with the year before
+	measure 'Spend growth %' = DIVIDE([Spend] - [Spend last year], [Spend last year])
+		formatString: 0.0%
+		lineageTag: 6d09dd64-c33c-55ba-b368-4ab17cf8fdb6
+
+	/// Share of all medicines in the same year
+	measure 'Share of spend %' = DIVIDE([Spend], CALCULATE([Spend], REMOVEFILTERS(dim_drug)))
+		formatString: 0.0%
+		lineageTag: 627b4ad4-3860-5cfd-9925-2a4ee566dd2a
+
+	/// 1 = highest spend. Pick one year
+	measure 'Rank by spend' = IF(HASONEVALUE(dim_drug[drug]) && NOT ISBLANK([Spend]), RANKX(ALL(dim_drug), [Spend],, DESC))
+		formatString: 0
+		lineageTag: e630d0a8-1fc4-5d2b-ae7f-bd9abd482ac4
+
+	measure 'Change since 2020' = CALCULATE([Spend], dim_year[year] = 2024) - CALCULATE([Spend], dim_year[year] = 2020)
+		formatString: \$#,0.00,,,"bn"
+		lineageTag: 30938c27-e287-525a-8248-070695837b9e
+
+	/// Change in claims times the average cost per claim of 2020 and 2024
+	measure 'From more prescriptions' =
+			SUMX(
+			    VALUES(dim_drug[drug_id]),
+			    VAR claimsStart = CALCULATE([Claims], dim_year[year] = 2020) + 0
+			    VAR claimsEnd = CALCULATE([Claims], dim_year[year] = 2024) + 0
+			    VAR spendStart = CALCULATE([Spend], dim_year[year] = 2020) + 0
+			    VAR spendEnd = CALCULATE([Spend], dim_year[year] = 2024) + 0
+			    RETURN IF(claimsStart > 0 && claimsEnd > 0, (claimsEnd - claimsStart) * (DIVIDE(spendStart, claimsStart) + DIVIDE(spendEnd, claimsEnd)) / 2)
+			)
+		formatString: \$#,0.00,,,"bn"
+		lineageTag: 2dd6886a-a517-536b-be40-0975b70c6a86
+
+	/// Change in cost per claim times the average claims of 2020 and 2024
+	measure 'From cost per claim' =
+			SUMX(
+			    VALUES(dim_drug[drug_id]),
+			    VAR claimsStart = CALCULATE([Claims], dim_year[year] = 2020) + 0
+			    VAR claimsEnd = CALCULATE([Claims], dim_year[year] = 2024) + 0
+			    VAR spendStart = CALCULATE([Spend], dim_year[year] = 2020) + 0
+			    VAR spendEnd = CALCULATE([Spend], dim_year[year] = 2024) + 0
+			    RETURN IF(claimsStart > 0 && claimsEnd > 0, (DIVIDE(spendEnd, claimsEnd) - DIVIDE(spendStart, claimsStart)) * (claimsStart + claimsEnd) / 2)
+			)
+		formatString: \$#,0.00,,,"bn"
+		lineageTag: 7b2b7d76-8e7a-5773-9e33-bc59cb8a8667
+
+	/// 2024 spend on medicines with no spend in 2020
+	measure 'From new medicines' =
+			SUMX(
+			    VALUES(dim_drug[drug_id]),
+			    VAR claimsStart = CALCULATE([Claims], dim_year[year] = 2020) + 0
+			    VAR claimsEnd = CALCULATE([Claims], dim_year[year] = 2024) + 0
+			    VAR spendStart = CALCULATE([Spend], dim_year[year] = 2020) + 0
+			    VAR spendEnd = CALCULATE([Spend], dim_year[year] = 2024) + 0
+			    RETURN IF(claimsStart = 0, spendEnd)
+			)
+		formatString: \$#,0.00,,,"bn"
+		lineageTag: 4fe7be19-0ae1-59d7-af9e-1114cd9cc3dd
+
+	column year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d190a601-33dd-5bab-95d9-22c19c37f569
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column drug_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 586f7688-1f08-5452-9e02-49d0b4898f84
+		summarizeBy: none
+		sourceColumn: drug_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column claims
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: ff69a43d-8dce-59bb-ac31-5b3fc8c20862
+		summarizeBy: none
+		sourceColumn: claims
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend
+		dataType: double
+		isHidden
+		formatString: \$#,0
+		lineageTag: 068a83e2-b326-55ad-916b-67c81cd0a30d
+		summarizeBy: none
+		sourceColumn: spend
+
+		annotation SummarizationSetBy = Automatic
+
+	column patients
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: ce984038-2220-5ba9-83a5-00f8eb5dd8c9
+		summarizeBy: none
+		sourceColumn: patients
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_drug_year = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_drug_year.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"year", Int64.Type}, {"drug_id", Int64.Type}, {"claims", Int64.Type}, {"spend", type number}, {"patients", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
