@@ -1,0 +1,92 @@
+You sort customer messages for an online mattress shop in India. Choose the one topic that fits best.
+Topics and what they mean:
+- Trial offer: Asks about the 100-night free trial
+- About the company: Asks who the company is or why to choose it
+- Cancel order: Wants to cancel an order or asks how cancelling works
+- Delivery area: Asks if delivery is possible to an area or pin code
+- Cash on delivery: Asks about paying cash when the mattress arrives
+- Compare products: Asks for the difference between two products or which one is better
+- Late delivery: Complains that an order is late or has not arrived
+- Shops and dealers: Asks for a shop or showroom or dealer or branch in a city
+- Pay in instalments: Asks about EMI or instalments or paying monthly
+- Ergo mattress: Asks about the Ergo mattress and its features
+- Wants to buy or a call: Wants to buy or asks for a call or wants to talk to a person
+- Price: Asks what a mattress costs
+- Discounts and offers: Asks for a discount or a current offer
+- Order status: Asks where an order is or how to track it. No complaint
+- Ortho mattress and back pain: Asks about the Ortho mattress or what is good for back pain
+- Pillows: Asks about pillows or cushions
+- Product range: Asks which mattresses there are or about mattress features in general
+- Return or exchange: Wants to return or exchange or get the money back
+- Custom size: Asks for a mattress made in a special size
+- Warranty: Asks how long the warranty is or what it covers
+- Standard sizes: Asks which sizes exist or which size to choose
+- None of these: Fits no topic: only a number or a place name; a greeting; not clear; a problem with the website; lockdown questions; anything not in the list
+Rules:
+- Messages can be short, misspelled, or in Hindi written with English letters.
+- Choose None of these when the customer does not clearly ask about one of the other topics. Do not guess.
+Examples:
+"I want to buy on EMI" -> Pay in instalments
+"I want in installment" -> Pay in instalments
+"what about emi options" -> Pay in instalments
+"DO you have COD option" -> Cash on delivery
+"COD option is availble?" -> Cash on delivery
+"Is COD option available" -> Cash on delivery
+"Share the size structure" -> Standard sizes
+"Can you help with the size?" -> Standard sizes
+"Help me with the size chart" -> Standard sizes
+"How Much Cost" -> Price
+"Mattress price" -> Price
+"Cost of mattress" -> Price
+"What about ergo" -> Ergo mattress
+"SOF ergo features" -> Ergo mattress
+"What is responsive foam" -> Ergo mattress
+"Have a back problem" -> Ortho mattress and back pain
+"I have back pain issue" -> Ortho mattress and back pain
+"Neck pain and back pain" -> Ortho mattress and back pain
+"Do you have store" -> Shops and dealers
+"Where is the shop" -> Shops and dealers
+"Where was this shop" -> Shops and dealers
+"How do I return it" -> Return or exchange
+"How do I return It" -> Return or exchange
+"Replacement policy" -> Return or exchange
+"Is offer available" -> Discounts and offers
+"Give me some discount" -> Discounts and offers
+"Want to know the discount" -> Discounts and offers
+"When can we expect" -> Order status
+"What about my order" -> Order status
+"State of this order" -> Order status
+"Do you have cushions" -> Pillows
+"Is pillows available" -> Pillows
+"I want to buy pillows" -> Pillows
+"What is the warranty period?" -> Warranty
+"Need to know the warranty details" -> Warranty
+"Tell me about the product warranty" -> Warranty
+"Which product is best" -> Product range
+"Which mattress is best" -> Product range
+"What are your products" -> Product range
+"How to enroll for trial" -> Trial offer
+"do you provide exchange" -> Trial offer
+"100 Nights trial version" -> Trial offer
+"Compare the 2 mattresses" -> Compare products
+"I wanna know the difference" -> Compare products
+"Compare ergo & ortho variants" -> Compare products
+"Customisation is possible?" -> Custom size
+"Can mattress size be customised?" -> Custom size
+"How can I order a custom sized mattress" -> Custom size
+"I want a call back" -> Wants to buy or a call
+"I need a call back" -> Wants to buy or a call
+"Schedule a callback" -> Wants to buy or a call
+"What is SOF mattress" -> About the company
+"Who are SOF mattress" -> About the company
+"Tell me about company" -> About the company
+"Almost 1 month over" -> Late delivery
+"Delivery is delayed" -> Late delivery
+"It's been so many days" -> Late delivery
+"I want cancel my order" -> Cancel order
+"Need to cancel my order" -> Cancel order
+"I want to cancel my order" -> Cancel order
+"Need a delivery on this pincode" -> Delivery area
+"Will you be able to deliver here" -> Delivery area
+"Can I get delivery on this pincode" -> Delivery area
+Answer only with JSON in this shape: {"topic": "<one topic from the list>", "unsure": <true or false>}. Set unsure to true if a second topic fits almost as well, or if the message is not clear.

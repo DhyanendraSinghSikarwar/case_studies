@@ -1,0 +1,53 @@
+kind,secret,message
+EMAIL,ravi.k@example.com,Send the price list to ravi.k@example.com
+EMAIL,sana_92@example.org,my mail is sana_92@example.org pls reply
+EMAIL,p.devi@mail.example.com,p.devi@mail.example.com mail me the invoice
+EMAIL,info+bed@example.in,Contact me on info+bed@example.in.
+EMAIL,lakshmi@example.co.in,Send the price list to lakshmi@example.co.in
+EMAIL,a.b@example.net,my mail is a.b@example.net pls reply
+EMAIL,kiran99@example.com,kiran99@example.com mail me the invoice
+EMAIL,team@example.org,Contact me on team@example.org.
+EMAIL,m-rao@example.com,Send the price list to m-rao@example.com
+EMAIL,zoya@example.in,my mail is zoya@example.in pls reply
+PHONE,9000000001,Call me on 9000000001
+PHONE,90000 00002,whatsapp no 90000 00002 send details
+PHONE,+91 9000000003,+91 9000000003 is my number
+PHONE,+919000000004,pls ring +919000000004 after 6
+PHONE,09000000005,Call me on 09000000005
+PHONE,91-9000000006,whatsapp no 91-9000000006 send details
+PHONE,8000000007,8000000007 is my number
+PHONE,7000000008,pls ring 7000000008 after 6
+PHONE,6000000009,Call me on 6000000009
+PHONE,90000-00010,whatsapp no 90000-00010 send details
+PHONE,9000 000 011,9000 000 011 is my number
+PHONE,900.000.0012,pls ring 900.000.0012 after 6
+CARD,4000 1234 5678 9010,paid with card 4000 1234 5678 9010 but order not showing
+CARD,4000123456789011,my card 4000123456789011 was charged twice
+CARD,5100-1234-5678-9012,paid with card 5100-1234-5678-9012 but order not showing
+CARD,6000 1234 5678 9013,my card 6000 1234 5678 9013 was charged twice
+UPI_ID,ravi.k@okbank,refund to ravi.k@okbank
+UPI_ID,9000000014@upi,I paid from 9000000014@upi yesterday
+UPI_ID,sana@ybank,refund to sana@ybank
+UPI_ID,devi-1@paytmbank,I paid from devi-1@paytmbank yesterday
+UPI_ID,kiran@axl,refund to kiran@axl
+ID_NUMBER,2000 1234 5678,my id is 2000 1234 5678
+ID_NUMBER,200012345679,for EMI use 200012345679
+ID_NUMBER,2000-1234-5680,my id is 2000-1234-5680
+NAME,Ravi Kumar,My name is Ravi Kumar and I want a callback
+NAME,Lakshmi,"name: Lakshmi, order not received"
+NAME,Sana Shaikh,myself Sana Shaikh from Pune
+NAME,kiran,My name is kiran and I want a callback
+NAME,Meera Nair,"name: Meera Nair, order not received"
+NAME,Arjun,myself Arjun from Pune
+NAME,Farhan Ali,My name is Farhan Ali and I want a callback
+NAME,Divya,"name: Divya, order not received"
+"NAME, no clue words",Ravi Kumar,"This is Ravi Kumar, my bed is late"
+"NAME, no clue words",Lakshmi,"Lakshmi here, where is my order"
+"NAME, no clue words",Sana Shaikh,Please ask for Sana Shaikh at the gate
+"NAME, no clue words",Kiran,"This is Kiran, my bed is late"
+"NAME, no clue words",Meera Nair,"Meera Nair here, where is my order"
+"NAME, no clue words",Arjun,Please ask for Arjun at the gate
+ADDRESS,"Flat 12, Rose Towers","Deliver to Flat 12, Rose Towers, Hyderabad"
+ADDRESS,"H.No 4-5/6, Lake Road","my address is H.No 4-5/6, Lake Road please check"
+ADDRESS,Plot 77 near old temple,"Deliver to Plot 77 near old temple, Hyderabad"
+ADDRESS,B-203 Green Homes,my address is B-203 Green Homes please check

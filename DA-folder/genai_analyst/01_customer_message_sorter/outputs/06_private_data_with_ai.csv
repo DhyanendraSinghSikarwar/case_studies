@@ -1,0 +1,10 @@
+kind,planted,rules_only,rules_and_ai
+ADDRESS,4,0,4
+CARD,4,4,4
+EMAIL,10,10,10
+ID_NUMBER,3,3,3
+NAME,8,8,8
+"NAME, no clue words",6,0,6
+PHONE,12,10,10
+UPI_ID,5,5,5
+all,52,40,50

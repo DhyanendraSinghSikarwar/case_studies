@@ -1,0 +1,118 @@
+id,part,question,method,place
+Q01,practice,How many hours of sick leave do I earn each pay period?,words,7.0
+Q01,practice,How many hours of sick leave do I earn each pay period?,meaning,3.0
+Q01,practice,How many hours of sick leave do I earn each pay period?,both,4.0
+Q02,practice,How long is paid parental leave?,words,
+Q02,practice,How long is paid parental leave?,meaning,2.0
+Q02,practice,How long is paid parental leave?,both,5.0
+Q03,practice,What is the most hours I may work in one day on a Variable Week schedule?,words,2.0
+Q03,practice,What is the most hours I may work in one day on a Variable Week schedule?,meaning,1.0
+Q03,practice,What is the most hours I may work in one day on a Variable Week schedule?,both,1.0
+Q04,practice,How many hours of advanced sick leave can I ask for?,words,2.0
+Q04,practice,How many hours of advanced sick leave can I ask for?,meaning,1.0
+Q04,practice,How many hours of advanced sick leave can I ask for?,both,1.0
+Q05,practice,How quickly should I file my voucher after a trip?,words,2.0
+Q05,practice,How quickly should I file my voucher after a trip?,meaning,1.0
+Q05,practice,How quickly should I file my voucher after a trip?,both,1.0
+Q06,practice,I found a cheap flight that is nonrefundable. Can I just book it?,words,1.0
+Q06,practice,I found a cheap flight that is nonrefundable. Can I just book it?,meaning,1.0
+Q06,practice,I found a cheap flight that is nonrefundable. Can I just book it?,both,1.0
+Q07,practice,How long does my phone passcode have to be?,words,1.0
+Q07,practice,How long does my phone passcode have to be?,meaning,1.0
+Q07,practice,How long does my phone passcode have to be?,both,1.0
+Q08,practice,Do credit hours expire?,words,1.0
+Q08,practice,Do credit hours expire?,meaning,1.0
+Q08,practice,Do credit hours expire?,both,1.0
+Q09,practice,Can I be reimbursed for laundry on a trip?,words,1.0
+Q09,practice,Can I be reimbursed for laundry on a trip?,meaning,1.0
+Q09,practice,Can I be reimbursed for laundry on a trip?,both,1.0
+Q13,final,I have worked here for 5 years. How much annual leave do I earn per pay period?,words,2.0
+Q13,final,I have worked here for 5 years. How much annual leave do I earn per pay period?,meaning,1.0
+Q13,final,I have worked here for 5 years. How much annual leave do I earn per pay period?,both,1.0
+Q14,final,What is the maximum annual leave I can carry into next year?,words,1.0
+Q14,final,What is the maximum annual leave I can carry into next year?,meaning,3.0
+Q14,final,What is the maximum annual leave I can carry into next year?,both,1.0
+Q15,final,When does award leave expire?,words,1.0
+Q15,final,When does award leave expire?,meaning,1.0
+Q15,final,When does award leave expire?,both,1.0
+Q16,final,How many days of sick leave can I use for a funeral of a family member?,words,1.0
+Q16,final,How many days of sick leave can I use for a funeral of a family member?,meaning,1.0
+Q16,final,How many days of sick leave can I use for a funeral of a family member?,both,1.0
+Q17,final,How much leave do parents get after the death of their child?,words,7.0
+Q17,final,How much leave do parents get after the death of their child?,meaning,1.0
+Q17,final,How much leave do parents get after the death of their child?,both,1.0
+Q18,final,Can I get time off to give blood?,words,1.0
+Q18,final,Can I get time off to give blood?,meaning,1.0
+Q18,final,Can I get time off to give blood?,both,1.0
+Q19,final,I am going to be an organ donor. How much leave can I get?,words,1.0
+Q19,final,I am going to be an organ donor. How much leave can I get?,meaning,1.0
+Q19,final,I am going to be an organ donor. How much leave can I get?,both,1.0
+Q20,final,Who has to approve unpaid leave of more than 80 hours?,words,1.0
+Q20,final,Who has to approve unpaid leave of more than 80 hours?,meaning,1.0
+Q20,final,Who has to approve unpaid leave of more than 80 hours?,both,1.0
+Q21,final,"If I am called for jury duty, does it use up my annual leave?",words,1.0
+Q21,final,"If I am called for jury duty, does it use up my annual leave?",meaning,1.0
+Q21,final,"If I am called for jury duty, does it use up my annual leave?",both,1.0
+Q22,final,"How many weeks of FMLA leave can I take in a year, and is it paid?",words,5.0
+Q22,final,"How many weeks of FMLA leave can I take in a year, and is it paid?",meaning,2.0
+Q22,final,"How many weeks of FMLA leave can I take in a year, and is it paid?",both,3.0
+Q23,final,How long must I have worked for the government before I can use FMLA?,words,1.0
+Q23,final,How long must I have worked for the government before I can use FMLA?,meaning,1.0
+Q23,final,How long must I have worked for the government before I can use FMLA?,both,1.0
+Q24,final,"After paid parental leave, how long do I have to come back to work for?",words,
+Q24,final,"After paid parental leave, how long do I have to come back to work for?",meaning,1.0
+Q24,final,"After paid parental leave, how long do I have to come back to work for?",both,4.0
+Q25,final,"Can I split my parental leave into parts, and who has to agree?",words,
+Q25,final,"Can I split my parental leave into parts, and who has to agree?",meaning,3.0
+Q25,final,"Can I split my parental leave into parts, and who has to agree?",both,9.0
+Q26,final,How many credit hours can I save up?,words,1.0
+Q26,final,How many credit hours can I save up?,meaning,1.0
+Q26,final,How many credit hours can I save up?,both,1.0
+Q27,final,What happens to my travel comp time if I leave the agency?,words,1.0
+Q27,final,What happens to my travel comp time if I leave the agency?,meaning,1.0
+Q27,final,What happens to my travel comp time if I leave the agency?,both,1.0
+Q28,final,When does normal comp time expire?,words,2.0
+Q28,final,When does normal comp time expire?,meaning,1.0
+Q28,final,When does normal comp time expire?,both,1.0
+Q29,final,How early should I send in a leave request?,words,
+Q29,final,How early should I send in a leave request?,meaning,1.0
+Q29,final,How early should I send in a leave request?,both,6.0
+Q30,final,Which work schedule do new employees get by default?,words,1.0
+Q30,final,Which work schedule do new employees get by default?,meaning,1.0
+Q30,final,Which work schedule do new employees get by default?,both,1.0
+Q31,final,How many hours of holiday pay do I get on a flexible schedule?,words,1.0
+Q31,final,How many hours of holiday pay do I get on a flexible schedule?,meaning,1.0
+Q31,final,How many hours of holiday pay do I get on a flexible schedule?,both,1.0
+Q32,final,Which travel expenses need a receipt?,words,2.0
+Q32,final,Which travel expenses need a receipt?,meaning,1.0
+Q32,final,Which travel expenses need a receipt?,both,1.0
+Q33,final,What share of the meal allowance do I get on a travel day?,words,1.0
+Q33,final,What share of the meal allowance do I get on a travel day?,meaning,1.0
+Q33,final,What share of the meal allowance do I get on a travel day?,both,1.0
+Q34,final,I moved for a 3 month family stay. Do I need to update my address in the systems?,words,1.0
+Q34,final,I moved for a 3 month family stay. Do I need to update my address in the systems?,meaning,1.0
+Q34,final,I moved for a 3 month family stay. Do I need to update my address in the systems?,both,1.0
+Q35,final,How long does it take to get my money back after I submit a voucher?,words,5.0
+Q35,final,How long does it take to get my money back after I submit a voucher?,meaning,2.0
+Q35,final,How long does it take to get my money back after I submit a voucher?,both,2.0
+Q36,final,Am I allowed to work from another country while I am there on a private trip?,words,
+Q36,final,Am I allowed to work from another country while I am there on a private trip?,meaning,7.0
+Q36,final,Am I allowed to work from another country while I am there on a private trip?,both,7.0
+Q37,final,How long before an official foreign trip do I have to ask for approval?,words,2.0
+Q37,final,How long before an official foreign trip do I have to ask for approval?,meaning,1.0
+Q37,final,How long before an official foreign trip do I have to ask for approval?,both,1.0
+Q38,final,"I came back from a private holiday abroad. What do I have to do, and by when?",words,
+Q38,final,"I came back from a private holiday abroad. What do I have to do, and by when?",meaning,1.0
+Q38,final,"I came back from a private holiday abroad. What do I have to do, and by when?",both,
+Q39,final,My bank wants proof of my income for a home loan. Where do they get it?,words,1.0
+Q39,final,My bank wants proof of my income for a home loan. Where do they get it?,meaning,1.0
+Q39,final,My bank wants proof of my income for a home loan. Where do they get it?,both,1.0
+Q40,final,Can I connect my own laptop to the office network?,words,1.0
+Q40,final,Can I connect my own laptop to the office network?,meaning,1.0
+Q40,final,Can I connect my own laptop to the office network?,both,1.0
+Q41,final,My wireless mouse broke. Will IT give me a new wireless one?,words,1.0
+Q41,final,My wireless mouse broke. Will IT give me a new wireless one?,meaning,1.0
+Q41,final,My wireless mouse broke. Will IT give me a new wireless one?,both,1.0
+Q42,final,"How far ahead should I ask for a training that costs 1,800 dollars with travel?",words,3.0
+Q42,final,"How far ahead should I ask for a training that costs 1,800 dollars with travel?",meaning,1.0
+Q42,final,"How far ahead should I ask for a training that costs 1,800 dollars with travel?",both,1.0

@@ -1,0 +1,9 @@
+kind,planted,hidden,missed
+ADDRESS,4,0,4
+CARD,4,4,0
+EMAIL,10,10,0
+ID_NUMBER,3,3,0
+NAME,8,8,0
+"NAME, no clue words",6,0,6
+PHONE,12,10,2
+UPI_ID,5,5,0

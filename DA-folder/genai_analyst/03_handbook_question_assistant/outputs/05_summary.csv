@@ -1,0 +1,5 @@
+part,way,missed: no answer,right,right: no answer,wrong,wrong: made up an answer
+final,with_handbook,5,25,8,0,2
+final,without_handbook,15,2,8,13,2
+practice,with_handbook,0,9,3,0,0
+practice,without_handbook,4,2,2,3,1

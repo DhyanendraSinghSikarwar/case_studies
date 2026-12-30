@@ -1,0 +1,22 @@
+topic,people_count,ai_count,both,found,trusted
+None of these,107,75,67,0.626,0.893
+Price,18,21,17,0.944,0.81
+Delivery area,16,26,15,0.938,0.577
+Standard sizes,15,16,12,0.8,0.75
+Late delivery,14,9,5,0.357,0.556
+Compare products,14,9,5,0.357,0.556
+Custom size,14,18,14,1.0,0.778
+Wants to buy or a call,14,21,14,1.0,0.667
+Shops and dealers,10,5,4,0.4,0.8
+Ortho mattress and back pain,9,13,8,0.889,0.615
+Pay in instalments,9,11,8,0.889,0.727
+Cash on delivery,9,10,9,1.0,0.9
+Product range,8,6,2,0.25,0.333
+Discounts and offers,8,10,6,0.75,0.6
+Return or exchange,8,8,8,1.0,1.0
+Order status,7,12,4,0.571,0.333
+Pillows,5,6,5,1.0,0.833
+Trial offer,4,6,4,1.0,0.667
+Cancel order,4,4,4,1.0,1.0
+Ergo mattress,3,10,3,1.0,0.3
+About the company,1,1,0,0.0,0.0

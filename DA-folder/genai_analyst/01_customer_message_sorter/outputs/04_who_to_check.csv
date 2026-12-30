@@ -1,0 +1,5 @@
+group,messages,ai_right
+AI says it is unsure,47,0.872
+AI says it is sure,250,0.692
+AI and small model agree,175,0.92
+AI and small model disagree,122,0.434

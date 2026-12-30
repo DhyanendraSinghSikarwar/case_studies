@@ -1,0 +1,13 @@
+kind,secret,message,after,hidden
+PHONE,9000 000 011,9000 000 011 is my number,9000 000 011 is my number,False
+PHONE,900.000.0012,pls ring 900.000.0012 after 6,pls ring 900.000.0012 after 6,False
+"NAME, no clue words",Ravi Kumar,"This is Ravi Kumar, my bed is late","This is Ravi Kumar, my bed is late",False
+"NAME, no clue words",Lakshmi,"Lakshmi here, where is my order","Lakshmi here, where is my order",False
+"NAME, no clue words",Sana Shaikh,Please ask for Sana Shaikh at the gate,Please ask for Sana Shaikh at the gate,False
+"NAME, no clue words",Kiran,"This is Kiran, my bed is late","This is Kiran, my bed is late",False
+"NAME, no clue words",Meera Nair,"Meera Nair here, where is my order","Meera Nair here, where is my order",False
+"NAME, no clue words",Arjun,Please ask for Arjun at the gate,Please ask for Arjun at the gate,False
+ADDRESS,"Flat 12, Rose Towers","Deliver to Flat 12, Rose Towers, Hyderabad","Deliver to Flat 12, Rose Towers, Hyderabad",False
+ADDRESS,"H.No 4-5/6, Lake Road","my address is H.No 4-5/6, Lake Road please check","my address is H.No 4-5/6, Lake Road please check",False
+ADDRESS,Plot 77 near old temple,"Deliver to Plot 77 near old temple, Hyderabad","Deliver to Plot 77 near old temple, Hyderabad",False
+ADDRESS,B-203 Green Homes,my address is B-203 Green Homes please check,my address is B-203 Green Homes please check,False

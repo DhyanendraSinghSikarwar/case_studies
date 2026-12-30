@@ -1,0 +1,298 @@
+id,message,human_topic,safe_message,ai_topic,ai_unsure,seconds,tokens_in,tokens_out
+T001,There are only 2 models,None of these,There are only 2 models,Product range,False,15.75,528,14
+T002,Single,None of these,Single,None of these,False,16.28,523,15
+T005,Hai not recieved my product,Late delivery,Hai not recieved my product,Late delivery,False,3.25,528,14
+T006,Compare,Compare products,Compare,Compare products,False,3.35,523,14
+T007,"Can you deliver this item to yadgir, Karnataka",Delivery area,"Can you deliver this item to yadgir, Karnataka",Delivery area,False,3.55,534,14
+T008,What is difference between ergo and ortho,Compare products,What is difference between ergo and ortho,Ergo mattress,False,3.83,531,16
+T009,25 days are completed,Late delivery,25 days are completed,None of these,True,3.37,527,15
+T010,I Need A Mattress For Double Bed,Product range,I Need A Mattress For Double Bed,Standard sizes,False,3.19,530,14
+T011,please send them after lockdown,None of these,please send them after lockdown,None of these,True,3.55,527,15
+T012,I have not recieved anything with regard to that.,None of these,I have not recieved anything with regard to that.,Late delivery,False,3.51,531,14
+T013,I am planning to purchase SOF mattress,About the company,I am planning to purchase SOF mattress,Wants to buy or a call,False,6.06,530,19
+T014,Order over 1 month,Late delivery,Order over 1 month,Late delivery,False,3.78,527,14
+T017,No but i wann the product to be delivered as its mentioned in your website its pan india delivery and have heard a lot about your products but if delivery wont b possible i m sorry to say that would cut down many customer of this region who wanted SOF matteress,None of these,No but i wann the product to be delivered as its mentioned in your website its pan india delivery and have heard a lot about your products but if delivery wont b possible i m sorry to say that would cut down many customer of this region who wanted SOF matteress,Delivery area,False,4.08,575,14
+T018,Is it available in Lucknow?,Shops and dealers,Is it available in Lucknow?,Delivery area,False,3.28,528,14
+T019,I need 78x60 cost,Price,I need 78x60 cost,Price,False,2.99,531,13
+T020,cannot customize size,Custom size,cannot customize size,Custom size,False,3.15,525,14
+T021,i i want to buy,Wants to buy or a call,i i want to buy,Wants to buy or a call,False,5.46,527,19
+T022,Buy,Wants to buy or a call,Buy,Wants to buy or a call,False,5.48,523,19
+T024,i am not able to order pillows,None of these,i am not able to order pillows,Pillows,False,3.49,529,15
+T025,How can i purchase this product in nepal?,None of these,How can i purchase this product in nepal?,None of these,True,3.62,531,15
+T026,I bough ergo mattress which pillow is comfortable for it,Pillows,I bough ergo mattress which pillow is comfortable for it,Pillows,False,3.84,534,15
+T028,In which matters there wont be any disturbance to the partner side if movement is made on one side,None of these,In which matters there wont be any disturbance to the partner side if movement is made on one side,None of these,True,3.74,541,15
+T030,Which one is best for back pain,Ortho mattress and back pain,Which one is best for back pain,Ortho mattress and back pain,False,4.14,529,18
+T032,20% discount their right now in face book,Discounts and offers,20% discount their right now in face book,Discounts and offers,False,3.82,532,16
+T033,Can you give me your mail to contact you,None of these,Can you give me your mail to contact you,Wants to buy or a call,False,4.39,531,19
+T034,Round mattress?,Product range,Round mattress?,None of these,True,3.24,524,15
+T035,free trial,Trial offer,free trial,Trial offer,False,3.11,524,14
+T036,Want pillow,Pillows,Want pillow,Pillows,False,3.3,524,15
+T037,General issue,None of these,General issue,None of these,True,3.51,524,15
+T039,Now we want someone to check size according order can be placed.,Standard sizes,Now we want someone to check size according order can be placed.,Standard sizes,False,3.37,534,14
+T040,26 days are completed,Late delivery,26 days are completed,None of these,True,3.45,527,15
+T041,26 days are completed.,Late delivery,26 days are completed.,None of these,True,3.81,527,15
+T043,I want to what are the types of material is used in bed size of king 75*72 ortho variant,Ortho mattress and back pain,I want to what are the types of material is used in bed size of king 75*72 ortho variant,Product range,False,4.22,547,14
+T044,Not abhle,None of these,Not abhle,None of these,True,4.35,526,15
+T045,Where is the option of custom size?,Custom size,Where is the option of custom size?,Custom size,False,3.88,529,14
+T046,I need additional discount,Discounts and offers,I need additional discount,Discounts and offers,False,4.13,526,16
+T047,I am belongs to nepal so how can i purchase your’s product in nepal,Shops and dealers,I am belongs to nepal so how can i purchase your’s product in nepal,Delivery area,False,3.67,539,14
+T048,If I take one extra support and one other kind how much it costs excluding the concession (pre order) in locking period?,Price,If I take one extra support and one other kind how much it costs excluding the concession (pre order) in locking period?,Price,False,3.32,546,13
+T049,I am want 4 pillows ?,Pillows,I am want 4 pillows ?,Pillows,False,3.44,529,15
+T050,Which one is comfortable,None of these,Which one is comfortable,Compare products,False,3.27,526,14
+T055,It's available in meerut,Shops and dealers,It's available in meerut,Delivery area,False,3.25,528,14
+T056,Meerut,None of these,Meerut,Shops and dealers,False,3.6,525,16
+T059,Difference between ergo amd ortho,Compare products,Difference between ergo amd ortho,Ergo mattress,False,3.65,529,16
+T060,20% discount?,Discounts and offers,20% discount?,Discounts and offers,False,3.66,526,16
+T062,How can I get emi,Pay in instalments,How can I get emi,Pay in instalments,False,3.65,528,16
+T064,I want some person to answer my query,None of these,I want some person to answer my query,Wants to buy or a call,False,4.23,530,19
+T065,how i cancel my ordr,Cancel order,how i cancel my ordr,Cancel order,False,3.24,528,14
+T067,Ergo or ortho,Compare products,Ergo or ortho,Compare products,False,3.28,528,14
+T068,Is it will come delivery in the lockdown period,None of these,Is it will come delivery in the lockdown period,Delivery area,False,3.29,531,14
+T069,Unable to order from your website,None of these,Unable to order from your website,None of these,True,3.61,528,15
+T070,pin code 851133,Delivery area,pin code 851133,Delivery area,False,3.37,531,14
+T071,65,None of these,65,None of these,False,3.43,524,15
+T072,Do i need to prepare the pillow,Pillows,Do i need to prepare the pillow,Pillows,False,3.47,529,15
+T073,Bajaj emi is applicable?,Pay in instalments,Bajaj emi is applicable?,Pay in instalments,False,3.81,529,16
+T074,Hello .... I have confusion . Can you suggest me .. which mattress i should buy,Product range,Hello .... I have confusion . Can you suggest me .. which mattress i should buy,Compare products,False,3.69,538,14
+T076,I don't know about mattress pls you help me my age 28 old. Ergo is good or ortho is good,Compare products,I don't know about mattress pls you help me my age 28 old. Ergo is good or ortho is good,Ortho mattress and back pain,False,4.29,548,18
+T077,Ordered on 18 march,Late delivery,Ordered on 18 march,Order status,False,3.02,528,14
+T078,cash on delivery option not showing,None of these,cash on delivery option not showing,Cash on delivery,False,3.48,528,15
+T079,Sorry it's not showing COD option,Cash on delivery,Sorry it's not showing COD option,Cash on delivery,False,3.48,529,15
+T083,If I am not satisfied or want another version of the mattress can I return it and if yes then how do I return it?,Return or exchange,If I am not satisfied or want another version of the mattress can I return it and if yes then how do I return it?,Return or exchange,False,3.7,547,15
+T084,can i whatsapp u there,None of these,can i whatsapp u there,Wants to buy or a call,False,4.6,527,19
+T086,cash on delivery available,Cash on delivery,cash on delivery available,Cash on delivery,False,3.44,526,15
+T088,that is not showing,None of these,that is not showing,None of these,True,3.38,526,15
+T089,851133,None of these,851133,None of these,False,3.35,528,15
+T092,Call me,Wants to buy or a call,Call me,Wants to buy or a call,False,4.2,524,19
+T093,Support one,None of these,Support one,None of these,True,3.44,524,15
+T094,6/६,None of these,6/६,None of these,True,3.48,526,15
+T095,Wats ortho and vertho,Compare products,Wats ortho and vertho,Ortho mattress and back pain,False,4.12,530,18
+T096,I want to SOF ortho matterss,Ortho mattress and back pain,I want to SOF ortho matterss,Ortho mattress and back pain,False,4.14,531,18
+T097,I want cod,Cash on delivery,I want cod,Cash on delivery,False,4.18,525,15
+T098,I have a queen size bed. so pls assist me to buy a mattress,Standard sizes,I have a queen size bed. so pls assist me to buy a mattress,Wants to buy or a call,False,5.51,537,19
+T101,Cancel,Cancel order,Cancel,Cancel order,False,4.1,523,14
+T103,Referral,None of these,Referral,None of these,False,4.45,524,15
+T104,As per described the mattress keep cool our body,None of these,As per described the mattress keep cool our body,Ergo mattress,False,4.75,531,16
+T105,They are not respond,None of these,They are not respond,None of these,True,4.91,526,15
+T106,I ordered SOF mattress on 27 Feb....,Late delivery,I ordered SOF mattress on 27 Feb....,Order status,False,4.66,533,14
+T107,Connect to agent,Wants to buy or a call,Connect to agent,Wants to buy or a call,False,5.73,525,19
+T108,72*72inch what size in foot,None of these,72*72inch what size in foot,Standard sizes,False,4.16,532,14
+T109,shipping partners,None of these,shipping partners,None of these,True,3.6,524,15
+T111,pin 531163 service their,None of these,pin 531163 service their,Delivery area,False,3.23,532,14
+T113,78 x 60 price,Price,78 x 60 price,Price,False,3.22,529,13
+T114,Its showing 10459,None of these,Its showing 10459,None of these,True,3.71,530,15
+T117,Iam saying I want cash and delivery,Cash on delivery,Iam saying I want cash and delivery,Cash on delivery,False,3.9,530,15
+T118,Cost of mattress &two pillows,Price,Cost of mattress &two pillows,Price,False,3.29,528,13
+T119,for back pain,Ortho mattress and back pain,for back pain,Ortho mattress and back pain,False,8.76,525,18
+T120,office,Shops and dealers,office,None of these,False,7.8,523,15
+T122,I need Ortho mattress which one is good,Ortho mattress and back pain,I need Ortho mattress which one is good,Ortho mattress and back pain,False,4.15,531,18
+T123,",",None of these,",",None of these,True,3.19,521,15
+T124,But due to lockdown not able to get product,None of these,But due to lockdown not able to get product,None of these,False,3.45,531,15
+T125,Don't kbow the size of my bed,Standard sizes,Don't kbow the size of my bed,Standard sizes,False,3.28,531,14
+T126,I need custom size,Custom size,I need custom size,Custom size,False,3.35,526,14
+T127,Nothing mentioned such thing lyk custom,None of these,Nothing mentioned such thing lyk custom,None of these,True,3.3,529,15
+T128,Difference between ergo and ortho,Compare products,Difference between ergo and ortho,Ergo mattress,False,3.73,529,16
+T129,Tell me about franchise,None of these,Tell me about franchise,None of these,True,3.5,526,15
+T131,"How to Cancel my Order because it's too Delay,",Cancel order,"How to Cancel my Order because it's too Delay,",Cancel order,False,3.37,532,14
+T132,Not able to add to cart,None of these,Not able to add to cart,None of these,True,3.37,528,15
+T133,Difference between ortho and the other,Compare products,Difference between ortho and the other,Ortho mattress and back pain,False,4.29,529,18
+T134,505002 pincode,Delivery area,505002 pincode,Delivery area,False,3.22,530,14
+T135,Need custom size mattresses,Custom size,Need custom size mattresses,Custom size,False,3.22,526,14
+T136,Cancel payment,Cancel order,Cancel payment,Cancel order,False,3.19,524,14
+T137,Nothing is there,None of these,Nothing is there,None of these,True,3.53,525,15
+T138,I have a bed of size 6.5 feet x 6 feet,Standard sizes,I have a bed of size 6.5 feet x 6 feet,Standard sizes,False,3.38,537,14
+T139,Can u deliver to mumbai,Delivery area,Can u deliver to mumbai,Delivery area,False,3.26,528,14
+T143,75*72,Standard sizes,75*72,Custom size,False,3.32,527,14
+T144,Hi I placed an order by last 12 march,Late delivery,Hi I placed an order by last 12 march,Order status,False,3.4,533,14
+T145,How do you wash the SOF mattress cover?? Wash care label is missing.,None of these,How do you wash the SOF mattress cover?? Wash care label is missing.,None of these,True,3.52,537,15
+T147,Unable to add products in cart,None of these,Unable to add products in cart,None of these,True,3.35,528,15
+T150,20% needed,None of these,20% needed,None of these,True,3.49,526,15
+T151,Hi looking for orthopaedic heard mattress 78/72/6,Ortho mattress and back pain,Hi looking for orthopaedic heard mattress 78/72/6,Ortho mattress and back pain,False,4.07,538,18
+T152,Price is so diffrent,None of these,Price is so diffrent,Price,False,2.86,527,13
+T153,what is top surface and bottom surface?,None of these,what is top surface and bottom surface?,Product range,False,3.55,529,14
+T154,Has it been shipped,Late delivery,Has it been shipped,Order status,False,3.44,526,14
+T155,queen size bed what size,Standard sizes,queen size bed what size,Standard sizes,False,3.34,527,14
+T156,Do u have delivery at kerala,Delivery area,Do u have delivery at kerala,Delivery area,False,3.35,529,14
+T157,5*6 size,Standard sizes,5*6 size,Standard sizes,False,3.65,526,14
+T159,Emo offers,Discounts and offers,Emo offers,None of these,True,3.77,525,15
+T161,Price of 5x6 matt,Price,Price of 5x6 matt,Price,False,3.17,529,13
+T162,How toh check my mattress size,Standard sizes,How toh check my mattress size,Standard sizes,False,3.17,529,14
+T164,How to measure my bed. actually my bed length size when measure from the bed corner it's come. When i measure center of the bed it's came 78. Which length i need to choose,Standard sizes,How to measure my bed. actually my bed length size when measure from the bed corner it's come. When i measure center of the bed it's came 78. Which length i need to choose,Standard sizes,False,4.16,563,14
+T166,We want 75*46.5 inches,Standard sizes,We want 75*46.5 inches,Custom size,False,4.04,533,14
+T167,Any other offers,Discounts and offers,Any other offers,Discounts and offers,False,3.79,525,16
+T168,20 % discount available on emi,Discounts and offers,20 % discount available on emi,Pay in instalments,False,3.79,530,16
+T169,How many variant of SOF matters,Product range,How many variant of SOF matters,Product range,False,3.23,529,14
+T170,My mattress not delivered,Late delivery,My mattress not delivered,Late delivery,False,3.23,526,14
+T171,before I buy it only 12000 rs but u don't send me and u upgrade 2000,None of these,before I buy it only 12000 rs but u don't send me and u upgrade 2000,Price,False,3.67,548,13
+T172,Please let me know after all offer CODE SEEP4IMMUNITY NET PRICE FOR 78/72/6 KING SIZE,Price,Please let me know after all offer CODE SEEP4IMMUNITY NET PRICE FOR 78/72/6 KING SIZE,Discounts and offers,False,4.42,549,16
+T173,Covid19 how can you deliver,None of these,Covid19 how can you deliver,None of these,True,3.58,530,15
+T174,When will ur company open,None of these,When will ur company open,None of these,True,3.59,527,15
+T175,i'm looking for prices for queen size mattress,Price,i'm looking for prices for queen size mattress,Price,False,3.68,531,13
+T176,Do u have delivery at Kerala,Delivery area,Do u have delivery at Kerala,Delivery area,False,4.14,528,14
+T177,During lock down can I get information from ur support team on working days,None of these,During lock down can I get information from ur support team on working days,None of these,False,3.75,536,15
+T180,I wany to custimize the mattress is it possible,Custom size,I wany to custimize the mattress is it possible,Custom size,False,3.4,533,14
+T181,i have purchased a king bed...thatz not yet delivered...which size should i order?,Standard sizes,i have purchased a king bed...thatz not yet delivered...which size should i order?,Standard sizes,False,3.46,540,14
+T183,Finesse facility avilable hai kya,None of these,Finesse facility avilable hai kya,None of these,True,3.51,532,15
+T184,78.72,None of these,78.72,None of these,True,3.38,527,15
+T185,Need pliiows,Pillows,Need pliiows,Pillows,False,3.68,526,15
+T186,Does your store is there in Mangalore,Shops and dealers,Does your store is there in Mangalore,Shops and dealers,False,4.64,530,16
+T187,I want to place an order,Wants to buy or a call,I want to place an order,Wants to buy or a call,False,5.3,528,19
+T188,??,None of these,??,None of these,True,4.01,522,15
+T189,Do you exchange old mattresses,Return or exchange,Do you exchange old mattresses,Return or exchange,False,3.83,527,15
+T190,600041 is my pincode Chennai is delivery available,Delivery area,600041 is my pincode Chennai is delivery available,Delivery area,False,3.46,536,14
+T191,Cod option leda,Cash on delivery,Cod option leda,Cash on delivery,False,3.42,526,15
+T192,Are you doing online delivery?,None of these,Are you doing online delivery?,Delivery area,False,3.69,527,14
+T193,9000000000,None of these,[PHONE],None of these,False,3.59,523,15
+T194,my order no is 15487. i have ordered two pillows is there any issue for simulatenenous delivery of all products,None of these,my order no is 15487. i have ordered two pillows is there any issue for simulatenenous delivery of all products,Order status,False,3.85,551,14
+T195,What is the price of mattress with size 75×70 inch?,Price,What is the price of mattress with size 75×70 inch?,Price,False,3.15,537,13
+T196,Do you exchange old mattresses?,Return or exchange,Do you exchange old mattresses?,Return or exchange,False,3.34,527,15
+T197,Exchange mattress,Return or exchange,Exchange mattress,Return or exchange,False,3.42,524,15
+T198,500003,None of these,500003,None of these,False,3.46,528,15
+T199,Photos,None of these,Photos,None of these,False,3.49,523,15
+T200,Plz send us details on my whatsapp no 9000000000,None of these,Plz send us details on my whatsapp no [PHONE],Wants to buy or a call,False,4.42,533,19
+T201,Is it not available in 10 inch height,Custom size,Is it not available in 10 inch height,Custom size,False,3.09,532,14
+T202,When will get  the order  now I booked,Order status,When will get  the order  now I booked,Late delivery,False,3.54,532,14
+T203,Pls explain about verities like that  ergo  etc,Ergo mattress,Pls explain about verities like that  ergo  etc,Ergo mattress,False,3.96,535,16
+T204,Are you deliver In bareilly Uttar Pradesh?,Delivery area,Are you deliver In bareilly Uttar Pradesh?,Delivery area,False,3.41,530,14
+T205,you have emi for debitcard,Pay in instalments,you have emi for debitcard,Pay in instalments,False,3.9,529,16
+T206,hi i need  queen size 5*6  inches mattress,Custom size,hi i need  queen size 5*6  inches mattress,Custom size,False,3.35,535,14
+T208,Ok i am calling,Wants to buy or a call,Ok i am calling,Wants to buy or a call,False,4.38,526,19
+T209,It has been over 5 weeks now,Late delivery,It has been over 5 weeks now,Late delivery,False,3.4,530,14
+T210,Cod is not showing,Cash on delivery,Cod is not showing,Cash on delivery,False,3.4,526,15
+T211,Customer support languages,None of these,Customer support languages,None of these,True,3.49,525,15
+T212,Hello sir. I need price of that matress,Price,Hello sir. I need price of that matress,Price,False,3.09,532,13
+T214,65 kg/m3,None of these,65 kg/m3,None of these,False,3.63,527,15
+T215,"Custom sizes are scaled down from the nearest bigger standard size, and are shipped uncompressed without a box.",Custom size,"Custom sizes are scaled down from the nearest bigger standard size, and are shipped uncompressed without a box.",Custom size,False,3.5,541,14
+T216,There is one note return on your website,None of these,There is one note return on your website,None of these,True,3.43,530,15
+T219,Is it available,None of these,Is it available,None of these,True,3.58,525,15
+T220,"I need to buy a mattress 72""×48""×12""",Product range,"I need to buy a mattress 72""×48""×12""",Custom size,False,3.46,539,14
+T223,Is there postpaid,None of these,Is there postpaid,Pay in instalments,False,3.66,526,16
+T224,What is the prize of double bed,Price,What is the prize of double bed,Price,False,3.03,529,13
+T225,What is the prize of single mattress,Price,What is the prize of single mattress,Price,False,3.19,529,13
+T226,I need more discount,Discounts and offers,I need more discount,Discounts and offers,False,3.76,526,16
+T227,Can I change the language?,None of these,Can I change the language?,None of these,False,3.46,527,15
+T229,may i knw the dimensions,Standard sizes,may i knw the dimensions,Standard sizes,False,3.38,528,14
+T230,king size  7x6 how many prices?,Price,king size  7x6 how many prices?,Price,False,3.17,532,13
+T231,When my order will be shipped?,Order status,When my order will be shipped?,Order status,False,3.39,528,14
+T232,Not showing when we are booking order,None of these,Not showing when we are booking order,None of these,True,3.62,529,15
+T234,Cod is available are not,Cash on delivery,Cod is available are not,Cash on delivery,False,3.45,527,15
+T235,it is about payment issue,None of these,it is about payment issue,None of these,True,3.45,527,15
+T237,Call me after 12.30 pm,Wants to buy or a call,Call me after 12.30 pm,Wants to buy or a call,False,4.31,532,19
+T241,r u guys delivering in lockdown,None of these,r u guys delivering in lockdown,None of these,True,3.47,528,15
+T242,Is this Better for back pain people,Ortho mattress and back pain,Is this Better for back pain people,Ortho mattress and back pain,False,4.17,529,18
+T247,I have orderd a mattress,Order status,I have orderd a mattress,Order status,False,3.23,528,14
+T248,Call to my number,Wants to buy or a call,Call to my number,Wants to buy or a call,False,4.25,526,19
+T250,About emi,Pay in instalments,About emi,Pay in instalments,False,3.56,525,16
+T251,Available in Pakistan ?,Shops and dealers,Available in Pakistan ?,Delivery area,False,3.43,526,14
+T252,Availability Bangladesh,Shops and dealers,Availability Bangladesh,Delivery area,False,3.43,524,14
+T253,I need try,None of these,I need try,Trial offer,False,3.28,525,14
+T255,can i orderd SOF mattres from pakistan,Delivery area,can i orderd SOF mattres from pakistan,None of these,True,3.47,532,15
+T256,any customize is there,Custom size,any customize is there,Custom size,False,3.22,526,14
+T257,Fucking service,None of these,Fucking service,None of these,True,3.39,525,15
+T258,Whatsapp,None of these,Whatsapp,None of these,False,3.65,524,15
+T259,My bed size is 78*62 what's the cost,Price,My bed size is 78*62 what's the cost,Price,False,3.51,536,13
+T260,Can you tell me your delivery is available in Bulandshahr 203001,Delivery area,Can you tell me your delivery is available in Bulandshahr 203001,Delivery area,False,3.57,542,14
+T261,100 days free trail on custom size,Trial offer,100 days free trail on custom size,Trial offer,False,3.37,531,14
+T262,500065,None of these,500065,None of these,False,3.51,528,15
+T263,Can we use on kand,None of these,Can we use on kand,None of these,True,3.44,528,15
+T266,Eff,None of these,Eff,None of these,True,3.42,523,15
+T268,In Ergo Mattress what kind foam is used.,Ergo mattress,In Ergo Mattress what kind foam is used.,Ergo mattress,False,3.64,532,16
+T269,U have outlets  in,Shops and dealers,U have outlets  in,Shops and dealers,False,3.69,527,16
+T270,Ergo vs ortho how to best old ages man,Compare products,Ergo vs ortho how to best old ages man,Compare products,False,3.3,534,14
+T271,Please call mi,Wants to buy or a call,Please call mi,Wants to buy or a call,False,4.42,525,19
+T272,name@example.com,None of these,[EMAIL],None of these,False,3.26,523,15
+T273,i need only mattreses,Product range,i need only mattreses,Product range,False,3.34,528,14
+T276,i want a mattress,Product range,i want a mattress,Wants to buy or a call,False,4.2,526,19
+T277,Is there any exchange,Return or exchange,Is there any exchange,Return or exchange,False,3.35,526,15
+T278,Only 5%,None of these,Only 5%,None of these,True,3.47,525,15
+T280,I orderd SOF matresses but I not received yet,Late delivery,I orderd SOF matresses but I not received yet,Late delivery,False,3.43,534,14
+T281,if i order today when will i get my mattress,None of these,if i order today when will i get my mattress,Order status,False,3.35,532,14
+T282,No cost emi,Pay in instalments,No cost emi,Pay in instalments,False,3.62,526,16
+T283,where i have to check,None of these,where i have to check,None of these,True,3.4,527,15
+T284,My mother is having joint pain issues,None of these,My mother is having joint pain issues,None of these,False,3.41,529,15
+T285,How much this,None of these,How much this,Price,False,2.98,525,13
+T286,😳,None of these,😳,None of these,False,3.3,523,15
+T287,Call mi,Wants to buy or a call,Call mi,Wants to buy or a call,False,4.19,524,19
+T288,Would you be able to deliver if I place an order?,Delivery area,Would you be able to deliver if I place an order?,Delivery area,False,3.88,533,14
+T290,I have recd many parcels thru At Your Service to my 641109 address but your system is not accepting this PIN Code for delivery,None of these,I have recd many parcels thru At Your Service to my 641109 address but your system is not accepting this PIN Code for delivery,Delivery area,False,3.86,553,14
+T291,how to convert in emi??,Pay in instalments,how to convert in emi??,Pay in instalments,False,3.66,529,16
+T292,i have back pain,Ortho mattress and back pain,i have back pain,Ortho mattress and back pain,False,4.14,526,18
+T293,I want to have Ortho with sizes 84ich×60inch,Ortho mattress and back pain,I want to have Ortho with sizes 84ich×60inch,Ortho mattress and back pain,False,4.23,538,18
+T295,call me 9000000000 or 9000000000,Wants to buy or a call,call me [PHONE] or [PHONE],Wants to buy or a call,False,4.35,530,19
+T296,Price range ortho,Price,Price range ortho,Price,False,3.08,526,13
+T297,My order is late,Order status,My order is late,Late delivery,False,3.36,526,14
+T298,"Am living Vijayawada, so where did it but?",None of these,"Am living Vijayawada, so where did it but?",Delivery area,False,3.32,534,14
+T299,Double bad,None of these,Double bad,None of these,False,3.64,524,15
+T300,I require 75 inch ×57 inch. Is it available?,Custom size,I require 75 inch ×57 inch. Is it available?,Custom size,False,3.68,536,14
+T301,I am from Odisha State can the mattress delivere,Delivery area,I am from Odisha State can the mattress delivere,Delivery area,False,3.62,534,14
+T302,If I put my mobile number can you please call,Wants to buy or a call,If I put my mobile number can you please call,Wants to buy or a call,False,4.4,532,19
+T304,Can i order in Cash on delivery,Cash on delivery,Can i order in Cash on delivery,Cash on delivery,False,3.33,529,15
+T305,Wi-Fi network,None of these,Wi-Fi network,None of these,False,3.33,525,15
+T306,20%off,None of these,20%off,Discounts and offers,False,3.57,526,16
+T307,9000000000,None of these,[PHONE],None of these,False,3.59,523,15
+T308,Which one is good for men's,None of these,Which one is good for men's,Ortho mattress and back pain,False,4.02,529,18
+T309,Do you deliver in pune,Delivery area,Do you deliver in pune,Delivery area,False,3.32,528,14
+T310,Where are delar place in Vijayawada,Shops and dealers,Where are delar place in Vijayawada,Shops and dealers,False,3.68,532,16
+T311,I want request a customize of the mattress,Custom size,I want request a customize of the mattress,Custom size,False,3.28,530,14
+T312,Along with size i want to customize some more things,Custom size,Along with size i want to customize some more things,Custom size,False,3.51,532,14
+T313,I am 22 years old which one i should buy,None of these,I am 22 years old which one i should buy,Product range,False,3.51,534,14
+T315,412105,None of these,412105,None of these,False,3.59,528,15
+T316,I want this  for trail,Trial offer,I want this  for trail,Trial offer,False,3.33,528,14
+T317,Hostel mattresses,None of these,Hostel mattresses,None of these,True,3.4,525,15
+T318,Different between ergo and ortho,Compare products,Different between ergo and ortho,Ergo mattress,False,3.57,529,16
+T319,EMI process,Pay in instalments,EMI process,Pay in instalments,False,3.49,525,16
+T320,Queen size,Standard sizes,Queen size,Standard sizes,False,3.22,524,14
+T321,If we orfer by emi.. can we return it,Return or exchange,If we orfer by emi.. can we return it,Return or exchange,False,3.49,534,15
+T323,What is difference between ergo n ortho,Compare products,What is difference between ergo n ortho,Ergo mattress,False,4.4,531,16
+T325,Dear team I need to know which type bed I've to take egro or otho I sit and work a lot hence I get back pain offen and because of my hard bed I feel shoulder pain when i sleep once side. Can you suggest which one is best for me,Compare products,Dear team I need to know which type bed I've to take egro or otho I sit and work a lot hence I get back pain offen and because of my hard bed I feel shoulder pain when i sleep once side. Can you suggest which one is best for me,Ortho mattress and back pain,False,4.92,578,18
+T326,If I want to make an additional request for the mattress then how I can make,None of these,If I want to make an additional request for the mattress then how I can make,None of these,True,3.36,538,15
+T330,My bed size is 6*6.5 foot. So what dimension is suitable for my mattress,Standard sizes,My bed size is 6*6.5 foot. So what dimension is suitable for my mattress,Standard sizes,False,3.66,542,14
+T332,"22,989 For 8 inch is this nepali rs or indain",None of these,"22,989 For 8 inch is this nepali rs or indain",Price,False,3.53,540,13
+T333,Ssup?,None of these,Ssup?,None of these,False,3.26,524,15
+T334,how to return,Return or exchange,how to return,Return or exchange,False,3.14,525,15
+T335,Other,None of these,Other,None of these,False,3.29,523,15
+T336,Do you have any certifications,None of these,Do you have any certifications,About the company,False,3.29,527,15
+T337,emidetail,Pay in instalments,emidetail,Pay in instalments,False,3.95,525,16
+T339,"if i purchase Rs.9,989 mattress, what be the rate after lockdown offer?",None of these,"if i purchase Rs.9,989 mattress, what be the rate after lockdown offer?",Discounts and offers,False,3.94,541,16
+T340,Which one is best either ergo or ortho,Compare products,Which one is best either ergo or ortho,Compare products,False,3.33,532,14
+T341,I am getting Good discount and offers from other company.You can email me on name@example.com,None of these,I am getting Good discount and offers from other company.You can email me on [EMAIL],Discounts and offers,False,3.78,539,16
+T343,Showrooms,Shops and dealers,Showrooms,Shops and dealers,False,3.43,524,16
+T344,Wats the cost for mattress,Price,Wats the cost for mattress,Price,False,2.86,528,13
+T345,Differences between orgo and ortho,Compare products,Differences between orgo and ortho,Compare products,False,3.29,530,14
+T346,500018,None of these,500018,None of these,False,3.3,528,15
+T347,How sondo i refer to another per,None of these,How sondo i refer to another per,None of these,True,3.42,530,15
+T348,referral pocess,None of these,referral pocess,None of these,True,3.31,526,15
+T349,What is check category,None of these,What is check category,None of these,True,3.46,526,15
+T350,If I order now do i get 20% discount in lock down period,Discounts and offers,If I order now do i get 20% discount in lock down period,Discounts and offers,False,3.57,538,16
+T352,I want 75 x36size,Custom size,I want 75 x36size,Custom size,False,3.4,531,14
+T353,How do I know whether my pin code is serviceable or not,Delivery area,How do I know whether my pin code is serviceable or not,Delivery area,False,3.29,535,14
+T354,Sizes and prices,Price,Sizes and prices,Price,False,3.22,525,13
+T355,i have ordered  SOF Mattress adjustable pillow on 21 march order no. 98765 i want to know the status,Order status,i have ordered  SOF Mattress adjustable pillow on 21 march order no. 98765 i want to know the status,Order status,False,3.33,552,14
+T356,My bed size is not matching in your options,Custom size,My bed size is not matching in your options,Custom size,False,3.34,531,14
+T357,when will my order deliverd,Order status,when will my order deliverd,Late delivery,False,3.22,528,14
+T359,I want to book it now,Wants to buy or a call,I want to book it now,Wants to buy or a call,False,4.4,528,19
+T360,How to work in summer,None of these,How to work in summer,None of these,False,3.33,527,15
+T362,What is the cost for 72 x 45,Price,What is the cost for 72 x 45,Price,False,3.15,534,13
+T364,Bajaj card is accepted,Pay in instalments,Bajaj card is accepted,None of these,False,3.49,528,15
+T365,Ergo 72×72 inches price?,Price,Ergo 72×72 inches price?,Price,False,3.12,533,13
+T367,We order last month 20 mar,Late delivery,We order last month 20 mar,Order status,False,3.26,530,14
+T369,preorderdiscoutgetforEMIpurchase,None of these,preorderdiscoutgetforEMIpurchase,Pay in instalments,False,3.61,531,16
+T370,Queen,None of these,Queen,Standard sizes,False,3.14,523,14
+T372,Ol,None of these,Ol,None of these,False,3.32,523,15
+T375,Main menu,None of these,Main menu,None of these,False,3.42,524,15
+T376,Give me a call on 9000000000...,Wants to buy or a call,Give me a call on [PHONE]...,Wants to buy or a call,False,4.39,530,19
+T378,Mere ko 4× 7 ka metres chahiye,None of these,Mere ko 4× 7 ka metres chahiye,Custom size,False,3.19,535,14
+T379,Need status,Order status,Need status,Order status,False,2.94,524,14
+T380,Do you deliver in Canada,Delivery area,Do you deliver in Canada,Delivery area,False,2.94,527,14
+T382,Which is the best mattress,Product range,Which is the best mattress,Compare products,False,3.2,527,14
+T383,Which to choose single or king or queen,None of these,Which to choose single or king or queen,Standard sizes,False,3.2,530,14
+T385,Which is more better to use,None of these,Which is more better to use,Compare products,False,3.06,528,14
+T387,How many days we can get the mattress,Late delivery,How many days we can get the mattress,Trial offer,False,3.05,530,14
+T388,Can we return,Return or exchange,Can we return,Return or exchange,False,3.53,525,15
+T390,Is cash on delivery available when sleep4immunity coupon applied,Cash on delivery,Is cash on delivery available when sleep4immunity coupon applied,Cash on delivery,False,3.53,534,15
+T391,When will I receive the mattress if i order today,None of these,When will I receive the mattress if i order today,Order status,False,3.28,532,14
+T392,"Also, my bed size queen",Standard sizes,"Also, my bed size queen",Standard sizes,False,3.28,528,14
+T393,Trail option are there,Trial offer,Trail option are there,Trial offer,False,3.5,526,14
+T394,I want to buy SOF ergo mattress,Ergo mattress,I want to buy SOF ergo mattress,Ergo mattress,False,4.12,531,16
+T396,Extra support and extra shift difference?,None of these,Extra support and extra shift difference?,Ergo mattress,False,4.02,528,16
+T397,I am from nepal .you delivery your items in nepal,Delivery area,I am from nepal .you delivery your items in nepal,Delivery area,False,3.4,535,14

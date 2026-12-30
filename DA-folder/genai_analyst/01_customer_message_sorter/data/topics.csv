@@ -1,0 +1,23 @@
+code,topic,team,meaning
+100_NIGHT_TRIAL_OFFER,Trial offer,Sales,Asks about the 100-night free trial
+ABOUT_SOF_MATTRESS,About the company,Sales,Asks who the company is or why to choose it
+CANCEL_ORDER,Cancel order,Orders,Wants to cancel an order or asks how cancelling works
+CHECK_PINCODE,Delivery area,Orders,Asks if delivery is possible to an area or pin code
+COD,Cash on delivery,Payments,Asks about paying cash when the mattress arrives
+COMPARISON,Compare products,Sales,Asks for the difference between two products or which one is better
+DELAY_IN_DELIVERY,Late delivery,Orders,Complains that an order is late or has not arrived
+DISTRIBUTORS,Shops and dealers,Sales,Asks for a shop or showroom or dealer or branch in a city
+EMI,Pay in instalments,Payments,Asks about EMI or instalments or paying monthly
+ERGO_FEATURES,Ergo mattress,Sales,Asks about the Ergo mattress and its features
+LEAD_GEN,Wants to buy or a call,Sales,Wants to buy or asks for a call or wants to talk to a person
+MATTRESS_COST,Price,Sales,Asks what a mattress costs
+OFFERS,Discounts and offers,Sales,Asks for a discount or a current offer
+ORDER_STATUS,Order status,Orders,Asks where an order is or how to track it. No complaint
+ORTHO_FEATURES,Ortho mattress and back pain,Sales,Asks about the Ortho mattress or what is good for back pain
+PILLOWS,Pillows,Sales,Asks about pillows or cushions
+PRODUCT_VARIANTS,Product range,Sales,Asks which mattresses there are or about mattress features in general
+RETURN_EXCHANGE,Return or exchange,Orders,Wants to return or exchange or get the money back
+SIZE_CUSTOMIZATION,Custom size,Sales,Asks for a mattress made in a special size
+WARRANTY,Warranty,Orders,Asks how long the warranty is or what it covers
+WHAT_SIZE_TO_ORDER,Standard sizes,Sales,Asks which sizes exist or which size to choose
+NO_NODES_DETECTED,None of these,Human,Fits no topic: only a number or a place name; a greeting; not clear; a problem with the website; lockdown questions; anything not in the list
