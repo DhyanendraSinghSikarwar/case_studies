@@ -1,6 +1,6 @@
 # Data analyst projects
 
-Four personal projects on public data. Each folder has its own README with the question, the findings, the steps to run it and the limits.
+Four personal projects on public data. Each folder has a README with the question, the findings, the steps to run it and the limits, and a FULL_PROJECT_EXPLAINED.md that goes through every step, decision and number.
 
 | Project | Question | Tools |
 |---|---|---|

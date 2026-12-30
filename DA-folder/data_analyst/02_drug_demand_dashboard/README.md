@@ -1,5 +1,7 @@
 # Which medicines are growing, and is it more prescriptions or higher cost?
 
+**Want every detail?** [FULL_PROJECT_EXPLAINED.md](FULL_PROJECT_EXPLAINED.md) explains the data, each step, each decision and each number.
+
 A personal Power BI project on public US Medicare data, 2020 to 2024. Tools: Power BI, DAX, PostgreSQL, Python, Excel.
 
 ## What I found

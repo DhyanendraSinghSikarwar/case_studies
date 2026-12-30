@@ -1,5 +1,7 @@
 # Which areas around Hyderabad have the most unbilled homes, and is it improving?
 
+**Want every detail?** [FULL_PROJECT_EXPLAINED.md](FULL_PROJECT_EXPLAINED.md) explains the data, each step, each decision and each number.
+
 A personal Excel project on public electricity data for Hyderabad and southern Telangana, June 2021 to November 2026. Tools: Excel, Power Query, Python for checks.
 
 ## What I found

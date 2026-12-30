@@ -1,5 +1,7 @@
 # Which regular shoppers are buying less, and do coupons bring them back?
 
+**Want every detail?** [FULL_PROJECT_EXPLAINED.md](FULL_PROJECT_EXPLAINED.md) explains the data, each step, each decision and each number.
+
 A personal SQL project on a year of real grocery loyalty card data. Tools: PostgreSQL, Power BI, a little Python.
 
 ## What I found

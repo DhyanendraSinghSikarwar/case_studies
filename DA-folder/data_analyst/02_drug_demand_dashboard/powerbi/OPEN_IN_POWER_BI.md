@@ -9,9 +9,10 @@
 3. Open `Drug Demand.pbip`.
 4. If your folder is somewhere else: **Transform data > Edit parameters**, change **DataFolder**, and keep the last `\`.
 5. Press **Refresh**.
-6. Compare the numbers with `expected_values.csv`. Every line should match. Those values were worked out in Python from the same files.
-7. Look at each page next to the preview picture. Fix sizes, colours and labels to your taste.
-8. **File > Save as** and choose `.pbix`. That is the file to show.
+6. On the Overview page, choose **2024** in the year list. Without a year the cards add up all five years.
+7. Compare the numbers with `expected_values.csv`. Every line should match. Those values were worked out in Python from the same files.
+8. Look at each page next to the preview picture. Fix sizes, colours and labels to your taste.
+9. **File > Save as** and choose `.pbix`. That is the file to show.
 
 ## If a page or visual does not open
 

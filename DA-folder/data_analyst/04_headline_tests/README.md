@@ -1,5 +1,7 @@
 # Did the editors pick real winners?
 
+**Want every detail?** [FULL_PROJECT_EXPLAINED.md](FULL_PROJECT_EXPLAINED.md) explains the data, each step, each decision and each number.
+
 A personal A/B testing project on 8,227 real headline tests from the news site Upworthy. Tools: PostgreSQL, Python, Power BI.
 
 ## What I found
