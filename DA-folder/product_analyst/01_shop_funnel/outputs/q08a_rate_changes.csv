@@ -1,0 +1,7 @@
+product_group,rate,before_pct,after_pct,change_points,range_low,range_high,clear_change
+Everything else,Visit to cart,7.05,7.22,0.16,-0.01,0.33,No
+Everything else,Cart to purchase,52.36,51.78,-0.59,-1.83,0.66,No
+Everything else,Visit to purchase,4.3,4.45,0.15,0.01,0.29,Yes
+Video cards,Visit to cart,18.52,21.83,3.3,2.18,4.43,Yes
+Video cards,Cart to purchase,45.81,43.11,-2.7,-5.99,0.59,No
+Video cards,Visit to purchase,9.76,11.04,1.28,0.42,2.14,Yes

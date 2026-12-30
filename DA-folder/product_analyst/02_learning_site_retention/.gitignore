@@ -1,0 +1,3 @@
+data/*.duckdb
+mixpanel_amplitude/events.jsonl
+__pycache__/

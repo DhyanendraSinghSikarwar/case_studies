@@ -1,0 +1,9 @@
+no,check_name,result,what_i_did
+1,Rows,885129,All actions in the file
+2,Exact copies of a row,655,Kept one of each
+3,Rows with no visit id,165,Left out: they cannot be placed in a visit
+4,Visit ids shared by two or more people,214,Built my own visit id from person + visit
+5,Rows with no product type,236219,"Kept, shown as ""Not labelled"""
+6,Rows with a price of zero or less,0,None found
+7,"Event names other than view, cart, purchase",0,None found
+8,Products whose price ever changes,0,"None. The file seems to store one price per product, so a price rise cannot be seen"

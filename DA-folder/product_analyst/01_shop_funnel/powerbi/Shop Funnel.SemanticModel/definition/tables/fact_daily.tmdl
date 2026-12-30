@@ -1,0 +1,162 @@
+table fact_daily
+	lineageTag: 8edb95de-70a0-5e34-85ed-dd4d7a4d5e4b
+
+	measure Visits = SUM(fact_daily[visits])
+		formatString: #,0
+		lineageTag: 8fbd7de7-f658-51dd-acd9-47207eb6eb19
+
+	measure 'Cart visits' = SUM(fact_daily[cart_visits])
+		formatString: #,0
+		lineageTag: 9f15327b-80cf-5541-99fd-0390686d2f45
+
+	measure 'Buying visits' = SUM(fact_daily[buying_visits])
+		formatString: #,0
+		lineageTag: 45d475c6-6531-55a7-9fee-53de9e4374e5
+
+	measure Revenue = SUM(fact_daily[revenue])
+		formatString: $#,0
+		lineageTag: 6c41c855-e839-55f3-a00b-624ee93dd3a9
+
+	/// Total divided by total. Never an average of daily rates
+	measure 'Cart rate' = DIVIDE([Cart visits], [Visits])
+		formatString: 0.0%
+		lineageTag: 5135ce0c-4f43-5100-9628-15d6cdf2cd04
+
+	measure 'Buy rate' = DIVIDE([Buying visits], [Visits])
+		formatString: 0.0%
+		lineageTag: 8594ecea-6b60-5089-8683-b8aa808da17c
+
+	/// Only purchases that also had a cart in the visit
+	measure 'Cart to buy rate' = DIVIDE(SUM(fact_daily[cart_buying_visits]), [Cart visits])
+		formatString: 0.0%
+		lineageTag: 9d8fc7f0-5e24-5622-980a-8d0edf4d48fa
+
+	measure 'Revenue per buying visit' = DIVIDE([Revenue], [Buying visits])
+		formatString: $#,0.00
+		lineageTag: 3538f0cf-d9ba-5b99-b7f9-80f1d999e9f4
+
+	/// Ignores the month filter, so the comparison always stays the same
+	measure 'Revenue Oct to Nov' = CALCULATE([Revenue], REMOVEFILTERS(dim_date), dim_date[period] = "Oct to Nov")
+		formatString: $#,0
+		lineageTag: 87dcf542-320b-59e4-a0aa-fc8769c48349
+
+	measure 'Revenue Jan to Feb' = CALCULATE([Revenue], REMOVEFILTERS(dim_date), dim_date[period] = "Jan to Feb")
+		formatString: $#,0
+		lineageTag: 8259fe45-1e45-5383-8bf7-aa3a4694046c
+
+	measure 'Revenue change %' = DIVIDE([Revenue Jan to Feb] - [Revenue Oct to Nov], [Revenue Oct to Nov])
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: a82d12ca-d815-5abf-b4e8-340e09aaa7ce
+
+	measure 'Buy rate Oct to Nov' = CALCULATE([Buy rate], REMOVEFILTERS(dim_date), dim_date[period] = "Oct to Nov")
+		formatString: 0.0%
+		lineageTag: 8ba681cd-6d55-5677-9fff-d722ba18d36b
+
+	measure 'Buy rate Jan to Feb' = CALCULATE([Buy rate], REMOVEFILTERS(dim_date), dim_date[period] = "Jan to Feb")
+		formatString: 0.0%
+		lineageTag: 39f4440e-7084-5606-94b8-f9bc43fef2ea
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 6f3d6f44-98f5-539a-97ba-06a54529a8cc
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_group
+		dataType: string
+		lineageTag: 1ac488e1-5ea6-5280-b3d2-952eab0c052a
+		summarizeBy: none
+		sourceColumn: product_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_type
+		dataType: string
+		lineageTag: 2b846d6e-e940-5b34-9e6a-ad3745c2c683
+		summarizeBy: none
+		sourceColumn: product_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column price_band
+		dataType: string
+		lineageTag: 4ad85b02-f5b4-567d-8b4a-ec4961146d44
+		summarizeBy: none
+		sourceColumn: price_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column visit_type
+		dataType: string
+		lineageTag: 4ab495fc-f2b5-584a-9862-62201b27d3bd
+		summarizeBy: none
+		sourceColumn: visit_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column visits
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0b863c2c-1dc4-5109-8882-20923ceca8f6
+		summarizeBy: none
+		sourceColumn: visits
+
+		annotation SummarizationSetBy = Automatic
+
+	column cart_visits
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 869fb462-a91d-5f23-ab88-311c6e439e53
+		summarizeBy: none
+		sourceColumn: cart_visits
+
+		annotation SummarizationSetBy = Automatic
+
+	column buying_visits
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6565e780-1f52-5fac-83bc-337f7f5c312b
+		summarizeBy: none
+		sourceColumn: buying_visits
+
+		annotation SummarizationSetBy = Automatic
+
+	column cart_buying_visits
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 87050b48-2f63-5ef6-945e-a1a42f204917
+		summarizeBy: none
+		sourceColumn: cart_buying_visits
+
+		annotation SummarizationSetBy = Automatic
+
+	column revenue
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: dfc3579d-780d-594c-8089-ab8166f72a13
+		summarizeBy: none
+		sourceColumn: revenue
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"product_group", type text}, {"product_type", type text}, {"price_band", type text}, {"visit_type", type text}, {"visits", Int64.Type}, {"cart_visits", Int64.Type}, {"buying_visits", Int64.Type}, {"cart_buying_visits", Int64.Type}, {"revenue", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

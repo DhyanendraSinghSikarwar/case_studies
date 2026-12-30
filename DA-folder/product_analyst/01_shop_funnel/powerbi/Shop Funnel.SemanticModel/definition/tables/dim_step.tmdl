@@ -1,0 +1,43 @@
+table dim_step
+	lineageTag: 6cbfcebb-3609-5e9a-828c-841004eeb79f
+
+	/// Lets one chart show all three steps. This table is not linked to the others on purpose
+	measure 'Visits at step' = SWITCH(SELECTEDVALUE(dim_step[step_no]), 1, [Visits], 2, [Cart visits], 3, [Buying visits])
+		formatString: #,0
+		lineageTag: 825bb2de-7718-5f1c-b4f4-bd375c8ff472
+
+	measure 'Step as % of visits' = DIVIDE([Visits at step], [Visits])
+		formatString: 0.0%
+		lineageTag: 4749a5e6-5488-5dd5-9c5d-0696f28e5e45
+
+	column step_no
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5736d04-6f01-5d73-9111-c75a6923a3e4
+		summarizeBy: none
+		sourceColumn: step_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column step
+		dataType: string
+		lineageTag: b857834e-ccae-5aa8-ba58-d238c5fcf041
+		summarizeBy: none
+		sourceColumn: step
+		sortByColumn: step_no
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_step = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_step.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"step_no", Int64.Type}, {"step", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

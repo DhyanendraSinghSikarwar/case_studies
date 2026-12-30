@@ -1,0 +1,4 @@
+relationship 959183ed-e816-5517-84ee-464444d606f4
+	fromColumn: fact_daily.date
+	toColumn: dim_date.date
+

@@ -1,0 +1,9 @@
+sessions_from,method,false_alarms,rounds,false_alarm_pct
+Group a,"Sessions with a click, one look at the end",99,2000,5.0
+Group a,"Sessions with a click, a look every day, stop at the first winner",349,2000,17.4
+Group a,"Clicks per search, one pair of numbers per session",99,2000,5.0
+Group a,"Clicks per search, every search treated as independent",869,2000,43.4
+Group b,"Sessions with a click, one look at the end",83,2000,4.2
+Group b,"Sessions with a click, a look every day, stop at the first winner",349,2000,17.4
+Group b,"Clicks per search, one pair of numbers per session",80,2000,4.0
+Group b,"Clicks per search, every search treated as independent",87,2000,4.4

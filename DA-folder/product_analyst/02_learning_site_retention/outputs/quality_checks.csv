@@ -1,0 +1,10 @@
+no,check_name,result,note
+1,Learners,32593,One row per person per course run
+2,Rows of clicks,10655280,"One page, one day, one learner. The same page can appear twice in a day"
+3,Clicks by people who are not on the learner list,0,Should be 0
+4,Learners who left before day 1,3097,Left out: the course never had a chance with them
+5,Learners who joined after day 0,234,Kept. They are under 1% of learners
+6,Learners who never opened the site,3365,Kept in every rate. Dropping them would make retention look better than it is
+7,Learners with no joining date,45,Kept
+8,Earliest day of clicks,-25,"Day 0 is the day the course starts, so minus days are visits before the start"
+9,Latest day of clicks,269,Courses run for about nine months

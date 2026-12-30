@@ -1,0 +1,3 @@
+sessions_used,sessions_a,sessions_b,with_click_a_pct,with_click_b_pct,difference_points,low,high,p_value
+All sessions,29420,38531,66.96,17.37,-49.59,-50.25,-48.94,below 0.0001
+Sessions with two or more events,29420,10943,66.96,61.14,-5.81,-6.87,-4.75,below 0.0001

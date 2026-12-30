@@ -1,0 +1,8 @@
+check,result,expected,note
+Share of sessions in group a,0.433,0.5,p = 1.2e-267 if 50/50 was planned. The source does not say what was planned
+"Sessions with only one event, group a",0.0,,Impossible in real life: some people search once and leave
+"Sessions with only one event, group b",0.716,,Normal for a search page
+"Searches per session, group a",3.1286,,Among sessions with two or more events: 3.13
+"Searches per session, group b",1.1465,,Among sessions with two or more events: 1.52
+"Searches with no result, group a",0.1836,,
+"Searches with no result, group b",0.1862,,"Nearly the same as a, so the search engine itself did not change much"

@@ -1,0 +1,15 @@
+report,step,learners,percent
+Retention,Less than 1 week,1303,68.5
+Retention,Week 1,1283,67.5
+Retention,Week 2,1454,76.5
+Retention,Week 3,1235,65.0
+Retention,Week 4,1259,66.2
+Retention,Week 5,1159,61.0
+Retention,Week 6,1354,71.2
+Retention,Week 7,1265,66.5
+Retention,Week 8,1030,54.2
+Retention,Week 9,867,45.6
+"Funnel, 30 days",Course Started,1901,100.0
+"Funnel, 30 days",Opened Lesson,1569,82.5
+"Funnel, 30 days",Opened Quiz,519,27.3
+"Funnel, 30 days",Handed In Work,290,15.3

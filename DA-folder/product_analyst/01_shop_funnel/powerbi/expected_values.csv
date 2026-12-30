@@ -1,0 +1,15 @@
+slice,measure,expected
+1. Under $25,Cart to buy rate,0.5491
+2. $25 to $99,Cart to buy rate,0.5307
+3. $100 to $299,Cart to buy rate,0.4795
+4. $300 and over,Cart to buy rate,0.428
+Everything else,Revenue change %,-0.1218
+Video cards,Revenue change %,5.4672
+Whole file,Buy rate,0.0496
+Whole file,Cart rate,0.0841
+Whole file,Cart to buy rate,0.5029
+Whole file,Revenue,5125113.92
+Whole file,Revenue Jan to Feb,2842342.66
+Whole file,Revenue Oct to Nov,1358810.11
+Whole file,Revenue per buying visit,210.49
+Whole file,Visits,490633.0

@@ -1,0 +1,6 @@
+no,check_name,result,note
+1,Events,400165,All rows
+2,Event ids used twice,0,Should be 0
+3,Events with a broken time,4,"Kept, but not used for session length"
+4,Sessions that appear in both groups,0,"Should be 0, or people saw both versions"
+5,Sessions with no search page at all,77,The start of the session is missing. Left out of the rates
